@@ -36,23 +36,39 @@ class Source(
     val passages: List<Passage>,
     val chapters: List<Chapter>,
     val progress: Progress,
-    val progressAt: (Passage, Float) -> Progress,
-)
+    val progressAt: (Int) -> Progress,
+) {
+    val start get() = startOf(passages, progress)
+}
+
+private fun startOf(passages: List<Passage>, progress: Progress) = passages
+    .indexOfFirst {
+        it.section > progress.section ||
+            (it.section == progress.section && it.offset >= progress.offset)
+    }
+    .coerceAtLeast(0)
 
 fun sourceOf(document: Document, progress: Progress): Source? = when (document) {
-    is TextDocument ->
-        Source(speechOf(document), document.chapters, progress) { passage, fraction ->
+    is TextDocument -> {
+        val passages = speechOf(document)
+        val start = startOf(passages, progress)
+        Source(passages, document.chapters, progress) { index ->
+            val passage = passages[index]
             progress.copy(
                 section = passage.section,
                 offset = passage.offset,
-                page = (fraction * progress.pages).toInt(),
+                page = progress.pageAt(index, start, passages.size),
+                listened = false,
+                spoken = passage.text.length,
             )
         }
+    }
 
     is PdfDocument -> {
         val start = progress.copy(section = progress.page)
-        Source(speechOf(document.texts().orEmpty()), emptyList(), start) { passage, _ ->
-            progress.copy(page = passage.section)
+        val passages = speechOf(document.texts().orEmpty())
+        Source(passages, emptyList(), start) { index ->
+            progress.copy(page = passages[index].section)
         }
     }
 
@@ -84,7 +100,7 @@ class Narrator(app: ShelfApp) :
         chapters = chapterStarts(passages, loaded.chapters)
         language = languageOf(passages) ?: Locale.getDefault().language
         val start = now.index.takeIf { now.work == work && now.active }
-            ?: passages.indexOfFirst { isAtOrAfter(it, loaded.progress) }.coerceAtLeast(0)
+            ?: loaded.start
         current.value = Narration(work = work, title = title, loading = true)
         app.scope.launch(Dispatchers.Main) {
             val settings = app.library.settings.first()
@@ -102,10 +118,6 @@ class Narrator(app: ShelfApp) :
             pocket?.let { ready(work, it, start) } ?: createTts(work, settings, start)
         }
     }
-
-    private fun isAtOrAfter(passage: Passage, progress: Progress) =
-        passage.section > progress.section ||
-            (passage.section == progress.section && passage.offset >= progress.offset)
 
     private fun pocketOutput(settings: Settings): SpeechOutput? {
         val model = app.models.installed("tts", language) ?: return null
@@ -332,9 +344,8 @@ class Narrator(app: ShelfApp) :
     private fun save() {
         val loaded = source ?: return
         val now = current.value
-        val passage = passages.getOrNull(now.index) ?: return
-        val fraction = now.index.toFloat() / passages.size
-        val progress = loaded.progressAt(passage, fraction)
+        if (now.index !in passages.indices) return
+        val progress = loaded.progressAt(now.index)
         app.scope.launch { app.library.saveListened(now.work, progress) }
     }
 

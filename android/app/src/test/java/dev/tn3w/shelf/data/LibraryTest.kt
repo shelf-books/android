@@ -440,7 +440,8 @@ class LibraryTest {
     fun openingReaderKeepsSpokenPositionOnItsPage() {
         val start = Progress("7.epub", section = 2, offset = 100, page = 4, pages = 50)
         val next = Progress("7.epub", section = 2, offset = 900)
-        val spoken = Progress("7.epub", section = 2, offset = 420, page = 3, pages = 49)
+        val spoken =
+            Progress("7.epub", 2, offset = 420, page = 3, pages = 49, spoken = 30)
         val kept = keptPosition(spoken, start, next)
         assertEquals(spoken.copy(page = 4, pages = 50), kept)
         assertEquals(start, keptPosition(spoken.copy(offset = 900), start, next))

@@ -248,6 +248,7 @@ data class Progress(
     val pages: Int = 0,
     val rightToLeft: Boolean? = null,
     val listened: Boolean = false,
+    val spoken: Int = 0,
 ) {
     val fraction
         get() = if (pages > 0) (page + 1f) / pages else null
@@ -255,7 +256,14 @@ data class Progress(
     fun listenedTo(audiobook: Audiobook): Progress {
         if (pages <= 0 || audiobook.seconds <= 0) return this
         val heard = (audiobook.second.toLong() * pages / audiobook.seconds).toInt()
-        return copy(page = heard.coerceIn(0, pages - 1), listened = true)
+        return copy(page = heard.coerceIn(0, pages - 1), listened = true, spoken = 0)
+    }
+
+    fun pageAt(passage: Int, start: Int, count: Int): Int {
+        if (passage == start) return page
+        if (passage < start) return page * passage / start
+        val pagesLeft = (pages - page).coerceAtLeast(0)
+        return page + pagesLeft * (passage - start) / (count - start)
     }
 
     fun pageIn(count: Int) = (page.toLong() * count / pages.coerceAtLeast(1)).toInt()

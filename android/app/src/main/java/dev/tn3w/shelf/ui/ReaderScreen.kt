@@ -763,12 +763,11 @@ private fun TextPage.marked(
     }
 }
 
-private fun spokenRange(page: TextPage, narration: Narration, work: Int): IntRange? {
-    if (!narration.active || narration.work != work) return null
-    if (narration.section != page.section) return null
-    val start = narration.offset - page.start
-    val end = minOf(start + narration.text.length, page.text.length)
-    return if (start in 0 until end) start until end else null
+private fun TextPage.spokenRange(section: Int, offset: Int, length: Int): IntRange? {
+    if (section != this.section) return null
+    val from = offset - start
+    val end = minOf(from + length, text.length)
+    return if (from in 0 until end) from until end else null
 }
 
 private fun DrawScope.spokenMark(
@@ -1226,7 +1225,12 @@ private fun AnnotatedPage(
     val selectionColor = LocalTextSelectionColors.current.backgroundColor
     val selected = page.part(annotator.selection)
     val narration by viewModel.narrator.state.collectAsStateWithLifecycle()
-    val spoken = spokenRange(page, narration, viewModel.work)
+    val stored by viewModel.stored.collectAsStateWithLifecycle()
+    val spoken = if (narration.active && narration.work == viewModel.work) {
+        page.spokenRange(narration.section, narration.offset, narration.text.length)
+    } else {
+        stored?.let { page.spokenRange(it.section, it.offset, it.spoken) }
+    }
     val coverAccent = Look.colors.tinted(coverTone(state.book)).accent
     val spokenColor = coverAccent.copy(alpha = SPOKEN_ALPHA)
     val text = remember(page, highlights, hits.query, selected, selectionColor) {

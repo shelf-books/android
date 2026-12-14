@@ -28,12 +28,27 @@ class CarLibraryTest {
         val source = sourceOf(document, stored)!!
         val passage = source.passages.last()
 
-        val heard = source.progressAt(passage, 0.5f)
+        val heard = source.progressAt(source.passages.lastIndex)
 
         assertEquals(stored.file, heard.file)
         assertEquals(passage.section, heard.section)
         assertEquals(passage.offset, heard.offset)
-        assertEquals(5, heard.page)
+        assertEquals(passage.text.length, heard.spoken)
+    }
+
+    @Test
+    fun countsHeardPagesFromThePageWhereListeningStarted() {
+        val text = (1..10).joinToString("\n\n") { "This is sentence number $it." }
+        val document = textDocument(text)
+        val sixth = sourceOf(document, stored)!!.passages[5]
+        val opened = stored.copy(
+            section = sixth.section, offset = sixth.offset, page = 60, pages = 100,
+        )
+        val source = sourceOf(document, opened)!!
+
+        val pages = listOf(0, 5, 6, 9).map { source.progressAt(it).page }
+
+        assertEquals(listOf(0, 60, 68, 92), pages)
     }
 
     @Test
