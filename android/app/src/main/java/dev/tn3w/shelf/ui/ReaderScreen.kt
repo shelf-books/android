@@ -80,6 +80,8 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
@@ -829,9 +831,7 @@ private fun TextReader(
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val hits by viewModel.hits.collectAsStateWithLifecycle()
-    var position by rememberSaveable(stateSaver = jsonSaver()) {
-        mutableStateOf(progress)
-    }
+    var position by remember { mutableStateOf(viewModel.stored.value ?: progress) }
     val docked = if (viewModel.listening()) READER_BAR else 0.dp
     val bottom = maxOf(margin, docked)
 
@@ -870,13 +870,12 @@ private fun TextReader(
             OpeningPage(document, page, highlights, style, framed)
             return@BoxWithConstraints
         }
-        val initial = remember(current) {
-            if (position.listened) {
-                position.pageIn(current.size)
-            } else {
-                current.indexAt(position.section, position.offset)
-            }
+        fun pageOf(progress: Progress) = if (progress.listened) {
+            progress.pageIn(current.size)
+        } else {
+            current.indexAt(progress.section, progress.offset)
         }
+        val initial = remember(current) { pageOf(position) }
         val chapters = remember(document, current) {
             document.chapters.map { chapter ->
                 chapter.title to current.indexOfFirst { it.section >= chapter.section }
@@ -884,7 +883,7 @@ private fun TextReader(
         }
         val marks = remember(bookmarks, current) { textMarks(bookmarks, current) }
         val origin = Offset(horizontal.toFloat(), if (scroll) 0f else topPixels.toFloat())
-        val pager = rememberPagerState(initial) { current.size }
+        val pager = rememberStoredPager(initial, current.size)
         LaunchedEffect(initial) {
             if (pager.currentPage != initial) pager.scrollToPage(initial)
         }
@@ -953,6 +952,7 @@ private fun TextReader(
                 PaddingValues(top = top, bottom = bottom),
             ),
             save = { index -> pageProgress(index).also { position = it } },
+            reached = { viewModel.stored.value?.let { pageOf(it) } },
             notes = { onSelect -> NotesTab(state, current, export, onSelect) },
             onTap = { index, offset ->
                 val at = zoom.value.content(offset)
@@ -1458,8 +1458,9 @@ private fun PagedReader(
     settings: Settings,
 ) {
     val count = document.pageCount
-    val pager =
-        rememberPagerState(progress.page.coerceIn(0, maxOf(0, count - 1))) { count }
+    fun pageOf(progress: Progress) = progress.page.coerceIn(0, maxOf(0, count - 1))
+    val stored = state.viewModel.stored
+    val pager = rememberStoredPager(pageOf(stored.value ?: progress), count)
     val bookmarks by state.viewModel.bookmarks.collectAsStateWithLifecycle()
     val marks = remember(bookmarks, count) {
         PageMarks(bookmarks.map { it to it.page.coerceIn(0, maxOf(0, count - 1)) }) {
@@ -1500,6 +1501,7 @@ private fun PagedReader(
             marks,
             onSearch = null,
             save = ::progressAt,
+            reached = { stored.value?.let { pageOf(it) } },
             onListen = {
                 state.viewModel.listen(state.title) {
                     val pdf = document as? PdfDocument
@@ -1634,6 +1636,12 @@ private fun chapterAt(chapters: List<Pair<String, Int>>, page: Int) =
     chapters.lastOrNull { it.second in 0..page }
 
 @Composable
+private fun rememberStoredPager(initial: Int, count: Int): PagerState {
+    val pageCount by rememberUpdatedState(count)
+    return remember { PagerState(initial) { pageCount } }
+}
+
+@Composable
 private fun Pages(
     pager: PagerState,
     state: ReaderState,
@@ -1641,6 +1649,7 @@ private fun Pages(
     marks: PageMarks,
     onSearch: (() -> Unit)?,
     save: (Int) -> Progress,
+    reached: () -> Int?,
     notes: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
     search: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
     onTap: (Int, Offset) -> Boolean = { _, _ -> false },
@@ -1665,7 +1674,7 @@ private fun Pages(
     var showChapters by viewModel::showChapters
     var showText by rememberSaveable { mutableStateOf(false) }
     var furthest by rememberSaveable { mutableIntStateOf(pager.currentPage) }
-    var previous by rememberSaveable { mutableIntStateOf(pager.currentPage) }
+    var previous by remember { mutableIntStateOf(pager.currentPage) }
     val chapter = chapterAt(chapters, pager.currentPage)
     val focus = remember { FocusRequester() }
     val reduced = LocalReducedMotion.current
@@ -1722,6 +1731,13 @@ private fun Pages(
     } ?: Modifier
     val direction = LocalLayoutDirection.current
     val pageDirection = if (rightToLeft) LayoutDirection.Rtl else direction
+
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val page = reached()
+        if (page == null || page == pager.currentPage) return@LifecycleEventEffect
+        previous = page
+        scope.launch { pager.scrollToPage(page) }
+    }
 
     LaunchedEffect(pager.settledPage) {
         val settled = pager.settledPage
