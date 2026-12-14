@@ -369,6 +369,7 @@ internal fun sideMargin(width: Dp, margin: Dp) =
 
 private const val MIN_BRIGHTNESS = 0.05f
 private const val MAX_LEVEL = 255
+private var openReaders = 0
 
 internal fun swipedBrightness(current: Float, dragged: Float, height: Int) =
     (current - dragged / height).coerceIn(MIN_BRIGHTNESS, 1f)
@@ -515,7 +516,13 @@ private fun BrightnessSwipe(
     var start by remember { mutableFloatStateOf(0f) }
     var travelled by remember { mutableFloatStateOf(0f) }
     SideEffect { window?.setBrightness(brightness.takeIf { enabled }) }
-    DisposableEffect(window) { onDispose { window?.setBrightness(null) } }
+    DisposableEffect(window) {
+        openReaders++
+        onDispose {
+            openReaders--
+            if (openReaders == 0) window?.setBrightness(null)
+        }
+    }
 
     fun finish() {
         dragging = false
