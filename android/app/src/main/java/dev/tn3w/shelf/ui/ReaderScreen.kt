@@ -367,7 +367,7 @@ private val MAX_LINE_WIDTH = 640.dp
 internal fun sideMargin(width: Dp, margin: Dp) =
     maxOf(margin, (width - MAX_LINE_WIDTH) / 2)
 
-private const val MIN_BRIGHTNESS = 0.01f
+private const val MIN_BRIGHTNESS = 0.05f
 private const val MAX_LEVEL = 255
 
 internal fun swipedBrightness(current: Float, dragged: Float, height: Int) =
@@ -508,7 +508,9 @@ private fun BrightnessSwipe(
     val context = LocalContext.current
     val window = LocalActivity.current?.window
     val save by rememberUpdatedState(onSave)
-    var brightness by remember(saved) { mutableStateOf(saved) }
+    var brightness by remember(saved) {
+        mutableStateOf(saved?.coerceAtLeast(MIN_BRIGHTNESS))
+    }
     var dragging by remember { mutableStateOf(false) }
     var start by remember { mutableFloatStateOf(0f) }
     var travelled by remember { mutableFloatStateOf(0f) }
@@ -1938,7 +1940,9 @@ private fun freeFling(): TargetedFlingBehavior {
 @Composable
 private fun Modifier.floating(shape: Shape): Modifier {
     val lift = if (Look.colors.plain) 0.dp else 14.dp
-    return shadow(lift, shape).surface(shape).blockTouches()
+    return shadow(lift, shape).surface(shape).pointerInput(Unit) {
+        detectVerticalDragGestures { change, _ -> change.consume() }
+    }
 }
 
 @Composable
