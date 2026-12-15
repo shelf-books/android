@@ -93,6 +93,10 @@
     <string name="pack_mystery">추리와 스릴러</string>
     <string name="pack_nonfiction">논픽션</string>
     <string name="pack_romance">로맨스</string>
+    <string name="pack_science">과학·기술</string>
+    <string name="pack_society">사회·사상</string>
+    <string name="pack_arts">예술·생활</string>
+    <string name="pack_other">기타 도서</string>
     <string name="pack_scifi">공상과학</string>
     <string name="pack_suggestion">이런 책은 대부분 아직 설치되지 않은 ‘%s’ 팩에 있어요. 다운로드하면 훨씬 더 많이 볼 수 있어요.</string>
     <string name="pack_update">업데이트 있음</string>

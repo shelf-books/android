@@ -96,6 +96,10 @@
     <string name="pack_mystery">ರಹಸ್ಯ &amp; ಥ್ರಿಲ್ಲರ್</string>
     <string name="pack_nonfiction">ಕಾಲ್ಪನಿಕೇತರ</string>
     <string name="pack_romance">ಪ್ರೇಮಕಥೆ</string>
+    <string name="pack_science">ವಿಜ್ಞಾನ &amp; ತಂತ್ರಜ್ಞಾನ</string>
+    <string name="pack_society">ಸಮಾಜ &amp; ಚಿಂತನೆ</string>
+    <string name="pack_arts">ಕಲೆ &amp; ಜೀವನ</string>
+    <string name="pack_other">ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು</string>
     <string name="pack_scifi">ವೈಜ್ಞಾನಿಕ ಕಾದಂಬರಿ</string>
     <string name="pack_suggestion">ಇಂತಹ ಹೆಚ್ಚಿನ ಪುಸ್ತಕಗಳು “%s” ಪ್ಯಾಕ್‌ನಲ್ಲಿವೆ, ಅದು ಇನ್ನೂ ಸ್ಥಾಪನೆಯಾಗಿಲ್ಲ. ಇನ್ನೂ ಹಲವು ನೋಡಲು ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
     <string name="pack_update">ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ</string>

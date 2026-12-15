@@ -93,6 +93,10 @@
     <string name="pack_mystery">Dekkarit ja jännitys</string>
     <string name="pack_nonfiction">Tietokirjat</string>
     <string name="pack_romance">Romantiikka</string>
+    <string name="pack_science">Tiede ja tekniikka</string>
+    <string name="pack_society">Yhteiskunta ja ajattelu</string>
+    <string name="pack_arts">Taide ja elämä</string>
+    <string name="pack_other">Muut kirjat</string>
     <string name="pack_scifi">Scifi</string>
     <string name="pack_suggestion">Useimmat tällaiset kirjat ovat paketissa ”%s”, jota ei ole vielä asennettu. Lataa se nähdäksesi paljon enemmän.</string>
     <string name="pack_update">Päivitys saatavilla</string>

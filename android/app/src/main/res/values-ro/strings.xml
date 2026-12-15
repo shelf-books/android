@@ -97,6 +97,10 @@
     <string name="pack_mystery">Polițiste &amp; thriller</string>
     <string name="pack_nonfiction">Non-ficțiune</string>
     <string name="pack_romance">Romantice</string>
+    <string name="pack_science">Știință și tehnologie</string>
+    <string name="pack_society">Societate și idei</string>
+    <string name="pack_arts">Artă și viață</string>
+    <string name="pack_other">Alte cărți</string>
     <string name="pack_scifi">Științifico-fantastic</string>
     <string name="pack_suggestion">Majoritatea cărților ca acestea se află în pachetul „%s”, care nu este încă instalat. Descarcă-l ca să vezi mult mai multe.</string>
     <string name="pack_update">Actualizare disponibilă</string>

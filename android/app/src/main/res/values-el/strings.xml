@@ -97,6 +97,10 @@
     <string name="pack_mystery">Αστυνομικά &amp; θρίλερ</string>
     <string name="pack_nonfiction">Μη μυθοπλασία</string>
     <string name="pack_romance">Ρομαντικά</string>
+    <string name="pack_science">Επιστήμη &amp; τεχνολογία</string>
+    <string name="pack_society">Κοινωνία &amp; ιδέες</string>
+    <string name="pack_arts">Τέχνες &amp; ζωή</string>
+    <string name="pack_other">Άλλα βιβλία</string>
     <string name="pack_scifi">Επιστημονική φαντασία</string>
     <string name="pack_suggestion">Τα περισσότερα βιβλία σαν αυτά βρίσκονται στο πακέτο «%s», που δεν έχει εγκατασταθεί ακόμη. Κατέβασέ το για να δεις πολύ περισσότερα.</string>
     <string name="pack_update">Διαθέσιμη ενημέρωση</string>

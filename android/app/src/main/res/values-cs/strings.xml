@@ -93,6 +93,10 @@
     <string name="pack_mystery">Detektivky a thrillery</string>
     <string name="pack_nonfiction">Naučná literatura</string>
     <string name="pack_romance">Romantika</string>
+    <string name="pack_science">Věda a technika</string>
+    <string name="pack_society">Společnost a myšlenky</string>
+    <string name="pack_arts">Umění a život</string>
+    <string name="pack_other">Další knihy</string>
     <string name="pack_scifi">Sci-fi</string>
     <string name="pack_suggestion">Většina takových knih je v balíčku „%s“, který zatím není nainstalovaný. Stáhněte ho a uvidíte mnohem víc.</string>
     <string name="pack_update">Dostupná aktualizace</string>

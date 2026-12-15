@@ -93,6 +93,10 @@
     <string name="pack_mystery">Kryminał i thriller</string>
     <string name="pack_nonfiction">Literatura faktu</string>
     <string name="pack_romance">Romans</string>
+    <string name="pack_science">Nauka i technika</string>
+    <string name="pack_society">Społeczeństwo i idee</string>
+    <string name="pack_arts">Sztuka i życie</string>
+    <string name="pack_other">Inne książki</string>
     <string name="pack_scifi">Science fiction</string>
     <string name="pack_suggestion">Większość takich książek jest w pakiecie „%s”, który nie jest jeszcze zainstalowany. Pobierz go, aby zobaczyć znacznie więcej.</string>
     <string name="pack_update">Dostępna aktualizacja</string>

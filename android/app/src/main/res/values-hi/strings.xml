@@ -96,6 +96,10 @@
     <string name="pack_mystery">रहस्य और थ्रिलर</string>
     <string name="pack_nonfiction">कथेतर</string>
     <string name="pack_romance">रोमांस</string>
+    <string name="pack_science">विज्ञान और तकनीक</string>
+    <string name="pack_society">समाज और विचार</string>
+    <string name="pack_arts">कला और जीवन</string>
+    <string name="pack_other">अन्य किताबें</string>
     <string name="pack_scifi">विज्ञान कथा</string>
     <string name="pack_suggestion">ऐसी ज़्यादातर किताबें “%s” पैक में हैं, जो अभी इंस्टॉल नहीं है। और बहुत सारी देखने के लिए इसे डाउनलोड करें।</string>
     <string name="pack_update">अपडेट उपलब्ध</string>

@@ -96,6 +96,10 @@
     <string name="pack_mystery">ദുരൂഹത &amp; ത്രില്ലർ</string>
     <string name="pack_nonfiction">ഇതര സാഹിത്യം</string>
     <string name="pack_romance">പ്രണയം</string>
+    <string name="pack_science">ശാസ്ത്രം &amp; സാങ്കേതികവിദ്യ</string>
+    <string name="pack_society">സമൂഹം &amp; ചിന്ത</string>
+    <string name="pack_arts">കല &amp; ജീവിതം</string>
+    <string name="pack_other">കൂടുതൽ പുസ്തകങ്ങൾ</string>
     <string name="pack_scifi">ശാസ്ത്ര കഥകൾ</string>
     <string name="pack_suggestion">ഇതുപോലുള്ള മിക്ക പുസ്തകങ്ങളും “%s” പാക്കിലാണ്, അത് ഇതുവരെ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. കൂടുതൽ കാണാൻ അത് ഡൗൺലോഡ് ചെയ്യുക.</string>
     <string name="pack_update">അപ്‌ഡേറ്റ് ലഭ്യമാണ്</string>

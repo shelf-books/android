@@ -97,6 +97,10 @@
     <string name="pack_mystery">Mistério e suspense</string>
     <string name="pack_nonfiction">Não ficção</string>
     <string name="pack_romance">Romance</string>
+    <string name="pack_science">Ciência e tecnologia</string>
+    <string name="pack_society">Sociedade e ideias</string>
+    <string name="pack_arts">Arte e vida</string>
+    <string name="pack_other">Mais livros</string>
     <string name="pack_scifi">Ficção científica</string>
     <string name="pack_suggestion">A maioria dos livros assim está no pacote “%s”, que ainda não está instalado. Baixe-o para ver muitos mais.</string>
     <string name="pack_update">Atualização disponível</string>

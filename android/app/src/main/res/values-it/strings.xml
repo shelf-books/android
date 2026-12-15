@@ -97,6 +97,10 @@
     <string name="pack_mystery">Gialli e thriller</string>
     <string name="pack_nonfiction">Saggistica</string>
     <string name="pack_romance">Romanzi rosa</string>
+    <string name="pack_science">Scienza e tecnologia</string>
+    <string name="pack_society">Società e idee</string>
+    <string name="pack_arts">Arte e vita</string>
+    <string name="pack_other">Altri libri</string>
     <string name="pack_scifi">Fantascienza</string>
     <string name="pack_suggestion">La maggior parte dei libri come questi è nel pacchetto “%s”, non ancora installato. Scaricalo per vederne molti di più.</string>
     <string name="pack_update">Aggiornamento disponibile</string>

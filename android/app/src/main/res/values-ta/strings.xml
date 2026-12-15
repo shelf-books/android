@@ -96,6 +96,10 @@
     <string name="pack_mystery">மர்மம் &amp; த்ரில்லர்</string>
     <string name="pack_nonfiction">புனைவல்லாதவை</string>
     <string name="pack_romance">காதல்</string>
+    <string name="pack_science">அறிவியல் &amp; தொழில்நுட்பம்</string>
+    <string name="pack_society">சமூகம் &amp; சிந்தனை</string>
+    <string name="pack_arts">கலை &amp; வாழ்க்கை</string>
+    <string name="pack_other">மேலும் நூல்கள்</string>
     <string name="pack_scifi">அறிவியல் புனைகதை</string>
     <string name="pack_suggestion">இதுபோன்ற பெரும்பாலான புத்தகங்கள் “%s” தொகுப்பில் உள்ளன, அது இன்னும் நிறுவப்படவில்லை. மேலும் பலவற்றைக் காண அதைப் பதிவிறக்கு.</string>
     <string name="pack_update">புதுப்பிப்பு உள்ளது</string>

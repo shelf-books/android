@@ -93,6 +93,10 @@
     <string name="pack_mystery">Polar &amp; thriller</string>
     <string name="pack_nonfiction">Documents</string>
     <string name="pack_romance">Romance</string>
+    <string name="pack_science">Sciences &amp; techniques</string>
+    <string name="pack_society">Société &amp; idées</string>
+    <string name="pack_arts">Arts &amp; vie pratique</string>
+    <string name="pack_other">Autres livres</string>
     <string name="pack_scifi">Science-fiction</string>
     <string name="pack_suggestion">La plupart des livres de ce type sont dans le pack « %s », qui n’est pas encore installé. Téléchargez-le pour en voir bien plus.</string>
     <string name="pack_update">Mise à jour disponible</string>

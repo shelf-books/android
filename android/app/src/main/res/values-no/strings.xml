@@ -97,6 +97,10 @@
     <string name="pack_mystery">Krim &amp; thriller</string>
     <string name="pack_nonfiction">Sakprosa</string>
     <string name="pack_romance">Romantikk</string>
+    <string name="pack_science">Vitenskap og teknologi</string>
+    <string name="pack_society">Samfunn og ideer</string>
+    <string name="pack_arts">Kunst og livsstil</string>
+    <string name="pack_other">Flere bøker</string>
     <string name="pack_scifi">Science fiction</string>
     <string name="pack_suggestion">De fleste bøker som disse er i pakken «%s», som ikke er installert ennå. Last den ned for å se mange flere.</string>
     <string name="pack_update">Oppdatering tilgjengelig</string>

@@ -93,6 +93,10 @@
     <string name="pack_mystery">Krimi ja põnevus</string>
     <string name="pack_nonfiction">Aimekirjandus</string>
     <string name="pack_romance">Armastusromaanid</string>
+    <string name="pack_science">Teadus ja tehnika</string>
+    <string name="pack_society">Ühiskond ja mõtted</string>
+    <string name="pack_arts">Kunst ja elu</string>
+    <string name="pack_other">Muud raamatud</string>
     <string name="pack_scifi">Ulme</string>
     <string name="pack_suggestion">Enamik selliseid raamatuid on paketis „%s“, mis pole veel paigaldatud. Laadi see alla, et näha palju rohkem.</string>
     <string name="pack_update">Uuendus saadaval</string>

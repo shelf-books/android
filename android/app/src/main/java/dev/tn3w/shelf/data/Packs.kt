@@ -43,13 +43,18 @@ val PACKS = mapOf(
     "young-adult" to R.string.pack_young_adult,
     "nonfiction" to R.string.pack_nonfiction,
     "history" to R.string.pack_history,
+    "science" to R.string.pack_science,
+    "society" to R.string.pack_society,
+    "arts" to R.string.pack_arts,
     "comics" to R.string.pack_comics,
     "poetry" to R.string.pack_poetry,
     "general" to R.string.pack_general,
+    "other" to R.string.pack_other,
 )
 val PARENT_PACKS = mapOf(
-    "history" to "nonfiction", "comics" to "general",
-    "poetry" to "general",
+    "history" to "nonfiction", "science" to "nonfiction",
+    "society" to "nonfiction", "arts" to "nonfiction",
+    "comics" to "general", "poetry" to "general", "other" to "general",
 )
 private val TAG_PACKS = mapOf(
     "fantasy" to "fantasy",
@@ -74,9 +79,25 @@ private val TAG_PACKS = mapOf(
     "drama" to "poetry",
 )
 private val HISTORY_TOPICS = setOf("history", "biography", "war-history")
+private val TOPIC_PACKS = mapOf(
+    "science" to setOf("science", "technology", "mathematics", "nature", "health"),
+    "society" to setOf(
+        "society", "politics", "economics", "business", "law", "education",
+        "psychology", "philosophy", "religion", "spirituality", "self-help", "parenting",
+    ),
+    "arts" to setOf(
+        "art", "music", "cooking", "travel", "sports", "language", "reference",
+        "literary-criticism", "humor",
+    ),
+)
+
+private fun topicPack(slug: String) = when (slug) {
+    in HISTORY_TOPICS -> "history"
+    else -> TOPIC_PACKS.entries.firstOrNull { slug in it.value }?.key ?: "nonfiction"
+}
 
 fun packFor(tag: Tag) = when (tag.category) {
-    "topic" -> if (tag.slug in HISTORY_TOPICS) "history" else "nonfiction"
+    "topic" -> topicPack(tag.slug)
     "audience" -> TAG_PACKS[tag.slug] ?: "kids"
     else -> TAG_PACKS[tag.slug]
 }

@@ -97,6 +97,10 @@
     <string name="pack_mystery">Mystery &amp; thriller</string>
     <string name="pack_nonfiction">Nonfiction</string>
     <string name="pack_romance">Romance</string>
+    <string name="pack_science">Science &amp; technology</string>
+    <string name="pack_society">Society &amp; ideas</string>
+    <string name="pack_arts">Arts &amp; living</string>
+    <string name="pack_other">More books</string>
     <string name="pack_scifi">Science fiction</string>
     <string name="pack_suggestion">Most books like these are in the “%s” pack, which isn’t installed yet. Download it to see many more.</string>
     <string name="pack_update">Update available</string>

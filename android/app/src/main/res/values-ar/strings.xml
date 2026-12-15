@@ -96,6 +96,10 @@
     <string name="pack_mystery">غموض &amp; إثارة</string>
     <string name="pack_nonfiction">كتب غير روائية</string>
     <string name="pack_romance">رومانسية</string>
+    <string name="pack_science">العلوم والتقنية</string>
+    <string name="pack_society">المجتمع والأفكار</string>
+    <string name="pack_arts">الفنون والحياة</string>
+    <string name="pack_other">كتب أخرى</string>
     <string name="pack_scifi">خيال علمي</string>
     <string name="pack_suggestion">معظم الكتب المشابهة لهذه موجودة في حزمة «%s» غير المثبّتة بعد. نزّلها لترى المزيد بكثير.</string>
     <string name="pack_update">يتوفر تحديث</string>

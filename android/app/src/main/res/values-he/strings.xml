@@ -97,6 +97,10 @@
     <string name="pack_mystery">מתח &amp; מותחנים</string>
     <string name="pack_nonfiction">עיון</string>
     <string name="pack_romance">רומנטיקה</string>
+    <string name="pack_science">מדע וטכנולוגיה</string>
+    <string name="pack_society">חברה ורעיונות</string>
+    <string name="pack_arts">אמנות וחיים</string>
+    <string name="pack_other">ספרים נוספים</string>
     <string name="pack_scifi">מדע בדיוני</string>
     <string name="pack_suggestion">רוב הספרים מהסוג הזה נמצאים בחבילה „%s”, שעדיין לא מותקנת. אפשר להוריד אותה כדי לראות הרבה יותר.</string>
     <string name="pack_update">יש עדכון</string>

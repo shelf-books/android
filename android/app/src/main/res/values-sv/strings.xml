@@ -93,6 +93,10 @@
     <string name="pack_mystery">Deckare och spänning</string>
     <string name="pack_nonfiction">Facklitteratur</string>
     <string name="pack_romance">Romance</string>
+    <string name="pack_science">Vetenskap &amp; teknik</string>
+    <string name="pack_society">Samhälle &amp; idéer</string>
+    <string name="pack_arts">Konst &amp; livsstil</string>
+    <string name="pack_other">Fler böcker</string>
     <string name="pack_scifi">Science fiction</string>
     <string name="pack_suggestion">De flesta böcker av det här slaget finns i paketet ”%s”, som inte är installerat än. Ladda ner det för att se många fler.</string>
     <string name="pack_update">Uppdatering finns</string>

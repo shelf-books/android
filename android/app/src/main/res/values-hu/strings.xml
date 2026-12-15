@@ -97,6 +97,10 @@
     <string name="pack_mystery">Krimi &amp; thriller</string>
     <string name="pack_nonfiction">Ismeretterjesztő</string>
     <string name="pack_romance">Romantikus</string>
+    <string name="pack_science">Tudomány és technika</string>
+    <string name="pack_society">Társadalom és eszmék</string>
+    <string name="pack_arts">Művészet és életmód</string>
+    <string name="pack_other">További könyvek</string>
     <string name="pack_scifi">Sci-fi</string>
     <string name="pack_suggestion">Az ilyen könyvek többsége a(z) „%s” csomagban van, amely még nincs telepítve. Töltsd le, hogy sokkal többet láss.</string>
     <string name="pack_update">Frissítés érhető el</string>

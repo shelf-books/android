@@ -174,6 +174,10 @@
     <string name="pack_mystery">Mistério e suspense</string>
     <string name="pack_nonfiction">Não ficção</string>
     <string name="pack_romance">Romance</string>
+    <string name="pack_science">Ciência e tecnologia</string>
+    <string name="pack_society">Sociedade e ideias</string>
+    <string name="pack_arts">Arte e vida</string>
+    <string name="pack_other">Mais livros</string>
     <string name="pack_scifi">Ficção científica</string>
     <string name="pack_update">Atualização disponível</string>
     <string name="pack_young_adult">Jovem adulto</string>

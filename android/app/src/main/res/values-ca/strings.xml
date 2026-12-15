@@ -97,6 +97,10 @@
     <string name="pack_mystery">Misteri &amp; thriller</string>
     <string name="pack_nonfiction">No-ficció</string>
     <string name="pack_romance">Romàntica</string>
+    <string name="pack_science">Ciència i tecnologia</string>
+    <string name="pack_society">Societat i idees</string>
+    <string name="pack_arts">Art i vida</string>
+    <string name="pack_other">Més llibres</string>
     <string name="pack_scifi">Ciència-ficció</string>
     <string name="pack_suggestion">La majoria de llibres com aquests són al paquet «%s», que encara no està instal·lat. Baixa’l per veure’n molts més.</string>
     <string name="pack_update">Actualització disponible</string>

@@ -93,6 +93,10 @@
     <string name="pack_mystery">Krimi &amp; Thriller</string>
     <string name="pack_nonfiction">Sachbuch</string>
     <string name="pack_romance">Liebesroman</string>
+    <string name="pack_science">Wissenschaft &amp; Technik</string>
+    <string name="pack_society">Gesellschaft &amp; Ideen</string>
+    <string name="pack_arts">Kunst &amp; Leben</string>
+    <string name="pack_other">Weitere Bücher</string>
     <string name="pack_scifi">Science-Fiction</string>
     <string name="pack_suggestion">Die meisten Bücher dieser Art sind im Paket „%s“, das noch nicht installiert ist. Lade es herunter, um viele weitere zu sehen.</string>
     <string name="pack_update">Update verfügbar</string>

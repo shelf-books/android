@@ -97,6 +97,10 @@
     <string name="pack_mystery">Detektyvai ir trileriai</string>
     <string name="pack_nonfiction">Negrožinė literatūra</string>
     <string name="pack_romance">Meilės romanai</string>
+    <string name="pack_science">Mokslas ir technika</string>
+    <string name="pack_society">Visuomenė ir idėjos</string>
+    <string name="pack_arts">Menas ir gyvenimas</string>
+    <string name="pack_other">Kitos knygos</string>
     <string name="pack_scifi">Mokslinė fantastika</string>
     <string name="pack_suggestion">Dauguma tokių knygų yra pakete „%s“, kuris dar neįdiegtas. Atsisiųskite jį ir pamatysite daug daugiau.</string>
     <string name="pack_update">Yra atnaujinimas</string>

@@ -96,6 +96,10 @@
     <string name="pack_mystery">ミステリー &amp; スリラー</string>
     <string name="pack_nonfiction">ノンフィクション</string>
     <string name="pack_romance">ロマンス</string>
+    <string name="pack_science">科学・技術</string>
+    <string name="pack_society">社会・思想</string>
+    <string name="pack_arts">芸術・暮らし</string>
+    <string name="pack_other">その他の本</string>
     <string name="pack_scifi">サイエンスフィクション</string>
     <string name="pack_suggestion">このような本の多くは「%s」パックに入っていますが、まだインストールされていません。ダウンロードするともっと多くの本が表示されます。</string>
     <string name="pack_update">更新があります</string>

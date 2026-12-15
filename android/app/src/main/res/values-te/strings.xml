@@ -96,6 +96,10 @@
     <string name="pack_mystery">రహస్యం &amp; థ్రిల్లర్</string>
     <string name="pack_nonfiction">కాల్పనికేతర</string>
     <string name="pack_romance">ప్రేమకథలు</string>
+    <string name="pack_science">విజ్ఞానం &amp; సాంకేతికత</string>
+    <string name="pack_society">సమాజం &amp; ఆలోచనలు</string>
+    <string name="pack_arts">కళలు &amp; జీవితం</string>
+    <string name="pack_other">మరిన్ని పుస్తకాలు</string>
     <string name="pack_scifi">వైజ్ఞానిక కల్పన</string>
     <string name="pack_suggestion">ఇలాంటి చాలా పుస్తకాలు “%s” ప్యాక్‌లో ఉన్నాయి, అది ఇంకా ఇన్‌స్టాల్ కాలేదు. మరెన్నో చూడటానికి దాన్ని డౌన్‌లోడ్ చేయండి.</string>
     <string name="pack_update">అప్‌డేట్ అందుబాటులో ఉంది</string>

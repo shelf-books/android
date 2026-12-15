@@ -97,6 +97,10 @@
     <string name="pack_mystery">Polisiye &amp; gerilim</string>
     <string name="pack_nonfiction">Kurgu dışı</string>
     <string name="pack_romance">Romantik</string>
+    <string name="pack_science">Bilim ve teknoloji</string>
+    <string name="pack_society">Toplum ve düşünce</string>
+    <string name="pack_arts">Sanat ve yaşam</string>
+    <string name="pack_other">Diğer kitaplar</string>
     <string name="pack_scifi">Bilim kurgu</string>
     <string name="pack_suggestion">Bunlara benzer kitapların çoğu henüz yüklü olmayan “%s” paketinde. Çok daha fazlasını görmek için indir.</string>
     <string name="pack_update">Güncelleme var</string>

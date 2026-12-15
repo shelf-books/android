@@ -97,6 +97,10 @@
     <string name="pack_mystery">Детективи &amp; трилери</string>
     <string name="pack_nonfiction">Нон-фікшн</string>
     <string name="pack_romance">Любовні романи</string>
+    <string name="pack_science">Наука й техніка</string>
+    <string name="pack_society">Суспільство й ідеї</string>
+    <string name="pack_arts">Мистецтво й життя</string>
+    <string name="pack_other">Інші книги</string>
     <string name="pack_scifi">Наукова фантастика</string>
     <string name="pack_suggestion">Більшість схожих книг у пакеті «%s», який ще не встановлено. Завантажте його, щоб побачити набагато більше.</string>
     <string name="pack_update">Доступне оновлення</string>

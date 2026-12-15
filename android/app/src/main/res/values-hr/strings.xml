@@ -97,6 +97,10 @@
     <string name="pack_mystery">Krimići &amp; trileri</string>
     <string name="pack_nonfiction">Publicistika</string>
     <string name="pack_romance">Ljubavni romani</string>
+    <string name="pack_science">Znanost i tehnika</string>
+    <string name="pack_society">Društvo i ideje</string>
+    <string name="pack_arts">Umjetnost i život</string>
+    <string name="pack_other">Ostale knjige</string>
     <string name="pack_scifi">Znanstvena fantastika</string>
     <string name="pack_suggestion">Većina ovakvih knjiga nalazi se u paketu „%s”, koji još nije instaliran. Preuzmi ga da vidiš mnogo više.</string>
     <string name="pack_update">Dostupno ažuriranje</string>

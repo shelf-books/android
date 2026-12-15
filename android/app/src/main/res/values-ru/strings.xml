@@ -93,6 +93,10 @@
     <string name="pack_mystery">Детективы и триллеры</string>
     <string name="pack_nonfiction">Научно-популярные</string>
     <string name="pack_romance">Романы о любви</string>
+    <string name="pack_science">Наука и техника</string>
+    <string name="pack_society">Общество и идеи</string>
+    <string name="pack_arts">Искусство и жизнь</string>
+    <string name="pack_other">Другие книги</string>
     <string name="pack_scifi">Научная фантастика</string>
     <string name="pack_suggestion">Большинство таких книг находится в пакете «%s», который ещё не установлен. Скачайте его, чтобы увидеть намного больше.</string>
     <string name="pack_update">Доступно обновление</string>

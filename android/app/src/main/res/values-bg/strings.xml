@@ -97,6 +97,10 @@
     <string name="pack_mystery">Криминални &amp; трилъри</string>
     <string name="pack_nonfiction">Документална литература</string>
     <string name="pack_romance">Любовни романи</string>
+    <string name="pack_science">Наука и техника</string>
+    <string name="pack_society">Общество и идеи</string>
+    <string name="pack_arts">Изкуство и живот</string>
+    <string name="pack_other">Още книги</string>
     <string name="pack_scifi">Научна фантастика</string>
     <string name="pack_suggestion">Повечето книги като тези са в пакета „%s“, който още не е инсталиран. Изтегли го, за да видиш много повече.</string>
     <string name="pack_update">Има актуализация</string>

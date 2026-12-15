@@ -96,6 +96,10 @@
     <string name="pack_mystery">推理与惊悚</string>
     <string name="pack_nonfiction">非虚构</string>
     <string name="pack_romance">爱情</string>
+    <string name="pack_science">科学与技术</string>
+    <string name="pack_society">社会与思想</string>
+    <string name="pack_arts">艺术与生活</string>
+    <string name="pack_other">更多图书</string>
     <string name="pack_scifi">科幻</string>
     <string name="pack_suggestion">与这些相似的书大多在尚未安装的“%s”数据包中。下载它即可看到更多。</string>
     <string name="pack_update">有可用更新</string>

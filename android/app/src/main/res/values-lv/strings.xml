@@ -97,6 +97,10 @@
     <string name="pack_mystery">Detektīvi un trilleri</string>
     <string name="pack_nonfiction">Zinātniski populārā literatūra</string>
     <string name="pack_romance">Romantika</string>
+    <string name="pack_science">Zinātne un tehnika</string>
+    <string name="pack_society">Sabiedrība un idejas</string>
+    <string name="pack_arts">Māksla un dzīve</string>
+    <string name="pack_other">Citas grāmatas</string>
     <string name="pack_scifi">Zinātniskā fantastika</string>
     <string name="pack_suggestion">Lielākā daļa šādu grāmatu ir pakā “%s”, kas vēl nav instalēta. Lejupielādējiet to, lai redzētu daudz vairāk.</string>
     <string name="pack_update">Pieejams atjauninājums</string>

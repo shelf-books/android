@@ -97,6 +97,10 @@
     <string name="pack_mystery">Misdaad &amp; thriller</string>
     <string name="pack_nonfiction">Non-fictie</string>
     <string name="pack_romance">Romantiek</string>
+    <string name="pack_science">Wetenschap &amp; techniek</string>
+    <string name="pack_society">Maatschappij &amp; ideeën</string>
+    <string name="pack_arts">Kunst &amp; leven</string>
+    <string name="pack_other">Meer boeken</string>
     <string name="pack_scifi">Sciencefiction</string>
     <string name="pack_suggestion">De meeste boeken zoals deze zitten in het pakket “%s”, dat nog niet is geïnstalleerd. Download het om er veel meer te zien.</string>
     <string name="pack_update">Update beschikbaar</string>
