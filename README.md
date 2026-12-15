@@ -205,7 +205,7 @@ Developers: building, architecture and the catalogue pipeline are in
       <a href="https://github.com/tn3w"><img src="https://github.com/tn3w.png?size=128" width="64" alt=""><br><sub><b>tn3w</b></sub></a><br><sub>Author</sub>
     </td>
     <td align="center">
-      <a href="https://github.com/mrvigneshvt"><img src="https://github.com/mrvigneshvt.png?size=128" width="64" alt=""><br><sub><b>mrvigneshvt</b></sub></a><br><sub><a href="https://github.com/tn3w/Shelf/pull/191">Narration</a></sub>
+      <a href="https://github.com/mrvigneshvt"><img src="https://github.com/mrvigneshvt.png?size=128" width="64" alt=""><br><sub><b>mrvigneshvt</b></sub></a><br><sub><a href="https://github.com/tn3w/Shelf/issues?q=author%3Amrvigneshvt">Listen fixes and reports</a></sub>
     </td>
     <td align="center">
       <a href="https://hosted.weblate.org/user/Devoidfull/"><img src="https://github.com/WeblateOrg.png?size=128" width="64" alt=""><br><sub><b>Devoidfull</b></sub></a><br><sub>Russian</sub>
