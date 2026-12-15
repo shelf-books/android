@@ -550,7 +550,7 @@ private fun rememberReminderSwitch(update: SettingsUpdate): (Boolean) -> Unit {
     }
 }
 
-private fun Context.openNotificationSettings() = startActivity(
+fun Context.openNotificationSettings() = startActivity(
     Intent(ACTION_APP_NOTIFICATION_SETTINGS).putExtra(EXTRA_APP_PACKAGE, packageName),
 )
 

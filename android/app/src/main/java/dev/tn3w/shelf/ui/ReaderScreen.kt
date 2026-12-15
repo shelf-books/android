@@ -1981,8 +1981,11 @@ private fun ReaderViewModel.listening() = heardOf(work) != null || starting
 
 @Composable
 private fun rememberNotificationRequest(): (() -> Unit) -> Unit {
-    val context = LocalContext.current
-    val request = rememberLauncherForActivityResult(RequestPermission()) {}
+    val activity = LocalActivity.current
+    val request = rememberLauncherForActivityResult(RequestPermission()) { granted ->
+        val asks = activity?.shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)
+        if (!granted && asks == false) activity?.openNotificationSettings()
+    }
     var pending by remember { mutableStateOf<(() -> Unit)?>(null) }
     pending?.let { then ->
         ConfirmSheet(
@@ -1998,7 +2001,7 @@ private fun rememberNotificationRequest(): (() -> Unit) -> Unit {
     }
     return { then ->
         val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            context.checkSelfPermission(POST_NOTIFICATIONS) != PERMISSION_GRANTED
+            activity?.checkSelfPermission(POST_NOTIFICATIONS) != PERMISSION_GRANTED
         if (needed) pending = then else then()
     }
 }
