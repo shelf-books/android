@@ -33,6 +33,7 @@ data class ModelFile(
     val url: String,
     val size: Long,
     val sha256: String,
+    val parts: List<ModelFile> = emptyList(),
 )
 
 @Serializable
@@ -71,8 +72,10 @@ class NoSpaceException : IOException("not enough storage space")
 
 class Ranged(val stream: InputStream, val offset: Long)
 
-private fun isValid(file: ModelFile) = NAME.matches(file.name) &&
-    file.url.startsWith("https://") && file.size > 0 && SHA256.matches(file.sha256)
+private fun isValid(file: ModelFile): Boolean = NAME.matches(file.name) &&
+    file.url.startsWith("https://") && file.size > 0 && SHA256.matches(file.sha256) &&
+    file.parts.all(::isValid) &&
+    (file.parts.isEmpty() || file.parts.sumOf { it.size } == file.size)
 
 private fun isValid(voice: ModelVoice, files: List<ModelFile>) =
     voice.licence in OPEN_LICENCES && files.any { it.name == voice.file }
@@ -150,6 +153,27 @@ private fun append(
     }
 }
 
+private fun piecesToFetch(file: ModelFile, folder: File) = when {
+    file.parts.isEmpty() -> listOf(file)
+    folder.resolve(file.name).length() == file.size -> emptyList()
+    else -> file.parts
+}
+
+internal fun join(file: ModelFile, folder: File) {
+    val target = folder.resolve(file.name)
+    val digest = MessageDigest.getInstance("SHA-256")
+    DigestOutputStream(FileOutputStream(target), digest).use { output ->
+        file.parts.forEach { part ->
+            folder.resolve(part.name).inputStream().use { it.copyTo(output) }
+        }
+    }
+    if (digest.digest().toHexString() != file.sha256) {
+        target.delete()
+        error("checksum mismatch for ${file.name}")
+    }
+    file.parts.forEach { folder.resolve(it.name).delete() }
+}
+
 private suspend fun openRanged(url: String, offset: Long): Ranged {
     val response = downloadClient.fetch(url) {
         if (offset > 0) header("Range", "bytes=$offset-")
@@ -188,17 +212,23 @@ class Models(context: Context) {
         withContext(Dispatchers.IO) {
             val part = partOf(model).apply { mkdirs() }
             val pending = part.listFiles().orEmpty().sumOf { it.length() }
-            if (part.usableSpace < model.size - pending + FREE_SPACE_MARGIN) {
+            val joined =
+                model.files.filter { it.parts.isNotEmpty() }.maxOfOrNull { it.size } ?: 0
+            if (part.usableSpace < model.size + joined - pending + FREE_SPACE_MARGIN) {
                 throw NoSpaceException()
             }
             var done = 0L
             for (file in model.files) {
-                val open: suspend (Long) -> Ranged = { openRanged(file.url, it) }
-                resume(file, part.resolve(file.name), open) { bytes ->
-                    ensureActive()
-                    onProgress((done + bytes).toFloat() / model.size)
+                for (piece in piecesToFetch(file, part)) {
+                    val open: suspend (Long) -> Ranged = { openRanged(piece.url, it) }
+                    resume(piece, part.resolve(piece.name), open) { bytes ->
+                        ensureActive()
+                        onProgress((done + bytes).toFloat() / model.size)
+                    }
+                    done += piece.size
                 }
-                done += file.size
+                if (part.resolve(file.name).length() != file.size) join(file, part)
+                file.parts.forEach { part.resolve(it.name).delete() }
             }
             delete(model.id, keep = part)
             check(part.renameTo(folderOf(model))) { "cannot install ${model.folder}" }

@@ -51,6 +51,35 @@ class ModelsTest {
     private fun download(partial: java.io.File, open: suspend (Long) -> Ranged) =
         runBlocking { runCatching { resume(file, partial, open) {} } }
 
+    private fun parted(folder: File, sizes: List<Int>): ModelFile {
+        var start = 0
+        val parts = sizes.mapIndexed { index, size ->
+            val bytes = content.copyOfRange(start, start + size).also { start += size }
+            val name = "model.gguf.00$index"
+            folder.resolve(name).writeBytes(bytes)
+            val digest = MessageDigest.getInstance("SHA-256").digest(bytes).toHexString()
+            file.copy(name = name, size = size.toLong(), sha256 = digest)
+        }
+        return file.copy(parts = parts)
+    }
+
+    @Test
+    fun partsJoinIntoTheListedFile() {
+        val directory = folder.newFolder()
+        val parted = parted(directory, listOf(10, content.size - 10))
+        join(parted, directory)
+        assertTrue(content.contentEquals(directory.resolve("model.gguf").readBytes()))
+        assertEquals(listOf("model.gguf"), directory.list()!!.toList())
+        val listed = parseModels(manifest(model().copy(files = listOf(parted))))
+        assertEquals(listOf(parted), listed.single().files)
+    }
+
+    @Test
+    fun partsThatDoNotAddUpAreRefused() {
+        val parted = parted(folder.newFolder(), listOf(10, 5))
+        assertTrue(parseModels(manifest(model().copy(files = listOf(parted)))).isEmpty())
+    }
+
     @Test
     fun offersOpenLicensedFonts() {
         val font = model(licence = "OFL-1.1").copy(id = "font", kind = "font")

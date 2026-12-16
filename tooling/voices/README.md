@@ -14,6 +14,17 @@ Hugging Face revision.
 python -I manifest.py android/app/src/main/assets/voices.json GGUF_FOLDER
 ```
 
+The files are served from `dl.shlf.bid/voices-<month>/`, none larger than 256 MiB:
+larger ones as `<name>.000`, `<name>.001`, …, which the app downloads, checks and joins.
+`parts.py` points `voices.json` at such a folder from its `SHA256SUMS`:
+
+```sh
+python -I parts.py android/app/src/main/assets/voices.json SHA256SUMS \
+    https://dl.shlf.bid/voices-2026-12
+```
+
+Older apps use `voices-2026-11`, whose models redirect to the GitHub release.
+
 Every model and voice carries licence, attribution and source; the script and the app
 accept only open licences. Voices also carry gender and, where documented, age in
 years (VCTK speaker info); the app turns them into the casting pool.

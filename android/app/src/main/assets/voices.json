@@ -12,9 +12,41 @@
    "files": [
     {
      "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-speaker-qwen3-1.7b-q4_k_m.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf",
      "size": 1107408736,
-     "sha256": "b7961e9c284ad0f58a249eee75a7d642a41dbce8ec258d0b7abcf5d64d073a76"
+     "sha256": "b7961e9c284ad0f58a249eee75a7d642a41dbce8ec258d0b7abcf5d64d073a76",
+     "parts": [
+      {
+       "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf.000",
+       "size": 268435456,
+       "sha256": "0835125d288fa3bcf32c2f6b52ce1782e68efbc53be3518a3abfeba86b2757e3"
+      },
+      {
+       "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf.001",
+       "size": 268435456,
+       "sha256": "3ac4a5a5f1fb9d004f09fbdbda5a0c2e04cfbcb373f5fbbdfbbe814c13d275da"
+      },
+      {
+       "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf.002",
+       "size": 268435456,
+       "sha256": "dffe77bb9d5355ef5da4fb749e450111f2aa41e73a725b03c08bfbeca46c7729"
+      },
+      {
+       "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf.003",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf.003",
+       "size": 268435456,
+       "sha256": "108eeceacca6bd3e85b9a859e86b12e5db97b8631b175041b431887be0f0d075"
+      },
+      {
+       "name": "shelf-speaker-qwen3-1.7b-q4_k_m.gguf.004",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-speaker-qwen3-1.7b-q4_k_m.gguf.004",
+       "size": 33666912,
+       "sha256": "ce7cd2819a1b8e4bea5b1d74602057d1d538316914d6b930d4b2c5d9e462ef19"
+      }
+     ]
     }
    ]
   },
@@ -31,7 +63,7 @@
    "files": [
     {
      "name": "shelf-tts-de-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-de-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-de-q8_0.gguf",
      "size": 178510432,
      "sha256": "5cd10f01f1d3b38339c4f80c4df3fd623ef7be067f14a00ec6caa16101bcb29b"
     }
@@ -218,7 +250,7 @@
    "files": [
     {
      "name": "shelf-tts-fr-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-fr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-fr-q8_0.gguf",
      "size": 178510912,
      "sha256": "946e1de60e539b4c7b584d030d937460cce8520527963654c5a4f420dae4cb98"
     }
@@ -405,7 +437,7 @@
    "files": [
     {
      "name": "shelf-tts-es-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-es-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-es-q8_0.gguf",
      "size": 178511040,
      "sha256": "c200455fab93d0223adb4b2da0edbb9f49666f52b9614686fd12dc24fb0a9e62"
     }
@@ -592,7 +624,7 @@
    "files": [
     {
      "name": "shelf-tts-pt-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-pt-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-pt-q8_0.gguf",
      "size": 178511456,
      "sha256": "8b4cf4f779b45259686ff560ef55dde42c0408eaef7ce9afe9eea30eb67bf4f5"
     }
@@ -779,7 +811,7 @@
    "files": [
     {
      "name": "shelf-tts-it-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-it-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-it-q8_0.gguf",
      "size": 178511008,
      "sha256": "1f40ca832a7d3991fff722dba43fe43bed4054b531842338329812f17fadc431"
     }
@@ -966,7 +998,7 @@
    "files": [
     {
      "name": "shelf-tts-nl-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-nl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-nl-q8_0.gguf",
      "size": 178509632,
      "sha256": "e058457232e9d0018774527b6767bd644ab3932ee7101d1458feedaaff5baf63"
     }
@@ -1153,9 +1185,29 @@
    "files": [
     {
      "name": "shelf-tts-de-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-de-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-de-24l-q8_0.gguf",
      "size": 624158144,
-     "sha256": "b9169bb73998c4526271e081b45b7462004a648095e522c79ca79350072a71ed"
+     "sha256": "b9169bb73998c4526271e081b45b7462004a648095e522c79ca79350072a71ed",
+     "parts": [
+      {
+       "name": "shelf-tts-de-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-de-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "75695e4cc0682972763782fb22f5d7f5906c22d23b6d1ad66752d16dba9a7e77"
+      },
+      {
+       "name": "shelf-tts-de-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-de-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "e028da631e25a8028401155ab5101d514f45fb0ebdf6ccae705f3ee53d13fcb4"
+      },
+      {
+       "name": "shelf-tts-de-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-de-24l-q8_0.gguf.002",
+       "size": 87287232,
+       "sha256": "162a48ab9734679baa16f4cf384045b31c5ad9cb10c276e68e051ee3017581a6"
+      }
+     ]
     }
    ],
    "voices": [
@@ -1340,9 +1392,29 @@
    "files": [
     {
      "name": "shelf-tts-fr-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-fr-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-fr-24l-q8_0.gguf",
      "size": 624158624,
-     "sha256": "7a4eecbfd0ac7cdc831e41cd609f6f4bd475bbc2889576a376ce40cae4fb826a"
+     "sha256": "7a4eecbfd0ac7cdc831e41cd609f6f4bd475bbc2889576a376ce40cae4fb826a",
+     "parts": [
+      {
+       "name": "shelf-tts-fr-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-fr-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "f168d318304bb4722b096487c1d6225819df03aa615827135709e34334ed8c4b"
+      },
+      {
+       "name": "shelf-tts-fr-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-fr-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "8adf7651a2219e38d80439cf5f6b3115d7e40ff453090f91000fa81bc6b4db15"
+      },
+      {
+       "name": "shelf-tts-fr-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-fr-24l-q8_0.gguf.002",
+       "size": 87287712,
+       "sha256": "cecb71c00d8c9579ee18a4b57b14918eb33ed227bf78b50e87278da4a9062b46"
+      }
+     ]
     }
    ],
    "voices": [
@@ -1527,9 +1599,29 @@
    "files": [
     {
      "name": "shelf-tts-es-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-es-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-es-24l-q8_0.gguf",
      "size": 624158784,
-     "sha256": "6de6d1ea4698d47c285ae86ec0c055daf4e9e31ae8b9f60e6dd9ff0ba5caf5cd"
+     "sha256": "6de6d1ea4698d47c285ae86ec0c055daf4e9e31ae8b9f60e6dd9ff0ba5caf5cd",
+     "parts": [
+      {
+       "name": "shelf-tts-es-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-es-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "7dfa8c0106880ecc270c5319cad2c5e98a8f8114bee1e3faecf5cf5cf8582a80"
+      },
+      {
+       "name": "shelf-tts-es-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-es-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "37198fddf60fbc06a1f1c1ab63b974ecbe0a42ce4698f68787a7dfab03a16d99"
+      },
+      {
+       "name": "shelf-tts-es-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-es-24l-q8_0.gguf.002",
+       "size": 87287872,
+       "sha256": "5dd1f975bbbfd179ec99410e7530e0f7423a64e76a6187df569a847247eb57b1"
+      }
+     ]
     }
    ],
    "voices": [
@@ -1714,9 +1806,29 @@
    "files": [
     {
      "name": "shelf-tts-pt-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-pt-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-pt-24l-q8_0.gguf",
      "size": 624159168,
-     "sha256": "9c238c70c60ffe339d5ceeb67cf3e5ad7663384f8dd5255080413fc6f07be25e"
+     "sha256": "9c238c70c60ffe339d5ceeb67cf3e5ad7663384f8dd5255080413fc6f07be25e",
+     "parts": [
+      {
+       "name": "shelf-tts-pt-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-pt-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "e2f67b9512b1ac5ae4d57251340c8caef49d6e043477b47439813629731315d2"
+      },
+      {
+       "name": "shelf-tts-pt-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-pt-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "ff713b7cdb5bb821ed6895ee411d9811d77ba338e3513e1dccf5b5b8053cf07c"
+      },
+      {
+       "name": "shelf-tts-pt-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-pt-24l-q8_0.gguf.002",
+       "size": 87288256,
+       "sha256": "d929915aec92f84fefc19c85df612512e45827b6b6af32f50101bac7b557e069"
+      }
+     ]
     }
    ],
    "voices": [
@@ -1901,9 +2013,29 @@
    "files": [
     {
      "name": "shelf-tts-it-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-it-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-it-24l-q8_0.gguf",
      "size": 624158720,
-     "sha256": "75deb9441e23179da20b2d22eb1a50a872da31dd9907c2dae9ca371050ea28d4"
+     "sha256": "75deb9441e23179da20b2d22eb1a50a872da31dd9907c2dae9ca371050ea28d4",
+     "parts": [
+      {
+       "name": "shelf-tts-it-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-it-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "3cf0a936a375b3eb612152747a540964744aa628ffdb17bfaa2d12fea4adf8b4"
+      },
+      {
+       "name": "shelf-tts-it-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-it-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "2f634686a14a746f3cac7d1165da3324ef1b33b052367a5b3cff2640d10f8149"
+      },
+      {
+       "name": "shelf-tts-it-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-it-24l-q8_0.gguf.002",
+       "size": 87287808,
+       "sha256": "e3ff7f6db7b4da38e01a3d5fd36a8cffddf3f53bbdfc03785d86da6d0171b7b3"
+      }
+     ]
     }
    ],
    "voices": [
@@ -2088,9 +2220,29 @@
    "files": [
     {
      "name": "shelf-tts-nl-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-nl-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-nl-24l-q8_0.gguf",
      "size": 624157344,
-     "sha256": "ea7d21f25a630ce69c83c7858e3063074a7a5ebbf982ed4dddc8eb29303569d8"
+     "sha256": "ea7d21f25a630ce69c83c7858e3063074a7a5ebbf982ed4dddc8eb29303569d8",
+     "parts": [
+      {
+       "name": "shelf-tts-nl-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-nl-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "caf30dffe642cb1541cd6c73d63e4b88ea162b3a62236ec0b95b3abfd268d4d3"
+      },
+      {
+       "name": "shelf-tts-nl-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-nl-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "92e62f9712c9d158d5eae71b3530a78a51954697a6752e42c2d8dca736a1137b"
+      },
+      {
+       "name": "shelf-tts-nl-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-nl-24l-q8_0.gguf.002",
+       "size": 87286432,
+       "sha256": "555ed0902a3e803e5b584a4d127de9e3de877b767f457e3fc153aa4103932ea5"
+      }
+     ]
     }
    ],
    "voices": [
@@ -2275,7 +2427,7 @@
    "files": [
     {
      "name": "shelf-tts-en-fast-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-en-fast-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-fast-q8_0.gguf",
      "size": 67806048,
      "sha256": "9f4ad1f8457de7abe989890c489e8e0a9a26127b9eb4b629190141d8868a611f"
     }
@@ -2462,7 +2614,7 @@
    "files": [
     {
      "name": "shelf-tts-en-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-q8_0.gguf",
      "size": 178509728,
      "sha256": "05df67cd66de5d6f86c6bc22b25993eedfc2306325b85b1927b9e73702bbc6e4"
     }
@@ -2649,9 +2801,29 @@
    "files": [
     {
      "name": "shelf-tts-en-24l-q8_0.gguf",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-tts-en-24l-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-24l-q8_0.gguf",
      "size": 624157184,
-     "sha256": "7fc1e607c6f3f4c095f0a66018d871dbb9d947d117040c95e931540e3b63bef3"
+     "sha256": "7fc1e607c6f3f4c095f0a66018d871dbb9d947d117040c95e931540e3b63bef3",
+     "parts": [
+      {
+       "name": "shelf-tts-en-24l-q8_0.gguf.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-24l-q8_0.gguf.000",
+       "size": 268435456,
+       "sha256": "895bcbc531d714c89475c0b394e4207abb08e95eee91181fb7f24b78083687e5"
+      },
+      {
+       "name": "shelf-tts-en-24l-q8_0.gguf.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-24l-q8_0.gguf.001",
+       "size": 268435456,
+       "sha256": "e49a34693ef6d3ec96379b161d5144c1121eaef79216a36f939dd76c61554c2c"
+      },
+      {
+       "name": "shelf-tts-en-24l-q8_0.gguf.002",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-tts-en-24l-q8_0.gguf.002",
+       "size": 87286272,
+       "sha256": "eb811c80d53fb38023ac9519ee2defae59c0c1188790e8034ff30a8212d63082"
+      }
+     ]
     }
    ],
    "voices": [
@@ -2868,15 +3040,29 @@
    "files": [
     {
      "name": "shelf-dictionary-de-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-de-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-de-2026-12.idx",
      "size": 20470822,
      "sha256": "20115e94ceb4e16891c9b2e674803b724cf29b7091fce5291c950be4ab411d0c"
     },
     {
      "name": "shelf-dictionary-de-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-de-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-de-2026-12.dict",
      "size": 405323939,
-     "sha256": "5283f17980b57e636bd43ecbe2beb01be7b69c9183d936d8e6c95bb6804abcc2"
+     "sha256": "5283f17980b57e636bd43ecbe2beb01be7b69c9183d936d8e6c95bb6804abcc2",
+     "parts": [
+      {
+       "name": "shelf-dictionary-de-2026-12.dict.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-de-2026-12.dict.000",
+       "size": 268435456,
+       "sha256": "ea8192c33a392a90827c84112c2556316b78c279839ac295cfa856c1e18d2241"
+      },
+      {
+       "name": "shelf-dictionary-de-2026-12.dict.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-de-2026-12.dict.001",
+       "size": 136888483,
+       "sha256": "378e2fa739d5467ef0855a3caf69dc709d2cda741b718ada290d2ba065a598d7"
+      }
+     ]
     }
    ]
   },
@@ -2891,13 +3077,13 @@
    "files": [
     {
      "name": "shelf-dictionary-en-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-en-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-en-2026-12.idx",
      "size": 27098332,
      "sha256": "02585392147a1cac7b25638d92d16ea75e9985d1e528248e1123c94cf37c4ac0"
     },
     {
      "name": "shelf-dictionary-en-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-en-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-en-2026-12.dict",
      "size": 209953528,
      "sha256": "b905a936003935cb6c74b3eba9b45020ba47195eac8e0a882b5b43a376a7fe4b"
     }
@@ -2914,13 +3100,13 @@
    "files": [
     {
      "name": "shelf-dictionary-es-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-es-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-es-2026-12.idx",
      "size": 16258323,
      "sha256": "6b823ea2e074ea762f8b6ff2eeee1a620b1e278d68c53eed8138dc8551a5aee1"
     },
     {
      "name": "shelf-dictionary-es-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-es-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-es-2026-12.dict",
      "size": 230274096,
      "sha256": "da762e306e43deeab2f63f8e0110eec409ea1ff54caab70bb1e09c3f07790c53"
     }
@@ -2937,15 +3123,29 @@
    "files": [
     {
      "name": "shelf-dictionary-fr-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-fr-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-fr-2026-12.idx",
      "size": 41524539,
      "sha256": "cbc1c2963996ba61e41c1ee594e84c0445808295cb0f145842042e0aaccc70a3"
     },
     {
      "name": "shelf-dictionary-fr-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-fr-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-fr-2026-12.dict",
      "size": 494917984,
-     "sha256": "8df9f551650a29205d4709a69fe1ea39bc0714a95b09fce149971b152840ca03"
+     "sha256": "8df9f551650a29205d4709a69fe1ea39bc0714a95b09fce149971b152840ca03",
+     "parts": [
+      {
+       "name": "shelf-dictionary-fr-2026-12.dict.000",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-fr-2026-12.dict.000",
+       "size": 268435456,
+       "sha256": "ce64cb60ba9d190c3ee377824bab933fc966bf2c3cd6715db411593996a55b92"
+      },
+      {
+       "name": "shelf-dictionary-fr-2026-12.dict.001",
+       "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-fr-2026-12.dict.001",
+       "size": 226482528,
+       "sha256": "506d79bc5896ade64d7b662f4d8a1ba44d57861254bd0f7c39024ecd4c51ff61"
+      }
+     ]
     }
    ]
   },
@@ -2960,13 +3160,13 @@
    "files": [
     {
      "name": "shelf-dictionary-it-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-it-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-it-2026-12.idx",
      "size": 10735959,
      "sha256": "3a9648dd94f3063c5e20121e166b25bfb34a1afb7e1d5628c9b0cd63633cf45f"
     },
     {
      "name": "shelf-dictionary-it-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-it-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-it-2026-12.dict",
      "size": 101412216,
      "sha256": "2742b8cf7d0ab40901fc928268120116502aedba42d9f6d319b1a23b3b7ec046"
     }
@@ -2983,13 +3183,13 @@
    "files": [
     {
      "name": "shelf-dictionary-nl-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-nl-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-nl-2026-12.idx",
      "size": 13951931,
      "sha256": "33bf28f2195288fb8737ec174436058cc46efcd1da40a85513f3906e8f4e10fe"
     },
     {
      "name": "shelf-dictionary-nl-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-nl-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-nl-2026-12.dict",
      "size": 148159887,
      "sha256": "f6ad34c741c33f00a81910c7a75e186c7ba819d018858d00ac65dd1a283925c5"
     }
@@ -3006,13 +3206,13 @@
    "files": [
     {
      "name": "shelf-dictionary-pt-2026-12.idx",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-pt-2026-12.idx",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-pt-2026-12.idx",
      "size": 7381552,
      "sha256": "cc2f412db1d6f7398cc9bfc19184537cfb21e7e78faf60f772614a410825bc1d"
     },
     {
      "name": "shelf-dictionary-pt-2026-12.dict",
-     "url": "https://github.com/tn3w/Shelf/releases/download/voices-2026-11/shelf-dictionary-pt-2026-12.dict",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-dictionary-pt-2026-12.dict",
      "size": 89220905,
      "sha256": "b92cc6093c07e8efc51434ef990958b6297b2fa67f7cfe165c871a1f8f96c0ae"
     }
