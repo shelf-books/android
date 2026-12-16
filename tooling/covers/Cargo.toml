@@ -9,7 +9,7 @@ name = "covers"
 path = "data.rs"
 
 [dependencies]
-builder = { path = "../builder" }
+catalogue = { git = "https://github.com/shelf-books/catalogue" }
 
 [profile.release]
 lto = true

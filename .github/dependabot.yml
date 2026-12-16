@@ -17,14 +17,6 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: cargo
-    directory: /tooling/builder
-    schedule:
-      interval: monthly
-    groups:
-      all:
-        patterns: ["*"]
-
-  - package-ecosystem: cargo
     directory: /tooling/server
     schedule:
       interval: monthly

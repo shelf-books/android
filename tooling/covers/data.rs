@@ -1,14 +1,11 @@
-use builder::reader::{Book, Catalogue, isbn_of};
+use catalogue::LANGUAGES;
+use catalogue::reader::{Book, Catalogue, isbn_of};
 use std::collections::HashMap;
 use std::fmt::Write;
 use std::path::Path;
 
 const SHARDS: u32 = 512;
 const MAX_ISBNS: usize = 3;
-const LANGUAGES: [&str; 18] = [
-    "cs", "de", "en", "es", "et", "fi", "fr", "hi", "it", "ja", "ko", "lv", "pl", "pt",
-    "ru", "sv", "te", "zh",
-];
 
 fn isbns(catalogue: &Catalogue) -> HashMap<u32, Vec<u32>> {
     let mut owners: HashMap<u32, Vec<u32>> = HashMap::new();
@@ -27,20 +24,31 @@ fn cover(book: &Book) -> String {
     let Some(library) = &book.library_cover else {
         return String::new();
     };
-    let prefix = ["", "d", "e", "i", "b"].get(usize::from(library.source)).copied();
+    let prefix = ["", "d", "e", "i", "b"]
+        .get(usize::from(library.source))
+        .copied();
     prefix.map_or(String::new(), |prefix| format!("{prefix}{}", library.key))
 }
 
 fn write_language(source: &Path, output: &Path, language: &str) {
     let catalogue = Catalogue::open(source, language).expect("catalogue");
+    if catalogue.work_count() == 0 {
+        return;
+    }
     let owners = isbns(&catalogue);
     let mut shards = vec![String::new(); SHARDS as usize];
     for &work in catalogue.works() {
-        let Some(book) = catalogue.book(work) else { continue };
+        let Some(book) = catalogue.book(work) else {
+            continue;
+        };
         let cover = cover(&book);
         let numbers = owners.get(&work).map(Vec::as_slice).unwrap_or_default();
-        let isbns: Vec<String> =
-            numbers.iter().rev().take(MAX_ISBNS).map(|&key| isbn_of(key)).collect();
+        let isbns: Vec<String> = numbers
+            .iter()
+            .rev()
+            .take(MAX_ISBNS)
+            .map(|&key| isbn_of(key))
+            .collect();
         if cover.is_empty() && isbns.is_empty() {
             continue;
         }

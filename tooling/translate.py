@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Translate builder description requests into translations-<lang>.bin segments.
+"""Translate catalogue description requests into translations-<lang>.bin segments.
 
-Reads a jobs file, one JSON object per line: `requests` (requests-<lang>.jsonl from the
-builder), `output` (translations-<lang>.bin to write), `language` and optionally
-`previous` (translations-<lang>.bin to merge into). The model is loaded once, on the
-first sentence no job has cached. `--minutes` or `--until` (local HH:MM) bound all jobs
+Reads a jobs file, one JSON object per line: `requests` (requests-<lang>.jsonl from
+shelf-books/catalogue), `output` (translations-<lang>.bin to write), `language` and
+optionally `previous` (translations-<lang>.bin to merge into). The model is loaded once,
+on the first sentence no job has cached. `--minutes` or `--until` (local HH:MM) bound all jobs
 together, each job getting an even share of the time left: requests left over stay out
 of the output and are asked for again by the next build.
 

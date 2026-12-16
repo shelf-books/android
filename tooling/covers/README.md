@@ -1,7 +1,7 @@
 # Cover proxy Worker
 
 A Cloudflare Worker serving the app's cover proxy paths (`/b/{work}/{language}/{160,320,640}.avif`,
-`/a/{author}/{96,192}.avif`) as AVIF. Live at `https://covers.shlf.bid`; any Shelf user can
+`/a/{author}/{96,192}.avif`) as AVIF. Not deployed by Shelf itself; any Shelf user can
 deploy their own and enter its address under Settings → Covers.
 
 One request finds the source, transforms it with the Images binding into every width of its
@@ -17,12 +17,14 @@ covers are scaled to cover the 2:3 box of each width, keeping their aspect ratio
 ## Deploy
 
 ```sh
-gh release download <catalogue-release> -R tn3w/Shelf -p '*.bin' -D segments
+wget -r -np -nd -A '*.bin' -e robots=off -P segments https://dl.shlf.bid/catalogue/
 cargo run --release -- segments public
 npx wrangler deploy
 ```
 
+A patch release also needs the files of the release it is based on (`base=` in their meta).
+
 The lookup in `public/` (work → cover and ISBNs, 512 shards per language) is optional:
-without it the Worker still finds Open Library covers. Rebuild it for each catalogue release.
+without it the Worker still finds Open Library covers. Rebuild it for each catalogue release; languages without a catalogue are skipped.
 
 `python3 bench.py <base url> <samples.tsv> 320` compares proxies on `language\twork\tkind` rows.

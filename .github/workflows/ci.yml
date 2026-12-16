@@ -96,10 +96,7 @@ jobs:
         if: matrix.check == 'clippy'
         run: |
           rustup component add rustfmt clippy
-          cd tooling/builder
-          cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cd ../server
+          cd tooling/server
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cd ../lab
@@ -109,7 +106,6 @@ jobs:
       - name: test
         if: matrix.check == 'test'
         run: |
-          cargo test --locked --manifest-path tooling/builder/Cargo.toml
           cargo test --locked --manifest-path tooling/server/Cargo.toml
           cargo test --locked --manifest-path tooling/lab/Cargo.toml
 

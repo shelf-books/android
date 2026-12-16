@@ -8,7 +8,6 @@ shipping your own build is fine too; the MIT license asks only for attribution.
 | Part | Needs |
 |---|---|
 | `android/` | JDK 25, Android SDK 37. `./gradlew assembleGithubDebug` |
-| `tooling/builder/` | Rust stable. `cargo build --release` |
 | `tooling/server/` | Rust stable, `nasm`. `cargo test` |
 | `tooling/` | Python 3.11+ |
 
@@ -19,7 +18,6 @@ Open `android/` in Android Studio for the app; the repo root works for everythin
 1. Fork, branch off `master`.
 2. Keep the change focused; one topic per pull request.
 3. Run `./gradlew lintGithubDebug testGithubDebugUnitTest` in `android/`,
-   `cargo fmt --check && cargo clippy && cargo test` in `tooling/builder/`, or
    `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test` in
    `tooling/server/`.
 4. Update `README.md` (users) or this file (internals) when behaviour or layout changes.
@@ -35,8 +33,8 @@ Kotlin (configured in `.editorconfig`), `cargo fmt` for Rust.
 
 ```mermaid
 flowchart LR
-    A[Open Library + national library dumps] -->|monthly| B[Rust builder]
-    B -->|GitHub release| C[Catalogue packs]
+    A[Open Library + national library dumps] -->|shelf-books/catalogue| B[books.bin]
+    B -->|dl.shlf.bid| C[Catalogue packs]
     C -->|download once| D[Shelf]
     D --> E[Your library stays on device]
 ```
@@ -213,266 +211,13 @@ Packs include ISBNs of editions in their language; older apps ignore them.
 <tr><td><a href="https://www.gutenberg.org/ebooks/offline_catalogs.html">Project Gutenberg</a> RDF</td><td><code>pg:</code> ids, summaries (sidecars)</td><td>public domain</td></tr>
 </table>
 
-One library per catalogue: DNB → de, ERB → et, BnF → fr, LIBRIS → sv, BN → pl, NKP → cs,
-NLK → ko, Fennica → fi, BNB → en (joins only, adds no works), BNE → es, CiNii and NDL → ja,
-Swiss Book → de, fr, it (`swiss_de`, `swiss_fr`, `swiss_it`, same file filtered by 008/35),
-HNM → hu, NB (Norwegian national bibliography) → no, ÖNB → de, LIBIS → lt (`lnb_lt`) and ru (`lnb_lt_ru`, same file), BAnQ → fr, LNB →
-lv (`lnb_lv`) and ru (`lnb_ru`, same files, 008 `rus`), BNP → pt, Library of Congress →
-pt, ru, it, hi, zh (`loc_pt`/`loc_ru`/`loc_it`/`loc_hi`/`loc_zh`, same 43 files filtered by
-008/35; `loc_zh` reads vernacular 880 fields and counts LC classes PL2250–3299 and PZ as
-literature), NCL Taiwan new-title notices → zh (`tooling/ncl.py`, monthly CSVs since 2024
-as JSONL; literature subjects or novel, comic and children's shelves), KB NBT → nl (`nbt`,
-TriG dump; schema.org books in `nl` with ISBN). NBT genres are forms, not subgenres:
-31 literary Brinkman genre ids (`NBT_GENRES`: novels, poems, plays, youth stories,
-picture books, comics, fairy tales, humour) add works, other Dutch records only join.
-Shared sources feed several catalogues, the record's 008/35 picks one: B3Kat (`b3kat`),
-K10plus (`k10plus`), Harvard (`harvard`), Columbia (`columbia`) and the Library of
-Congress (`loc`) → da, no (`nor`, `nob`, `nno`),
-hu, ro, tr, hr (`hrv`, `scr`), ca, el (`gre`), uk, bg, sr (`srp`, `scc`), ar, he
-(`SHARED_LANGUAGES`); none has a national dump here. B3Kat and K10plus feed it too (three
-times the literary works of `loc_it` alone); `loc` leaves Italian to `loc_it`.
-`builder union <dir> <union>=<dump>...` filters the union dumps (`UNIONS` in
-`src/union.rs`; B3Kat and K10plus by their 003 agency, Harvard and Columbia whole), 110
-B3Kat and K10plus files (56 GB, 100 M
-records) once into `<dir>/<source>-<language>.xml.gz`: monographs (leader `am`) with an
-ISBN in a shared language, 1.65 M records in 28 extracts, 3.5 min on 14 cores. One part
-per dump file under `<dir>/parts`, written to `.tmp` and renamed, skipped while newer than
-its dump; extracts are rebuilt from the parts in file name order, so a rerun gives the
-same bytes. Parts hold only the languages of the run that wrote them: delete
-`<dir>/parts` after changing `SHARED_LANGUAGES`.
-Union records are literary with a stated 655 form (`Fiktionale Darstellung`,
-`Erzählende Literatur`, `Theaterstück`, comic, picture, children's and youth book), BK
-class 17.97/17.98 (texts of one author, collections) or a 245 `$b` naming a form in its
-first two words (`roman`, `regény`, `noveller`, `versek`, …); scholarly forms
-(`Hochschulschrift`, `Aufsatzsammlung`, `Biografie`, …) win. Machine-assigned 655 terms
-(`$8` → 883) are ignored on records with a 600 person subject: books about an author.
-Other union records only join (most K10plus records carry no form at all); DDC, RVK and
-LC classes are not used, they mark criticism as often as literature. Titles lose
-non-sort marks (`¬`, `<…>`, U+0098/9C), `[u.a.]` and what follows ` : ` or ` = `.
-Languages with their own script (el, uk, bg, ar, he, and Russian from the Library of
-Congress) are never shown romanised (`shared_record`): the title comes from the 880
-field linked by `$6`, records without one are dropped. Only Library of Congress
-romanisation of Russian, Ukrainian and Bulgarian is turned back (`cyrillic.rs`): on
-records carrying both forms it gives the 880 title for 98.0 % (ru, 53,244 titles), 98.2 %
-(uk, 3,523) and 98.1 % (bg, 5,339); most misses are 880 typos (`XВIII`, `Iстория`), the
-rest foreign words and pre-1918 spelling, which is not reversed (final `ъ` is not
-romanised); a word with a letter outside the scheme drops the record. Russian headings
-are turned back only when spelled in the scheme (`Tolstoy, Leo` stays). Open Library
-editions in these languages are turned back only when a letter of the scheme (`ĭ`, `ʹ`,
-tie bars) shows it. The German scheme of B3Kat and K10plus reaches 96 % and
-92–94 % (two schemes mixed, typing errors), Greek loses its accents, Arabic and Hebrew
-their vowels: 880 only. To measure again: `SHELF_SCRIPT_PAIRS=<tsv> cargo test reversal`
-(rows: MARC language, source, field, record, romanised, original). Greek 880 titles
-without accents are machine-made and dropped (`is_accented_greek`). Author names follow
-the title: original script, else reversed (LoC), else none; translations keep the
-author as catalogued. Latin letters typed into Cyrillic words (`Панiка`) become Cyrillic.
-Serbian is printed in both scripts: Latin stays, Cyrillic comes from 880. Tamil, Kannada
-and Malayalam are not fed: 1,533 original-script titles in all three sources, most of
-them machine-transliterated.
-Persons and genre labels live outside the NBT graph: authors come from inline person
-nodes, else the statement of responsibility (`vert. door` → translator); original titles
-from `translationOfWork`, series from `isPartOf` book series records. Russian,
-Italian and Brazilian books have no open national dump (RSL, NLR, SBN, FBN). CiNii has no genre: Japanese records (kana in title or publisher) with ISBN
-join; only titles or series naming a literary form (小説, 文庫, 童話, 詩集, …) add works.
-Join Open Library works by ISBN, else title or original title + author; per language, so
-editions never cross catalogues. Missing works get stable ids `1,000,000,000 + base +
-local id` (`ID_RANGES`, test asserts no overlap and < 2³¹); later Open Library match →
-alias. Rank below Open Library books with readers. Ranges based at 2³¹ and above are
-extended: their works are `500,000,000 + (base + local id − 2³¹)`, between Open Library
-ids and 10⁹ (`synthetic`, `is_open_library`). The catalogue format stays 2; apps before
-extended ids treat them as Open Library ids only for cover and photo URLs, and never
-install the languages that use them.
-
-| Library | Base | Size | Local id |
-|---|---|---|---|
-| DNB | 0 | 200 M | record number |
-| LIBRIS, BN, NKP, NLK, Fennica, BnF | 200 M … 700 M | 100 M each | number or hash |
-| BNB | 800 M | 10 M | never emitted (joins only) |
-| Harvard | 810 M | 20 M | language slot (0.5 M) + record id hash |
-| Columbia | 830 M | 15 M | language slot (0.375 M) + record id hash |
-| NDL | 845 M | 30 M | NDL bib id |
-| Swiss Book de, fr, it | 875 M, 879 M, 883 M | 4 M, 4 M, 2 M | MMS id hash |
-| HNM | 885 M | 1 M | `MNMKVT` number hash |
-| BAnQ | 886 M | 5 M | ISBN hash (one CSV row per record and ISBN) |
-| NB Norway | 891 M | 9 M | MMS id hash |
-| BNE | 900 M | 100 M | Alma MMS sequence (`99` + n + check + `8606`) − 10⁹ |
-| ERB | 1,000 M | 20 M | `b` number |
-| CiNii | 1,020 M | 27 M | NCID prefix slot + 7 digits (`NCID_RANGES`, 12.8 M NCIDs) |
-| LNB Latvia | 1,047 M | 10 M | `LNC04`/`NBA02` slot + number |
-| BNP Portugal | 1,057 M | 10 M | record number |
-| LNB Russian | 1,067 M | 10 M | `LNC04`/`NBA02` slot + number |
-| LoC ru, it, pt | 1,077 M, 1,107 M, 1,127 M | 30 M, 20 M, 20 M | LCCN hash |
-| LoC hi | 1,147 M | 0.48 M | LCCN hash |
-| LoC zh (extended) | 2³¹ | 100 M | LCCN hash |
-| NCL Taiwan (extended) | 2³¹ + 100 M | 100 M | ISBN hash |
-| KB NBT (extended) | 2³¹ + 200 M | 100 M | PPN without check character |
-| B3Kat (extended) | 2³¹ + 300 M | 100 M | `BV` number |
-| K10plus (extended) | 2³¹ + 400 M | 40 M | language slot (1 M) + PPN hash |
-| LoC shared (extended) | 2³¹ + 440 M | 10 M | language slot (0.25 M) + LCCN hash |
-| ÖNB (extended) | 2³¹ + 480 M | 10 M | MMS id hash |
-| LIBIS lt, ru (extended) | 2³¹ + 490 M, 2³¹ + 495 M | 5 M each | record code hash |
-
-Free: 891 M … 900 M below 2³¹ − 10⁹; extended ranges have 50 M left below 10⁹ (2³¹ + 450 M …). Slotted ranges give each of up to 40 languages its own share (`slot_id`), so one hashed id never names works in two catalogues. Hashed ids that collide are probed to the next free id in the
-range (sorted by record id, so stable).
-
-Join guards (`libraries.rs`, named constants):
-
-- Compilations never join by title: ISBD `A ; B`, `A / B`, MARC 245 `$a` ending in `;`,
-  and `A and B` (`y`, `und`, `et`, …) when both halves are titles of the same writer on
-  ≥ 3 records. Open Library titles with ` ; ` or ` / ` never claim by title.
-- Rare subtitles never split: `Title: subtitle` on < 2 records also keys on `Title`.
-- Original titles join only when the main title is rare (< 3 records) or the same
-  title → original pair is on ≥ 2 records.
-- Authority ids beat names: two records with different first-author authorities (GND,
-  BNE persona → VIAF/ISNI/Wikidata, MARC `100 $0`) never join by title; an Open Library
-  author whose Wikidata GND/VIAF/ISNI differ from the record's never claims it.
-- Weak Open Library authors (no birth year, no Wikidata link) claim by title only when
-  the library record carries the same full name (all name words co-occur), not just
-  surname + initial. Joined works keep Open Library title unless every
-local Open Library edition title is foreign, take library series. Series with ≥ 3
-writers whose titles don't name it are publisher series and dropped. Genre-only pulp
-issues (`Dr. Norden 631 - Arztroman`) skipped.
-
-MARC libraries (ERB, BN, NKP, Fennica, BNE, LNB, Library of Congress, B3Kat, K10plus;
-`marc.rs`, binary
-or XML):
-language from 008/35,
-literature from 008/33 fiction form, UDC `821`, YKL 80–85 or a literary 655/380 genre;
-textbook, activity, colouring, song books skipped; 008/22 audience; genres → tags;
-245 `$n`/`$p`, 490/830 → series (`/ author` cut); volumes over 40 keep `Title N` without
-series; 240 or 246 (translations) → original title; 041 `$h` or UDC `821.xxx` → original
-language; 700 translator roles, 264/260 `$b` publisher, 520 description, 100 `$0` authority.
-BNE persona file: name + birth year → VIAF/ISNI/Wikidata (name/title authorities skipped,
-ambiguous names dropped). BNP reuses the UNIMARC parser (101 `por`, MarcXchange XML,
-UDC 675 `821…-31/-32/-1/-2/-93` → fiction, stories, poetry, drama, kids). BnF UNIMARC: 101 `fre`, 105/11
-literature code, 100/17 audience, 686 class (803 novels, 801 poetry, 802 drama, 805
-comics, 809 children), 200 `$h`/`$i` volumes, 225/461 series, 454 original.
-LIBRIS (`linked.rs`): Swedish instances with literary genre/form term or SAB `H`
-class; authors inline, from the persons dump, else statement of responsibility.
-NLK: Korean books with KDC 8x1–8x3 or literary keyword; `(…)` title prefixes dropped.
-In he, ar, el, uk, bg, ru, ja, ko, zh, hi and te an Open Library title without the
-language's own script never replaces one in it, and a Wikidata label in that script wins.
-
-Titles drop series/volume prefixes (`Gregs Tagebuch 01 . Von Idioten umzingelt!` →
-`Von Idioten umzingelt!`, `Band 2: Orwood` → `Orwood`), edition tags, `. Roman.`,
-trailing dots. Prefix naming writer's series → joins it. Series names searchable. Same
-title + writer (surname, first initial) → one book.
-
-Cleaning (all sources): control/zero-width chars, mojibake, entities fixed; MARC
-`/ responsibility`, store suffixes, `(Series #2)` tails dropped (tail → series); junk and
-low-content titles rejected. Authors normalized (`Last, First`, roles, dates, caps);
-same-name Open Library authors merged, also an undated record with its only dated namesake and
-records sharing a Wikidata id, if the names agree (`names_agree`). Kids pack skips horror/thriller unless
-picture-book/middle-grade.
-
-Descriptions (works scoring ≥ `DESCRIPTION_MIN_SCORE` in the catalogue language), native
-first: Open Library text in that language → longest edition text in it (works with ≥ 3
-readers) → best library text in that language (MARC 520,
-UNIMARC 330, Libris, CiNii; every record scored: length, names the title,
-≥ 3 ` -- `/` ; ` contents separators −600, cut mid-sentence −700; language detected from
-the text, else the record's) → Gutenberg summary (English) → NLLB translation of the Open
-Library text. Works with native text request no translation.
-
-Covers: Open Library → DNB (ISBN), DIGAR thumbnail (ERB 856 `nlib-digar` id), Bookbites
-(LIBRIS, ISBN) or Open Library by ISBN (other libraries), view time only → drawn. Wide
-jacket scans show front half. Author photos from Open Library follow **Online covers**.
-
-Search folds Latin accents (Polish, Czech, Latvian, Danish `æ ø`, Hungarian `ő ű`,
-Romanian `ș ț`, Turkish `ş ğ ı İ`, Croatian `đ` too), lowercases Cyrillic (ё → е),
-maps full-width ASCII, strips Greek accents (`ς` → `σ`), Arabic and Hebrew vowel marks
-and tatweel, folds Arabic `أ إ آ` → `ا`, `ى` → `ي`, `ة` → `ه`, keeps Hangul syllables,
-Telugu and Devanagari letters and splits kana/Han runs (Japanese and Chinese) into overlapping bigrams
-(`ノルウェイの森` → `ノル ルウ ウェ ェイ イの の森`, `・` breaks runs); builder and app
-tokenize alike (`catalog.rs` / `Search.kt`, same test strings).
-
-Sidecars (server only, not in `manifest.segments`, `sidecar.rs`): `links.bin` (`SHLK`),
-`extras.bin` (`SHEX`) and `people.bin` (`SHPE`, keyed by author number), merged from
-per-language files. Layout: magic,
-version 2, section table, `meta`, one section per language = block index (count, first work
-per block, offsets) over raw deflate blocks of 16 records sorted by work (varint delta,
-varint length, record; texts length + UTF-8, lists count + items).
-
-| File | Per work |
-|---|---|
-| `links` | Wikidata Q, OL work ids (with aliases), `pg` ids, original title key, original language, first-author authorities (`gnd:` `viaf:` `wikidata:` `ol:` `isni:` `lc:` `bne:`) + name key, series key + position, record count, majority language (empty = unknown), original-title votes (key + records, most first), compilation (most records or ` ; `/` / ` title) |
-| `extras` | best description per language (OL, library 520/330, Gutenberg summary, NLLB), identifiers, Wikidata labels, translators, original title, editions (year, publisher, ISBN, format, record id; ≤ 300), contributors (role + name, ≤ 8; trailing, older files lack it) |
-| `people` | per credited author: death year, bio (Markdown and source lines cut, ≤ 1,200 chars), other names (≤ 6), authority ids (OL `remote_ids`, Wikidata, first-author library authorities) |
-
-Contributor roles (`people.rs`): translator, illustrator, editor, narrator from MARC
-700/702 `$e`/`$4` (codes and terms in every catalogue language, UNIMARC `730`/`440`/`340`)
-and Open Library edition `contributors` / `contributions` (`Name (Role)`); names
-deduplicated ignoring case. Translators, contributors and library editions are kept per
-record (or edition) language: each catalogue's extras hold only its own.
-
-Works layer (`works.bin`, `SHWK`, server only, release asset outside the manifest): one
-book across all catalogues, built in the `pool` stage of `builder run` from the release's
-segments (each pack's current chain + newest ranks, ALIA renames applied), manifest and
-`links`. No global union-find (it chains translations into garbage): a unified work
-holds **≤ 1 work per language**, every merge checks it, `unify` asserts it (job fails).
-Within-language dedupe stays in the per-language builds.
-
-1. Same work id in several catalogues → one work (ids are global: OL ids, library ranges).
-2. Open Library works merge only when Wikidata names both (same Q, no member with another
-   Q), or by translation vote: the smaller work (fewer records) votes, ≥ 2 records and
-   ≥ 60 % of its original-title votes name a title key of the other, both majority
-   languages known and different, same author, no compilation, no Wikidata conflict.
-3. Library-only works (≥ 1,000,000,000) attach to one unified work with an OL member on
-   strong evidence: same Wikidata Q; original title key (≥ 60 % of its votes, else the
-   links key) + shared author authority id + different language; author + series key +
-   position + different language. Library-only works with the same Q join each other.
-4. Series alignment: numbered volumes per (language, series key, first-author name key),
-   from the segments, so catalogues without `links` take part. Two series of one author
-   in different languages align when a unified work holds a volume of each at the same
-   position and none at different positions, and each has only that partner in the other
-   language; their other volumes join position by position (translated series names).
-   Up to 3 rounds, new joins give new anchors; each pair proposed once. Every phase counts
-   proposals from one cluster once (its members in several languages proposing the same
-   target are not a language conflict).
-5. Refused, works stay apart: a work with evidence for two unified works, two works of one
-   language claiming one unified work (or its language is taken), Wikidata disagreeing.
-
-Author aliases: author numbers credited under one name key in one unified work are one
-person (twin Open Library records, library ids); canonical number = smallest OL id, else
-smallest; groups over 8 numbers stay apart.
-
-Named constants (`VOTE_RECORDS`, `VOTE_SHARE`), data shape only, never titles or authors.
-Unified id: smallest OL id of the members, else the oldest synthetic id (previous unified
-id, then previous member, then smallest). Changed ids → alias old → new (previous aliases
-carried), so old URLs redirect. Layout (little endian): magic, u32 version 1, u8 language
-count + (u8 length, code), u32 count + per multi-language work (ascending) u32 unified id,
-u8 members + (u8 language index, u32 local id), u32 alias count + (u32 old, u32 new).
-Version 2 appends u32 count + (u32 alias, u32 author) pairs; version 1 still reads. Works
-in one catalogue only are left out (unified id = local id).
-
-The builder crate is a library (`src/lib.rs`: every module, `LANGUAGES`) plus a thin CLI
-(`src/main.rs`: build orchestration; `run.rs`: the stages of a release; `qa.rs`). The server does
-not use it, only the database that `books.rs` writes (see "Website database"). `reader.rs`
-reads SHLF v2 like `Segment.kt`/`Catalogue.kt` (records, terms, ranks, ISBNs, covers,
-descriptions, completions, tombstones, chains like `Packs.kt`), `search.rs` holds the
-shared tokenizer, ranks like `Search.kt` and `search_all` (every catalogue in parallel,
-merged by unified id, best score, best scoring book first; used by `qa`),
-`works.rs` reads/writes `works.bin`, `sidecar.rs` reads and writes the sidecars.
-
-Local check (2026-10-31 Open Library and library dumps; works = placed in packs):
-
-| Language | Before | After | Library adds (unique works) | OL works enriched |
-|---|---|---|---|---|
-| es | 132,730 | 418,934 | BNE 264,392 | 58,838 |
-| ja | – | 157,253 | CiNii 147,593 | 5,637 |
-| lv | – | 7,347 | LNB 6,014 | 821 |
-| fr | 659,383 | 660,030 | BnF 515,758 (510,219) | 74,669 (75,649) |
-| et | 41,539 | 41,603 | ERB 32,017 (31,662) | 10,584 (10,693) |
-| ko | 187,285 | 187,865 | NLK 186,133 (185,543) | 431 (439) |
-| fi | 105,233 | 105,298 | Fennica 85,262 (84,647) | 18,899 (19,118) |
-
-Brackets: before the guards. Wikidata links 87,983 OL works and 293,514 authors;
-Gutenberg matches ≈ 2,000 works.
+The catalogues and `books.bin` are built by [shelf-books/catalogue](https://github.com/shelf-books/catalogue): sources, cleaning, linking across languages, ids and formats are documented in its README and `docs/`.
 
 ## Website database
 
 `books.bin` holds every catalogue in one file made for lookups: nothing has to be unpacked
 or built in memory, so a program can map it and answer a search in well under a
-millisecond. `builder web` writes it (`src/books.rs`), the server reads it
+millisecond. shelf-books/catalogue writes it, the server reads it
 through `packages/rust/src/offline/books.rs` of
 [bookinfo](https://github.com/tn3w/bookinfo). It is open data like the rest of a release:
 
@@ -606,9 +351,9 @@ def search(word):
 print(search("dune"))
 ```
 
-A change of the layout raises `VERSION` in `src/books.rs` and `FORMAT` in bookinfo, which has to be
+A change of the layout raises `VERSION` in shelf-books/catalogue and `FORMAT` in bookinfo, which has to be
 released and updated in `tooling/server/` first, and needs a new test fixture here and there:
-`UPDATE_FIXTURE=1 cargo test fixture` in `tooling/builder/`. Readers refuse other versions.
+in shelf-books/catalogue. Readers refuse other versions.
 
 ## Build
 
@@ -616,103 +361,8 @@ released and updated in `tooling/server/` first, and needs a new test fixture he
 cd android
 ./gradlew assembleGithubDebug
 ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest
-./gradlew assembleGithubRelease -PlocalCatalogue=<builder out dir>
+./gradlew assembleGithubRelease -PlocalCatalogue=<catalogue app dir>
 ```
-
-```sh
-cd tooling/builder && cargo build --release
-target/release/builder fetch <data dir> [--only <name>,...] [--dry-run] [--files 12] \
-  [--connections 6] [--host-connections 8] [--retries 8] [--margin-gb 60] \
-  [--max-age-days 20] [--tooling <dir>]
-target/release/builder fetch --layout <data dir>
-target/release/builder run <data dir> [--languages sv,fi] [--release YYYY-MM-DD[-N]] \
-  [--rebase] [--threads <n>] [--parallel <languages>] [--work <dir>] \
-  [--translate-minutes <n>]
-target/release/builder union <union dir> <union>=<dump>...
-target/release/builder survey <library>=<file>[,<file>]...
-target/release/builder web <release dir> <output dir> [--bios <bios dir>]
-target/release/builder qa <release dir> [qa dir]
-```
-
-A release is two commands on the build machine: `fetch` brings the data directory up to
-date, `run` builds the app catalogue and the website database from it without network.
-Both resume after a kill or reboot.
-
-`fetch` downloads every source into `<data dir>` (`SOURCES` in `src/fetch.rs`): Open
-Library dumps, the national library dumps, the B3Kat, K10plus, Columbia and BAnQ dumps
-(newest set from their index pages), the NLLB model and the previous `catalogue-*` release into
-`previous/`. Files download in parallel
-(`--files`), each in several ranges (`--connections`, `--host-connections` per host) into
-`<file>.part` with a `.part.json` of its URL, size and validators, so a restarted fetch
-continues where it stopped and starts over only when the remote file changed. A file
-younger than `--max-age-days` is not asked for again; `--margin-gb` must stay free. Tools
-build what has no download (`tooling/bnf.py`, `tooling/ncl.py`, `tooling/wikidata.sh`).
-The Fennica index is behind a Cloudflare challenge: `tooling/cloudflare.py` gets the
-newest `Fennica-bib-*.zip` through the cloudflare-skip package of `<data dir>/venv`
-(needs Chrome or Chromium; `chromium-headless-shell` gets a clearance Cloudflare then
-refuses). A source that fails upstream falls back to its copy in `dumps/sources/`
-(Fennica, Gutenberg, Wikidata, BNE, CiNii, LNB). `--layout` prints where `run` finds
-every input (`fetch::layout`); `--dry-run` only reports what would change.
-
-| In `<data dir>` | Holds |
-|---|---|
-| `dumps/` | Open Library dumps, national library dumps, `wikidata/` (TSVs), `gutenberg.rdf.gz` |
-| `dumps/b3kat/`, `dumps/k10plus/`, `dumps/columbia/` | the union catalogue dumps `builder union` filters (Harvard comes from `static/harvard/`) |
-| `dumps/sources/` | kept on disk, never refreshed: BNB 2018, Library of Congress 2016, BNE and CiNii parts, fallback copies |
-| `static/` | dumps placed by hand: `harvard/*.bib.xml.gz`, `ndl.jsonl.gz`, `swissbook.xml.gz`, `hnm.xml.gz`, `norbok.xml.gz`, `onb.xml.gz`, `lnb_lt.jsonl.gz` |
-| `previous/` | the release before: `state-*.bin`, `translations-*.bin`, `works.bin`, `manifest.json` and every segment that manifest lists |
-| `venv/`, `models/nllb-200-3.3B/` | Python with `ctranslate2`, `transformers` and `cloudflare-skip`, the int8 model; without them translation is skipped |
-| `<work>/union/` | the union extracts and their parts |
-| `<work>/cache/` | parsed records of dumps that change rarely (BNB, LoC, union extracts; named after file sizes and dates, older ones removed; delete after changing their parsers), translated sentences |
-| `<work>/bios/` | `bios-<language>.bin`, the author bios translated so far |
-| `<work>/stage/<release>/` | finished stages; a run that was killed starts again at the first unfinished one, the build at the first unfinished language |
-| `<work>/out/<release>/` | the app release: segments, ranks, `state-*.bin`, `translations-*.bin`, `manifest.json`, `works.bin`, `links.bin`, `extras.bin`, `people.bin` |
-| `<work>/out/<release>-web/` | the website database: `books.bin.000`, … and `books.json` |
-
-`<work>` is the data dir unless `--work` names another. Each stage is written to
-`<name>.partial` and renamed when it is complete; 20 GB must be free before each.
-
-| Stage | Does |
-|---|---|
-| `build` | `builder union` (skipped while its extracts are newer than the dumps), then editions, authors and signals scanned once for all languages (records parsed on all threads, absorbed in file order). Then one pass over the works per language group (`GROUPS` in `src/main.rs`: en; fr es pt nl; de pl sv fi cs et lv ru; ja zh ko hi te, it and the shared languages), each with only its own edition titles, library records and books in memory, its languages built in parallel (`--parallel`, default 4). The union sources and the Library of Congress feed several languages and load with the group holding them. The first pass reads the dump and keeps the used fields of every work in `works.jsonl`, which the later passes read instead. Writes segments, ranks, state, sidecars, `manifest-<lang>.json` and `requests-<lang>.jsonl` (works without a description in that language) |
-| `pool` | merges sidecars and manifests, unifies into `works.bin` (with the previous one), QA report `qa.md`, then joins the language versions of each work: their original descriptions (machine translations skipped) and themes, plus themes named by series names → `requests-<lang>.jsonl`, `themes-<lang>.tsv` |
-| `translations` | `web::requests` writes `bios-<lang>.jsonl`: author bios written in another language than a catalogue crediting the author, most read first, without those `<work>/bios` holds. Then `tooling/translate.py` once over the description requests of all languages, then the bios: model loaded once, `--translate-minutes` (default 10) for all of it, sentences cached, unfinished requests wait for the next release |
-| `release` | copies the build into `out/<release>`, puts translations and pooled themes into the segments, writes the merged `manifest.json` |
-| `web` | keeps the translated bios in `<work>/bios`, writes `books.bin` in parts and `books.json` (see "Website database"); the app files stay as they are |
-
-Phones and the website do not share a limit. Every catalogue is fitted to `BUDGET_BYTES` for
-phones; works without room go into `<lang>-web-<release>.bin`, and `<lang>-web-ranks-<release>.bin`
-ranks all works. No manifest lists these two, only the `pool` and `web` stages read them, and
-they stay in `stage/<release>/build`. Published works keep their place on phones, but where a
-full catalogue locks out new well read ones, the least read give up theirs.
-
-`--languages` builds only those catalogues: other languages' editions, titles and
-eligibility are skipped (faster, less RAM); `manifest.json` lists only them. `--rebase`
-starts every pack chain anew. Output does not depend on `--threads` or `--parallel`.
-
-`survey` prints, per language and source, records, literary records, ISBNs, 30 sample
-lines, the ISBNs each set of sources holds alone and the works they form together.
-
-`tooling/wikidata.sh <dir>` writes one TSV per `tooling/wikidata/*.rq` from QLever,
-labels per language; Norwegian labels are `nb`, read as `no`.
-
-BNE (Cloudflare), CiNii (multi-day OpenSearch crawl) and the static BNB 2018 and Library
-of Congress 2016 dumps live only in `dumps/sources/` on the build server; `fetch` joins the
-BNE and CiNii parts into `dumps/`. Two dumps are placed by hand in `static/`: Harvard
-(`HARVARD_NAME=… HARVARD_EMAIL=… python3 tooling/harvard.py <data dir>/static/harvard`
-answers the Dataverse guestbook and downloads the 67 files in parallel) and NDL
-(`python3 tooling/ndl.py <data dir>/static/ndl.jsonl.gz` streams the 113 GB, 26 k file
-dump once and keeps ~0.4 M literary books). Swiss Book, HNM, NB Norway and ÖNB answer OAI-PMH slowly
-(1–35 s a page), so they are harvested apart from the build, in parallel date windows
-(HNM takes ~2 h with 16):
-`python3 tooling/oai.py <base> <prefix> <data dir>/static/<name>.xml.gz [--set <set>]
-[--parallel <windows>]`
-(Swiss Book: `https://helveticat.nb.admin.ch/view/oai/41SNL_51_INST/request marc21 …
---set swissbook`; HNM: `http://client.asp.hunteka.hu/mnm-oai/repositories/mnmkvt-bib
-MARC21 …`; NB Norway: `https://bibsys.alma.exlibrisgroup.com/view/oai/47BIBSYS_NETWORK/request
-marc21 … --set norbok`; ÖNB: `https://eu02.alma.exlibrisgroup.com/view/oai/43ACC_ONB/request
-marc21 … --set FULLMARC`). LIBIS pages in ~5 min:
-`python3 tooling/lnb.py <data dir>/static/lnb_lt.jsonl.gz`. Refresh all seven by hand.
 
 Flavors, set in `distributions` (`app/build.gradle.kts`):
 
@@ -765,45 +415,11 @@ cd android
 ./gradlew scanBench --args="bench tune [--reuse] [--tune]"
 ```
 
-## QA sets
-
-`tooling/qa/gold.tsv`: `work⇥author⇥titles (|)⇥ISBNs (|, - none)` = one book in every
-listed language, must be one work; `apart⇥author⇥title⇥author⇥title` = must stay two
-works. `tooling/qa/queries.tsv`: `class⇥query⇥expected (=title|…)⇥author` for search
-ranking (classes: title, author, foreign, partial, prefix, single, stopword, translit,
-typo). Eval data, not unit-test fixtures.
-
-`builder qa <release dir> [qa dir]` (sets built in, or read from `qa dir`) unifies like
-`unify`, then checks gold: per catalogue the best search hit of any listed title (same
-author), else a listed ISBN; `work` passes when all hits are one unified work, `apart`
-when the two sides share none. Queries run a unified search (every catalogue, merged by
-unified id, best score) → P@5 (relevant of top 5 ÷ 5) and MRR per class; a unified work is
-relevant when one of its books matches (`=` exact title, else contained; author substring;
-`-` any). Prints Markdown (unify counts, gold, ranking, failures) for the job summary;
-exits non-zero only on invariant violations.
-
-Local run (2026-10-31 dumps, all 12 languages, no DNB/LIBRIS/BN):
-
-| Unify | Count |
-|---|---|
-| works / unified / multi-language | 2,611,557 / 2,413,157 / 124,066 |
-| languages per work | 2: 81,369 · 3: 25,388 · 4: 9,857 · 5: 3,831 · 6: 1,800 · 7: 940 · 8: 521 · 9: 229 · 10: 80 · 11: 40 · 12: 11 |
-| links: same id / Wikidata / votes / library | 191,982 / 48 / 2,679 / 3,691 |
-| refused: ambiguous / language taken / Wikidata conflict | 993 / 2,311 / 32 |
-
-Gold: work 136 pass, 67 fail; apart 66 pass, 0 fail, 9 not found. Queries P@5 / MRR:
-author .47/.85, foreign .47/.75, partial .63/1.00, prefix .40/1.00, single .32/.80,
-stopword .50/.75, title .38/1.00, translit .43/.65, typo .47/.92, all .45/.86. Work
-failures are translations kept as separate Open Library or library works without
-Wikidata, votes or shared authority (refused, not merged) and per-language join errors
-(e.g. et «Kolm musketäri» on the Alice OL work). unify ≈ 16 s, qa ≈ 90 s.
-
 ## Project
 
 <table>
 <tr><th width="1%">Path</th><th width="1%">Role</th></tr>
 <tr><td><code>android/</code></td><td>App</td></tr>
-<tr><td><code>tooling/builder/</code></td><td>Catalogue builder (Rust)</td></tr>
 <tr><td><code>tooling/suggest.mjs</code></td><td>Sends many changes and images to the review queue of <code>shlf.bid</code> from a JSON file, without the key</td></tr>
 <tr><td><code>tooling/server/</code></td><td>Website, book pages, API, AVIF covers at <code>shlf.bid</code> (<a href="../tooling/server/README.md">README</a>)</td></tr>
 <tr><td><code>tooling/qa/</code></td><td>Matching and search eval sets</td></tr>
