@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Translate catalogue description requests into translations-<lang>.bin segments.
 
-Reads a jobs file, one JSON object per line: `requests` (requests-<lang>.jsonl from shelf-
-books/catalogue), `output` (translations-<lang>.bin to write), `language` and optionally
-`previous` (translations-<lang>.bin to merge into). The model is loaded once, on the first
-sentence no job has cached. `--minutes` or `--until` (local HH:MM) bound all jobs
-together, each job getting an even share of the time left: requests left over stay out of
-the output and are asked for again by the next build.
+Reads a jobs file, one JSON object per line: `requests` (requests-<lang>.jsonl from
+shelf-books/catalogue), `output` (translations-<lang>.bin to write), `language` and
+optionally `previous` (translations-<lang>.bin to merge into). The model is loaded once,
+on the first sentence no job has cached. `--minutes` or `--until` (local HH:MM) bound all
+jobs together, each job getting an even share of the time left: requests left over stay
+out of the output and are asked for again by the next build.
 
 With `--inbox` it runs as a service instead: it keeps translating the requests files
 `<kind>-<lang>.jsonl` (kind `requests`, `bios` or `titles`) the build or the server drop
