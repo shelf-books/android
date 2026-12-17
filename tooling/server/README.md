@@ -28,7 +28,7 @@ cargo run --release -- <catalogues> <data> <covers> [address]
 | Directory | Contains |
 | --- | --- |
 | `<catalogues>` | `catalogue-<date>/` with the parts of `books.bin` and, uploaded last, `books.json`. The newest complete one is used |
-| `<data>` | `facts.jsonl` from `tooling/lab`, `translations/` from `tooling/translate.py`, `sitemap.xml` and `sitemap/`, and the files of the editor. All optional |
+| `<data>` | `facts.jsonl` (no longer produced), `translations/` from `tooling/translate.py`, `sitemap.xml` and `sitemap/`, and the files of the editor. All optional |
 | `<covers>` | Encoded covers and what could not be found, filled by the server |
 
 Everything is checked once a minute and swapped as a whole; broken files keep what is loaded.
@@ -64,7 +64,7 @@ readers added. Nothing is lost: the log keeps it, and undoing the deletion bring
 later. `<data>/edits.key` holds the SHA-256 of the key. Opening `/review#key=<key>` once
 keeps the key in that browser; what follows `#` never reaches a log.
 
-Edits are kept apart from what `tooling/lab` finds, in files that are only added to:
+Edits are kept apart from crawled facts, in files that are only added to:
 
 | File in `<data>` | Holds |
 | --- | --- |
@@ -73,7 +73,7 @@ Edits are kept apart from what `tooling/lab` finds, in files that are only added
 | `images/`, `images/waiting/` | Accepted images in three sizes (AVIF), and uploads for 60 days |
 | `edits.closed` | While it exists only those with the key can send anything |
 
-`src/shelf.rs` lays edits over the catalogue, so they win over the catalogue and the lab.
+`src/shelf.rs` lays edits over the catalogue, so they win over the catalogue and crawled facts.
 New books are at `/n/<number>` until a catalogue has them. Only the sender's browser
 remembers what was sent from it, and shows it on the page as waiting.
 
