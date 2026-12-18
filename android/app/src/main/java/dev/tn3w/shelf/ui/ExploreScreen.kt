@@ -455,7 +455,7 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
     val after by viewModel.after.collectAsStateWithLifecycle()
     val tags by viewModel.tags.collectAsStateWithLifecycle()
     val description by viewModel.description.collectAsStateWithLifecycle()
-    CoverTheme(coverTone(series?.second?.firstOrNull())) {
+    ScreenTheme(coverTone(series?.second?.firstOrNull())) {
         Column(Modifier.glow().padding(top = statusBarHeight())) {
             BackBar(navigator::back) {
                 series?.let { PageMenu(it.first, seriesWebsite(work)) }

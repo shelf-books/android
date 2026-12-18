@@ -179,7 +179,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
 
-    CoverTheme(coverTone(book)) {
+    ScreenTheme(coverTone(book)) {
         LazyColumn(Modifier.fillMaxSize().glow(), contentPadding = screenInsets()) {
             item {
                 BackBar(navigator::back) {
@@ -274,7 +274,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
             }
         }
         StatusScrim()
-        if (book == null) return@CoverTheme
+        if (book == null) return@ScreenTheme
         if (menu) {
             val website = details?.website
             val removable = book.isLocal || entry != null || position != null
@@ -289,7 +289,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
             )
         }
         if (findFree && !hasFile) FreeBookSheet(book, viewModel) { findFree = false }
-        if (!confirmDelete) return@CoverTheme
+        if (!confirmDelete) return@ScreenTheme
         DeleteSheet(
             book.title,
             fileOnly = !book.isLocal && position != null,

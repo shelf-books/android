@@ -53,7 +53,7 @@ fun ListScreen(initialName: String, navigator: Navigator) {
     val context = LocalContext.current
     val soft = Look.colors.soft
 
-    CoverTheme(coverTone(entries?.firstOrNull()?.toBook())) {
+    ScreenTheme(coverTone(entries?.firstOrNull()?.toBook())) {
         Column(Modifier.glow().padding(top = statusBarHeight())) {
             BackBar(navigator::back) {
                 IconAction(

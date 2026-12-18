@@ -447,6 +447,8 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
         viewModel.updateSettings { it.copy(supportAsked = true) }
     }
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+    val tones = remember { mutableStateMapOf<String, CoverTone>() }
+    val tone = entry?.id?.let(tones::get)
     Box(Modifier.fillMaxSize().windowInsetsPadding(sides)) {
         val density = LocalDensity.current
         var barHeight by remember { mutableStateOf(DockSpace) }
@@ -456,7 +458,11 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
         val dock = if (hidden || (rail && !listening)) 0.dp else barHeight
         val dismissed by viewModel.dismissed.collectAsStateWithLifecycle()
         val hiding = remember(dismissed) { Hiding(dismissed, viewModel::dismiss) }
-        CompositionLocalProvider(LocalDock provides dock, LocalHiding provides hiding) {
+        CompositionLocalProvider(
+            LocalDock provides dock,
+            LocalHiding provides hiding,
+            LocalScreenTones provides tones,
+        ) {
             Row {
                 if (rail && !hidden) Rail(selected, ::open)
                 SharedTransitionLayout(Modifier.weight(1f)) {
@@ -486,8 +492,10 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
             enter = fadeIn() + slideInVertically { it },
             exit = fadeOut() + slideOutVertically { it },
         ) {
-            FloatingBar(measured) {
-                DockTabs(selected, ::open, player.takeIf { listening })
+            CoverTheme(tone) {
+                FloatingBar(measured) {
+                    DockTabs(selected, ::open, player.takeIf { listening })
+                }
             }
         }
     }

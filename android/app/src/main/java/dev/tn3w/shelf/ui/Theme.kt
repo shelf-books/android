@@ -31,6 +31,8 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavBackStackEntry
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.PageColor
 import dev.tn3w.shelf.data.Settings
@@ -325,6 +327,19 @@ fun CoverTheme(tone: CoverTone?, content: @Composable () -> Unit) {
     val tinted = Look.colors.tinted(tone)
     val colors = if (LocalReducedMotion.current) tinted else tinted.animated()
     Palette(colors, content)
+}
+
+val LocalScreenTones = staticCompositionLocalOf { mutableStateMapOf<String, CoverTone>() }
+
+@Composable
+fun ScreenTheme(tone: CoverTone?, content: @Composable () -> Unit) {
+    val screen = (LocalLifecycleOwner.current as? NavBackStackEntry)?.id
+    val tones = LocalScreenTones.current
+    DisposableEffect(tones, screen, tone) {
+        if (screen != null && tone != null) tones[screen] = tone
+        onDispose { screen?.let(tones::remove) }
+    }
+    CoverTheme(tone, content)
 }
 
 @Composable
