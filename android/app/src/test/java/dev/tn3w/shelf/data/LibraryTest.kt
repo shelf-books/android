@@ -745,6 +745,22 @@ class LibraryTest {
     }
 
     @Test
+    fun linkingKeepsTheCoverOfTheImportedFile() {
+        val matches = mapOf(-5 to Book(42, "Fox Runner", cover = 7))
+        val imported = Saved(-5, Shelf.Reading, 1, "Fox Runner", "A", cover = 3)
+        val state = LibraryState(listOf(imported), covers = mapOf(-5 to ChosenCover()))
+        val own = ChosenCover("42-cover-3", 9)
+        assertEquals(mapOf(42 to own), state.linked(matches, now = 9).covers)
+
+        val chosen = mapOf(42 to ChosenCover("https://images.example/c.jpg", 1))
+        assertEquals(chosen, state.copy(covers = chosen).linked(matches, now = 9).covers)
+
+        val coverless = LibraryState(listOf(imported.copy(cover = 0)))
+        val linked = coverless.linked(matches, now = 9)
+        assertEquals(emptyMap<Int, ChosenCover>(), linked.covers)
+    }
+
+    @Test
     fun linkingSkipsEntriesRemovedSinceMatching() {
         val matches = mapOf(-5 to Book(42, "Fox Runner"))
         val stranger = Saved(-6, Shelf.Want, 1, "Unknown", "B")

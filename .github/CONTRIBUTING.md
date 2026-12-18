@@ -63,7 +63,9 @@ backup keeps the library only, so re-import files there.
 ## Formats
 
 Detected by content (magic bytes), extension only as fallback: a CBR that is really a ZIP
-still opens. Title and author read on import where the format has them. Without a table
+still opens. Title and author read on import where the format has them. Cover inside an
+imported EPUB, PDF or comic beats the catalogue cover; a cover you chose beats both, and
+**Original cover** on the book page switches back to the catalogue's. Without a table
 of contents, chapters start at `h1`–`h3` headings or a short centered first line. Same
 file under another extension → same book, progress kept.
 

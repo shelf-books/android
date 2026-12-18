@@ -703,7 +703,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val fileName = withContext(Dispatchers.IO) { context.displayName(uri) }
         if (!isReadable(fileName)) return false
         val name = "${book.work}.${extensionOf(fileName)}"
-        return attach(book, name) { checkNotNull(copy(uri, it)) }
+        if (!attach(book, name) { checkNotNull(copy(uri, it)) }) return false
+        useEmbeddedCover(book.work, bookFile(name))
+        return true
     }
 
     suspend fun download(book: Book, offer: Offer, onProgress: (Float) -> Unit) =
@@ -799,6 +801,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         }
         val shelf = entries.firstOrNull { it.work == book.work }?.shelf
         place(book, shelf ?: Shelf.Reading)
+        if (!book.isLocal) useEmbeddedCover(book.work, bookFile(name))
         val language = metadata?.language.orEmpty()
         if (language.isNotEmpty()) edit(book.work) { it.copy(language = language) }
         return book.work
@@ -950,6 +953,13 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         if (writeCover(book, target)) return cover
         target.delete()
         return 0
+    }
+
+    private suspend fun useEmbeddedCover(work: Int, book: File) {
+        val chosen = state.first().covers[work]?.image.orEmpty()
+        if (chosen.isNotEmpty()) return
+        val cover = withContext(Dispatchers.IO) { embeddedCover(work, book) }
+        if (cover != 0) chooseCover(work, "$work-cover-$cover")
     }
 
     suspend fun addEmbeddedCovers() = withContext(Dispatchers.IO) {
@@ -1550,11 +1560,15 @@ internal fun LibraryState.redirect(
     val moved = entries.mapNotNull { entry ->
         alias(entry.work)?.let { entry.work to it }
     }
+    val ownCovers = entries
+        .filter { it.work < 0 && it.cover != 0 && alias(it.work) != null }
+        .associate { it.work to ChosenCover("${it.work}-cover-${it.cover}", now) }
+    val allCovers = ownCovers + (covers - ownCovers.keys)
     return copy(
         entries = newestPerWork(entries.map { it.copy(work = it.work.moved(alias)) }),
         dismissed = dismissed.mapTo(HashSet()) { it.moved(alias) },
         removed = removed.mapKeys { it.key.moved(alias) } + moved.map { it.first to now },
-        covers = covers.entries.associate { (work, chosen) ->
+        covers = allCovers.entries.associate { (work, chosen) ->
             work.moved(alias) to chosen.copy(image = movedFile(chosen.image, alias))
         },
         linked = linked + moved,

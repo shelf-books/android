@@ -252,6 +252,7 @@ fun BookCover(
     val chosen = covers[book.work]
     var loaded by remember(book.work, book.cover) { mutableStateOf(false) }
     var failed by remember(book.work, book.cover, chosen) { mutableStateOf(false) }
+    var ownFailed by remember(book.work, book.cover, chosen) { mutableStateOf(false) }
     var direct by remember(book.work, book.cover) { mutableStateOf(false) }
     var alignment by remember(book.work, book.cover) { mutableStateOf(Alignment.Center) }
     val edge = if (colors.plain) colors.line else Color.Transparent
@@ -274,18 +275,18 @@ fun BookCover(
         val own = chosen?.let(library::coverModel)
             ?: image
             ?: library.coverFile(book).takeIf { book.isLocal && book.cover != 0 }
-        if (own != null && !failed) {
+        if (own != null && !ownFailed) {
             AsyncImage(
                 model = own,
                 contentDescription = description,
                 contentScale = ContentScale.Crop,
                 onSuccess = { learn(it.result.image) },
-                onError = { failed = true },
+                onError = { ownFailed = true },
                 modifier = Modifier.fillMaxSize(),
             )
             return@BoxWithConstraints
         }
-        val source = book.coverUrl("L")
+        val source = book.coverUrl("L").takeUnless { book.isLocal }
         if (offline || !settings.onlineCovers || source == null || failed) {
             DrawnCover(book, description, ::learn)
             return@BoxWithConstraints
