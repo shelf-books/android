@@ -240,6 +240,7 @@
     <string name="reader">வாசிப்பான்</string>
     <string name="text_size">எழுத்து அளவு</string>
     <string name="line_spacing">வரி இடைவெளி</string>
+    <string name="paragraph_spacing">பத்தி இடைவெளி</string>
     <string name="margins">ஓரங்கள்</string>
     <string name="typeface">எழுத்துரு</string>
     <string name="page_color">பக்க நிறம்</string>

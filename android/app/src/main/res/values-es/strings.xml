@@ -237,6 +237,7 @@
     <string name="reader">Lector</string>
     <string name="text_size">Tamaño del texto</string>
     <string name="line_spacing">Interlineado</string>
+    <string name="paragraph_spacing">Espacio entre párrafos</string>
     <string name="margins">Márgenes</string>
     <string name="typeface">Tipografía</string>
     <string name="page_color">Color de página</string>

@@ -251,6 +251,7 @@
     <string name="reader">Читач</string>
     <string name="text_size">Величина текста</string>
     <string name="line_spacing">Проред</string>
+    <string name="paragraph_spacing">Размак између пасуса</string>
     <string name="margins">Маргине</string>
     <string name="typeface">Фонт</string>
     <string name="page_color">Боја странице</string>

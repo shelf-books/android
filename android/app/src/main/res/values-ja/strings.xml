@@ -230,6 +230,7 @@
     <string name="reader">リーダー</string>
     <string name="text_size">文字サイズ</string>
     <string name="line_spacing">行間</string>
+    <string name="paragraph_spacing">段落の間隔</string>
     <string name="margins">余白</string>
     <string name="typeface">書体</string>
     <string name="page_color">ページの色</string>

@@ -240,6 +240,7 @@
     <string name="reader">రీడర్</string>
     <string name="text_size">అక్షర పరిమాణం</string>
     <string name="line_spacing">పంక్తుల మధ్య దూరం</string>
+    <string name="paragraph_spacing">పేరా అంతరం</string>
     <string name="margins">అంచులు</string>
     <string name="typeface">ఫాంట్</string>
     <string name="page_color">పేజీ రంగు</string>

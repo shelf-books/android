@@ -240,6 +240,7 @@
     <string name="reader">ರೀಡರ್</string>
     <string name="text_size">ಅಕ್ಷರದ ಗಾತ್ರ</string>
     <string name="line_spacing">ಸಾಲುಗಳ ಅಂತರ</string>
+    <string name="paragraph_spacing">ಪ್ಯಾರಾಗ್ರಾಫ್ ಅಂತರ</string>
     <string name="margins">ಅಂಚುಗಳು</string>
     <string name="typeface">ಫಾಂಟ್</string>
     <string name="page_color">ಪುಟದ ಬಣ್ಣ</string>

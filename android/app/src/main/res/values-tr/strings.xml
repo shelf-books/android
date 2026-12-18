@@ -241,6 +241,7 @@
     <string name="reader">Okuyucu</string>
     <string name="text_size">Metin boyutu</string>
     <string name="line_spacing">Satır aralığı</string>
+    <string name="paragraph_spacing">Paragraf aralığı</string>
     <string name="margins">Kenar boşlukları</string>
     <string name="typeface">Yazı tipi</string>
     <string name="page_color">Sayfa rengi</string>

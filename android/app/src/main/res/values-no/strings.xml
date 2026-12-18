@@ -241,6 +241,7 @@
     <string name="reader">Lesevisning</string>
     <string name="text_size">Tekststørrelse</string>
     <string name="line_spacing">Linjeavstand</string>
+    <string name="paragraph_spacing">Avstand mellom avsnitt</string>
     <string name="margins">Marger</string>
     <string name="typeface">Skrifttype</string>
     <string name="page_color">Sidefarge</string>

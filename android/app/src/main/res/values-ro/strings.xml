@@ -251,6 +251,7 @@
     <string name="reader">Cititor</string>
     <string name="text_size">Dimensiunea textului</string>
     <string name="line_spacing">Spațiere între rânduri</string>
+    <string name="paragraph_spacing">Spațiere între paragrafe</string>
     <string name="margins">Margini</string>
     <string name="typeface">Font</string>
     <string name="page_color">Culoarea paginii</string>

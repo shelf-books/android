@@ -59,6 +59,7 @@ private val AUTOMATIC_BACKUP = Regex("""shelf-\d{4}-\d{2}-\d{2}\.zip""")
 private val BOOK_FILE = Regex("""(-?\d+)(\.\w+|-cover-\d+)""")
 val FONT_SCALES = 0.7f..1.8f
 val SPACING_RANGE = 1.35f..1.8f
+val PARAGRAPH_SPACING_RANGE = 0f..1f
 val MARGIN_RANGE = 16..44
 
 enum class Shelf(@StringRes val label: Int) {
@@ -309,6 +310,7 @@ data class Settings(
     val reminderTime: Int = 20 * 60,
     val fontScale: Float = 1f,
     val lineSpacing: Float = 1.55f,
+    val paragraphSpacing: Float = 0f,
     val margin: Int = 28,
     val serif: Boolean = true,
     val font: ReaderFont? = null,
@@ -1489,6 +1491,7 @@ private fun restoredSettings(imported: Settings, current: Settings) = imported.c
         ?: current.language,
     fontScale = imported.fontScale.coerceIn(FONT_SCALES),
     lineSpacing = imported.lineSpacing.coerceIn(SPACING_RANGE),
+    paragraphSpacing = imported.paragraphSpacing.coerceIn(PARAGRAPH_SPACING_RANGE),
     margin = imported.margin.coerceIn(MARGIN_RANGE),
     offline = current.offline,
     onlineCovers = current.onlineCovers,

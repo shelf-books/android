@@ -251,6 +251,7 @@
     <string name="reader">Lasītājs</string>
     <string name="text_size">Teksta lielums</string>
     <string name="line_spacing">Rindstarpa</string>
+    <string name="paragraph_spacing">Atstarpe starp rindkopām</string>
     <string name="margins">Malas</string>
     <string name="typeface">Burtveidols</string>
     <string name="page_color">Lappuses krāsa</string>

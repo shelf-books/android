@@ -261,6 +261,7 @@
     <string name="reader">Читалка</string>
     <string name="text_size">Розмір тексту</string>
     <string name="line_spacing">Міжрядковий інтервал</string>
+    <string name="paragraph_spacing">Інтервал між абзацами</string>
     <string name="margins">Поля</string>
     <string name="typeface">Шрифт</string>
     <string name="page_color">Колір сторінки</string>

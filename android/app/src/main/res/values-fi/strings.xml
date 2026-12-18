@@ -228,6 +228,7 @@
     <string name="reader">Lukija</string>
     <string name="text_size">Tekstin koko</string>
     <string name="line_spacing">Riviväli</string>
+    <string name="paragraph_spacing">Kappaleväli</string>
     <string name="margins">Marginaalit</string>
     <string name="typeface">Kirjasin</string>
     <string name="page_color">Sivun väri</string>

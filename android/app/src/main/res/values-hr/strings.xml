@@ -251,6 +251,7 @@
     <string name="reader">Čitač</string>
     <string name="text_size">Veličina teksta</string>
     <string name="line_spacing">Prored</string>
+    <string name="paragraph_spacing">Razmak između odlomaka</string>
     <string name="margins">Margine</string>
     <string name="typeface">Font</string>
     <string name="page_color">Boja stranice</string>

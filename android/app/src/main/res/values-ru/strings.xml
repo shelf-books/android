@@ -246,6 +246,7 @@
     <string name="reader">Читалка</string>
     <string name="text_size">Размер текста</string>
     <string name="line_spacing">Межстрочный интервал</string>
+    <string name="paragraph_spacing">Интервал между абзацами</string>
     <string name="margins">Поля</string>
     <string name="typeface">Шрифт</string>
     <string name="page_color">Цвет страницы</string>

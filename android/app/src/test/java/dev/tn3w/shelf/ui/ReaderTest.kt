@@ -3,11 +3,14 @@ package dev.tn3w.shelf.ui
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.tn3w.shelf.data.Settings
 import org.junit.Assert.assertEquals
@@ -19,6 +22,17 @@ import org.junit.Test
 private val SCREEN = Size(1000f, 2000f)
 
 class ReaderTest {
+    @Test
+    fun splitsPagesIntoParagraphs() {
+        val text = buildAnnotatedString {
+            append("end of a paragraph")
+            withStyle(ParagraphStyle()) { append("First.") }
+            withStyle(ParagraphStyle()) { append("Second.") }
+        }
+
+        assertEquals(listOf(0..17, 18..23, 24..30), paragraphRanges(text))
+    }
+
     @Test
     fun keepsLineSpacingBetweenParagraphs() {
         val style = readerStyle(Settings(), Color.Black, FontFamily.Serif)

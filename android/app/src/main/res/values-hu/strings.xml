@@ -241,6 +241,7 @@
     <string name="reader">Olvasó</string>
     <string name="text_size">Betűméret</string>
     <string name="line_spacing">Sorköz</string>
+    <string name="paragraph_spacing">Bekezdéstávolság</string>
     <string name="margins">Margók</string>
     <string name="typeface">Betűtípus</string>
     <string name="page_color">Oldal színe</string>

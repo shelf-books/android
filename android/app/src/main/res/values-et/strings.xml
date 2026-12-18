@@ -228,6 +228,7 @@
     <string name="reader">Lugeja</string>
     <string name="text_size">Teksti suurus</string>
     <string name="line_spacing">Reavahe</string>
+    <string name="paragraph_spacing">Lõikude vahe</string>
     <string name="margins">Veerised</string>
     <string name="typeface">Kirjatüüp</string>
     <string name="page_color">Lehe värv</string>

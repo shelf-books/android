@@ -228,6 +228,7 @@
     <string name="reader">Lesemodus</string>
     <string name="text_size">Schriftgröße</string>
     <string name="line_spacing">Zeilenabstand</string>
+    <string name="paragraph_spacing">Absatzabstand</string>
     <string name="margins">Ränder</string>
     <string name="typeface">Schriftart</string>
     <string name="page_color">Seitenfarbe</string>

@@ -251,6 +251,7 @@
     <string name="reader">קורא</string>
     <string name="text_size">גודל הטקסט</string>
     <string name="line_spacing">ריווח שורות</string>
+    <string name="paragraph_spacing">ריווח בין פסקאות</string>
     <string name="margins">שוליים</string>
     <string name="typeface">גופן</string>
     <string name="page_color">צבע העמוד</string>

@@ -280,6 +280,7 @@
     <string name="reader">القارئ</string>
     <string name="text_size">حجم النص</string>
     <string name="line_spacing">تباعد الأسطر</string>
+    <string name="paragraph_spacing">تباعد الفقرات</string>
     <string name="margins">الهوامش</string>
     <string name="typeface">الخط</string>
     <string name="page_color">لون الصفحة</string>

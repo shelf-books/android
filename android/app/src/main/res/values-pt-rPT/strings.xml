@@ -309,6 +309,7 @@
     <string name="reader">Leitor</string>
     <string name="text_size">Tamanho do texto</string>
     <string name="line_spacing">Espaçamento entre linhas</string>
+    <string name="paragraph_spacing">Espaçamento entre parágrafos</string>
     <string name="margins">Margens</string>
     <string name="typeface">Tipo de letra</string>
     <string name="page_color">Cor da página</string>

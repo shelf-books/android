@@ -262,10 +262,16 @@ class LibraryTest {
 
     @Test
     fun mergeClampsImportedReaderSettings() {
-        val imported = Settings(fontScale = 9f, lineSpacing = -1f, margin = -5)
+        val imported = Settings(
+            fontScale = 9f,
+            lineSpacing = -1f,
+            paragraphSpacing = 5f,
+            margin = -5,
+        )
         val merged = LibraryState().merge(Backup(settings = imported)).settings
         assertEquals(FONT_SCALES.endInclusive, merged.fontScale)
         assertEquals(SPACING_RANGE.start, merged.lineSpacing)
+        assertEquals(PARAGRAPH_SPACING_RANGE.endInclusive, merged.paragraphSpacing)
         assertEquals(MARGIN_RANGE.first, merged.margin)
         val wide = Backup(settings = Settings(lineSpacing = 50f, margin = 9999))
         val large = LibraryState().merge(wide).settings

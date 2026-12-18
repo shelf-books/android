@@ -241,6 +241,7 @@
     <string name="reader">Πρόγραμμα ανάγνωσης</string>
     <string name="text_size">Μέγεθος κειμένου</string>
     <string name="line_spacing">Διάστιχο</string>
+    <string name="paragraph_spacing">Απόσταση παραγράφων</string>
     <string name="margins">Περιθώρια</string>
     <string name="typeface">Γραμματοσειρά</string>
     <string name="page_color">Χρώμα σελίδας</string>

@@ -241,6 +241,7 @@
     <string name="reader">Четец</string>
     <string name="text_size">Размер на текста</string>
     <string name="line_spacing">Междуредие</string>
+    <string name="paragraph_spacing">Разстояние между абзаците</string>
     <string name="margins">Полета</string>
     <string name="typeface">Шрифт</string>
     <string name="page_color">Цвят на страницата</string>

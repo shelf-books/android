@@ -240,6 +240,7 @@
     <string name="reader">रीडर</string>
     <string name="text_size">टेक्स्ट का आकार</string>
     <string name="line_spacing">पंक्तियों के बीच दूरी</string>
+    <string name="paragraph_spacing">अनुच्छेद रिक्ति</string>
     <string name="margins">हाशिये</string>
     <string name="typeface">फ़ॉन्ट</string>
     <string name="page_color">पेज का रंग</string>

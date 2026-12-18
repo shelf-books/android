@@ -241,6 +241,7 @@
     <string name="reader">Lezer</string>
     <string name="text_size">Tekstgrootte</string>
     <string name="line_spacing">Regelafstand</string>
+    <string name="paragraph_spacing">Alinea-afstand</string>
     <string name="margins">Marges</string>
     <string name="typeface">Lettertype</string>
     <string name="page_color">Paginakleur</string>

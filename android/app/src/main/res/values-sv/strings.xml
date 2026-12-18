@@ -228,6 +228,7 @@
     <string name="reader">Läsare</string>
     <string name="text_size">Textstorlek</string>
     <string name="line_spacing">Radavstånd</string>
+    <string name="paragraph_spacing">Styckeavstånd</string>
     <string name="margins">Marginaler</string>
     <string name="typeface">Typsnitt</string>
     <string name="page_color">Sidfärg</string>

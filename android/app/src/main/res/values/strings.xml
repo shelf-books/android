@@ -241,6 +241,7 @@
     <string name="reader">Reader</string>
     <string name="text_size">Text size</string>
     <string name="line_spacing">Line spacing</string>
+    <string name="paragraph_spacing">Paragraph spacing</string>
     <string name="margins">Margins</string>
     <string name="typeface">Typeface</string>
     <string name="page_color">Page colour</string>

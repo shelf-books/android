@@ -246,6 +246,7 @@
     <string name="reader">Czytnik</string>
     <string name="text_size">Rozmiar tekstu</string>
     <string name="line_spacing">Interlinia</string>
+    <string name="paragraph_spacing">Odstępy między akapitami</string>
     <string name="margins">Marginesy</string>
     <string name="typeface">Krój pisma</string>
     <string name="page_color">Kolor strony</string>

@@ -219,6 +219,7 @@
     <string name="reader">리더</string>
     <string name="text_size">글자 크기</string>
     <string name="line_spacing">줄 간격</string>
+    <string name="paragraph_spacing">문단 간격</string>
     <string name="margins">여백</string>
     <string name="typeface">글꼴</string>
     <string name="page_color">페이지 색</string>

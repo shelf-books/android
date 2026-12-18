@@ -261,6 +261,7 @@
     <string name="reader">Skaityklė</string>
     <string name="text_size">Teksto dydis</string>
     <string name="line_spacing">Eilučių tarpai</string>
+    <string name="paragraph_spacing">Tarpai tarp pastraipų</string>
     <string name="margins">Paraštės</string>
     <string name="typeface">Šriftas</string>
     <string name="page_color">Puslapio spalva</string>

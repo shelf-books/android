@@ -251,6 +251,7 @@
     <string name="reader">Lector</string>
     <string name="text_size">Mida del text</string>
     <string name="line_spacing">Interlineat</string>
+    <string name="paragraph_spacing">Espai entre paràgrafs</string>
     <string name="margins">Marges</string>
     <string name="typeface">Tipus de lletra</string>
     <string name="page_color">Color de la pàgina</string>

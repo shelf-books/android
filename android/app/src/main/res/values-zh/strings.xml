@@ -230,6 +230,7 @@
     <string name="reader">阅读器</string>
     <string name="text_size">文字大小</string>
     <string name="line_spacing">行距</string>
+    <string name="paragraph_spacing">段落间距</string>
     <string name="margins">页边距</string>
     <string name="typeface">字体</string>
     <string name="page_color">页面颜色</string>

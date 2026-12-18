@@ -240,6 +240,7 @@
     <string name="reader">റീഡർ</string>
     <string name="text_size">അക്ഷര വലുപ്പം</string>
     <string name="line_spacing">വരികൾക്കിടയിലെ അകലം</string>
+    <string name="paragraph_spacing">ഖണ്ഡിക അകലം</string>
     <string name="margins">മാർജിനുകൾ</string>
     <string name="typeface">ഫോണ്ട്</string>
     <string name="page_color">പേജ് നിറം</string>

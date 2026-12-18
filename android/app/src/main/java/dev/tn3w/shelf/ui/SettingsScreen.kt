@@ -58,6 +58,11 @@ private val SPACINGS = mapOf(
     1.55f to R.string.normal,
     1.8f to R.string.spacing_relaxed,
 )
+private val PARAGRAPH_SPACINGS = mapOf(
+    0f to R.string.off,
+    0.5f to R.string.normal,
+    1f to R.string.margin_wide,
+)
 val MARGINS =
     mapOf(16 to R.string.margin_narrow, 28 to R.string.normal, 44 to R.string.margin_wide)
 private val FONT_TYPES = arrayOf("*/*")
@@ -469,6 +474,13 @@ private fun ReadingSettings() {
         )
         OptionChoice(SPACINGS, settings.lineSpacing, R.string.line_spacing) { value ->
             update { it.copy(lineSpacing = value) }
+        }
+        OptionChoice(
+            PARAGRAPH_SPACINGS,
+            settings.paragraphSpacing,
+            R.string.paragraph_spacing,
+        ) { value ->
+            update { it.copy(paragraphSpacing = value) }
         }
         OptionChoice(MARGINS, settings.margin, R.string.margins) { value ->
             update { it.copy(margin = value) }
