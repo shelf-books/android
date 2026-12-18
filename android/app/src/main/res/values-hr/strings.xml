@@ -287,6 +287,7 @@
     <string name="delete_all">Izbriši sve</string>
     <string name="offline_forced">Pristup mreži nije odobren pa Shelf ostaje izvan mreže.</string>
     <string name="offline_mode">Izvanmrežni način</string>
+    <string name="offline_note">Nije dostupno u izvanmrežnom načinu. Isključite ga u Postavkama za nastavak.</string>
     <string name="offline_mode_hint">Nikakva mreža: bez ažuriranja, bez osvježavanja kataloga, bez slika.</string>
     <string name="start_offline">Nastavi izvan mreže</string>
     <string name="import_book">Uvezi knjigu</string>
@@ -352,6 +353,7 @@
     <string name="free_ebook">Besplatna e-knjiga</string>
     <string name="free_books_retry">Pokušaj ponovno</string>
     <string name="provider_own">Vlastiti izvor</string>
+    <string name="provider_own_new">Novi vlastiti izvor</string>
     <string name="free_books_own_hint">Bilo koja stranica, lokalni poslužitelj ili API, opisan kao podaci: pretraživanje, izdvajanje, dodatni zahtjevi, preuzimanje. Ne pokreću se nikakve skripte. Sprema se samo na ovom uređaju; izvezene datoteke sadrže zaglavlja poput API ključeva.</string>
     <string name="online_libraries">Mrežne knjižnice</string>
     <string name="online_libraries_summary">Tvoji OPDS poslužitelji, besplatni klasici i vlastiti izvori</string>

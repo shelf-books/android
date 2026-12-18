@@ -138,11 +138,13 @@ private fun SourceChoices(
     onFile: () -> Unit,
 ) = Sheet(onDismiss, stringResource(R.string.add_source), padded = false) {
     Column {
-        val add = Icons.Rounded.Add
         val library = R.string.add_source_library
-        SheetChoice(library, R.string.add_source_library_hint, add, onDismiss, onLibrary)
+        val libraryHint = R.string.add_source_library_hint
+        val shelves = Icons.Rounded.LocalLibrary
+        SheetChoice(library, libraryHint, shelves, onDismiss, onLibrary)
         val own = R.string.provider_own
-        SheetChoice(own, R.string.add_source_own_hint, add, onDismiss, onOwn)
+        val code = Icons.Rounded.DataObject
+        SheetChoice(own, R.string.add_source_own_hint, code, onDismiss, onOwn)
         val file = Icons.Rounded.FileOpen
         val fileHint = R.string.add_source_file_hint
         SheetChoice(R.string.add_source_file, fileHint, file, onDismiss, onFile)
@@ -157,6 +159,7 @@ fun AdvancedSourcesRow(settings: Settings, update: SettingsUpdate, enabled: Bool
     if (!open) return
     val hint = stringResource(R.string.free_books_own_hint)
     Sheet({ open = false }, title, hint, padded = false) {
+        if (!enabled) OfflineNote()
         OwnSourceRows(settings, update, enabled)
     }
 }
@@ -175,6 +178,10 @@ private fun OwnSourceRows(settings: Settings, update: SettingsUpdate, enabled: B
 
     recipes.forEach { recipe ->
         ProviderSwitch(Provider(recipe), settings, update, enabled) { editing = recipe }
+    }
+    ActionRow(R.string.provider_own_new, Icons.Rounded.Add, null) {
+        editing =
+            STARTER_RECIPE
     }
     if (recipes.isNotEmpty()) {
         val secrets = recipes.any { it.headers.isNotEmpty() }

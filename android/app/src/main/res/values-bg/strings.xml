@@ -277,6 +277,7 @@
     <string name="delete_all">Изтриване на всички</string>
     <string name="offline_forced">Няма разрешение за мрежа, затова Shelf остава офлайн.</string>
     <string name="offline_mode">Офлайн режим</string>
+    <string name="offline_note">Не е налично в офлайн режим. Изключете го в Настройки, за да продължите.</string>
     <string name="offline_mode_hint">Никаква мрежа: без актуализации, без опресняване на каталога, без изображения.</string>
     <string name="start_offline">Продължи офлайн</string>
     <string name="import_book">Импортиране на книга</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Безплатна е-книга</string>
     <string name="free_books_retry">Опитай отново</string>
     <string name="provider_own">Собствен източник</string>
+    <string name="provider_own_new">Нов собствен източник</string>
     <string name="free_books_own_hint">Всеки сайт, локален сървър или API, описан като данни: търсене, извличане, допълнителни заявки, изтегляне. Не се изпълняват скриптове. Съхранява се само на това устройство; експортираните файлове съдържат заглавки като API ключове.</string>
     <string name="online_libraries">Онлайн библиотеки</string>
     <string name="online_libraries_summary">Твоите OPDS сървъри, безплатна класика и собствени източници</string>

@@ -264,6 +264,7 @@
     <string name="delete_all">Poista kaikki</string>
     <string name="offline_forced">Verkkoyhteyttä ei ole sallittu, joten Shelf pysyy offline-tilassa.</string>
     <string name="offline_mode">Offline-tila</string>
+    <string name="offline_note">Ei käytettävissä offline-tilassa. Poista se käytöstä asetuksista jatkaaksesi.</string>
     <string name="offline_mode_hint">Ei verkkoa lainkaan: ei päivityksiä, luettelon päivitystä eikä kuvia.</string>
     <string name="start_offline">Jatka ilman verkkoa</string>
     <string name="import_book">Tuo kirja</string>
@@ -329,6 +330,7 @@
     <string name="free_ebook">Vapaa e-kirja</string>
     <string name="free_books_retry">Yritä uudelleen</string>
     <string name="provider_own">Oma lähde</string>
+    <string name="provider_own_new">Uusi oma lähde</string>
     <string name="free_books_own_hint">Mikä tahansa sivusto, paikallinen palvelin tai API kuvattuna tietoina: haku, poiminta, lisäpyynnöt, lataus. Skriptejä ei suoriteta. Tallennetaan vain tälle laitteelle; viedyt tiedostot sisältävät otsakkeet, kuten API-avaimet.</string>
     <string name="online_libraries">Verkkokirjastot</string>
     <string name="online_libraries_summary">Omat OPDS-palvelimet, vapaat klassikot ja omat lähteet</string>

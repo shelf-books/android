@@ -266,6 +266,7 @@
     <string name="delete_all">すべて削除</string>
     <string name="offline_forced">ネットワークへのアクセスが許可されていないため、Shelf はオフラインのままです。</string>
     <string name="offline_mode">オフラインモード</string>
+    <string name="offline_note">オフラインモードでは利用できません。続けるには設定でオフにしてください。</string>
     <string name="offline_mode_hint">ネットワークを一切使いません: 更新、カタログの更新、画像はありません。</string>
     <string name="start_offline">オフラインで続ける</string>
     <string name="import_book">本をインポート</string>
@@ -331,6 +332,7 @@
     <string name="free_ebook">無料の電子書籍</string>
     <string name="free_books_retry">もう一度試す</string>
     <string name="provider_own">独自のソース</string>
+    <string name="provider_own_new">新しい独自ソース</string>
     <string name="free_books_own_hint">任意のサイト、ローカルサーバー、API をデータとして記述します: 検索、抽出、追加リクエスト、ダウンロード。スクリプトは実行されません。この端末にのみ保存されます。書き出したファイルには API キーなどのヘッダーが含まれます。</string>
     <string name="online_libraries">オンライン図書館</string>
     <string name="online_libraries_summary">自分の OPDS サーバー、無料の古典、独自ソース</string>

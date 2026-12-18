@@ -316,6 +316,7 @@
     <string name="delete_all">حذف الكل</string>
     <string name="offline_forced">لم يُمنح الوصول إلى الشبكة، لذا يبقى Shelf دون اتصال.</string>
     <string name="offline_mode">وضع عدم الاتصال</string>
+    <string name="offline_note">غير متاح في وضع عدم الاتصال. أوقفه في الإعدادات للمتابعة.</string>
     <string name="offline_mode_hint">بلا شبكة إطلاقًا: لا تحديثات، ولا تحديث للفهرس، ولا صور.</string>
     <string name="start_offline">المتابعة دون اتصال</string>
     <string name="import_book">استيراد كتاب</string>
@@ -381,6 +382,7 @@
     <string name="free_ebook">كتاب إلكتروني مجاني</string>
     <string name="free_books_retry">حاول مجددًا</string>
     <string name="provider_own">مصدر خاص</string>
+    <string name="provider_own_new">مصدر خاص جديد</string>
     <string name="free_books_own_hint">أي موقع أو خادم محلي أو واجهة برمجة، موصوف كبيانات: بحث، استخراج، طلبات إضافية، تنزيل. لا تُشغَّل أي نصوص برمجية. يُخزَّن على هذا الجهاز فقط؛ وتتضمن الملفات المصدَّرة ترويسات مثل مفاتيح API.</string>
     <string name="online_libraries">المكتبات الإلكترونية</string>
     <string name="online_libraries_summary">خوادم OPDS الخاصة بك والكلاسيكيات المجانية ومصادرك الخاصة</string>

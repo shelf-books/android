@@ -90,6 +90,7 @@ private fun PackList(language: String, packs: List<PackInfo>?, offline: Boolean)
     }.value
     val title = stringResource(R.string.packs_language, nativeName(language))
     SettingsGroup(title) {
+        if (offline) OfflineNote()
         if (packs == null) return@SettingsGroup LoadingBar()
         packs.forEach { info ->
             PackRow(

@@ -287,6 +287,7 @@
     <string name="delete_all">מחיקת הכול</string>
     <string name="offline_forced">לא ניתנה גישה לרשת, ולכן Shelf נשאר במצב לא מקוון.</string>
     <string name="offline_mode">מצב לא מקוון</string>
+    <string name="offline_note">לא זמין במצב לא מקוון. כבו אותו בהגדרות כדי להמשיך.</string>
     <string name="offline_mode_hint">בלי רשת בכלל: בלי עדכונים, בלי רענון קטלוג, בלי תמונות.</string>
     <string name="start_offline">המשך במצב לא מקוון</string>
     <string name="import_book">ייבוא ספר</string>
@@ -352,6 +353,7 @@
     <string name="free_ebook">ספר אלקטרוני בחינם</string>
     <string name="free_books_retry">ניסיון נוסף</string>
     <string name="provider_own">מקור משלך</string>
+    <string name="provider_own_new">מקור חדש משלך</string>
     <string name="free_books_own_hint">כל אתר, שרת מקומי או API, שמתואר כנתונים: חיפוש, חילוץ, בקשות נוספות, הורדה. לא מורצים סקריפטים. נשמר רק במכשיר הזה; קבצים מיוצאים כוללים כותרות כמו מפתחות API.</string>
     <string name="online_libraries">ספריות מקוונות</string>
     <string name="online_libraries_summary">שרתי OPDS שלך, קלאסיקות בחינם ומקורות משלך</string>

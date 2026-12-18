@@ -39,7 +39,9 @@ fun FreeBookSettings(navigator: Navigator) {
     val (settings, update) = rememberSettings() ?: return
     val offline = settings.isOffline(LocalContext.current)
     val hint = stringResource(R.string.online_libraries_hint)
-    Hint(hint, Modifier.padding(horizontal = ScreenPadding).padding(top = 12.dp))
+    val side = Modifier.padding(horizontal = ScreenPadding)
+    Hint(hint, side.padding(top = 12.dp))
+    if (offline) OfflineNote(side.padding(top = 8.dp))
     SettingsGroup {
         CatalogRows(navigator, settings, update, enabled = !offline)
         shelfViewModel().sources.bundled.forEach {

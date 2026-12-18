@@ -277,6 +277,7 @@
     <string name="delete_all">Slet alle</string>
     <string name="offline_forced">Netværksadgang er ikke givet, så Shelf forbliver offline.</string>
     <string name="offline_mode">Offlinetilstand</string>
+    <string name="offline_note">Ikke tilgængelig i offlinetilstand. Slå den fra i Indstillinger for at fortsætte.</string>
     <string name="offline_mode_hint">Intet netværk overhovedet: ingen opdateringer, ingen katalogopdatering, ingen billeder.</string>
     <string name="start_offline">Fortsæt offline</string>
     <string name="import_book">Importér bog</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Gratis e-bog</string>
     <string name="free_books_retry">Prøv igen</string>
     <string name="provider_own">Egen kilde</string>
+    <string name="provider_own_new">Ny egen kilde</string>
     <string name="free_books_own_hint">Ethvert websted, lokal server eller API, beskrevet som data: søg, udtræk, flere forespørgsler, download. Der køres ingen scripts. Gemmes kun på denne enhed; eksporterede filer indeholder headers som API-nøgler.</string>
     <string name="online_libraries">Onlinebiblioteker</string>
     <string name="online_libraries_summary">Dine OPDS-servere, gratis klassikere og egne kilder</string>

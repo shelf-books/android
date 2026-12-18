@@ -297,6 +297,7 @@
     <string name="delete_all">Видалити все</string>
     <string name="offline_forced">Доступ до мережі не надано, тому Shelf залишається офлайн.</string>
     <string name="offline_mode">Офлайн-режим</string>
+    <string name="offline_note">Недоступно в офлайн-режимі. Вимкніть його в налаштуваннях, щоб продовжити.</string>
     <string name="offline_mode_hint">Жодної мережі: без оновлень, без оновлення каталогу, без зображень.</string>
     <string name="start_offline">Продовжити офлайн</string>
     <string name="import_book">Імпортувати книгу</string>
@@ -362,6 +363,7 @@
     <string name="free_ebook">Безкоштовна електронна книга</string>
     <string name="free_books_retry">Спробувати ще раз</string>
     <string name="provider_own">Власне джерело</string>
+    <string name="provider_own_new">Нове власне джерело</string>
     <string name="free_books_own_hint">Будь-який сайт, локальний сервер чи API, описаний як дані: пошук, вилучення, додаткові запити, завантаження. Жодні скрипти не виконуються. Зберігається лише на цьому пристрої; експортовані файли містять заголовки, як-от ключі API.</string>
     <string name="online_libraries">Онлайн-бібліотеки</string>
     <string name="online_libraries_summary">Ваші OPDS-сервери, безкоштовна класика й власні джерела</string>

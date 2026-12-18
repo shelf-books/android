@@ -297,6 +297,7 @@
     <string name="delete_all">Ištrinti viską</string>
     <string name="offline_forced">Prieiga prie tinklo nesuteikta, todėl Shelf lieka neprisijungusi.</string>
     <string name="offline_mode">Režimas neprisijungus</string>
+    <string name="offline_note">Neprieinama neprisijungus. Norėdami tęsti, išjunkite tai nustatymuose.</string>
     <string name="offline_mode_hint">Jokio tinklo: jokių atnaujinimų, katalogo atnaujinimo ar vaizdų.</string>
     <string name="start_offline">Tęsti neprisijungus</string>
     <string name="import_book">Importuoti knygą</string>
@@ -362,6 +363,7 @@
     <string name="free_ebook">Nemokama e. knyga</string>
     <string name="free_books_retry">Bandyti dar kartą</string>
     <string name="provider_own">Savas šaltinis</string>
+    <string name="provider_own_new">Naujas savas šaltinis</string>
     <string name="free_books_own_hint">Bet kuri svetainė, vietinis serveris ar API, aprašyti kaip duomenys: paieška, išgavimas, papildomos užklausos, atsisiuntimas. Jokie scenarijai nevykdomi. Saugoma tik šiame įrenginyje; eksportuotuose failuose yra antraštės, pvz., API raktai.</string>
     <string name="online_libraries">Internetinės bibliotekos</string>
     <string name="online_libraries_summary">Jūsų OPDS serveriai, nemokama klasika ir savi šaltiniai</string>

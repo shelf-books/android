@@ -276,6 +276,7 @@
     <string name="delete_all">सभी हटाएं</string>
     <string name="offline_forced">नेटवर्क की अनुमति नहीं दी गई है, इसलिए Shelf ऑफ़लाइन रहता है।</string>
     <string name="offline_mode">ऑफ़लाइन मोड</string>
+    <string name="offline_note">ऑफ़लाइन मोड में उपलब्ध नहीं। जारी रखने के लिए सेटिंग्स में इसे बंद करें।</string>
     <string name="offline_mode_hint">कोई नेटवर्क नहीं: न अपडेट, न कैटलॉग रिफ़्रेश, न छवियां।</string>
     <string name="start_offline">ऑफ़लाइन जारी रखें</string>
     <string name="import_book">किताब आयात करें</string>
@@ -341,6 +342,7 @@
     <string name="free_ebook">मुफ़्त ई-बुक</string>
     <string name="free_books_retry">फिर से कोशिश करें</string>
     <string name="provider_own">अपना स्रोत</string>
+    <string name="provider_own_new">नया अपना स्रोत</string>
     <string name="free_books_own_hint">कोई भी साइट, लोकल सर्वर या API, डेटा के रूप में वर्णित: खोज, निकालना, और अनुरोध, डाउनलोड। कोई स्क्रिप्ट नहीं चलती। केवल इसी डिवाइस पर संग्रहित; निर्यात की गई फ़ाइलों में API कुंजी जैसे हेडर शामिल होते हैं।</string>
     <string name="online_libraries">ऑनलाइन लाइब्रेरियाँ</string>
     <string name="online_libraries_summary">आपके OPDS सर्वर, मुफ़्त क्लासिक और अपने स्रोत</string>

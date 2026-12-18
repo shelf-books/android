@@ -30,6 +30,7 @@ fun VoiceModels(offline: Boolean, language: String) {
     if (usable.isEmpty()) return
     val title = stringResource(R.string.voice_models)
     SettingsGroup(title, stringResource(R.string.voice_models_hint)) {
+        if (offline) OfflineNote()
         VoiceModelRows(usable, language, offline)
     }
 }
@@ -42,6 +43,7 @@ fun Dictionaries(offline: Boolean) {
         stringResource(R.string.dictionaries),
         stringResource(R.string.dictionaries_hint),
     ) {
+        if (offline) OfflineNote()
         dictionaries.groupBy { it.language }.forEach { (language, choices) ->
             ModelRow(nativeName(language), choices, offline)
         }

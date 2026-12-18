@@ -276,6 +276,7 @@
     <string name="delete_all">എല്ലാം ഇല്ലാതാക്കുക</string>
     <string name="offline_forced">നെറ്റ്‌വർക്ക് ആക്സസ് നൽകിയിട്ടില്ല, അതിനാൽ Shelf ഓഫ്‌ലൈനായി തുടരും.</string>
     <string name="offline_mode">ഓഫ്‌ലൈൻ മോഡ്</string>
+    <string name="offline_note">ഓഫ്‌ലൈൻ മോഡിൽ ലഭ്യമല്ല. തുടരാൻ ക്രമീകരണങ്ങളിൽ അത് ഓഫാക്കുക.</string>
     <string name="offline_mode_hint">നെറ്റ്‌വർക്ക് തീരെയില്ല: അപ്‌ഡേറ്റുകളില്ല, കാറ്റലോഗ് പുതുക്കലില്ല, ചിത്രങ്ങളില്ല.</string>
     <string name="start_offline">ഓഫ്‌ലൈനായി തുടരുക</string>
     <string name="import_book">പുസ്തകം ഇമ്പോർട്ട് ചെയ്യുക</string>
@@ -341,6 +342,7 @@
     <string name="free_ebook">സൗജന്യ ഇ-ബുക്ക്</string>
     <string name="free_books_retry">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="provider_own">സ്വന്തം ഉറവിടം</string>
+    <string name="provider_own_new">പുതിയ സ്വന്തം ഉറവിടം</string>
     <string name="free_books_own_hint">ഏത് സൈറ്റും ലോക്കൽ സെർവറും API-യും, ഡാറ്റയായി വിവരിക്കുന്നു: തിരയൽ, വേർതിരിക്കൽ, കൂടുതൽ അഭ്യർത്ഥനകൾ, ഡൗൺലോഡ്. സ്ക്രിപ്റ്റുകളൊന്നും പ്രവർത്തിക്കില്ല. ഈ ഉപകരണത്തിൽ മാത്രം സംഭരിക്കുന്നു; എക്സ്പോർട്ട് ചെയ്ത ഫയലുകളിൽ API കീകൾ പോലുള്ള ഹെഡറുകൾ ഉൾപ്പെടും.</string>
     <string name="online_libraries">ഓൺലൈൻ ലൈബ്രറികൾ</string>
     <string name="online_libraries_summary">നിങ്ങളുടെ OPDS സെർവറുകൾ, സൗജന്യ ക്ലാസിക്കുകൾ, സ്വന്തം ഉറവിടങ്ങൾ</string>

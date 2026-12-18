@@ -276,6 +276,7 @@
     <string name="delete_all">ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ</string>
     <string name="offline_forced">ನೆಟ್‌ವರ್ಕ್ ಪ್ರವೇಶ ನೀಡಿಲ್ಲ, ಆದ್ದರಿಂದ Shelf ಆಫ್‌ಲೈನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</string>
     <string name="offline_mode">ಆಫ್‌ಲೈನ್ ಮೋಡ್</string>
+    <string name="offline_note">ಆಫ್‌ಲೈನ್ ಮೋಡ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
     <string name="offline_mode_hint">ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲವೇ ಇಲ್ಲ: ಅಪ್‌ಡೇಟ್‌ಗಳಿಲ್ಲ, ಕ್ಯಾಟಲಾಗ್ ರಿಫ್ರೆಶ್ ಇಲ್ಲ, ಚಿತ್ರಗಳಿಲ್ಲ.</string>
     <string name="start_offline">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ</string>
     <string name="import_book">ಪುಸ್ತಕ ಆಮದು ಮಾಡಿ</string>
@@ -341,6 +342,7 @@
     <string name="free_ebook">ಉಚಿತ ಇಬುಕ್</string>
     <string name="free_books_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="provider_own">ಸ್ವಂತ ಮೂಲ</string>
+    <string name="provider_own_new">ಹೊಸ ಸ್ವಂತ ಮೂಲ</string>
     <string name="free_books_own_hint">ಯಾವುದೇ ಸೈಟ್, ಸ್ಥಳೀಯ ಸರ್ವರ್ ಅಥವಾ API, ಡೇಟಾ ರೂಪದಲ್ಲಿ ವಿವರಿಸಲಾಗುತ್ತದೆ: ಹುಡುಕಾಟ, ಹೊರತೆಗೆಯುವಿಕೆ, ಹೆಚ್ಚಿನ ವಿನಂತಿಗಳು, ಡೌನ್‌ಲೋಡ್. ಯಾವುದೇ ಸ್ಕ್ರಿಪ್ಟ್ ಚಲಿಸುವುದಿಲ್ಲ. ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಸಂಗ್ರಹವಾಗುತ್ತದೆ; ರಫ್ತು ಮಾಡಿದ ಫೈಲ್‌ಗಳಲ್ಲಿ API ಕೀಗಳಂತಹ ಹೆಡರ್‌ಗಳು ಇರುತ್ತವೆ.</string>
     <string name="online_libraries">ಆನ್‌ಲೈನ್ ಲೈಬ್ರರಿಗಳು</string>
     <string name="online_libraries_summary">ನಿಮ್ಮ OPDS ಸರ್ವರ್‌ಗಳು, ಉಚಿತ ಶ್ರೇಷ್ಠ ಕೃತಿಗಳು ಮತ್ತು ಸ್ವಂತ ಮೂಲಗಳು</string>

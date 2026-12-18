@@ -277,6 +277,7 @@
     <string name="delete_all">Tümünü sil</string>
     <string name="offline_forced">Ağ erişimi verilmedi, bu yüzden Shelf çevrimdışı kalıyor.</string>
     <string name="offline_mode">Çevrimdışı mod</string>
+    <string name="offline_note">Çevrimdışı modda kullanılamaz. Devam etmek için Ayarlar’dan kapatın.</string>
     <string name="offline_mode_hint">Hiç ağ yok: güncelleme yok, katalog yenileme yok, görsel yok.</string>
     <string name="start_offline">Çevrimdışı devam et</string>
     <string name="import_book">Kitap içe aktar</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Ücretsiz e-kitap</string>
     <string name="free_books_retry">Tekrar dene</string>
     <string name="provider_own">Kendi kaynağın</string>
+    <string name="provider_own_new">Yeni kendi kaynağın</string>
     <string name="free_books_own_hint">Herhangi bir site, yerel sunucu veya API, veri olarak tanımlanır: arama, ayıklama, ek istekler, indirme. Hiçbir betik çalıştırılmaz. Yalnızca bu cihazda saklanır; dışa aktarılan dosyalar API anahtarları gibi başlıkları içerir.</string>
     <string name="online_libraries">Çevrimiçi kütüphaneler</string>
     <string name="online_libraries_summary">OPDS sunucuların, ücretsiz klasikler ve kendi kaynakların</string>

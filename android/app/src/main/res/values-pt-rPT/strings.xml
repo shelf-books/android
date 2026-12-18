@@ -341,6 +341,7 @@
     <string name="reader_sample">Alice estava a começar a ficar muito cansada de estar sentada ao lado da irmã na margem do rio, sem ter nada que fazer: uma ou duas vezes tinha espreitado o livro que a irmã estava a ler, mas não tinha imagens nem diálogos. “E de que serve um livro”, pensou Alice, “sem imagens nem diálogos?”</string>
     <string name="offline_forced">Sem permissão de rede, o Shelf fica offline.</string>
     <string name="offline_mode">Modo offline</string>
+    <string name="offline_note">Indisponível no modo offline. Desative-o nas Definições para continuar.</string>
     <string name="offline_mode_hint">Sem acesso à rede: sem atualizações, sem atualização do catálogo, sem imagens.</string>
     <string name="start_offline">Continuar offline</string>
     <string name="import_book">Importar livro</string>
@@ -382,6 +383,7 @@
     <string name="free_books_no_source">Nenhuma fonte escolhida tem livros neste idioma.</string>
     <string name="free_ebook">E-book gratuito</string>
     <string name="provider_own">Fonte própria</string>
+    <string name="provider_own_new">Nova fonte própria</string>
     <string name="online_libraries">Bibliotecas online</string>
     <string name="online_libraries_summary">Os seus servidores OPDS, clássicos gratuitos e fontes próprias</string>
     <string name="online_library_add">Adicionar biblioteca</string>

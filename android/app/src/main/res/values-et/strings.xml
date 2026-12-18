@@ -264,6 +264,7 @@
     <string name="delete_all">Kustuta kõik</string>
     <string name="offline_forced">Võrgule ligipääsu pole antud, seega jääb Shelf võrguühenduseta.</string>
     <string name="offline_mode">Võrguühenduseta režiim</string>
+    <string name="offline_note">Võrguühenduseta režiimis pole saadaval. Jätkamiseks lülita see seadetes välja.</string>
     <string name="offline_mode_hint">Võrku ei kasutata üldse: pole uuendusi, kataloogi värskendusi ega pilte.</string>
     <string name="start_offline">Jätka võrguühenduseta</string>
     <string name="import_book">Impordi raamat</string>
@@ -327,6 +328,7 @@
     <string name="free_ebook">Tasuta e-raamat</string>
     <string name="free_books_retry">Proovi uuesti</string>
     <string name="provider_own">Oma allikas</string>
+    <string name="provider_own_new">Uus oma allikas</string>
     <string name="free_books_own_hint">Mis tahes sait, kohalik server või API, kirjeldatud andmetena: otsing, eraldamine, lisapäringud, allalaadimine. Skripte ei käivitata. Salvestatakse ainult sellesse seadmesse; eksporditud failid sisaldavad päiseid, näiteks API-võtmeid.</string>
     <string name="online_libraries">Veebiraamatukogud</string>
     <string name="online_libraries_summary">Sinu OPDS-serverid, vabad klassikud ja omad allikad</string>

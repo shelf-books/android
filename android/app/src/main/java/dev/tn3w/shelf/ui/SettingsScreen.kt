@@ -991,6 +991,20 @@ fun LanguageChips(
 }
 
 @Composable
+fun OfflineNote(modifier: Modifier = Modifier.padding(horizontal = ScreenPadding)) {
+    val permitted = networkPermitted(LocalContext.current)
+    Row(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.CloudOff, null, Modifier.size(16.dp), Look.colors.soft)
+        val note = if (permitted) R.string.offline_note else R.string.offline_forced
+        Hint(stringResource(note))
+    }
+}
+
+@Composable
 fun OfflineRow(settings: Settings, update: SettingsUpdate) {
     val permitted = networkPermitted(LocalContext.current)
     SwitchRow(

@@ -276,6 +276,7 @@
     <string name="delete_all">అన్నీ తొలగించండి</string>
     <string name="offline_forced">నెట్‌వర్క్ యాక్సెస్ ఇవ్వలేదు, కాబట్టి Shelf ఆఫ్‌లైన్‌లోనే ఉంటుంది.</string>
     <string name="offline_mode">ఆఫ్‌లైన్ మోడ్</string>
+    <string name="offline_note">ఆఫ్‌లైన్ మోడ్‌లో అందుబాటులో లేదు. కొనసాగడానికి సెట్టింగ్‌లలో దాన్ని ఆఫ్ చేయండి.</string>
     <string name="offline_mode_hint">నెట్‌వర్క్ అస్సలు లేదు: అప్‌డేట్‌లు లేవు, కేటలాగ్ రిఫ్రెష్ లేదు, చిత్రాలు లేవు.</string>
     <string name="start_offline">ఆఫ్‌లైన్‌లో కొనసాగించండి</string>
     <string name="import_book">పుస్తకాన్ని దిగుమతి చేయండి</string>
@@ -341,6 +342,7 @@
     <string name="free_ebook">ఉచిత ఈబుక్</string>
     <string name="free_books_retry">మళ్లీ ప్రయత్నించండి</string>
     <string name="provider_own">సొంత మూలం</string>
+    <string name="provider_own_new">కొత్త స్వంత మూలం</string>
     <string name="free_books_own_hint">ఏదైనా సైట్, లోకల్ సర్వర్ లేదా API, డేటాగా వివరించబడుతుంది: శోధన, సంగ్రహణ, మరిన్ని అభ్యర్థనలు, డౌన్‌లోడ్. స్క్రిప్ట్‌లు నడవవు. ఈ పరికరంలో మాత్రమే నిల్వ అవుతుంది; ఎగుమతి చేసిన ఫైళ్లలో API కీల వంటి హెడర్‌లు ఉంటాయి.</string>
     <string name="online_libraries">ఆన్‌లైన్ లైబ్రరీలు</string>
     <string name="online_libraries_summary">మీ OPDS సర్వర్లు, ఉచిత క్లాసిక్‌లు, సొంత మూలాలు</string>

@@ -276,6 +276,7 @@
     <string name="delete_all">அனைத்தையும் நீக்கு</string>
     <string name="offline_forced">இணைய அனுமதி வழங்கப்படவில்லை, எனவே Shelf ஆஃப்லைனிலேயே இருக்கும்.</string>
     <string name="offline_mode">ஆஃப்லைன் பயன்முறை</string>
+    <string name="offline_note">ஆஃப்லைன் பயன்முறையில் கிடைக்காது. தொடர அமைப்புகளில் அதை முடக்கவும்.</string>
     <string name="offline_mode_hint">இணையமே இல்லை: புதுப்பிப்புகள் இல்லை, அட்டவணைப் புதுப்பித்தல் இல்லை, படங்கள் இல்லை.</string>
     <string name="start_offline">ஆஃப்லைனில் தொடர்</string>
     <string name="import_book">புத்தகத்தை இறக்கு</string>
@@ -341,6 +342,7 @@
     <string name="free_ebook">இலவச மின்னூல்</string>
     <string name="free_books_retry">மீண்டும் முயல்</string>
     <string name="provider_own">சொந்த மூலம்</string>
+    <string name="provider_own_new">புதிய சொந்த மூலம்</string>
     <string name="free_books_own_hint">எந்தத் தளமும், உள்ளூர் சேவையகமும் அல்லது API-யும், தரவாக விவரிக்கப்படும்: தேடல், பிரித்தெடுத்தல், மேலும் கோரிக்கைகள், பதிவிறக்கம். ஸ்கிரிப்டுகள் இயங்காது. இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும்; ஏற்றுமதி செய்த கோப்புகளில் API விசைகள் போன்ற தலைப்புகள் இருக்கும்.</string>
     <string name="online_libraries">இணைய நூலகங்கள்</string>
     <string name="online_libraries_summary">உங்கள் OPDS சேவையகங்கள், இலவச கிளாசிக்குகள், சொந்த மூலங்கள்</string>

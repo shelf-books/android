@@ -287,6 +287,7 @@
     <string name="delete_all">Elimina tutto</string>
     <string name="offline_forced">L’accesso alla rete non è consentito, quindi Shelf resta offline.</string>
     <string name="offline_mode">Modalità offline</string>
+    <string name="offline_note">Non disponibile in modalità offline. Disattivala nelle Impostazioni per continuare.</string>
     <string name="offline_mode_hint">Nessuna rete: niente aggiornamenti, niente aggiornamento del catalogo, niente immagini.</string>
     <string name="start_offline">Continua offline</string>
     <string name="import_book">Importa libro</string>
@@ -352,6 +353,7 @@
     <string name="free_ebook">Ebook gratuito</string>
     <string name="free_books_retry">Riprova</string>
     <string name="provider_own">Fonte propria</string>
+    <string name="provider_own_new">Nuova fonte personale</string>
     <string name="free_books_own_hint">Qualsiasi sito, server locale o API, descritto come dati: ricerca, estrazione, altre richieste, download. Nessuno script viene eseguito. Salvato solo su questo dispositivo; i file esportati includono intestazioni come le chiavi API.</string>
     <string name="online_libraries">Biblioteche online</string>
     <string name="online_libraries_summary">I tuoi server OPDS, classici gratuiti e fonti proprie</string>

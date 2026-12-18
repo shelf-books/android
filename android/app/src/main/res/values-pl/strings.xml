@@ -282,6 +282,7 @@
     <string name="delete_all">Usuń wszystko</string>
     <string name="offline_forced">Brak dostępu do sieci, więc Shelf pozostaje offline.</string>
     <string name="offline_mode">Tryb offline</string>
+    <string name="offline_note">Niedostępne w trybie offline. Wyłącz go w Ustawieniach, aby kontynuować.</string>
     <string name="offline_mode_hint">Całkowicie bez sieci: bez aktualizacji, odświeżania katalogu i obrazów.</string>
     <string name="start_offline">Kontynuuj offline</string>
     <string name="import_book">Importuj książkę</string>
@@ -347,6 +348,7 @@
     <string name="free_ebook">Darmowy e-book</string>
     <string name="free_books_retry">Spróbuj ponownie</string>
     <string name="provider_own">Własne źródło</string>
+    <string name="provider_own_new">Nowe własne źródło</string>
     <string name="free_books_own_hint">Dowolna strona, serwer lokalny lub API, opisane jako dane: wyszukiwanie, wyodrębnianie, kolejne żądania, pobieranie. Żadne skrypty nie są uruchamiane. Zapisywane tylko na tym urządzeniu; eksportowane pliki zawierają nagłówki, np. klucze API.</string>
     <string name="online_libraries">Biblioteki online</string>
     <string name="online_libraries_summary">Twoje serwery OPDS, wolne klasyki i własne źródła</string>

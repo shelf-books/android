@@ -277,6 +277,7 @@
     <string name="delete_all">Alles verwijderen</string>
     <string name="offline_forced">Er is geen netwerktoegang verleend, dus Shelf blijft offline.</string>
     <string name="offline_mode">Offlinemodus</string>
+    <string name="offline_note">Niet beschikbaar in offlinemodus. Zet deze uit in Instellingen om door te gaan.</string>
     <string name="offline_mode_hint">Helemaal geen netwerk: geen updates, geen catalogusupdates, geen afbeeldingen.</string>
     <string name="start_offline">Offline doorgaan</string>
     <string name="import_book">Boek importeren</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Gratis e-book</string>
     <string name="free_books_retry">Opnieuw proberen</string>
     <string name="provider_own">Eigen bron</string>
+    <string name="provider_own_new">Nieuwe eigen bron</string>
     <string name="free_books_own_hint">Elke site, lokale server of API, beschreven als gegevens: zoeken, uitlezen, extra verzoeken, downloaden. Er draaien geen scripts. Alleen op dit apparaat opgeslagen; geëxporteerde bestanden bevatten headers zoals API-sleutels.</string>
     <string name="online_libraries">Online bibliotheken</string>
     <string name="online_libraries_summary">Je OPDS-servers, gratis klassiekers en eigen bronnen</string>

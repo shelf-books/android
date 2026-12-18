@@ -277,6 +277,7 @@
     <string name="delete_all">Összes törlése</string>
     <string name="offline_forced">Nincs hálózati engedély, ezért a Shelf offline marad.</string>
     <string name="offline_mode">Offline mód</string>
+    <string name="offline_note">Offline módban nem érhető el. A folytatáshoz kapcsold ki a Beállításokban.</string>
     <string name="offline_mode_hint">Semmilyen hálózat: nincs frissítés, nincs katalógusfrissítés, nincsenek képek.</string>
     <string name="start_offline">Folytatás offline</string>
     <string name="import_book">Könyv importálása</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Ingyenes e-könyv</string>
     <string name="free_books_retry">Újra</string>
     <string name="provider_own">Saját forrás</string>
+    <string name="provider_own_new">Új saját forrás</string>
     <string name="free_books_own_hint">Bármilyen webhely, helyi szerver vagy API, adatként leírva: keresés, kinyerés, további kérések, letöltés. Szkriptek nem futnak. Csak ezen az eszközön tárolódik; az exportált fájlok fejléceket, például API-kulcsokat is tartalmaznak.</string>
     <string name="online_libraries">Online könyvtárak</string>
     <string name="online_libraries_summary">OPDS-szervereid, ingyenes klasszikusok és saját források</string>

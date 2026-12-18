@@ -264,6 +264,7 @@
     <string name="delete_all">Alle löschen</string>
     <string name="offline_forced">Kein Netzwerkzugriff erlaubt, Shelf bleibt offline.</string>
     <string name="offline_mode">Offline-Modus</string>
+    <string name="offline_note">Im Offlinemodus nicht verfügbar. Schalte ihn in den Einstellungen aus, um fortzufahren.</string>
     <string name="offline_mode_hint">Gar kein Netzwerk: keine Updates, keine Katalog-Updates, keine Bilder.</string>
     <string name="start_offline">Offline fortfahren</string>
     <string name="import_book">Buch importieren</string>
@@ -329,6 +330,7 @@
     <string name="free_ebook">Freies E-Book</string>
     <string name="free_books_retry">Erneut versuchen</string>
     <string name="provider_own">Eigene Quelle</string>
+    <string name="provider_own_new">Neue eigene Quelle</string>
     <string name="free_books_own_hint">Jede Website, jeder lokale Server oder jede API, als Daten beschrieben: suchen, auslesen, weitere Anfragen, herunterladen. Es laufen keine Skripte. Nur auf diesem Gerät gespeichert; exportierte Dateien enthalten Header wie API-Schlüssel.</string>
     <string name="online_libraries">Online-Bibliotheken</string>
     <string name="online_libraries_summary">Deine OPDS-Server, freie Klassiker und eigene Quellen</string>

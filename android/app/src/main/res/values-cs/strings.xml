@@ -282,6 +282,7 @@
     <string name="delete_all">Smazat vše</string>
     <string name="offline_forced">Přístup k síti není povolen, Shelf proto zůstává offline.</string>
     <string name="offline_mode">Režim offline</string>
+    <string name="offline_note">V režimu offline není k dispozici. Vypněte jej v Nastavení a pokračujte.</string>
     <string name="offline_mode_hint">Žádná síť: žádné aktualizace, obnova katalogu ani obrázky.</string>
     <string name="start_offline">Pokračovat offline</string>
     <string name="import_book">Importovat knihu</string>
@@ -347,6 +348,7 @@
     <string name="free_ebook">Volná e-kniha</string>
     <string name="free_books_retry">Zkusit znovu</string>
     <string name="provider_own">Vlastní zdroj</string>
+    <string name="provider_own_new">Nový vlastní zdroj</string>
     <string name="free_books_own_hint">Libovolný web, místní server nebo API popsané jako data: hledání, extrakce, další požadavky, stažení. Nespouštějí se žádné skripty. Uloženo jen v tomto zařízení; exportované soubory obsahují hlavičky, např. klíče API.</string>
     <string name="online_libraries">Online knihovny</string>
     <string name="online_libraries_summary">Vaše servery OPDS, volné klasiky a vlastní zdroje</string>

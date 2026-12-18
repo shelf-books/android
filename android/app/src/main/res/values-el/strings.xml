@@ -277,6 +277,7 @@
     <string name="delete_all">Διαγραφή όλων</string>
     <string name="offline_forced">Δεν έχει δοθεί πρόσβαση στο δίκτυο, οπότε το Shelf μένει εκτός σύνδεσης.</string>
     <string name="offline_mode">Λειτουργία εκτός σύνδεσης</string>
+    <string name="offline_note">Δεν είναι διαθέσιμο εκτός σύνδεσης. Απενεργοποιήστε το στις Ρυθμίσεις για να συνεχίσετε.</string>
     <string name="offline_mode_hint">Καθόλου δίκτυο: χωρίς ενημερώσεις, χωρίς ανανέωση καταλόγου, χωρίς εικόνες.</string>
     <string name="start_offline">Συνέχεια εκτός σύνδεσης</string>
     <string name="import_book">Εισαγωγή βιβλίου</string>
@@ -342,6 +343,7 @@
     <string name="free_ebook">Δωρεάν ηλεκτρονικό βιβλίο</string>
     <string name="free_books_retry">Δοκίμασε ξανά</string>
     <string name="provider_own">Δική σου πηγή</string>
+    <string name="provider_own_new">Νέα δική σας πηγή</string>
     <string name="free_books_own_hint">Οποιοσδήποτε ιστότοπος, τοπικός διακομιστής ή API, περιγραμμένος ως δεδομένα: αναζήτηση, εξαγωγή, επιπλέον αιτήματα, λήψη. Δεν εκτελούνται σενάρια. Αποθηκεύεται μόνο σε αυτή τη συσκευή· τα εξαγόμενα αρχεία περιλαμβάνουν κεφαλίδες όπως κλειδιά API.</string>
     <string name="online_libraries">Διαδικτυακές βιβλιοθήκες</string>
     <string name="online_libraries_summary">Οι διακομιστές OPDS σου, δωρεάν κλασικά και δικές σου πηγές</string>

@@ -273,6 +273,7 @@
     <string name="delete_all">Tout supprimer</string>
     <string name="offline_forced">Accès réseau non accordé, Shelf reste hors ligne.</string>
     <string name="offline_mode">Mode hors ligne</string>
+    <string name="offline_note">Indisponible en mode hors ligne. Désactivez-le dans les Paramètres pour continuer.</string>
     <string name="offline_mode_hint">Aucun réseau : pas de mises à jour, pas d’actualisation du catalogue, pas d’images.</string>
     <string name="start_offline">Continuer hors ligne</string>
     <string name="import_book">Importer un livre</string>
@@ -338,6 +339,7 @@
     <string name="free_ebook">Livre libre</string>
     <string name="free_books_retry">Réessayer</string>
     <string name="provider_own">Source personnelle</string>
+    <string name="provider_own_new">Nouvelle source personnelle</string>
     <string name="free_books_own_hint">Tout site, serveur local ou API, décrit sous forme de données : recherche, extraction, autres requêtes, téléchargement. Aucun script n\'est exécuté. Stocké uniquement sur cet appareil ; les fichiers exportés contiennent les en-têtes comme les clés d\'API.</string>
     <string name="online_libraries">Bibliothèques en ligne</string>
     <string name="online_libraries_summary">Vos serveurs OPDS, classiques libres et sources personnelles</string>
