@@ -80,6 +80,8 @@
     <string name="no_results">Nenhum resultado.</string>
     <string name="cover_proxy_url">Proxy de capas</string>
     <string name="cover_proxy_url_hint">Endereço HTTPS de um servidor com o proxy de imagens do Shelf. Deixe vazio para usar o padrão.</string>
+    <string name="cover_proxy_key">Chave de acesso</string>
+    <string name="cover_proxy_key_hint">Só para um proxy de capas que peça uma chave. É enviada apenas a esse endereço e nunca faz parte de um backup.</string>
     <string name="online_covers_hint">Busca capas no Open Library, DNB, DIGAR e Bookbites, e fotos de autores no Open Library.</string>
     <string name="open_failed">Não foi possível abrir este arquivo.</string>
     <string name="page_failed">Não foi possível exibir esta página.</string>

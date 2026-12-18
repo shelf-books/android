@@ -749,6 +749,8 @@ private fun PrivacySettings() {
     }
 }
 
+private const val HIDDEN_KEY = "••••••••"
+
 enum class CoverMode(@StringRes val label: Int, @StringRes val hint: Int) {
     Off(R.string.off, R.string.covers_off_hint),
     Original(R.string.covers_original, R.string.online_covers_hint),
@@ -780,8 +782,13 @@ private fun CoverChoice(settings: Settings, update: SettingsUpdate, enabled: Boo
     LinkRow(stringResource(R.string.cover_proxy_url), address.removePrefix("https://")) {
         editing = true
     }
+    if (settings.coverProxyUrl.isNotEmpty()) ProxyKey(settings.coverProxyKey, update)
     if (!editing) return
-    fun save(url: String) = update { it.copy(coverProxyUrl = url.trimEnd('/')) }
+    fun save(url: String) = update {
+        val address = url.trimEnd('/')
+        val key = if (address == it.coverProxyUrl) it.coverProxyKey else ""
+        it.copy(coverProxyUrl = address, coverProxyKey = key)
+    }
     AddressSheet(
         R.string.cover_proxy_url,
         R.string.cover_proxy_url_hint,
@@ -789,6 +796,26 @@ private fun CoverChoice(settings: Settings, update: SettingsUpdate, enabled: Boo
         COVER_PROXY,
         ::isValidProxy,
         onDismiss = { editing = false },
+        onSave = ::save,
+    )
+}
+
+@Composable
+private fun ProxyKey(current: String, update: SettingsUpdate) {
+    var editing by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(R.string.cover_proxy_key)
+    LinkRow(title, HIDDEN_KEY.takeIf { current.isNotEmpty() }) { editing = true }
+    if (!editing) return
+    fun save(key: String) = update { it.copy(coverProxyKey = key) }
+    PromptSheet(
+        title,
+        current,
+        onDismiss = { editing = false },
+        text = stringResource(R.string.cover_proxy_key_hint),
+        secret = true,
+        keyboard = KeyboardOptions(keyboardType = KeyboardType.Password),
+        clean = ::cleanProxyKey,
+        onReset = { save("") },
         onSave = ::save,
     )
 }

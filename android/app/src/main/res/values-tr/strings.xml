@@ -80,6 +80,8 @@
     <string name="no_results">Sonuç yok.</string>
     <string name="cover_proxy_url">Kapak proxy’si</string>
     <string name="cover_proxy_url_hint">Shelf görsel proxy’sini çalıştıran bir sunucunun HTTPS adresi. Varsayılan için boş bırak.</string>
+    <string name="cover_proxy_key">Erişim anahtarı</string>
+    <string name="cover_proxy_key_hint">Yalnızca anahtar isteyen bir kapak proxy’si için. Sadece o adrese gönderilir ve hiçbir zaman yedeğe eklenmez.</string>
     <string name="online_covers_hint">Kapakları Open Library, DNB, DIGAR ve Bookbites’tan, yazar fotoğraflarını Open Library’den getir.</string>
     <string name="open_failed">Bu dosya açılamadı.</string>
     <string name="page_failed">Bu sayfa görüntülenemedi.</string>

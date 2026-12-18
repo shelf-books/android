@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.BitmapImage
 import coil3.Image
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
@@ -221,6 +222,13 @@ private fun proxiedCover(book: Book, base: String?, pixels: Int): String? {
     return proxyCoverUrl(base, language, book.work, pixels)
 }
 
+@Composable
+private fun proxiedImage(url: String, settings: Settings) =
+    ImageRequest.Builder(LocalPlatformContext.current)
+        .data(url)
+        .authorized(settings.coverProxyAuthorization())
+        .build()
+
 private fun Modifier.bound() = drawWithContent {
     drawContent()
     val spine = size.width * 0.07f
@@ -296,7 +304,7 @@ fun BookCover(
         val proxied = proxiedCover(book, base, pixels)
         if (!loaded) CoverPlaceholder(book)
         AsyncImage(
-            model = proxied ?: source,
+            model = proxied?.let { proxiedImage(it, settings) } ?: source,
             contentDescription = description,
             contentScale = ContentScale.Crop,
             alignment = alignment,
@@ -359,7 +367,8 @@ fun AuthorAvatar(author: Author, size: Dp, modifier: Modifier = Modifier) {
             ?.takeUnless { direct }
             ?.let { proxyPhotoUrl(it, author, pixels) }
         AsyncImage(
-            model = proxied ?: author.photoUrl(if (small) "S" else "M"),
+            model = proxied?.let { proxiedImage(it, settings) }
+                ?: author.photoUrl(if (small) "S" else "M"),
             contentDescription = author.name,
             contentScale = ContentScale.Crop,
             onSuccess = { loaded = true },

@@ -76,6 +76,8 @@
     <string name="no_results">Sin resultados.</string>
     <string name="cover_proxy_url">Proxy de portadas</string>
     <string name="cover_proxy_url_hint">Dirección HTTPS de un servidor con el proxy de imágenes de Shelf. Dejar vacío para la dirección predeterminada.</string>
+    <string name="cover_proxy_key">Clave de acceso</string>
+    <string name="cover_proxy_key_hint">Solo para un proxy de portadas que pida una clave. Se envía solo a esa dirección y nunca forma parte de una copia de seguridad.</string>
     <string name="online_covers_hint">Descargar portadas de Open Library, la DNB, DIGAR y Bookbites, y fotos de autores de Open Library.</string>
     <string name="open_failed">No se pudo abrir el archivo.</string>
     <string name="page_failed">No se pudo mostrar esta página.</string>

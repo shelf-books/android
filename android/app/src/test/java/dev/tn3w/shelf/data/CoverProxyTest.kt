@@ -35,6 +35,28 @@ class CoverProxyTest {
     }
 
     @Test
+    fun theKeyGoesOnlyToAnOwnProxy() {
+        val own = Settings(coverProxyUrl = "https://images.example.org")
+        assertNull(own.coverProxyAuthorization())
+        assertNull(Settings(coverProxyKey = "secret").coverProxyAuthorization())
+        val keyed = own.copy(coverProxyKey = "secret")
+        assertEquals("Bearer secret", keyed.coverProxyAuthorization())
+    }
+
+    @Test
+    fun keysKeepOnlyCharactersAHeaderCanCarry() {
+        assertEquals("a-B_9", cleanProxyKey(" a-B\n_9é "))
+    }
+
+    @Test
+    fun theKeyStaysOutOfBackupsAndSurvivesARestore() {
+        val state = LibraryState(settings = Settings(coverProxyKey = "secret"))
+        val backup = backupOf(state, ReadingState())
+        assertEquals("", backup.settings.coverProxyKey)
+        assertEquals("secret", state.merge(backup).settings.coverProxyKey)
+    }
+
+    @Test
     fun editionCoversKeepEachRealCoverOnce() {
         val text = """{"size": 3, "entries": [{"covers": [12, -1]}, {"title": "x"},
             {"covers": [12, 34]}]}"""

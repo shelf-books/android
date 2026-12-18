@@ -76,6 +76,8 @@
     <string name="no_results">Ничего не найдено.</string>
     <string name="cover_proxy_url">Прокси обложек</string>
     <string name="cover_proxy_url_hint">HTTPS-адрес сервера с прокси изображений Shelf. Оставьте пустым для адреса по умолчанию.</string>
+    <string name="cover_proxy_key">Ключ доступа</string>
+    <string name="cover_proxy_key_hint">Только для прокси обложек, который требует ключ. Отправляется лишь на этот адрес и никогда не попадает в резервную копию.</string>
     <string name="online_covers_hint">Получать обложки из Open Library, DNB, DIGAR и Bookbites, фото авторов — из Open Library.</string>
     <string name="open_failed">Не удалось открыть этот файл.</string>
     <string name="page_failed">Не удалось отобразить эту страницу.</string>

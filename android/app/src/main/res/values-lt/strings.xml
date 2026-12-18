@@ -80,6 +80,8 @@
     <string name="no_results">Rezultatų nėra.</string>
     <string name="cover_proxy_url">Viršelių tarpinis serveris</string>
     <string name="cover_proxy_url_hint">Serverio, kuriame veikia Shelf vaizdų tarpinis serveris, HTTPS adresas. Palikite tuščią, jei norite numatytojo.</string>
+    <string name="cover_proxy_key">Prieigos raktas</string>
+    <string name="cover_proxy_key_hint">Tik viršelių tarpiniam serveriui, kuris prašo rakto. Siunčiamas tik tuo adresu ir niekada neįtraukiamas į atsarginę kopiją.</string>
     <string name="online_covers_hint">Viršeliai iš Open Library, DNB, DIGAR ir Bookbites, autorių nuotraukos iš Open Library.</string>
     <string name="open_failed">Šio failo nepavyko atidaryti.</string>
     <string name="page_failed">Šio puslapio nepavyko parodyti.</string>

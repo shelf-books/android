@@ -79,6 +79,8 @@
     <string name="no_results">没有结果。</string>
     <string name="cover_proxy_url">封面代理</string>
     <string name="cover_proxy_url_hint">运行 Shelf 图片代理的服务器 HTTPS 地址。留空则使用默认值。</string>
+    <string name="cover_proxy_key">访问密钥</string>
+    <string name="cover_proxy_key_hint">仅用于需要密钥的封面代理。密钥只会发送到该地址，不会包含在备份中。</string>
     <string name="online_covers_hint">从 Open Library、DNB、DIGAR 和 Bookbites 获取封面,从 Open Library 获取作者照片。</string>
     <string name="open_failed">无法打开此文件。</string>
     <string name="page_failed">无法显示此页面。</string>

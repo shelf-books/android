@@ -76,6 +76,8 @@
     <string name="no_results">Keine Treffer.</string>
     <string name="cover_proxy_url">Coverproxy</string>
     <string name="cover_proxy_url_hint">HTTPS-Adresse eines Servers mit dem Shelf-Bildproxy. Leer lassen für die Standardadresse.</string>
+    <string name="cover_proxy_key">Zugangsschlüssel</string>
+    <string name="cover_proxy_key_hint">Nur für einen Coverproxy, der einen Schlüssel verlangt. Wird nur an diese Adresse gesendet und nie mitgesichert.</string>
     <string name="online_covers_hint">Coverbilder von Open Library, DNB, DIGAR und Bookbites laden, Autorenfotos von Open Library.</string>
     <string name="open_failed">Datei konnte nicht geöffnet werden.</string>
     <string name="page_failed">Diese Seite konnte nicht angezeigt werden.</string>

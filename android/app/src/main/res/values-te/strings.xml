@@ -79,6 +79,8 @@
     <string name="no_results">ఫలితాలు లేవు.</string>
     <string name="cover_proxy_url">కవర్ ప్రాక్సీ</string>
     <string name="cover_proxy_url_hint">Shelf ఇమేజ్ ప్రాక్సీని నడుపుతున్న సర్వర్ యొక్క HTTPS చిరునామా. డిఫాల్ట్ కోసం ఖాళీగా ఉంచండి.</string>
+    <string name="cover_proxy_key">యాక్సెస్ కీ</string>
+    <string name="cover_proxy_key_hint">కీ అడిగే కవర్ ప్రాక్సీకి మాత్రమే. ఆ చిరునామాకు మాత్రమే పంపబడుతుంది, బ్యాకప్‌లో ఎప్పుడూ చేరదు.</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR, Bookbites నుండి ముఖచిత్రాలు, Open Library నుండి రచయిత ఫోటోలు తెస్తుంది.</string>
     <string name="open_failed">ఈ ఫైల్‌ను తెరవలేకపోయాము.</string>
     <string name="page_failed">ఈ పేజీని ప్రదర్శించలేకపోయాము.</string>

@@ -80,6 +80,8 @@
     <string name="no_results">Niciun rezultat.</string>
     <string name="cover_proxy_url">Proxy pentru coperți</string>
     <string name="cover_proxy_url_hint">Adresa HTTPS a unui server care rulează proxy-ul de imagini Shelf. Lasă gol pentru valoarea implicită.</string>
+    <string name="cover_proxy_key">Cheie de acces</string>
+    <string name="cover_proxy_key_hint">Doar pentru un proxy de coperți care cere o cheie. Se trimite numai la acea adresă și nu face niciodată parte dintr-o copie de rezervă.</string>
     <string name="online_covers_hint">Preia coperți de la Open Library, DNB, DIGAR și Bookbites și fotografii ale autorilor de la Open Library.</string>
     <string name="open_failed">Fișierul nu a putut fi deschis.</string>
     <string name="page_failed">Pagina nu a putut fi afișată.</string>

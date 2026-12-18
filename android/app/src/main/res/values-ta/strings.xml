@@ -79,6 +79,8 @@
     <string name="no_results">முடிவுகள் இல்லை.</string>
     <string name="cover_proxy_url">அட்டைப்பட ப்ராக்ஸி</string>
     <string name="cover_proxy_url_hint">Shelf பட ப்ராக்ஸியை இயக்கும் சேவையகத்தின் HTTPS முகவரி. இயல்புநிலைக்கு காலியாக விடு.</string>
+    <string name="cover_proxy_key">அணுகல் விசை</string>
+    <string name="cover_proxy_key_hint">விசை கேட்கும் அட்டைப்பட ப்ராக்ஸிக்கு மட்டும். அந்த முகவரிக்கு மட்டுமே அனுப்பப்படும், காப்புப்பிரதியில் ஒருபோதும் சேராது.</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR, Bookbites-இலிருந்து அட்டைப்படங்களையும், Open Library-இலிருந்து ஆசிரியர் படங்களையும் பெறும்.</string>
     <string name="open_failed">இந்தக் கோப்பைத் திறக்க முடியவில்லை.</string>
     <string name="page_failed">இந்தப் பக்கத்தைக் காட்ட முடியவில்லை.</string>

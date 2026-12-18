@@ -80,6 +80,8 @@
     <string name="no_results">Нічого не знайдено.</string>
     <string name="cover_proxy_url">Проксі для обкладинок</string>
     <string name="cover_proxy_url_hint">HTTPS-адреса сервера з проксі зображень Shelf. Залиште порожнім для типового.</string>
+    <string name="cover_proxy_key">Ключ доступу</string>
+    <string name="cover_proxy_key_hint">Лише для проксі обкладинок, який вимагає ключ. Надсилається тільки на цю адресу й ніколи не потрапляє до резервної копії.</string>
     <string name="online_covers_hint">Завантажувати обкладинки з Open Library, DNB, DIGAR і Bookbites, а фото авторів з Open Library.</string>
     <string name="open_failed">Не вдалося відкрити цей файл.</string>
     <string name="page_failed">Не вдалося показати цю сторінку.</string>

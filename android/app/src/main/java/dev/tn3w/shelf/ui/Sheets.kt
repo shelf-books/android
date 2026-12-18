@@ -223,6 +223,7 @@ fun PromptSheet(
     text: String? = null,
     hint: String = "",
     lines: IntRange = 1..1,
+    secret: Boolean = false,
     @StringRes confirm: Int = R.string.save,
     keyboard: KeyboardOptions = KeyboardOptions.Default,
     clean: (String) -> String = { it },
@@ -248,6 +249,7 @@ fun PromptSheet(
             hint = hint,
             invalid = !ready && value.isNotEmpty(),
             lines = lines,
+            secret = secret,
             keyboard = keyboard,
             onDone = ::save,
         )

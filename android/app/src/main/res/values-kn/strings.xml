@@ -79,6 +79,8 @@
     <string name="no_results">ಫಲಿತಾಂಶಗಳಿಲ್ಲ.</string>
     <string name="cover_proxy_url">ಕವರ್ ಪ್ರಾಕ್ಸಿ</string>
     <string name="cover_proxy_url_hint">Shelf ಇಮೇಜ್ ಪ್ರಾಕ್ಸಿ ಚಲಾಯಿಸುವ ಸರ್ವರ್‌ನ HTTPS ವಿಳಾಸ. ಡೀಫಾಲ್ಟ್‌ಗಾಗಿ ಖಾಲಿ ಬಿಡಿ.</string>
+    <string name="cover_proxy_key">ಪ್ರವೇಶ ಕೀ</string>
+    <string name="cover_proxy_key_hint">ಕೀ ಕೇಳುವ ಕವರ್ ಪ್ರಾಕ್ಸಿಗೆ ಮಾತ್ರ. ಆ ವಿಳಾಸಕ್ಕೆ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ, ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ಎಂದಿಗೂ ಸೇರುವುದಿಲ್ಲ.</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR ಮತ್ತು Bookbites ನಿಂದ ಮುಖಪುಟಗಳು, Open Library ನಿಂದ ಲೇಖಕರ ಫೋಟೋಗಳನ್ನು ತರುತ್ತದೆ.</string>
     <string name="open_failed">ಈ ಫೈಲ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.</string>
     <string name="page_failed">ಈ ಪುಟವನ್ನು ತೋರಿಸಲಾಗಲಿಲ್ಲ.</string>

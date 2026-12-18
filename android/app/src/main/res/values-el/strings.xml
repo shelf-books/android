@@ -80,6 +80,8 @@
     <string name="no_results">Κανένα αποτέλεσμα.</string>
     <string name="cover_proxy_url">Διακομιστής μεσολάβησης εξωφύλλων</string>
     <string name="cover_proxy_url_hint">Διεύθυνση HTTPS ενός διακομιστή που εκτελεί τον διακομιστή εικόνων του Shelf. Άφησέ το κενό για την προεπιλογή.</string>
+    <string name="cover_proxy_key">Κλειδί πρόσβασης</string>
+    <string name="cover_proxy_key_hint">Μόνο για διακομιστή μεσολάβησης εξωφύλλων που ζητά κλειδί. Στέλνεται μόνο σε εκείνη τη διεύθυνση και δεν περιλαμβάνεται ποτέ σε αντίγραφο ασφαλείας.</string>
     <string name="online_covers_hint">Λήψη εξωφύλλων από Open Library, DNB, DIGAR και Bookbites, και φωτογραφιών συγγραφέων από το Open Library.</string>
     <string name="open_failed">Αυτό το αρχείο δεν μπόρεσε να ανοίξει.</string>
     <string name="page_failed">Αυτή η σελίδα δεν μπόρεσε να εμφανιστεί.</string>

@@ -80,6 +80,8 @@
     <string name="no_results">אין תוצאות.</string>
     <string name="cover_proxy_url">שרת פרוקסי לעטיפות</string>
     <string name="cover_proxy_url_hint">כתובת HTTPS של שרת שמריץ את פרוקסי התמונות של Shelf. להשאיר ריק לברירת המחדל.</string>
+    <string name="cover_proxy_key">מפתח גישה</string>
+    <string name="cover_proxy_key_hint">רק לשרת פרוקסי לעטיפות שדורש מפתח. נשלח רק לכתובת הזאת ואף פעם לא נכלל בגיבוי.</string>
     <string name="online_covers_hint">הורדת עטיפות מ־Open Library,‏ DNB,‏ DIGAR ו־Bookbites, ותמונות של סופרים מ־Open Library.</string>
     <string name="open_failed">לא ניתן היה לפתוח את הקובץ הזה.</string>
     <string name="page_failed">לא ניתן היה להציג את העמוד הזה.</string>

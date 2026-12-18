@@ -76,6 +76,8 @@
     <string name="no_results">Inga resultat.</string>
     <string name="cover_proxy_url">Omslagsproxy</string>
     <string name="cover_proxy_url_hint">HTTPS-adress till en server med Shelfs bildproxy. Lämna tomt för standardadressen.</string>
+    <string name="cover_proxy_key">Åtkomstnyckel</string>
+    <string name="cover_proxy_key_hint">Bara för en omslagsproxy som kräver en nyckel. Skickas endast till den adressen och ingår aldrig i en säkerhetskopia.</string>
     <string name="online_covers_hint">Hämta omslagsbilder från Open Library, DNB, DIGAR och Bookbites, författarfoton från Open Library.</string>
     <string name="open_failed">Filen kunde inte öppnas.</string>
     <string name="page_failed">Sidan kunde inte visas.</string>

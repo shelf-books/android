@@ -79,6 +79,8 @@
     <string name="no_results">कोई परिणाम नहीं।</string>
     <string name="cover_proxy_url">कवर प्रॉक्सी</string>
     <string name="cover_proxy_url_hint">Shelf इमेज प्रॉक्सी चलाने वाले सर्वर का HTTPS पता। डिफ़ॉल्ट के लिए खाली छोड़ें।</string>
+    <string name="cover_proxy_key">एक्सेस कुंजी</string>
+    <string name="cover_proxy_key_hint">केवल उस कवर प्रॉक्सी के लिए जो कुंजी माँगता है। सिर्फ़ उसी पते पर भेजी जाती है और कभी बैकअप में शामिल नहीं होती।</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR और Bookbites से कवर, Open Library से लेखकों की फ़ोटो लाएं।</string>
     <string name="open_failed">यह फ़ाइल खोली नहीं जा सकी।</string>
     <string name="page_failed">यह पेज दिखाया नहीं जा सका।</string>

@@ -80,6 +80,8 @@
     <string name="no_results">Geen resultaten.</string>
     <string name="cover_proxy_url">Omslagproxy</string>
     <string name="cover_proxy_url_hint">HTTPS-adres van een server met de Shelf-afbeeldingsproxy. Laat leeg voor de standaard.</string>
+    <string name="cover_proxy_key">Toegangssleutel</string>
+    <string name="cover_proxy_key_hint">Alleen voor een omslagproxy die om een sleutel vraagt. Wordt alleen naar dat adres gestuurd en komt nooit in een back-up.</string>
     <string name="online_covers_hint">Haal omslagen op bij Open Library, DNB, DIGAR en Bookbites, auteursfoto’s bij Open Library.</string>
     <string name="open_failed">Dit bestand kon niet worden geopend.</string>
     <string name="page_failed">Deze pagina kon niet worden weergegeven.</string>

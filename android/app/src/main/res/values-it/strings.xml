@@ -80,6 +80,8 @@
     <string name="no_results">Nessun risultato.</string>
     <string name="cover_proxy_url">Proxy delle copertine</string>
     <string name="cover_proxy_url_hint">Indirizzo HTTPS di un server con il proxy di immagini di Shelf. Lascia vuoto per quello predefinito.</string>
+    <string name="cover_proxy_key">Chiave di accesso</string>
+    <string name="cover_proxy_key_hint">Solo per un proxy delle copertine che richiede una chiave. Viene inviata solo a quell’indirizzo e non fa mai parte di un backup.</string>
     <string name="online_covers_hint">Scarica le copertine da Open Library, DNB, DIGAR e Bookbites e le foto degli autori da Open Library.</string>
     <string name="open_failed">Impossibile aprire questo file.</string>
     <string name="page_failed">Impossibile mostrare questa pagina.</string>

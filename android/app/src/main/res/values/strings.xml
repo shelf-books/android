@@ -80,6 +80,8 @@
     <string name="no_results">No results.</string>
     <string name="cover_proxy_url">Cover proxy</string>
     <string name="cover_proxy_url_hint">HTTPS address of a server running the Shelf image proxy. Leave empty for the default.</string>
+    <string name="cover_proxy_key">Access key</string>
+    <string name="cover_proxy_key_hint">Only for a cover proxy that asks for a key. Sent only to that address and never part of a backup.</string>
     <string name="online_covers_hint">Fetch covers from Open Library, DNB, DIGAR and Bookbites, author photos from Open Library.</string>
     <string name="open_failed">This file could not be opened.</string>
     <string name="page_failed">This page could not be displayed.</string>

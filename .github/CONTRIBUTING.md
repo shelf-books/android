@@ -8,7 +8,6 @@ shipping your own build is fine too; the MIT license asks only for attribution.
 | Part | Needs |
 |---|---|
 | `android/` | JDK 25, Android SDK 37. `./gradlew assembleGithubDebug` |
-| `tooling/server/` | Rust stable, `nasm`. `cargo test` |
 | `tooling/` | Python 3.11+ |
 
 Open `android/` in Android Studio for the app; the repo root works for everything else.
@@ -17,9 +16,7 @@ Open `android/` in Android Studio for the app; the repo root works for everythin
 
 1. Fork, branch off `master`.
 2. Keep the change focused; one topic per pull request.
-3. Run `./gradlew lintGithubDebug testGithubDebugUnitTest` in `android/`,
-   `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test` in
-   `tooling/server/`.
+3. Run `./gradlew lintGithubDebug testGithubDebugUnitTest` in `android/`.
 4. Update `README.md` (users) or this file (internals) when behaviour or layout changes.
 5. Open the pull request and describe what changed and how you tested it.
 
@@ -27,7 +24,7 @@ Open `android/` in Android Studio for the app; the repo root works for everythin
 
 Follow the surrounding code. Self-documenting names, early returns, shallow nesting, no
 commentary that the code already states. `ktlint -F "android/app/src/**/*.kt"` for
-Kotlin (configured in `.editorconfig`), `cargo fmt` for Rust.
+Kotlin (configured in `.editorconfig`).
 
 ## How it works
 
@@ -354,8 +351,8 @@ print(search("dune"))
 ```
 
 A change of the layout raises `VERSION` in shelf-books/catalogue and `FORMAT` in bookinfo, which has to be
-released and updated in `tooling/server/` first, and needs a new test fixture here and there:
-in shelf-books/catalogue. Readers refuse other versions.
+released and updated in shelf-books/site first, and needs a new test fixture here and in
+shelf-books/catalogue. Readers refuse other versions.
 
 ## Build
 
@@ -423,7 +420,8 @@ cd android
 <tr><th width="1%">Path</th><th width="1%">Role</th></tr>
 <tr><td><code>android/</code></td><td>App</td></tr>
 <tr><td><code>tooling/suggest.mjs</code></td><td>Sends many changes and images to the review queue of <code>shlf.bid</code> from a JSON file, without the key</td></tr>
-<tr><td><code>tooling/server/</code></td><td>Website, book pages, API, AVIF covers at <code>shlf.bid</code> (<a href="../tooling/server/README.md">README</a>)</td></tr>
+<tr><td><a href="https://github.com/shelf-books/site">shelf-books/site</a></td><td>Website, book pages, API, AVIF covers at <code>shlf.bid</code></td></tr>
+<tr><td><a href="https://github.com/shelf-books/covers">shelf-books/covers</a></td><td>Cover proxy to host yourself, a Cloudflare Worker with an optional access key</td></tr>
 <tr><td><code>tooling/</code></td><td>Screenshots, thumbnail, translation, promo, scanner model</td></tr>
 </table>
 

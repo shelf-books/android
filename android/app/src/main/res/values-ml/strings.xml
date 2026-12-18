@@ -79,6 +79,8 @@
     <string name="no_results">ഫലങ്ങളില്ല.</string>
     <string name="cover_proxy_url">കവർ പ്രോക്സി</string>
     <string name="cover_proxy_url_hint">Shelf ഇമേജ് പ്രോക്സി പ്രവർത്തിപ്പിക്കുന്ന സെർവറിന്റെ HTTPS വിലാസം. സ്ഥിരസ്ഥിതിക്ക് ശൂന്യമായി വിടുക.</string>
+    <string name="cover_proxy_key">ആക്സസ് കീ</string>
+    <string name="cover_proxy_key_hint">കീ ആവശ്യപ്പെടുന്ന കവർ പ്രോക്സിക്ക് മാത്രം. ആ വിലാസത്തിലേക്ക് മാത്രം അയയ്ക്കുന്നു, ബാക്കപ്പിൽ ഒരിക്കലും ഉൾപ്പെടില്ല.</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR, Bookbites എന്നിവയിൽ നിന്ന് കവറുകളും Open Library-ൽ നിന്ന് എഴുത്തുകാരുടെ ഫോട്ടോകളും എടുക്കുന്നു.</string>
     <string name="open_failed">ഈ ഫയൽ തുറക്കാനായില്ല.</string>
     <string name="page_failed">ഈ പേജ് പ്രദർശിപ്പിക്കാനായില്ല.</string>

@@ -76,6 +76,8 @@
     <string name="no_results">Žádné výsledky.</string>
     <string name="cover_proxy_url">Proxy obálek</string>
     <string name="cover_proxy_url_hint">HTTPS adresa serveru s obrazovým proxy Shelf. Pro výchozí adresu nechte prázdné.</string>
+    <string name="cover_proxy_key">Přístupový klíč</string>
+    <string name="cover_proxy_key_hint">Jen pro proxy obálek, která klíč vyžaduje. Odesílá se pouze na tuto adresu a nikdy není součástí zálohy.</string>
     <string name="online_covers_hint">Stahovat obálky z Open Library, DNB, DIGAR a Bookbites, fotografie autorů z Open Library.</string>
     <string name="open_failed">Tento soubor nelze otevřít.</string>
     <string name="page_failed">Tuto stránku nelze zobrazit.</string>

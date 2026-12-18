@@ -97,9 +97,12 @@ private suspend fun widgetBook(
 suspend fun coverOf(app: ShelfApp, book: Book, settings: Settings, width: Int): Bitmap {
     val loader = SingletonImageLoader.get(app)
     val drawn = coverRequest(book, app.loaded.value?.catalogue)
+    val proxy = settings.coverProxyBase()
     return coverSources(app, book, settings).firstNotNullOfOrNull { source ->
+        val isProxied = proxy != null && "$source".startsWith("$proxy/")
         val request = ImageRequest.Builder(app)
             .data(source)
+            .authorized(settings.coverProxyAuthorization().takeIf { isProxied })
             .size(width, width * 3 / 2)
             .allowHardware(false)
             .build()

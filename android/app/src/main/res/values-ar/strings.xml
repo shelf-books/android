@@ -79,6 +79,8 @@
     <string name="no_results">لا توجد نتائج.</string>
     <string name="cover_proxy_url">وكيل الأغلفة</string>
     <string name="cover_proxy_url_hint">عنوان HTTPS لخادم يشغّل وكيل الصور الخاص بـ Shelf. اتركه فارغًا لاستخدام الافتراضي.</string>
+    <string name="cover_proxy_key">مفتاح الوصول</string>
+    <string name="cover_proxy_key_hint">فقط لوكيل أغلفة يطلب مفتاحًا. يُرسل إلى ذلك العنوان فقط ولا يُحفظ في أي نسخة احتياطية.</string>
     <string name="online_covers_hint">جلب الأغلفة من Open Library وDNB وDIGAR وBookbites، وصور المؤلفين من Open Library.</string>
     <string name="open_failed">تعذّر فتح هذا الملف.</string>
     <string name="page_failed">تعذّر عرض هذه الصفحة.</string>

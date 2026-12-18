@@ -80,6 +80,8 @@
     <string name="no_results">Няма резултати.</string>
     <string name="cover_proxy_url">Прокси за корици</string>
     <string name="cover_proxy_url_hint">HTTPS адрес на сървър с прокси за изображения на Shelf. Остави празно за подразбиране.</string>
+    <string name="cover_proxy_key">Ключ за достъп</string>
+    <string name="cover_proxy_key_hint">Само за прокси за корици, което иска ключ. Изпраща се само до този адрес и никога не влиза в резервно копие.</string>
     <string name="online_covers_hint">Изтегляне на корици от Open Library, DNB, DIGAR и Bookbites и снимки на автори от Open Library.</string>
     <string name="open_failed">Този файл не може да се отвори.</string>
     <string name="page_failed">Тази страница не може да се покаже.</string>

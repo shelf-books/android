@@ -76,6 +76,8 @@
     <string name="no_results">Tulemusi pole.</string>
     <string name="cover_proxy_url">Kaanepildi puhverserver</string>
     <string name="cover_proxy_url_hint">HTTPS-aadress serverist, millel töötab Shelfi pildipuhverserver. Vaikeaadressi jaoks jäta tühjaks.</string>
+    <string name="cover_proxy_key">Pääsuvõti</string>
+    <string name="cover_proxy_key_hint">Ainult kaanepildi puhverserverile, mis võtit küsib. Saadetakse ainult sellele aadressile ega lähe kunagi varukoopiasse.</string>
     <string name="online_covers_hint">Too kaanepildid Open Libraryst, DNB-st, DIGARist ja Bookbitesist, autorite fotod Open Libraryst.</string>
     <string name="open_failed">Seda faili ei saanud avada.</string>
     <string name="page_failed">Seda lehte ei saanud kuvada.</string>

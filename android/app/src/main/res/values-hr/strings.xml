@@ -80,6 +80,8 @@
     <string name="no_results">Nema rezultata.</string>
     <string name="cover_proxy_url">Proxy za naslovnice</string>
     <string name="cover_proxy_url_hint">HTTPS adresa poslužitelja na kojem radi Shelfov proxy za slike. Ostavi prazno za zadano.</string>
+    <string name="cover_proxy_key">Pristupni ključ</string>
+    <string name="cover_proxy_key_hint">Samo za proxy za naslovnice koji traži ključ. Šalje se samo na tu adresu i nikad nije dio sigurnosne kopije.</string>
     <string name="online_covers_hint">Dohvaćaj naslovnice s Open Libraryja, DNB-a, DIGAR-a i Bookbitesa, a fotografije autora s Open Libraryja.</string>
     <string name="open_failed">Ova se datoteka nije mogla otvoriti.</string>
     <string name="page_failed">Ova se stranica nije mogla prikazati.</string>

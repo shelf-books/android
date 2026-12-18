@@ -26,8 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
-import coil3.network.NetworkHeaders
-import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import dev.tn3w.shelf.Navigator
 import dev.tn3w.shelf.R
@@ -386,10 +384,9 @@ fun RemoteCover(
     val book = Icons.AutoMirrored.Rounded.MenuBook
     Icon(book, null, Modifier.size(18.dp), Look.colors.faint)
     if (url == null) return@Box
-    val request = ImageRequest.Builder(LocalPlatformContext.current).data(url)
-    authorization?.let {
-        request.httpHeaders(NetworkHeaders.Builder().set("Authorization", it).build())
-    }
+    val request = ImageRequest.Builder(LocalPlatformContext.current)
+        .data(url)
+        .authorized(authorization)
     var icon by remember(url) { mutableStateOf(false) }
     AsyncImage(
         request.build(),

@@ -80,6 +80,8 @@
     <string name="no_results">Ingen resultater.</string>
     <string name="cover_proxy_url">Omslagsproxy</string>
     <string name="cover_proxy_url_hint">HTTPS-adresse på en server, der kører Shelfs billedproxy. Lad feltet stå tomt for standarden.</string>
+    <string name="cover_proxy_key">Adgangsnøgle</string>
+    <string name="cover_proxy_key_hint">Kun til en omslagsproxy, der kræver en nøgle. Sendes kun til den adresse og er aldrig en del af en sikkerhedskopi.</string>
     <string name="online_covers_hint">Hent omslag fra Open Library, DNB, DIGAR og Bookbites og forfatterfotos fra Open Library.</string>
     <string name="open_failed">Filen kunne ikke åbnes.</string>
     <string name="page_failed">Siden kunne ikke vises.</string>

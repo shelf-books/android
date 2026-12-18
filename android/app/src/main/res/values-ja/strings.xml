@@ -79,6 +79,8 @@
     <string name="no_results">結果はありません。</string>
     <string name="cover_proxy_url">表紙プロキシ</string>
     <string name="cover_proxy_url_hint">Shelf 画像プロキシを動かしているサーバーの HTTPS アドレス。空欄にすると既定のサーバーを使います。</string>
+    <string name="cover_proxy_key">アクセスキー</string>
+    <string name="cover_proxy_key_hint">キーを必要とする表紙プロキシでのみ使います。そのアドレスにだけ送信され、バックアップには含まれません。</string>
     <string name="online_covers_hint">表紙を Open Library、DNB、DIGAR、Bookbites から、著者の写真を Open Library から取得します。</string>
     <string name="open_failed">このファイルを開けませんでした。</string>
     <string name="page_failed">このページを表示できませんでした。</string>

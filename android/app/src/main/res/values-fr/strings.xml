@@ -76,6 +76,8 @@
     <string name="no_results">Aucun résultat.</string>
     <string name="cover_proxy_url">Proxy de couvertures</string>
     <string name="cover_proxy_url_hint">Adresse HTTPS d\'un serveur exécutant le proxy d\'images de Shelf. Laisser vide pour l\'adresse par défaut.</string>
+    <string name="cover_proxy_key">Clé d’accès</string>
+    <string name="cover_proxy_key_hint">Seulement pour un proxy de couvertures qui demande une clé. Envoyée uniquement à cette adresse et jamais incluse dans une sauvegarde.</string>
     <string name="online_covers_hint">Récupérer les couvertures depuis Open Library, la DNB, DIGAR et Bookbites, et les photos d\'auteurs depuis Open Library.</string>
     <string name="open_failed">Impossible d\'ouvrir ce fichier.</string>
     <string name="page_failed">Impossible d\'afficher cette page.</string>

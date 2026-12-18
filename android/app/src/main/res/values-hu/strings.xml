@@ -80,6 +80,8 @@
     <string name="no_results">Nincs találat.</string>
     <string name="cover_proxy_url">Borítóproxy</string>
     <string name="cover_proxy_url_hint">A Shelf képproxyt futtató szerver HTTPS-címe. Hagyd üresen az alapértelmezetthez.</string>
+    <string name="cover_proxy_key">Hozzáférési kulcs</string>
+    <string name="cover_proxy_key_hint">Csak olyan borítóproxyhoz, amely kulcsot kér. Csak erre a címre küldi el az app, és sosem kerül biztonsági mentésbe.</string>
     <string name="online_covers_hint">Borítók letöltése az Open Library, a DNB, a DIGAR és a Bookbites oldaláról, szerzőfotók az Open Libraryből.</string>
     <string name="open_failed">Ezt a fájlt nem sikerült megnyitni.</string>
     <string name="page_failed">Ezt az oldalt nem sikerült megjeleníteni.</string>

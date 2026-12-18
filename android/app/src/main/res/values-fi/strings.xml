@@ -76,6 +76,8 @@
     <string name="no_results">Ei tuloksia.</string>
     <string name="cover_proxy_url">Kansikuvapalvelin</string>
     <string name="cover_proxy_url_hint">HTTPS-osoite palvelimelle, jolla on Shelfin kuvapalvelin. Jätä tyhjäksi oletusosoitetta varten.</string>
+    <string name="cover_proxy_key">Käyttöavain</string>
+    <string name="cover_proxy_key_hint">Vain kansikuvapalvelimelle, joka vaatii avaimen. Lähetetään vain kyseiseen osoitteeseen eikä koskaan sisälly varmuuskopioon.</string>
     <string name="online_covers_hint">Hae kansikuvat Open Librarysta, DNB:stä, DIGARista ja Bookbitesista, kirjailijakuvat Open Librarysta.</string>
     <string name="open_failed">Tiedostoa ei voitu avata.</string>
     <string name="page_failed">Sivua ei voitu näyttää.</string>

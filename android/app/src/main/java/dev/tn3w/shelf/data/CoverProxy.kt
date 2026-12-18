@@ -1,6 +1,9 @@
 package dev.tn3w.shelf.data
 
 import android.os.Build
+import coil3.network.NetworkHeaders
+import coil3.network.httpHeaders
+import coil3.request.ImageRequest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -24,6 +27,16 @@ fun isValidProxy(url: String): Boolean {
 fun Settings.coverProxyBase(): String? {
     if (!coverProxy || !avifSupported) return null
     return coverProxyUrl.ifEmpty { COVER_PROXY }.takeIf(::isValidProxy)?.trimEnd('/')
+}
+
+fun cleanProxyKey(key: String) = key.filter { it in '!'..'~' }
+
+fun Settings.coverProxyAuthorization() = "Bearer $coverProxyKey"
+    .takeIf { coverProxyUrl.isNotEmpty() && coverProxyKey.isNotEmpty() }
+
+fun ImageRequest.Builder.authorized(authorization: String?) = apply {
+    if (authorization == null) return@apply
+    httpHeaders(NetworkHeaders.Builder().set("Authorization", authorization).build())
 }
 
 private fun width(widths: IntArray, pixels: Int) =

@@ -15,11 +15,3 @@ updates:
     groups:
       all:
         patterns: ["*"]
-
-  - package-ecosystem: cargo
-    directory: /tooling/server
-    schedule:
-      interval: monthly
-    groups:
-      all:
-        patterns: ["*"]

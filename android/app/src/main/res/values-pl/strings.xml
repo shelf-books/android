@@ -76,6 +76,8 @@
     <string name="no_results">Brak wyników.</string>
     <string name="cover_proxy_url">Proxy okładek</string>
     <string name="cover_proxy_url_hint">Adres HTTPS serwera z proxy obrazów Shelf. Zostaw puste, aby użyć domyślnego adresu.</string>
+    <string name="cover_proxy_key">Klucz dostępu</string>
+    <string name="cover_proxy_key_hint">Tylko dla proxy okładek, które wymaga klucza. Wysyłany wyłącznie na ten adres i nigdy nie trafia do kopii zapasowej.</string>
     <string name="online_covers_hint">Pobieraj okładki z Open Library, DNB, DIGAR i Bookbites, zdjęcia autorów z Open Library.</string>
     <string name="open_failed">Nie można otworzyć tego pliku.</string>
     <string name="page_failed">Nie można wyświetlić tej strony.</string>

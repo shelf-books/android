@@ -4,12 +4,12 @@
 //   node suggest.mjs --show /b/151919/en     what a page has now, editions included
 //   node suggest.mjs --show /series/16114008/en
 //
-// The file follows static/edit.schema.json: {"note": "…", "edits": […]}. Covers and photos
+// The file follows src/edits/edit.schema.json of shelf-books/site: {"note": "…", "edits": […]}. Covers and photos
 // may name an image file next to it instead of an uploaded image. What was sent is kept in
 // changes.json.sent, so that a second run only sends the rest.
 
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const PER_BATCH = 20;
@@ -30,10 +30,9 @@ if (!shown && (!file || file.startsWith('--'))) {
   process.exit(2);
 }
 
-const scripts = new URL('server/static/s/', import.meta.url);
-const solver = readdirSync(scripts).find((name) => name.startsWith('pow.'));
+const solver = new URL('pow.js', import.meta.url);
 const page = { postMessage: (counter) => (page.counter = counter) };
-new Function('self', readFileSync(new URL(solver, scripts), 'utf8'))(page);
+new Function('self', readFileSync(solver, 'utf8'))(page);
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 

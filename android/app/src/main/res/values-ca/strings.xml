@@ -80,6 +80,8 @@
     <string name="no_results">Cap resultat.</string>
     <string name="cover_proxy_url">Servidor intermediari de cobertes</string>
     <string name="cover_proxy_url_hint">Adreça HTTPS d’un servidor amb el servidor intermediari d’imatges de Shelf. Deixa-ho en blanc per fer servir el predeterminat.</string>
+    <string name="cover_proxy_key">Clau d’accés</string>
+    <string name="cover_proxy_key_hint">Només per a un servidor intermediari de cobertes que demani una clau. S’envia només a aquesta adreça i mai no forma part d’una còpia de seguretat.</string>
     <string name="online_covers_hint">Obtén cobertes d’Open Library, DNB, DIGAR i Bookbites, i fotos d’autors d’Open Library.</string>
     <string name="open_failed">No s’ha pogut obrir aquest fitxer.</string>
     <string name="page_failed">No s’ha pogut mostrar aquesta pàgina.</string>

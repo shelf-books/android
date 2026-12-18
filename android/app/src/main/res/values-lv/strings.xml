@@ -80,6 +80,8 @@
     <string name="no_results">Nav rezultātu.</string>
     <string name="cover_proxy_url">Vāku starpniekserveris</string>
     <string name="cover_proxy_url_hint">Servera, kurā darbojas Shelf attēlu starpniekserveris, HTTPS adrese. Atstājiet tukšu noklusējumam.</string>
+    <string name="cover_proxy_key">Piekļuves atslēga</string>
+    <string name="cover_proxy_key_hint">Tikai vāku starpniekserverim, kas prasa atslēgu. Tiek sūtīta tikai uz šo adresi un nekad netiek iekļauta dublējumā.</string>
     <string name="online_covers_hint">Iegūt vākus no Open Library, DNB, DIGAR un Bookbites, autoru fotoattēlus no Open Library.</string>
     <string name="open_failed">Šo failu nevarēja atvērt.</string>
     <string name="page_failed">Šo lapu nevarēja parādīt.</string>

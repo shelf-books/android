@@ -76,6 +76,8 @@
     <string name="no_results">결과가 없습니다.</string>
     <string name="cover_proxy_url">표지 프록시</string>
     <string name="cover_proxy_url_hint">Shelf 이미지 프록시가 실행 중인 서버의 HTTPS 주소입니다. 기본 주소를 쓰려면 비워 두세요.</string>
+    <string name="cover_proxy_key">액세스 키</string>
+    <string name="cover_proxy_key_hint">키를 요구하는 표지 프록시에만 필요합니다. 해당 주소로만 전송되며 백업에는 포함되지 않습니다.</string>
     <string name="online_covers_hint">Open Library, DNB, DIGAR, Bookbites에서 표지 이미지를, Open Library에서 작가 사진을 가져옵니다.</string>
     <string name="open_failed">이 파일을 열 수 없습니다.</string>
     <string name="page_failed">이 페이지를 표시할 수 없습니다.</string>
