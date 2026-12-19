@@ -1,0 +1,35 @@
+name: Translations
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - app/src/main/res/values*/strings.xml
+      - app/fastlane/metadata/android/**.txt
+      - scripts/translations.py
+      - .github/workflows/translations.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translations
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - run: python3 scripts/translations.py export "$RUNNER_TEMP/texts.json"
+
+      - name: Publish for shlf.bid/translate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan translations
+          cp "$RUNNER_TEMP/texts.json" texts.json
+          git add texts.json
+          git commit -m "Texts of $GITHUB_SHA"
+          git push --force origin translations
