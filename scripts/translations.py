@@ -17,6 +17,7 @@ STORE = ROOT / "app/fastlane/metadata/android"
 ACCEPTED = "https://shlf.bid/translations/android/accepted"
 STORE_LIMITS = {"title": 30, "short_description": 80, "full_description": 4000}
 CHANGELOG_LIMIT = 500
+QUANTITIES = {"zero", "one", "two", "few", "many"}
 STRING = re.compile(
     r'    <string name="(\w+)">(.*)</string>\n'
     r'|    <plurals name="(\w+)">\n((?:        <item .*\n)+)    </plurals>\n'
@@ -120,14 +121,22 @@ def export(output):
     Path(output).write_text(json.dumps(data, ensure_ascii=False, sort_keys=True))
 
 
+def is_in_use(key, known):
+    """Plural forms English lacks, like `books#few`, belong to `books#other`."""
+    name, _, quantity = key.partition("#")
+    return key in known or quantity in QUANTITIES and f"{name}#other" in known
+
+
 def apply():
     request = urllib.request.Request(ACCEPTED, headers={"User-Agent": "Shelf"})
     with urllib.request.urlopen(request) as response:
         accepted = json.load(response)
     folders = store_folders()
+    known = {*read_store("en-US"), *read_strings("en")}
     for language, texts in accepted.items():
         current = texts_of(language, folders)
-        new = {key: text for key, text in texts.items() if current.get(key) != text}
+        new = {key: text for key, text in texts.items()
+               if is_in_use(key, known) and current.get(key) != text}
         strings = {key: text for key, text in new.items()
                    if not key.startswith("store/")}
         is_known = language in app_languages()

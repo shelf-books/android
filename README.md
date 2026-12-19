@@ -10,11 +10,10 @@ No account. No ads. No tracking. Free and open source.
 **Website: [shlf.bid](https://shlf.bid)** · [Book catalogue](https://shlf.bid/#books) · [Free book API](https://shlf.bid/api)
 
 [![Release](https://img.shields.io/github/v/release/shelf-books/android?filter=v*&label=release&color=4c8)](https://github.com/shelf-books/android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/shelf-books/android/total?color=48c)](https://github.com/shelf-books/android/releases)
+[![Downloads](https://dl.shlf.bid/badges/downloads.svg)](https://github.com/shelf-books/android/releases)
 [![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)](https://www.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
-[![Translation status](https://hosted.weblate.org/widget/shelf/svg-badge.svg)](https://hosted.weblate.org/engage/shelf/)
 
 <a href="https://dl.shlf.bid/latest/shelf.apk"><img src="https://dl.shlf.bid/badges/v2/get-it-on-github.png" height="60" alt="Get it on GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%257B%2522id%2522%253A%2522dev.tn3w.shelf%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fshelf-books%252Fandroid%2522%252C%2522author%2522%253A%2522shelf-books%2522%252C%2522name%2522%253A%2522Shelf%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255Eshelf%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D"><img src="https://dl.shlf.bid/badges/v2/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
@@ -134,7 +133,8 @@ Dansk · Norsk · Magyar · Română · Türkçe · Hrvatski · Català · Ελ�
 Български · Српски · العربية · עברית · తెలుగు · हिन्दी ·
 தமிழ் (app) · ಕನ್ನಡ (app) · മലയാളം (app)
 
-<a href="https://hosted.weblate.org/engage/shelf/"><img src="https://hosted.weblate.org/widget/shelf/multi-auto.svg" alt="Translation status"></a>
+Something sounds wrong, or your language is missing?
+[Translate Shelf on shlf.bid](https://shlf.bid/translate), no account needed.
 
 ## Questions
 
@@ -180,7 +180,7 @@ comfortable to read.
 ## Support Shelf
 
 - ⭐ **Star this repo**: it helps others find Shelf
-- 🌍 [**Translate**](https://hosted.weblate.org/engage/shelf/) into your language
+- 🌍 [**Translate**](https://shlf.bid/translate) into your language
 - 🐞 [**Report a bug**](https://github.com/shelf-books/android/issues/new/choose) or
   [**share an idea**](https://github.com/shelf-books/android/discussions)
 - ☕ [**Buy me a coffee**](https://buymeacoffee.com/tn3w)
@@ -199,13 +199,13 @@ Developers: how to build, test and send a change is in
       <a href="https://github.com/mrvigneshvt"><img src="https://github.com/mrvigneshvt.png?size=128" width="64" alt=""><br><sub><b>mrvigneshvt</b></sub></a><br><sub><a href="https://github.com/shelf-books/android/issues?q=author%3Amrvigneshvt">Listen fixes and reports</a></sub>
     </td>
     <td align="center">
-      <a href="https://hosted.weblate.org/user/Devoidfull/"><img src="https://github.com/WeblateOrg.png?size=128" width="64" alt=""><br><sub><b>Devoidfull</b></sub></a><br><sub>Russian</sub>
+      <img src="https://github.com/ghost.png?size=128" width="64" alt=""><br><sub><b>Devoidfull</b></sub><br><sub>Russian</sub>
     </td>
   </tr>
 </table>
 
 Thanks to everyone who [contributed code](https://github.com/shelf-books/android/graphs/contributors)
-or [translated Shelf](https://hosted.weblate.org/engage/shelf/).
+or [translated Shelf](https://shlf.bid/translate).
 
 ---
 

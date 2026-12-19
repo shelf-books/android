@@ -8,28 +8,51 @@ on:
       - app/fastlane/metadata/android/**.txt
       - scripts/translations.py
       - .github/workflows/translations.yml
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
   group: translations
-  cancel-in-progress: true
 
 jobs:
-  publish:
+  sync:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
 
-      - run: python3 scripts/translations.py export "$RUNNER_TEMP/texts.json"
-
-      - name: Publish for shlf.bid/translate
+      - name: Write the accepted translations into the app
+        id: apply
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/translations.py apply
+          git add app
+          git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.apply.outputs.changed
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Test and commit them
+        if: steps.apply.outputs.changed
+        run: |
+          ./gradlew testGithubDebugUnitTest --tests '*TranslationsTest'
+          git commit -m "Add translations from shlf.bid/translate"
+          git push origin HEAD:master
+
+      - name: Publish all texts for shlf.bid/translate
+        run: |
+          python3 scripts/translations.py export "$RUNNER_TEMP/texts.json"
           git switch --orphan translations
           cp "$RUNNER_TEMP/texts.json" texts.json
           git add texts.json
-          git commit -m "Texts of $GITHUB_SHA"
+          git commit -m "All texts of the app"
           git push --force origin translations

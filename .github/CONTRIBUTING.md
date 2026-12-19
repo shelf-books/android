@@ -7,8 +7,8 @@ build is fine too; the MIT license asks only for attribution.
   Security issues go to [SECURITY.md](SECURITY.md) instead.
 - **Wrong or missing book data:** correct it on [shlf.bid/edit](https://shlf.bid/edit), no
   account needed.
-- **Translation:** on [Weblate](https://hosted.weblate.org/engage/shelf/), see
-  [Translate](#translate).
+- **Translation:** on [shlf.bid/translate](https://shlf.bid/translate), no account
+  needed, see [Translate](#translate).
 
 ## Where things are
 
@@ -83,9 +83,12 @@ python3 scripts/thumbnail.py
 
 ## Translate
 
-App texts (component `app`) and the store listing (`fastlane`) are translated on
-[Weblate](https://hosted.weblate.org/engage/shelf/), which opens the pull requests itself.
-Please don't edit `values-*/strings.xml` by hand.
+App texts and the store listing are translated on
+[shlf.bid/translate](https://shlf.bid/translate). A person checks every text, then the
+`Translations` workflow commits it here within a day. Please don't edit
+`values-*/strings.xml` by hand. New English texts show up there by themselves.
+
+A new language first needs its `values-<code>` folder; open an issue to ask for one.
 
 Store texts have limits: title 30 characters, short description 80, full description 4000,
 changelog 500.
