@@ -35,6 +35,9 @@ class NetworkTest {
         val github = "https://github.com/$REPOSITORY/releases/download/v9.9.9/shelf.apk"
         assertEquals("${DOWNLOAD_MIRROR}v9.9.9/shelf.apk", mirrored(github))
 
+        val former = "https://github.com/tn3w/Shelf/releases/download/v9.9.9/shelf.apk"
+        assertEquals("${DOWNLOAD_MIRROR}v9.9.9/shelf.apk", mirrored(former))
+
         val other = "https://github.com/someone/fork/releases/download/v1/shelf.apk"
         assertEquals(other, mirrored(other))
         assertEquals("https://api.github.com/x", mirrored("https://api.github.com/x"))

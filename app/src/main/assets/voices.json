@@ -7,7 +7,7 @@
    "version": "2026-11",
    "licence": "Apache-2.0",
    "attribution": "Qwen3-1.7B by Alibaba Qwen, Apache 2.0; fine-tuned by Shelf on PDNC (CC BY 4.0) and public-domain books",
-   "source": "https://github.com/tn3w/Shelf/releases/tag/voices-2026-11",
+   "source": "https://github.com/shelf-books/android/releases/tag/voices-2026-11",
    "ram": 1300000000,
    "files": [
     {

@@ -112,7 +112,7 @@ val releaseOrder = Comparator<String> { first, second ->
         ?: left.size.compareTo(right.size)
 }
 
-const val REPOSITORY = "tn3w/Shelf"
+const val REPOSITORY = "shelf-books/android"
 private val GITHUB_REPOSITORY = Regex("""[\w.-]+/[\w.-]+""")
 
 fun releasesUrl(source: String) = when {

@@ -64,7 +64,7 @@ class ModelTest {
     @Test
     fun validatesSources() {
         assertTrue(isValidSource(""))
-        assertTrue(isValidSource("tn3w/Shelf"))
+        assertTrue(isValidSource("shelf-books/android"))
         assertTrue(isValidSource("https://example.org/manifest.json"))
         assertFalse(isValidSource("http://example.org/manifest.json"))
         assertFalse(isValidSource("not a source"))

@@ -345,7 +345,7 @@ def catalogue_of(language):
 def catalogue_packs(languages):
     gradle = (ROOT / "app/build.gradle.kts").read_text()
     release = re.search(r'catalogueRelease = "([^"]+)"', gradle)[1]
-    base = f"https://github.com/tn3w/Shelf/releases/download/{release}"
+    base = f"https://github.com/shelf-books/android/releases/download/{release}"
     folder = CACHE / release
     manifest = json.loads(download(f"{base}/manifest.json", folder / "manifest.json")
                           .read_text())

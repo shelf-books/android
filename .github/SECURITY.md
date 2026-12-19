@@ -7,7 +7,7 @@ The latest release only.
 ## Reporting a vulnerability
 
 Report privately through
-[GitHub Security Advisories](https://github.com/tn3w/Shelf/security/advisories/new).
+[GitHub Security Advisories](https://github.com/shelf-books/android/security/advisories/new).
 Please do not open a public issue.
 
 Include the affected version, steps to reproduce and the impact you see. Expect a first

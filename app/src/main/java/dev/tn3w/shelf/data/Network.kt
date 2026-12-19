@@ -19,7 +19,7 @@ import java.time.Instant
 import java.util.concurrent.TimeUnit
 
 private const val MAX_TEXT_BYTES = 16L * 1024 * 1024
-private const val USER_AGENT = "Shelf (https://github.com/tn3w/Shelf)"
+private const val USER_AGENT = "Shelf (https://github.com/shelf-books/android)"
 val json = Json {
     ignoreUnknownKeys = true
     coerceInputValues = true
@@ -84,14 +84,11 @@ class OfflineException : IOException("offline mode blocks network access")
 
 @Volatile var networkAllowed = false
 
-private const val RELEASE_DOWNLOADS = "https://github.com/$REPOSITORY/releases/download/"
+private val RELEASE_DOWNLOADS =
+    Regex("^https://github\\.com/(tn3w/Shelf|$REPOSITORY)/releases/download/")
 const val DOWNLOAD_MIRROR = "https://dl.shlf.bid/"
 
-fun mirrored(url: String) = if (url.startsWith(RELEASE_DOWNLOADS)) {
-    DOWNLOAD_MIRROR + url.removePrefix(RELEASE_DOWNLOADS)
-} else {
-    url
-}
+fun mirrored(url: String) = url.replace(RELEASE_DOWNLOADS, DOWNLOAD_MIRROR)
 
 val http: OkHttpClient = OkHttpClient.Builder()
     .connectTimeout(15, TimeUnit.SECONDS)

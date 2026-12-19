@@ -19,7 +19,7 @@ import java.util.Locale
 
 const val TRAIL_TAG = "Shelf"
 private const val ADDRESS = "feedback@shlf.bid"
-private const val ISSUES_URL = "https://github.com/tn3w/Shelf/issues/new"
+private const val ISSUES_URL = "https://github.com/shelf-books/android/issues/new"
 private const val MARKER = "Sent from Shelf"
 private const val LOG_MARKER = "--- log ---"
 private const val CRASH_FILE = "last-crash.txt"

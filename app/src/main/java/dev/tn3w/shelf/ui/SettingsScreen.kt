@@ -50,7 +50,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
-private const val SOURCE_URL = "https://github.com/tn3w/Shelf"
+private const val SOURCE_URL = "https://github.com/shelf-books/android"
 private val GOALS = listOf(0, 5, 10, 20, 30, 50)
 private val YEARLY_GOALS = listOf(0, 12, 24, 36, 52)
 private val SPACINGS = mapOf(

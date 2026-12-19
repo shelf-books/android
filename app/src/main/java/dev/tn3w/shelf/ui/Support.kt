@@ -21,7 +21,7 @@ import dev.tn3w.shelf.data.Saved
 import dev.tn3w.shelf.data.Settings
 import dev.tn3w.shelf.data.Shelf
 
-private const val REPOSITORY_URL = "https://github.com/tn3w/Shelf"
+private const val REPOSITORY_URL = "https://github.com/shelf-books/android"
 private const val FINISHED_BOOKS = 3
 private const val DAYS_IN_USE = 7
 private const val DAY_MILLIS = 86_400_000L

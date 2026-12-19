@@ -3,7 +3,7 @@
 Bug reports, translations, ideas and code are all welcome. Forking and shipping your own
 build is fine too; the MIT license asks only for attribution.
 
-- **Bug or idea:** use the [issue templates](https://github.com/tn3w/Shelf/issues/new/choose).
+- **Bug or idea:** use the [issue templates](https://github.com/shelf-books/android/issues/new/choose).
   Security issues go to [SECURITY.md](SECURITY.md) instead.
 - **Wrong or missing book data:** correct it on [shlf.bid/edit](https://shlf.bid/edit), no
   account needed.

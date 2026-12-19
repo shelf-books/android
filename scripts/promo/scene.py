@@ -115,7 +115,7 @@ CAPTIONS = [
     ("Your year, wrapped.", 50.0, 52.6, -0.22, 0.05, 0.085),
     ("Shelf", 54.0, 58.0, 0.0, -0.2, 0.13),
     ("Free. Open source. Offline.", 54.8, 58.0, 0.0, -0.31, 0.04),
-    ("github.com/tn3w/Shelf", 55.4, 58.0, 0.0, -0.39, 0.036),
+    ("github.com/shelf-books/android", 55.4, 58.0, 0.0, -0.39, 0.036),
 ]
 CAPTION_GAP = 1.2
 LIGHT_RIG = [

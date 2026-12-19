@@ -19,9 +19,9 @@ OPEN = {
     "Apache-2.0", "MIT", "BSD-3-Clause", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "OFL-1.1"
 }
 RELEASE = "voices-2026-11"
-GITHUB = f"https://api.github.com/repos/tn3w/Shelf/releases/tags/{RELEASE}"
+GITHUB = f"https://api.github.com/repos/shelf-books/android/releases/tags/{RELEASE}"
 SPEAKER = "shelf-speaker-qwen3-1.7b-q4_k_m.gguf"
-DOWNLOAD = f"https://github.com/tn3w/Shelf/releases/download/{RELEASE}"
+DOWNLOAD = f"https://github.com/shelf-books/android/releases/download/{RELEASE}"
 POCKET = "kyutai/pocket-tts-without-voice-cloning"
 CODE = "kyutai-labs/pocket-tts"
 CODE_COMMIT = "c91f50f38c6b914d49dbdff51b8d322edf843db2"
@@ -106,7 +106,7 @@ def speaker():
         "licence": "Apache-2.0",
         "attribution": "Qwen3-1.7B by Alibaba Qwen, Apache 2.0; fine-tuned by Shelf on "
         "PDNC (CC BY 4.0) and public-domain books",
-        "source": f"https://github.com/tn3w/Shelf/releases/tag/{RELEASE}",
+        "source": f"https://github.com/shelf-books/android/releases/tag/{RELEASE}",
         "ram": 1_300_000_000,
         "files": [
             {
