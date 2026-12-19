@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="android/design/shelf-icon.svg" width="96" alt="Shelf icon">
+<img src=".github/assets/shelf-icon.svg" width="96" alt="Shelf icon">
 
 # Shelf
 
@@ -21,15 +21,15 @@ No account. No ads. No tracking. Free and open source.
 <a href="https://f-droid.org/packages/dev.tn3w.shelf/"><img src="https://dl.shlf.bid/badges/v2/get-it-on.png" height="60" alt="Get it on F-Droid"></a>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/1_home.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.jpg" width="22%" alt="home"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/2_listen.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/2_listen.jpg" width="22%" alt="listen"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/3_reader.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3_reader.jpg" width="22%" alt="reader"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/4_book.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4_book.jpg" width="22%" alt="book"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/1_home.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.jpg" width="22%" alt="home"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/2_listen.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/2_listen.jpg" width="22%" alt="listen"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/3_reader.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/3_reader.jpg" width="22%" alt="reader"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/4_book.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/4_book.jpg" width="22%" alt="book"></picture>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/5_wrapped.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5_wrapped.jpg" width="22%" alt="wrapped"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/6_library.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6_library.jpg" width="22%" alt="library"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/7_explore.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/7_explore.jpg" width="22%" alt="explore"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="android/design/screenshots/dark/8_scan.jpg"><img src="android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/8_scan.jpg" width="22%" alt="scan"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/5_wrapped.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/5_wrapped.jpg" width="22%" alt="wrapped"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/6_library.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/6_library.jpg" width="22%" alt="library"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/7_explore.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/7_explore.jpg" width="22%" alt="explore"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/8_scan.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/8_scan.jpg" width="22%" alt="scan"></picture>
 </p>
 
 https://github.com/user-attachments/assets/7264823b-87bf-42f3-b9d0-bf1d1927186a
@@ -97,26 +97,26 @@ Point your camera at a book. Shelf recognizes it on your phone. Barcodes work to
 
 ## Your reading year
 
-<img src="android/design/wrapped.png" width="100%" alt="Year in books: ten story slides from cover wall to shareable card">
+<img src=".github/assets/wrapped.png" width="100%" alt="Year in books: ten story slides from cover wall to shareable card">
 
 Daily and yearly goals, streaks and monthly stats, replayed as stories with a card to share.
 
 ## Covers for every book
 
-<img src="android/design/covers.png" width="100%" alt="Covers drawn on device in the style of each genre">
+<img src=".github/assets/covers.png" width="100%" alt="Covers drawn on device in the style of each genre">
 
 Books without a cover get one, drawn on your phone in the style of their genre.
 
 ## Widgets
 
-<img src="android/design/widgets.png" width="100%" alt="Home screen widgets: continue reading, reading streak and reading shelf">
+<img src=".github/assets/widgets.png" width="100%" alt="Home screen widgets: continue reading, reading streak and reading shelf">
 
 Continue your book from the home screen, in the colours of its cover. Your streak and
 everything you are reading sit beside it in your phone's colours.
 
 ## Android Auto
 
-<img src="android/design/android-auto.png" width="100%" alt="Android Auto: library with covers and an audiobook playing with chapter and progress">
+<img src=".github/assets/android-auto.png" width="100%" alt="Android Auto: library with covers and an audiobook playing with chapter and progress">
 
 Pick up your audiobook or have any ebook read aloud in the car, with covers, chapters
 and voice search.
@@ -125,15 +125,6 @@ and voice search.
 
 `EPUB` `MOBI` `AZW3` `PDF` `FB2` `CBZ` `CBR` `CB7` `DOCX` `ODT` `RTF` `HTML` `TXT` `MD`
 · `MP3` `M4B` `M4A` `OGG` `Opus` `FLAC` `WAV`
-
-## Smolshelf
-
-A small sister app: library, catalogue search, import, reader and read aloud, nothing
-else. It uses the [book API](https://shlf.bid/api) instead of an on-device catalogue and
-needs only internet and background playback. Reads EPUB, MOBI, AZW3, FB2, PDF, CBZ,
-TXT, MD, HTML and common audio files. Get `smolshelf.apk` from the
-[latest release](https://github.com/tn3w/Shelf/releases/latest); source in
-[`android/smol`](android/smol).
 
 ## In your language
 

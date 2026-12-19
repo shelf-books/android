@@ -14,19 +14,18 @@ build is fine too; the MIT license asks only for attribution.
 
 | Path | Holds |
 |---|---|
-| `android/app` | The app |
-| `android/smol` | Smolshelf, the small version |
-| `tooling/` | Scanner model, voices, screenshots, promo video, feedback mail Worker |
+| `app/` | The app |
+| `scripts/` | Scanner model, voices, screenshots, promo video |
 | [shelf-books/catalogue](https://github.com/shelf-books/catalogue) | Builds the book catalogues: sources, licences, file formats |
 | [shelf-books/site](https://github.com/shelf-books/site) | Website, API and covers at shlf.bid |
 | [shelf-books/covers](https://github.com/shelf-books/covers) | Cover proxy to host yourself |
+| [shelf-books/feedback](https://github.com/shelf-books/feedback) | Turns feedback mails from the app into issues |
 
 ## Build
 
-You need JDK 25 and Android SDK 37. Open `android/` in Android Studio, or:
+You need JDK 25 and Android SDK 37. Open the repository in Android Studio, or:
 
 ```sh
-cd android
 ./gradlew assembleGithubDebug
 ```
 
@@ -46,8 +45,7 @@ builds must stay reproducible.
 3. Run the checks:
 
    ```sh
-   ktlint -F "android/app/src/**/*.kt"
-   cd android
+   ktlint -F "app/src/**/*.kt"
    ./gradlew lintGithubDebug lintFdroidRelease testGithubDebugUnitTest testFdroidDebugUnitTest
    ```
 
@@ -63,7 +61,7 @@ with invented books and authors.
 ## Common changes
 
 **A source of free books** is a JSON file in
-[`assets/sources/`](../android/app/src/main/assets/sources), data only. Copy one that is
+[`assets/sources/`](../app/src/main/assets/sources), data only. Copy one that is
 close and try it in the app under Settings › Free books › Own sources, where **Test** shows
 every request. `Providers.kt` reads them.
 
@@ -71,17 +69,17 @@ every request. `Providers.kt` reads them.
 
 ```sh
 pip install onnx pyyaml numpy
-python3 tooling/scan.py
+python3 scripts/scan.py
 ```
 
 **Store screenshots and the social preview** need an emulator and `ffmpeg`:
 
 ```sh
-python3 tooling/screenshots.py --locales en de
-python3 tooling/thumbnail.py
+python3 scripts/screenshots.py --locales en de
+python3 scripts/thumbnail.py
 ```
 
-**Voices** have their own [README](../tooling/voices/README.md).
+**Voices** have their own [README](../scripts/voices/README.md).
 
 ## Translate
 

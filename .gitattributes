@@ -1,4 +1,2 @@
-.github/site/** linguist-vendored
-android/app/src/test/samples/** linguist-vendored
-tooling/** linguist-vendored
-tooling/**/*.rs -linguist-vendored
+app/src/test/samples/** linguist-vendored
+scripts/** linguist-vendored

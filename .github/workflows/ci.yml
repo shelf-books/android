@@ -13,12 +13,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  CARGO_INCREMENTAL: 0
-  CARGO_PROFILE_DEV_DEBUG: 0
-  CARGO_PROFILE_TEST_DEBUG: 0
-  CARGO_TARGET_DIR: ${{ github.workspace }}/tooling/target
-
 jobs:
   android:
     runs-on: ubuntu-24.04
@@ -27,17 +21,14 @@ jobs:
       matrix:
         include:
           - check: lint
-            tasks: lintGithubDebug lintFdroidRelease :smol:lintRelease
+            tasks: lintGithubDebug lintFdroidRelease
           - check: test
-            tasks: testGithubDebugUnitTest testFdroidDebugUnitTest :smol:testDebugUnitTest
+            tasks: testGithubDebugUnitTest testFdroidDebugUnitTest
           - check: release
             tasks: >-
               assembleGithubDebug minifyGithubReleaseWithR8 testGithubDebugUnitTest
               --tests dev.tn3w.shelf.ReleaseRouteTest
     name: android (${{ matrix.check }})
-    defaults:
-      run:
-        working-directory: android
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -62,7 +53,7 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors -o ktlint "$KTLINT"
           echo "$KTLINT_SHA256  ktlint" | sha256sum -c -
           chmod +x ktlint
-          ./ktlint "app/src/**/*.kt" "smol/src/**/*.kt"
+          ./ktlint "app/src/**/*.kt"
 
       - run: ./gradlew ${{ matrix.tasks }}
 
@@ -74,7 +65,6 @@ jobs:
 
       - run: apt-get update && apt-get install -y python3-onnx python3-yaml python3-numpy
 
-      - run: python3 tooling/scan.py /tmp/scan.bin
+      - run: python3 scripts/scan.py /tmp/scan.bin
 
-      - run: cmp /tmp/scan.bin android/app/src/main/assets/scan.bin
-
+      - run: cmp /tmp/scan.bin app/src/main/assets/scan.bin

@@ -1,5 +1,0 @@
-<resources>
-    <style name="Theme.Smolshelf" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/launcher_background</item>
-    </style>
-</resources>

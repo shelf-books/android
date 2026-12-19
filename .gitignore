@@ -1,6 +1,6 @@
 *.log
 *.jar
-!android/gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.zip
 *.tar.gz
 
@@ -25,9 +25,7 @@ play-service-account*.json
 *.aab
 *.m4b
 *.epub
-!android/app/src/test/samples/*.epub
-
-target/
+!app/src/test/samples/*.epub
 
 .venv/
 __pycache__/
@@ -41,13 +39,7 @@ __pycache__/
 
 .env
 
-tooling/promo/out/
-
-scanbench/
-
-.github/site/shots/
-.github/site/covers-*.webp
-.github/site/icon.svg
-.github/site/thumbnail.jpg
-
-tooling/show/
+.local/
+scripts/promo/out/
+scripts/scanbench/
+scripts/show/

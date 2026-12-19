@@ -11,9 +11,6 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     environment: release
-    defaults:
-      run:
-        working-directory: android
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -46,7 +43,6 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: >
           ./gradlew assembleGithubRelease assembleUpdateRelease assembleFdroidRelease
-          :smol:assembleRelease
           testGithubDebugUnitTest --tests dev.tn3w.shelf.ReleaseRouteTest --parallel
 
       - name: Collect
@@ -55,7 +51,6 @@ jobs:
           cp app/build/outputs/apk/github/release/*.apk dist/shelf.apk
           cp app/build/outputs/apk/update/release/*.apk dist/shelf-update.apk
           cp app/build/outputs/apk/fdroid/release/*.apk dist/shelf-fdroid.apk
-          cp smol/build/outputs/apk/release/*.apk dist/smolshelf.apk
           (cd dist && sha256sum *.apk > SHA256SUMS)
           code=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
           for locale in app/fastlane/metadata/android/*/; do
