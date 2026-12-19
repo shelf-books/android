@@ -194,7 +194,7 @@ comfortable to read.
   [**share an idea**](https://github.com/tn3w/Shelf/discussions)
 - ☕ [**Buy me a coffee**](https://buymeacoffee.com/tn3w)
 
-Developers: building, architecture and the catalogue pipeline are in
+Developers: how to build, test and send a change is in
 [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Contributors
