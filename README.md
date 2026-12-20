@@ -199,6 +199,9 @@ Developers: how to build, test and send a change is in
       <a href="https://github.com/mrvigneshvt"><img src="https://github.com/mrvigneshvt.png?size=128" width="64" alt=""><br><sub><b>mrvigneshvt</b></sub></a><br><sub><a href="https://github.com/shelf-books/android/issues?q=author%3Amrvigneshvt">Listen fixes and reports</a></sub>
     </td>
     <td align="center">
+      <a href="https://github.com/Jackson-Nickk"><img src="https://github.com/Jackson-Nickk.png?size=128" width="64" alt=""><br><sub><b>Jackson-Nickk</b></sub></a><br><sub><a href="https://github.com/shelf-books/android/issues?q=author%3AJackson-Nickk">Reader and cover reports</a></sub>
+    </td>
+    <td align="center">
       <img src="https://github.com/ghost.png?size=128" width="64" alt=""><br><sub><b>Devoidfull</b></sub><br><sub>Russian</sub>
     </td>
   </tr>
