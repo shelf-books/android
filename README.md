@@ -7,7 +7,7 @@
 **The private book app for Android: find, track and read books, fully offline.**
 No account. No ads. No tracking. Free and open source.
 
-**Website: [shlf.bid](https://shlf.bid)** · [Book catalogue](https://shlf.bid/#books) · [Free book API](https://shlf.bid/api)
+**Website: [app.shlf.bid](https://app.shlf.bid)** · [Book catalogue](https://shlf.bid) · [Free book API](https://shlf.bid/api)
 
 [![Release](https://img.shields.io/github/v/release/shelf-books/android?filter=v*&label=release&color=4c8)](https://github.com/shelf-books/android/releases/latest)
 [![Downloads](https://dl.shlf.bid/badges/downloads.svg)](https://github.com/shelf-books/android/releases)
