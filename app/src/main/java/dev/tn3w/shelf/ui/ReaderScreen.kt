@@ -98,6 +98,7 @@ import dev.tn3w.shelf.sourceOf
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 import android.provider.Settings.System as SystemSettings
 
@@ -656,15 +657,7 @@ private class PageLayout(
     val width: Int,
     val height: Int,
     val gap: Int,
-) {
-    fun fits(page: AnnotatedString): Boolean {
-        val paragraphs = paragraphRanges(page).map {
-            val text = page.subSequence(it.first, it.last + 1)
-            measurer.measure(text, style, constraints = Constraints(maxWidth = width))
-        }
-        return paragraphs.sumOf { it.size.height + gap } - gap <= height
-    }
-}
+)
 
 internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
     val page = text.subSequence(start, end)
@@ -673,6 +666,50 @@ internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedStr
         val style = it.item as? ParagraphStyle
         if (style == null || it.start > 0) return@mapAnnotations it
         AnnotatedString.Range(style.copy(textIndent = null), it.start, it.end)
+    }
+}
+
+internal fun pageEnd(lineStart: Int, lineEnd: Int, word: TextRange) =
+    if (word.min > lineStart && word.max > lineEnd) word.min else lineEnd
+
+private class SectionText(val text: AnnotatedString, val layout: PageLayout) {
+    val measured = measure(text)
+    val paragraphs = text.paragraphStyles.associate { it.start to it.end }
+
+    private fun measure(text: AnnotatedString) = layout.measurer.measure(
+        text, layout.style, constraints = Constraints(maxWidth = layout.width),
+    )
+
+    fun lastLine(first: Int): Int {
+        val top = measured.getLineTop(first)
+        var gaps = 0
+        for (next in first + 1 until measured.lineCount) {
+            if (measured.getLineStart(next) in paragraphs) gaps += layout.gap
+            if (measured.getLineBottom(next) - top + gaps > layout.height) return next - 1
+        }
+        return measured.lineCount - 1
+    }
+
+    fun endOf(start: Int, line: Int): Int {
+        val end = measured.getLineEnd(line)
+        val lineStart = maxOf(start, measured.getLineStart(line))
+        return pageEnd(lineStart, end, measured.getWordBoundary(end))
+    }
+
+    fun fits(start: Int, page: AnnotatedString): Boolean {
+        val heights = paragraphRanges(page).map { range ->
+            val from = start + range.first
+            val end = start + range.last + 1
+            if (paragraphs[from] == end) return@map wholeHeight(from, end)
+            measure(page.subSequence(range.first, range.last + 1)).size.height
+        }
+        return heights.sumOf { it + layout.gap } - layout.gap <= layout.height
+    }
+
+    private fun wholeHeight(start: Int, end: Int): Int {
+        val top = measured.getLineTop(measured.getLineForOffset(start))
+        val bottom = measured.getLineBottom(measured.getLineForOffset(end - 1))
+        return ceil(bottom - top).toInt()
     }
 }
 
@@ -685,32 +722,19 @@ private fun textPages(
     val text = buildAnnotatedString {
         blocks.forEach { appendBlock(it, layout) }
     }
-    val measured = layout.measurer.measure(
-        text, layout.style, constraints = Constraints(maxWidth = layout.width),
-    )
-    val paragraphs = text.paragraphStyles.map { it.start }.toSet()
-    var line = 0
-    while (line < measured.lineCount) {
-        val top = measured.getLineTop(line)
-        var gaps = 0
-        var last = line
-        while (last + 1 < measured.lineCount) {
-            val next = last + 1
-            val gap = if (measured.getLineStart(next) in paragraphs) layout.gap else 0
-            if (measured.getLineBottom(next) - top + gaps + gap > layout.height) break
-            gaps += gap
-            last = next
-        }
-        val start = measured.getLineStart(line)
-        var page = pageText(text, start, measured.getLineEnd(last))
-        while (last > line && !layout.fits(page)) {
-            last--
-            page = pageText(text, start, measured.getLineEnd(last))
-        }
+    val content = SectionText(text, layout)
+
+    var start = 0
+    while (start < text.length) {
+        val line = content.measured.getLineForOffset(start)
+        val choices = (content.lastLine(line) downTo line).asSequence()
+            .map { pageText(text, start, content.endOf(start, it)) }
+        val page = choices.firstOrNull { content.fits(start, it) } ?: choices.last()
         if (page.isNotBlank()) {
-            add(TextPage(section, offset + start, page, continued = start !in paragraphs))
+            val continued = start !in content.paragraphs
+            add(TextPage(section, offset + start, page, continued = continued))
         }
-        line = last + 1
+        start += page.length
     }
 }
 

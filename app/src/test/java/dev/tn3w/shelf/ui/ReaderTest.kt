@@ -51,6 +51,14 @@ class ReaderTest {
     }
 
     @Test
+    fun movesWordsSplitAtPageEndsToTheNextPage() {
+        assertEquals(118, pageEnd(100, 120, TextRange(118, 126)))
+        assertEquals(120, pageEnd(100, 120, TextRange(120, 126)))
+        assertEquals(120, pageEnd(100, 120, TextRange(119, 120)))
+        assertEquals(120, pageEnd(100, 120, TextRange(100, 126)))
+    }
+
+    @Test
     fun keepsLineSpacingBetweenParagraphs() {
         val style = readerStyle(Settings(), Color.Black, FontFamily.Serif)
 
