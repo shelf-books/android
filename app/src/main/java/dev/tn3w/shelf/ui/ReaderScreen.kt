@@ -656,7 +656,25 @@ private class PageLayout(
     val width: Int,
     val height: Int,
     val gap: Int,
-)
+) {
+    fun fits(page: AnnotatedString): Boolean {
+        val paragraphs = paragraphRanges(page).map {
+            val text = page.subSequence(it.first, it.last + 1)
+            measurer.measure(text, style, constraints = Constraints(maxWidth = width))
+        }
+        return paragraphs.sumOf { it.size.height + gap } - gap <= height
+    }
+}
+
+internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
+    val page = text.subSequence(start, end)
+    if (text.paragraphStyles.any { it.start == start }) return page
+    return page.mapAnnotations {
+        val style = it.item as? ParagraphStyle
+        if (style == null || it.start > 0) return@mapAnnotations it
+        AnnotatedString.Range(style.copy(textIndent = null), it.start, it.end)
+    }
+}
 
 private fun textPages(
     section: Int,
@@ -684,9 +702,12 @@ private fun textPages(
             last = next
         }
         val start = measured.getLineStart(line)
-        val end = measured.getLineEnd(last)
-        if (text.substring(start, end).isNotBlank()) {
-            val page = text.subSequence(start, end)
+        var page = pageText(text, start, measured.getLineEnd(last))
+        while (last > line && !layout.fits(page)) {
+            last--
+            page = pageText(text, start, measured.getLineEnd(last))
+        }
+        if (page.isNotBlank()) {
             add(TextPage(section, offset + start, page, continued = start !in paragraphs))
         }
         line = last + 1

@@ -10,8 +10,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.tn3w.shelf.data.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,6 +33,21 @@ class ReaderTest {
         }
 
         assertEquals(listOf(0..17, 18..23, 24..30), paragraphRanges(text))
+    }
+
+    @Test
+    fun indentsOnlyParagraphsStartingOnThePage() {
+        val indent = TextIndent(firstLine = 1.5.em)
+        val text = buildAnnotatedString {
+            withStyle(ParagraphStyle(textIndent = indent)) { append("First one.") }
+            withStyle(ParagraphStyle(textIndent = indent)) { append("Second.") }
+        }
+        fun indents(start: Int) =
+            pageText(text, start, text.length).paragraphStyles.map { it.item.textIndent }
+
+        assertEquals(listOf(indent, indent), indents(0))
+        assertEquals(listOf(null, indent), indents(6))
+        assertEquals(listOf(indent), indents(10))
     }
 
     @Test
