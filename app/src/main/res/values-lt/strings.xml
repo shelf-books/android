@@ -162,10 +162,10 @@
     <string name="welcome">Sveiki atvykę į Shelf</string>
     <string name="welcome_text">Raskite, sekite ir skaitykite knygas neprisijungę.</string>
     <plurals name="books">
-        <item quantity="one">%d knyga</item>
-        <item quantity="few">%d knygos</item>
-        <item quantity="many">%d knygos</item>
-        <item quantity="other">%d knygų</item>
+        <item quantity="one">%,d knyga</item>
+        <item quantity="few">%,d knygos</item>
+        <item quantity="many">%,d knygos</item>
+        <item quantity="other">%,d knygų</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">Šioje serijoje %d knyga</item>
@@ -205,10 +205,10 @@
         <item quantity="other">Dar %d puslapių, kad serija nenutrūktų.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d skaitytojas</item>
-        <item quantity="few">%d skaitytojai</item>
-        <item quantity="many">%d skaitytojo</item>
-        <item quantity="other">%d skaitytojų</item>
+        <item quantity="one">%,d skaitytojas</item>
+        <item quantity="few">%,d skaitytojai</item>
+        <item quantity="many">%,d skaitytojo</item>
+        <item quantity="other">%,d skaitytojų</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Perskaitykite %d puslapį, kad pradėtumėte seriją.</item>
@@ -368,7 +368,7 @@
     <string name="provider_own_new">Naujas savas šaltinis</string>
     <string name="free_books_own_hint">Bet kuri svetainė, vietinis serveris ar API, aprašyti kaip duomenys: paieška, išgavimas, papildomos užklausos, atsisiuntimas. Jokie scenarijai nevykdomi. Saugoma tik šiame įrenginyje; eksportuotuose failuose yra antraštės, pvz., API raktai.</string>
     <string name="online_libraries">Internetinės bibliotekos</string>
-    <string name="online_libraries_summary">Jūsų OPDS serveriai, nemokama klasika ir savi šaltiniai</string>
+    <string name="online_libraries_summary">Jūsų OPDS serveriai, nemokama klasika ir savi šaltiniai.</string>
     <string name="online_libraries_hint">Kreipiamasi tik naršant ar ieškant nemokamos e. knygos.</string>
     <string name="online_library_add">Pridėti biblioteką</string>
     <string name="online_library_edit">Redaguoti biblioteką</string>
@@ -427,10 +427,10 @@
     <string name="share">Dalytis</string>
     <string name="share_recap">Mano %1$d metai knygose: %2$s ir %3$s, privačiai sekta su Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d puslapis</item>
-        <item quantity="few">%d puslapiai</item>
-        <item quantity="many">%d puslapio</item>
-        <item quantity="other">%d puslapių</item>
+        <item quantity="one">%,d puslapis</item>
+        <item quantity="few">%,d puslapiai</item>
+        <item quantity="many">%,d puslapio</item>
+        <item quantity="other">%,d puslapių</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d diena</item>
@@ -581,7 +581,7 @@
     <string name="finding_speakers">Ieškoma kalbėtojų…</string>
     <string name="speakers_found">Rasta kalbėtojų: %1$d</string>
     <string name="listening">Klausymas</string>
-    <string name="listening_hint">Balsai, kalba ir garsinės knygos</string>
+    <string name="listening_hint">Balsai, kalba ir garsinės knygos.</string>
     <string name="narration">Pasakojimas</string>
     <string name="character_voices_model">Norėdami tai naudoti, atsisiųskite kalbėtojų atpažinimą skiltyje „Balso modeliai“</string>
     <string name="system_voices">Sistemos balsai</string>

@@ -163,7 +163,7 @@
     <string name="welcome_text">Keress, kövess és olvass könyveket offline.</string>
     <plurals name="books">
         <item quantity="one">Egy könyv</item>
-        <item quantity="other">%d könyv</item>
+        <item quantity="other">%,d könyv</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">Egy könyv ebben a sorozatban</item>
@@ -192,7 +192,7 @@
     </plurals>
     <plurals name="readers">
         <item quantity="one">Egy olvasó</item>
-        <item quantity="other">%d olvasó</item>
+        <item quantity="other">%,d olvasó</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Olvass el egy oldalt, hogy sorozatot kezdj.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Új saját forrás</string>
     <string name="free_books_own_hint">Bármilyen webhely, helyi szerver vagy API, adatként leírva: keresés, kinyerés, további kérések, letöltés. Szkriptek nem futnak. Csak ezen az eszközön tárolódik; az exportált fájlok fejléceket, például API-kulcsokat is tartalmaznak.</string>
     <string name="online_libraries">Online könyvtárak</string>
-    <string name="online_libraries_summary">OPDS-szervereid, ingyenes klasszikusok és saját források</string>
+    <string name="online_libraries_summary">OPDS-szervereid, ingyenes klasszikusok és saját források.</string>
     <string name="online_libraries_hint">Csak akkor keresi fel őket, ha böngészel vagy ingyenes e-könyvet keresel.</string>
     <string name="online_library_add">Könyvtár hozzáadása</string>
     <string name="online_library_edit">Könyvtár szerkesztése</string>
@@ -406,7 +406,7 @@
     <string name="share_recap">Az én %1$d-es évem könyvekben: %2$s és %3$s, privát módon követve a Shelffel.</string>
     <plurals name="pages_count">
         <item quantity="one">Egy oldal</item>
-        <item quantity="other">%d oldal</item>
+        <item quantity="other">%,d oldal</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">Egy nap</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Beszélők keresése…</string>
     <string name="speakers_found">Talált beszélők: %1$d</string>
     <string name="listening">Hallgatás</string>
-    <string name="listening_hint">Hangok, beszéd és hangoskönyvek</string>
+    <string name="listening_hint">Hangok, beszéd és hangoskönyvek.</string>
     <string name="narration">Felolvasás</string>
     <string name="character_voices_model">Ehhez töltsd le a Beszélőfelismerést a Hangmodellek alatt</string>
     <string name="system_voices">Rendszerhangok</string>

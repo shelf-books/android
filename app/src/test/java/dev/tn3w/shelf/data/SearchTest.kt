@@ -114,6 +114,38 @@ class SearchTest {
     }
 
     @Test
+    fun seriesVolumesRankBeforeBooksOnlyTitledLikeTheSeries() {
+        val series = "Tom Quill"
+        val catalogue = catalogue(
+            listOf(
+                Fixture(1, "Tom Quill and the Key", "Ida Marsh", series = series),
+                Fixture(2, "Tom Quill", "Fan Press", score = 9),
+            ),
+        )
+        assertEquals(
+            listOf(1, 2),
+            Searcher(catalogue).search("tom quill").map {
+                it.work
+            },
+        )
+    }
+
+    @Test
+    fun wholeWordsAreNotStretchedIntoLongerWords() {
+        val catalogue = catalogue(
+            listOf(
+                Fixture(1, "The Silent Wood", "Ann Weller", score = 9),
+                Fixture(2, "Woodland Tales", "Ann Weller", score = 9),
+                Fixture(3, "Woodpecker", "Bo Lind", score = 9),
+            ),
+        )
+        val local = Searcher(catalogue)
+        assertEquals(emptyList<String>(), local.complete(local.lookup("silent wood")))
+        val started = local.complete(local.lookup("woo"))
+        assertEquals(listOf("wood", "woodland", "woodpecker"), started)
+    }
+
+    @Test
     fun lookupSharesTokenMatchesAcrossSearchCompleteAndAuthors() {
         val lookup = searcher.lookup("dun")
         assertEquals(

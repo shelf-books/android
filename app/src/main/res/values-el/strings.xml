@@ -162,8 +162,8 @@
     <string name="welcome">Καλώς ήρθες στο Shelf</string>
     <string name="welcome_text">Βρες, παρακολούθησε και διάβασε βιβλία εκτός σύνδεσης.</string>
     <plurals name="books">
-        <item quantity="one">%d βιβλίο</item>
-        <item quantity="other">%d βιβλία</item>
+        <item quantity="one">%,d βιβλίο</item>
+        <item quantity="other">%,d βιβλία</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d βιβλίο σε αυτή τη σειρά</item>
@@ -191,8 +191,8 @@
         <item quantity="other">Ακόμη %d σελίδες για να κρατήσεις το σερί σου.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d αναγνώστης</item>
-        <item quantity="other">%d αναγνώστες</item>
+        <item quantity="one">%,d αναγνώστης</item>
+        <item quantity="other">%,d αναγνώστες</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Διάβασε %d σελίδα για να ξεκινήσεις ένα σερί.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Νέα δική σας πηγή</string>
     <string name="free_books_own_hint">Οποιοσδήποτε ιστότοπος, τοπικός διακομιστής ή API, περιγραμμένος ως δεδομένα: αναζήτηση, εξαγωγή, επιπλέον αιτήματα, λήψη. Δεν εκτελούνται σενάρια. Αποθηκεύεται μόνο σε αυτή τη συσκευή· τα εξαγόμενα αρχεία περιλαμβάνουν κεφαλίδες όπως κλειδιά API.</string>
     <string name="online_libraries">Διαδικτυακές βιβλιοθήκες</string>
-    <string name="online_libraries_summary">Οι διακομιστές OPDS σου, δωρεάν κλασικά και δικές σου πηγές</string>
+    <string name="online_libraries_summary">Οι διακομιστές OPDS σου, δωρεάν κλασικά και δικές σου πηγές.</string>
     <string name="online_libraries_hint">Επικοινωνούνται μόνο όταν περιηγείσαι ή αναζητάς δωρεάν ηλεκτρονικό βιβλίο.</string>
     <string name="online_library_add">Προσθήκη βιβλιοθήκης</string>
     <string name="online_library_edit">Επεξεργασία βιβλιοθήκης</string>
@@ -405,8 +405,8 @@
     <string name="share">Κοινοποίηση</string>
     <string name="share_recap">Το %1$d μου σε βιβλία: %2$s και %3$s, καταγεγραμμένα ιδιωτικά με το Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d σελίδα</item>
-        <item quantity="other">%d σελίδες</item>
+        <item quantity="one">%,d σελίδα</item>
+        <item quantity="other">%,d σελίδες</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d ημέρα</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Εύρεση ομιλητών…</string>
     <string name="speakers_found">Βρέθηκαν ομιλητές: %1$d</string>
     <string name="listening">Ακρόαση</string>
-    <string name="listening_hint">Φωνές, ομιλία και ηχοβιβλία</string>
+    <string name="listening_hint">Φωνές, ομιλία και ηχοβιβλία.</string>
     <string name="narration">Αφήγηση</string>
     <string name="character_voices_model">Κατέβασε την Αναγνώριση ομιλητών από τα Μοντέλα φωνής για να το χρησιμοποιήσεις</string>
     <string name="system_voices">Φωνές συστήματος</string>

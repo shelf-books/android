@@ -162,9 +162,9 @@
     <string name="welcome">Bun venit în Shelf</string>
     <string name="welcome_text">Găsește, urmărește și citește cărți offline.</string>
     <plurals name="books">
-        <item quantity="one">%d carte</item>
-        <item quantity="few">%d cărți</item>
-        <item quantity="other">%d de cărți</item>
+        <item quantity="one">%,d carte</item>
+        <item quantity="few">%,d cărți</item>
+        <item quantity="other">%,d de cărți</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d carte în această serie</item>
@@ -198,9 +198,9 @@
         <item quantity="other">Încă %d de pagini ca să-ți păstrezi seria.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d cititor</item>
-        <item quantity="few">%d cititori</item>
-        <item quantity="other">%d de cititori</item>
+        <item quantity="one">%,d cititor</item>
+        <item quantity="few">%,d cititori</item>
+        <item quantity="other">%,d de cititori</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Citește %d pagină ca să începi o serie.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">Sursă proprie nouă</string>
     <string name="free_books_own_hint">Orice site, server local sau API, descris ca date: căutare, extragere, alte cereri, descărcare. Nu rulează niciun script. Stocat doar pe acest dispozitiv; fișierele exportate includ anteturi precum cheile API.</string>
     <string name="online_libraries">Biblioteci online</string>
-    <string name="online_libraries_summary">Serverele tale OPDS, clasici gratuiți și surse proprii</string>
+    <string name="online_libraries_summary">Serverele tale OPDS, clasici gratuiți și surse proprii.</string>
     <string name="online_libraries_hint">Contactate doar când răsfoiești sau cauți o carte electronică gratuită.</string>
     <string name="online_library_add">Adaugă bibliotecă</string>
     <string name="online_library_edit">Editează biblioteca</string>
@@ -416,9 +416,9 @@
     <string name="share">Distribuie</string>
     <string name="share_recap">Anul meu %1$d în cărți: %2$s și %3$s, urmărite privat cu Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d pagină</item>
-        <item quantity="few">%d pagini</item>
-        <item quantity="other">%d de pagini</item>
+        <item quantity="one">%,d pagină</item>
+        <item quantity="few">%,d pagini</item>
+        <item quantity="other">%,d de pagini</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d zi</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">Se caută vorbitorii…</string>
     <string name="speakers_found">Vorbitori găsiți: %1$d</string>
     <string name="listening">Ascultare</string>
-    <string name="listening_hint">Voci, vorbire și cărți audio</string>
+    <string name="listening_hint">Voci, vorbire și cărți audio.</string>
     <string name="narration">Narațiune</string>
     <string name="character_voices_model">Descarcă Recunoașterea vorbitorilor din Modele de voce ca să folosești asta</string>
     <string name="system_voices">Vocile sistemului</string>

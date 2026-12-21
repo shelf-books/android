@@ -154,8 +154,8 @@
     <string name="welcome">Tervetuloa Shelfiin</string>
     <string name="welcome_text">Löydä, seuraa ja lue kirjoja ilman verkkoa.</string>
     <plurals name="books">
-        <item quantity="one">%d kirja</item>
-        <item quantity="other">%d kirjaa</item>
+        <item quantity="one">%,d kirja</item>
+        <item quantity="other">%,d kirjaa</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d kirja tässä sarjassa</item>
@@ -178,8 +178,8 @@
         <item quantity="other">Vielä %d sivua putken pitämiseen.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lukija</item>
-        <item quantity="other">%d lukijaa</item>
+        <item quantity="one">%,d lukija</item>
+        <item quantity="other">%,d lukijaa</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Lue %d sivu aloittaaksesi putken.</item>
@@ -335,7 +335,7 @@
     <string name="provider_own_new">Uusi oma lähde</string>
     <string name="free_books_own_hint">Mikä tahansa sivusto, paikallinen palvelin tai API kuvattuna tietoina: haku, poiminta, lisäpyynnöt, lataus. Skriptejä ei suoriteta. Tallennetaan vain tälle laitteelle; viedyt tiedostot sisältävät otsakkeet, kuten API-avaimet.</string>
     <string name="online_libraries">Verkkokirjastot</string>
-    <string name="online_libraries_summary">Omat OPDS-palvelimet, vapaat klassikot ja omat lähteet</string>
+    <string name="online_libraries_summary">Omat OPDS-palvelimet, vapaat klassikot ja omat lähteet.</string>
     <string name="online_libraries_hint">Yhteys otetaan vain, kun selaat tai etsit ilmaista e-kirjaa.</string>
     <string name="online_library_add">Lisää kirjasto</string>
     <string name="online_library_edit">Muokkaa kirjastoa</string>
@@ -405,8 +405,8 @@
     <string name="share">Jaa</string>
     <string name="share_recap">Minun %1$d kirjoina: %2$s ja %3$s, seurattu yksityisesti Shelfillä.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d sivu</item>
-        <item quantity="other">%d sivua</item>
+        <item quantity="one">%,d sivu</item>
+        <item quantity="other">%,d sivua</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d päivä</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Etsitään puhujia…</string>
     <string name="speakers_found">Puhujia löydetty: %1$d</string>
     <string name="listening">Kuuntelu</string>
-    <string name="listening_hint">Äänet, ääneenluku ja äänikirjat</string>
+    <string name="listening_hint">Äänet, ääneenluku ja äänikirjat.</string>
     <string name="narration">Ääneenluku</string>
     <string name="character_voices_model">Lataa puhujantunnistus kohdasta Äänimallit käyttääksesi tätä</string>
     <string name="system_voices">Järjestelmän äänet</string>

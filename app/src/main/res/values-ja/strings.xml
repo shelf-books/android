@@ -161,7 +161,7 @@
     <string name="welcome">Shelf へようこそ</string>
     <string name="welcome_text">本を探し、記録し、オフラインで読めます。</string>
     <plurals name="books">
-        <item quantity="other">%d 冊</item>
+        <item quantity="other">%,d 冊</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="other">このシリーズの本 %d 冊</item>
@@ -183,7 +183,7 @@
         <item quantity="other">連続記録まであと %d ページ。</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="other">読者 %d 人</item>
+        <item quantity="other">読者 %,d 人</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="other">%d ページ読んで連続記録を始めましょう。</item>
@@ -337,7 +337,7 @@
     <string name="provider_own_new">新しい独自ソース</string>
     <string name="free_books_own_hint">任意のサイト、ローカルサーバー、API をデータとして記述します: 検索、抽出、追加リクエスト、ダウンロード。スクリプトは実行されません。この端末にのみ保存されます。書き出したファイルには API キーなどのヘッダーが含まれます。</string>
     <string name="online_libraries">オンライン図書館</string>
-    <string name="online_libraries_summary">自分の OPDS サーバー、無料の古典、独自ソース</string>
+    <string name="online_libraries_summary">自分の OPDS サーバー、無料の古典、独自ソース。</string>
     <string name="online_libraries_hint">閲覧時や無料の電子書籍を探すときだけ接続します。</string>
     <string name="online_library_add">図書館を追加</string>
     <string name="online_library_edit">図書館を編集</string>
@@ -393,7 +393,7 @@
     <string name="share">共有</string>
     <string name="share_recap">私の %1$d 年の読書：%2$s、%3$s。Shelf でプライベートに記録。</string>
     <plurals name="pages_count">
-        <item quantity="other">%d ページ</item>
+        <item quantity="other">%,d ページ</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="other">%d 日</item>
@@ -535,7 +535,7 @@
     <string name="finding_speakers">話者を探しています…</string>
     <string name="speakers_found">見つかった話者: %1$d</string>
     <string name="listening">聴く</string>
-    <string name="listening_hint">音声、読み上げ、オーディオブック</string>
+    <string name="listening_hint">音声、読み上げ、オーディオブック。</string>
     <string name="narration">読み上げ</string>
     <string name="character_voices_model">使用するには「音声モデル」で話者判定をダウンロードしてください</string>
     <string name="system_voices">システムの音声</string>

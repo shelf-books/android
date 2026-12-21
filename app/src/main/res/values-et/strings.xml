@@ -154,8 +154,8 @@
     <string name="welcome">Tere tulemast Shelfi</string>
     <string name="welcome_text">Leia, jälgi ja loe raamatuid võrguühenduseta.</string>
     <plurals name="books">
-        <item quantity="one">%d raamat</item>
-        <item quantity="other">%d raamatut</item>
+        <item quantity="one">%,d raamat</item>
+        <item quantity="other">%,d raamatut</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">Selles sarjas on %d raamat</item>
@@ -178,8 +178,8 @@
         <item quantity="other">Seeria jätkumiseks veel %d lehekülge.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lugeja</item>
-        <item quantity="other">%d lugejat</item>
+        <item quantity="one">%,d lugeja</item>
+        <item quantity="other">%,d lugejat</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Loe %d lehekülg, et seeriat alustada.</item>
@@ -333,7 +333,7 @@
     <string name="provider_own_new">Uus oma allikas</string>
     <string name="free_books_own_hint">Mis tahes sait, kohalik server või API, kirjeldatud andmetena: otsing, eraldamine, lisapäringud, allalaadimine. Skripte ei käivitata. Salvestatakse ainult sellesse seadmesse; eksporditud failid sisaldavad päiseid, näiteks API-võtmeid.</string>
     <string name="online_libraries">Veebiraamatukogud</string>
-    <string name="online_libraries_summary">Sinu OPDS-serverid, vabad klassikud ja omad allikad</string>
+    <string name="online_libraries_summary">Sinu OPDS-serverid, vabad klassikud ja omad allikad.</string>
     <string name="online_libraries_hint">Ühendust võetakse ainult sirvides või tasuta e-raamatut otsides.</string>
     <string name="online_library_add">Lisa raamatukogu</string>
     <string name="online_library_edit">Muuda raamatukogu</string>
@@ -405,8 +405,8 @@
     <string name="share">Jaga</string>
     <string name="share_recap">Minu %1$d raamatutes: %2$s ja %3$s, privaatselt Shelfiga jälgitud.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d lehekülg</item>
-        <item quantity="other">%d lehekülge</item>
+        <item quantity="one">%,d lehekülg</item>
+        <item quantity="other">%,d lehekülge</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d päev</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Otsin kõnelejaid…</string>
     <string name="speakers_found">Leitud kõnelejaid: %1$d</string>
     <string name="listening">Kuulamine</string>
-    <string name="listening_hint">Hääled, ettelugemine ja audioraamatud</string>
+    <string name="listening_hint">Hääled, ettelugemine ja audioraamatud.</string>
     <string name="narration">Ettelugemine</string>
     <string name="character_voices_model">Selle kasutamiseks laadi alla kõneleja tuvastus jaotisest Häälemudelid</string>
     <string name="system_voices">Süsteemi hääled</string>

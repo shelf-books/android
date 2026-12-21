@@ -163,7 +163,7 @@
     <string name="welcome_text">Kitapları çevrimdışı bul, takip et ve oku.</string>
     <plurals name="books">
         <item quantity="one">Bir kitap</item>
-        <item quantity="other">%d kitap</item>
+        <item quantity="other">%,d kitap</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">Bu seride bir kitap</item>
@@ -192,7 +192,7 @@
     </plurals>
     <plurals name="readers">
         <item quantity="one">Bir okur</item>
-        <item quantity="other">%d okur</item>
+        <item quantity="other">%,d okur</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Seri başlatmak için bir sayfa oku.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Yeni kendi kaynağın</string>
     <string name="free_books_own_hint">Herhangi bir site, yerel sunucu veya API, veri olarak tanımlanır: arama, ayıklama, ek istekler, indirme. Hiçbir betik çalıştırılmaz. Yalnızca bu cihazda saklanır; dışa aktarılan dosyalar API anahtarları gibi başlıkları içerir.</string>
     <string name="online_libraries">Çevrimiçi kütüphaneler</string>
-    <string name="online_libraries_summary">OPDS sunucuların, ücretsiz klasikler ve kendi kaynakların</string>
+    <string name="online_libraries_summary">OPDS sunucuların, ücretsiz klasikler ve kendi kaynakların.</string>
     <string name="online_libraries_hint">Yalnızca ücretsiz bir e-kitaba göz attığında veya aradığında bağlanılır.</string>
     <string name="online_library_add">Kütüphane ekle</string>
     <string name="online_library_edit">Kütüphaneyi düzenle</string>
@@ -406,7 +406,7 @@
     <string name="share_recap">Kitaplarla %1$d yılım: %2$s ve %3$s, Shelf ile gizlice takip edildi.</string>
     <plurals name="pages_count">
         <item quantity="one">Bir sayfa</item>
-        <item quantity="other">%d sayfa</item>
+        <item quantity="other">%,d sayfa</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">Bir gün</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Konuşmacılar bulunuyor…</string>
     <string name="speakers_found">Bulunan konuşmacılar: %1$d</string>
     <string name="listening">Dinleme</string>
-    <string name="listening_hint">Sesler, konuşma ve sesli kitaplar</string>
+    <string name="listening_hint">Sesler, konuşma ve sesli kitaplar.</string>
     <string name="narration">Seslendirme</string>
     <string name="character_voices_model">Bunu kullanmak için Ses modelleri altından Konuşmacı algılama’yı indir</string>
     <string name="system_voices">Sistem sesleri</string>

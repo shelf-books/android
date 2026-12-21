@@ -154,8 +154,8 @@
     <string name="welcome">Willkommen bei Shelf</string>
     <string name="welcome_text">Bücher offline finden, verfolgen und lesen.</string>
     <plurals name="books">
-        <item quantity="one">%d Buch</item>
-        <item quantity="other">%d Bücher</item>
+        <item quantity="one">%,d Buch</item>
+        <item quantity="other">%,d Bücher</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d Buch in dieser Reihe</item>
@@ -178,8 +178,8 @@
         <item quantity="other">Noch %d Seiten für deine Serie.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">Von %d Person gelesen</item>
-        <item quantity="other">Von %d Personen gelesen</item>
+        <item quantity="one">Von %,d Person gelesen</item>
+        <item quantity="other">Von %,d Personen gelesen</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Lies %d Seite, um eine Serie zu starten.</item>
@@ -335,7 +335,7 @@
     <string name="provider_own_new">Neue eigene Quelle</string>
     <string name="free_books_own_hint">Jede Website, jeder lokale Server oder jede API, als Daten beschrieben: suchen, auslesen, weitere Anfragen, herunterladen. Es laufen keine Skripte. Nur auf diesem Gerät gespeichert; exportierte Dateien enthalten Header wie API-Schlüssel.</string>
     <string name="online_libraries">Online-Bibliotheken</string>
-    <string name="online_libraries_summary">Deine OPDS-Server, freie Klassiker und eigene Quellen</string>
+    <string name="online_libraries_summary">Deine OPDS-Server, freie Klassiker und eigene Quellen.</string>
     <string name="online_libraries_hint">Werden nur kontaktiert, wenn du stöberst oder ein kostenloses E-Book suchst.</string>
     <string name="online_library_add">Bibliothek hinzufügen</string>
     <string name="online_library_edit">Bibliothek bearbeiten</string>
@@ -405,8 +405,8 @@
     <string name="share">Teilen</string>
     <string name="share_recap">Mein Lesejahr %1$d: %2$s und %3$s, privat erfasst mit Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d Seite</item>
-        <item quantity="other">%d Seiten</item>
+        <item quantity="one">%,d Seite</item>
+        <item quantity="other">%,d Seiten</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d Tag</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Sprecher werden gesucht…</string>
     <string name="speakers_found">Gefundene Sprecher: %1$d</string>
     <string name="listening">Hören</string>
-    <string name="listening_hint">Stimmen, Vorlesen und Hörbücher</string>
+    <string name="listening_hint">Stimmen, Vorlesen und Hörbücher.</string>
     <string name="narration">Sprachausgabe</string>
     <string name="character_voices_model">Lade dafür die Sprechererkennung unter Sprachmodelle herunter</string>
     <string name="system_voices">Systemstimmen</string>

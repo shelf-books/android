@@ -162,8 +162,8 @@
     <string name="welcome">Добре дошъл в Shelf</string>
     <string name="welcome_text">Намирай, следи и чети книги офлайн.</string>
     <plurals name="books">
-        <item quantity="one">%d книга</item>
-        <item quantity="other">%d книги</item>
+        <item quantity="one">%,d книга</item>
+        <item quantity="other">%,d книги</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d книга в тази поредица</item>
@@ -191,8 +191,8 @@
         <item quantity="other">Още %d страници, за да запазиш поредицата си.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d читател</item>
-        <item quantity="other">%d читатели</item>
+        <item quantity="one">%,d читател</item>
+        <item quantity="other">%,d читатели</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Прочети %d страница, за да започнеш поредица.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Нов собствен източник</string>
     <string name="free_books_own_hint">Всеки сайт, локален сървър или API, описан като данни: търсене, извличане, допълнителни заявки, изтегляне. Не се изпълняват скриптове. Съхранява се само на това устройство; експортираните файлове съдържат заглавки като API ключове.</string>
     <string name="online_libraries">Онлайн библиотеки</string>
-    <string name="online_libraries_summary">Твоите OPDS сървъри, безплатна класика и собствени източници</string>
+    <string name="online_libraries_summary">Твоите OPDS сървъри, безплатна класика и собствени източници.</string>
     <string name="online_libraries_hint">Питат се само когато разглеждаш или търсиш безплатна е-книга.</string>
     <string name="online_library_add">Добавяне на библиотека</string>
     <string name="online_library_edit">Редактиране на библиотека</string>
@@ -405,8 +405,8 @@
     <string name="share">Споделяне</string>
     <string name="share_recap">Моята %1$d в книги: %2$s и %3$s, следени насаме с Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d страница</item>
-        <item quantity="other">%d страници</item>
+        <item quantity="one">%,d страница</item>
+        <item quantity="other">%,d страници</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d ден</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Търсене на говорещите…</string>
     <string name="speakers_found">Открити говорещи: %1$d</string>
     <string name="listening">Слушане</string>
-    <string name="listening_hint">Гласове, реч и аудиокниги</string>
+    <string name="listening_hint">Гласове, реч и аудиокниги.</string>
     <string name="narration">Четене на глас</string>
     <string name="character_voices_model">Изтегли Разпознаване на говорещите от Гласови модели, за да използваш това</string>
     <string name="system_voices">Системни гласове</string>

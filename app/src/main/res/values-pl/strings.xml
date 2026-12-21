@@ -154,10 +154,10 @@
     <string name="welcome">Witaj w Shelf</string>
     <string name="welcome_text">Znajduj, śledź i czytaj książki offline.</string>
     <plurals name="books">
-        <item quantity="one">%d książka</item>
-        <item quantity="few">%d książki</item>
-        <item quantity="many">%d książek</item>
-        <item quantity="other">%d książki</item>
+        <item quantity="one">%,d książka</item>
+        <item quantity="few">%,d książki</item>
+        <item quantity="many">%,d książek</item>
+        <item quantity="other">%,d książki</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d książka w tej serii</item>
@@ -190,10 +190,10 @@
         <item quantity="other">Jeszcze %d strony do utrzymania serii.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d czytelnik</item>
-        <item quantity="few">%d czytelników</item>
-        <item quantity="many">%d czytelników</item>
-        <item quantity="other">%d czytelnika</item>
+        <item quantity="one">%,d czytelnik</item>
+        <item quantity="few">%,d czytelników</item>
+        <item quantity="many">%,d czytelników</item>
+        <item quantity="other">%,d czytelnika</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Przeczytaj %d stronę, aby zacząć serię.</item>
@@ -353,7 +353,7 @@
     <string name="provider_own_new">Nowe własne źródło</string>
     <string name="free_books_own_hint">Dowolna strona, serwer lokalny lub API, opisane jako dane: wyszukiwanie, wyodrębnianie, kolejne żądania, pobieranie. Żadne skrypty nie są uruchamiane. Zapisywane tylko na tym urządzeniu; eksportowane pliki zawierają nagłówki, np. klucze API.</string>
     <string name="online_libraries">Biblioteki online</string>
-    <string name="online_libraries_summary">Twoje serwery OPDS, wolne klasyki i własne źródła</string>
+    <string name="online_libraries_summary">Twoje serwery OPDS, wolne klasyki i własne źródła.</string>
     <string name="online_libraries_hint">Łączymy się tylko podczas przeglądania lub szukania darmowego e-booka.</string>
     <string name="online_library_add">Dodaj bibliotekę</string>
     <string name="online_library_edit">Edytuj bibliotekę</string>
@@ -427,10 +427,10 @@
     <string name="share">Udostępnij</string>
     <string name="share_recap">Mój rok %1$d w książkach: %2$s i %3$s, prywatnie zapisane w Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d strona</item>
-        <item quantity="few">%d strony</item>
-        <item quantity="many">%d stron</item>
-        <item quantity="other">%d strony</item>
+        <item quantity="one">%,d strona</item>
+        <item quantity="few">%,d strony</item>
+        <item quantity="many">%,d stron</item>
+        <item quantity="other">%,d strony</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dzień</item>
@@ -581,7 +581,7 @@
     <string name="finding_speakers">Szukanie mówiących…</string>
     <string name="speakers_found">Znalezieni mówiący: %1$d</string>
     <string name="listening">Słuchanie</string>
-    <string name="listening_hint">Głosy, czytanie na głos i audiobooki</string>
+    <string name="listening_hint">Głosy, czytanie na głos i audiobooki.</string>
     <string name="narration">Czytanie na głos</string>
     <string name="character_voices_model">Aby tego użyć, pobierz rozpoznawanie mówców w sekcji Modele głosu</string>
     <string name="system_voices">Głosy systemowe</string>

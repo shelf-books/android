@@ -104,9 +104,14 @@ internal fun Recap.showsRecap(today: LocalDate) =
     wrappedYear(today) == year && pages > 0 && readingDays >= MIN_RECAP_DAYS
 
 class WrappedViewModel(app: ShelfApp, year: Int) : ShelfViewModel(app) {
-    val recap = combine(library.saved, library.activity, loaded, ::Triple)
-        .map { (saved, activity, current) -> recapState(saved, activity, current, year) }
-        .asState()
+    val recap = combine(library.saved, library.activity, loaded, library.settings) {
+            saved,
+            activity,
+            current,
+            settings,
+        ->
+        recapState(saved, activity, current, year, settings)
+    }.asState()
     val author = combine(recap.filterNotNull(), loaded) { recap, current ->
         val name = recap.topAuthor ?: return@combine null
         val work = recap.authorBooks.first().work

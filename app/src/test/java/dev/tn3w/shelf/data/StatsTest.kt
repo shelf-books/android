@@ -160,6 +160,19 @@ class StatsTest {
     }
 
     @Test
+    fun streakCountsOnlyDaysThatReachTheDailyGoal() {
+        val activity = mapOf(
+            day(3, 1).toString() to 7,
+            day(3, 2).toString() to 10,
+            day(3, 3).toString() to 12,
+        )
+        val recap = recapOf(YEAR, emptyList(), activity, zone = ZONE, dailyGoal = 10)
+        assertEquals(2, recap.longestStreak)
+        val short = mapOf(day(3, 1).toString() to 7)
+        assertEquals(0, recapOf(YEAR, emptyList(), short, dailyGoal = 10).longestStreak)
+    }
+
+    @Test
     fun yearsIncludeCurrentAndPastActivityNewestFirst() {
         val today = day(6, 1)
         val entries = listOf(finished(1, LocalDate.of(YEAR - 2, 5, 1)))

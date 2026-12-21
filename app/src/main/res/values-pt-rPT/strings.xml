@@ -223,9 +223,9 @@
     <string name="want_to_read">Quero ler</string>
     <string name="welcome_text">Encontre, acompanhe e leia livros offline.</string>
     <plurals name="books">
-        <item quantity="one">%d livro</item>
-        <item quantity="many">%d de livros</item>
-        <item quantity="other">%d livros</item>
+        <item quantity="one">%,d livro</item>
+        <item quantity="many">%,d de livros</item>
+        <item quantity="other">%,d livros</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d livro nesta série</item>
@@ -259,9 +259,9 @@
         <item quantity="other">Faltam %d páginas para manter a sequência.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d leitor</item>
-        <item quantity="many">%d de leitores</item>
-        <item quantity="other">%d leitores</item>
+        <item quantity="one">%,d leitor</item>
+        <item quantity="many">%,d de leitores</item>
+        <item quantity="other">%,d leitores</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Leia %d página para iniciar uma sequência.</item>
@@ -387,7 +387,7 @@
     <string name="provider_own">Fonte própria</string>
     <string name="provider_own_new">Nova fonte própria</string>
     <string name="online_libraries">Bibliotecas online</string>
-    <string name="online_libraries_summary">Os seus servidores OPDS, clássicos gratuitos e fontes próprias</string>
+    <string name="online_libraries_summary">Os seus servidores OPDS, clássicos gratuitos e fontes próprias.</string>
     <string name="online_library_add">Adicionar biblioteca</string>
     <string name="online_library_edit">Editar biblioteca</string>
     <string name="online_library_url">Endereço OPDS</string>
@@ -431,9 +431,9 @@
     <string name="longest_streak">Maior sequência</string>
     <string name="finished_in">Lidos em %d</string>
     <plurals name="pages_count">
-        <item quantity="one">%d página</item>
-        <item quantity="many">%d de páginas</item>
-        <item quantity="other">%d páginas</item>
+        <item quantity="one">%,d página</item>
+        <item quantity="many">%,d de páginas</item>
+        <item quantity="other">%,d páginas</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dia</item>
@@ -535,7 +535,7 @@
     <string name="listen_failed">Motor de voz indisponível</string>
     <string name="no_text">Este livro não tem texto legível</string>
     <string name="listening">Audição</string>
-    <string name="listening_hint">Vozes, leitura em voz alta e audiolivros</string>
+    <string name="listening_hint">Vozes, leitura em voz alta e audiolivros.</string>
     <string name="narration">Narração</string>
     <string name="character_voices_model">Transfira a deteção de oradores em Modelos de voz para usar isto</string>
     <string name="system_voices">Vozes do sistema</string>

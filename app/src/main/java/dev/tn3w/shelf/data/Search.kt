@@ -331,6 +331,11 @@ class Searcher(private val catalogue: Catalogue) {
         return scored.filterValues { it > 0.0 }
     }
 
+    private fun isInSeriesNamed(book: Book, query: String): Boolean {
+        val series = catalogue.series(book.work) ?: return false
+        return tokenize(series.name).joinToString(" ") == query
+    }
+
     private fun seriesBonus(book: Book, query: String): Double {
         val series = catalogue.series(book.work) ?: return 0.0
         if (tokenize(series.name).joinToString(" ") != query) return 0.0
@@ -461,8 +466,12 @@ class Searcher(private val catalogue: Catalogue) {
             .take(RERANK_DEPTH)
             .toList()
         val joined = tokens.joinToString(" ")
-        val ranked = head
-            .mapNotNull(catalogue::book)
+        val books = head.mapNotNull(catalogue::book)
+        val namesASeries = books.any { isInSeriesNamed(it, joined) }
+        fun isAboutTheSeries(book: Book) = namesASeries &&
+            tokenize(mainTitle(book.title)).joinToString(" ") == joined &&
+            !isInSeriesNamed(book, joined)
+        val ranked = books
             .map { book ->
                 job?.ensureActive()
                 val matched =
@@ -470,7 +479,8 @@ class Searcher(private val catalogue: Catalogue) {
                         perToken.size
                 val boost =
                     (RANK_POPULARITY + POPULARITY) * popularityOf(book.work) * matched
-                val penalty = if (book.isCompanion) COMPANION_PENALTY else 0.0
+                val companion = book.isCompanion || isAboutTheSeries(book)
+                val penalty = if (companion) COMPANION_PENALTY else 0.0
                 book to scored.getValue(book.work) + bonus(book, perToken) + boost +
                     seriesBonus(book, joined) - penalty
             }
@@ -517,9 +527,13 @@ class Searcher(private val catalogue: Catalogue) {
             ?: return emptyList()
         val head = lookup.tokens.dropLast(1)
         val matches = lookup.matches.last()
-        val terms = matches.filter { it.completion }.ifEmpty {
-            matches.filter { it.text != last && !it.completion }
-                .sortedByDescending { it.weight }
+        val whole = matches.any { it.text == last && !it.completion }
+        val terms = if (whole) {
+            emptyList()
+        } else {
+            matches.filter { it.completion }.ifEmpty {
+                matches.filter { !it.completion }.sortedByDescending { it.weight }
+            }
         }
         val fromResults = books
             .map { tokenize(it.title) }

@@ -161,8 +161,8 @@
     <string name="welcome">Shelf‌కు స్వాగతం</string>
     <string name="welcome_text">పుస్తకాలను ఆఫ్‌లైన్‌లో కనుగొనండి, ట్రాక్ చేయండి, చదవండి.</string>
     <plurals name="books">
-        <item quantity="one">%d పుస్తకం</item>
-        <item quantity="other">%d పుస్తకాలు</item>
+        <item quantity="one">%,d పుస్తకం</item>
+        <item quantity="other">%,d పుస్తకాలు</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">ఈ సిరీస్‌లో %d పుస్తకం</item>
@@ -190,8 +190,8 @@
         <item quantity="other">మీ వరుసను కొనసాగించడానికి మరో %d పేజీలు.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d పాఠకుడు</item>
-        <item quantity="other">%d పాఠకులు</item>
+        <item quantity="one">%,d పాఠకుడు</item>
+        <item quantity="other">%,d పాఠకులు</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">వరుస ప్రారంభించడానికి %d పేజీ చదవండి.</item>
@@ -347,7 +347,7 @@
     <string name="provider_own_new">కొత్త స్వంత మూలం</string>
     <string name="free_books_own_hint">ఏదైనా సైట్, లోకల్ సర్వర్ లేదా API, డేటాగా వివరించబడుతుంది: శోధన, సంగ్రహణ, మరిన్ని అభ్యర్థనలు, డౌన్‌లోడ్. స్క్రిప్ట్‌లు నడవవు. ఈ పరికరంలో మాత్రమే నిల్వ అవుతుంది; ఎగుమతి చేసిన ఫైళ్లలో API కీల వంటి హెడర్‌లు ఉంటాయి.</string>
     <string name="online_libraries">ఆన్‌లైన్ లైబ్రరీలు</string>
-    <string name="online_libraries_summary">మీ OPDS సర్వర్లు, ఉచిత క్లాసిక్‌లు, సొంత మూలాలు</string>
+    <string name="online_libraries_summary">మీ OPDS సర్వర్లు, ఉచిత క్లాసిక్‌లు, సొంత మూలాలు.</string>
     <string name="online_libraries_hint">బ్రౌజ్ చేసినప్పుడు లేదా ఉచిత ఈ-పుస్తకం వెతికినప్పుడు మాత్రమే సంప్రదిస్తుంది.</string>
     <string name="online_library_add">లైబ్రరీని జోడించండి</string>
     <string name="online_library_edit">లైబ్రరీని సవరించండి</string>
@@ -404,8 +404,8 @@
     <string name="share">షేర్ చేయండి</string>
     <string name="share_recap">పుస్తకాలలో నా %1$d: %2$s, %3$s, Shelf‌తో గోప్యంగా ట్రాక్ చేయబడింది.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d పేజీ</item>
-        <item quantity="other">%d పేజీలు</item>
+        <item quantity="one">%,d పేజీ</item>
+        <item quantity="other">%,d పేజీలు</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d రోజు</item>
@@ -550,7 +550,7 @@
     <string name="finding_speakers">వక్తలను కనుగొంటోంది…</string>
     <string name="speakers_found">కనుగొన్న వక్తలు: %1$d</string>
     <string name="listening">వినడం</string>
-    <string name="listening_hint">స్వరాలు, ప్రసంగం, ఆడియోబుక్‌లు</string>
+    <string name="listening_hint">స్వరాలు, ప్రసంగం, ఆడియోబుక్‌లు.</string>
     <string name="narration">కథనం</string>
     <string name="character_voices_model">దీన్ని ఉపయోగించడానికి వాయిస్ మోడల్స్‌లో స్పీకర్ గుర్తింపును డౌన్‌లోడ్ చేయండి</string>
     <string name="system_voices">సిస్టమ్ స్వరాలు</string>

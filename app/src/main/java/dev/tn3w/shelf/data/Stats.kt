@@ -56,6 +56,7 @@ data class Recap(
     val genres: List<GenreStats>,
     val days: Map<LocalDate, Int>,
     val reading: List<Saved> = emptyList(),
+    val dailyGoal: Int = 1,
 ) {
     val pages
         get() = months.sumOf { it.pages }
@@ -68,7 +69,7 @@ data class Recap(
     val readingDays
         get() = days.size
     val longestStreak
-        get() = longestStreak(days.keys)
+        get() = longestStreak(days.filterValues { it >= dailyGoal }.keys)
     val hours
         get() = (pages + PAGES_PER_HOUR / 2) / PAGES_PER_HOUR
     val bestMonth
@@ -211,6 +212,7 @@ fun recapOf(
     activity: Map<String, Int>,
     genresOf: (Int) -> List<Tag> = { emptyList() },
     zone: ZoneId = ZoneId.systemDefault(),
+    dailyGoal: Int = 1,
 ): Recap {
     val finished = entries
         .flatMap { it.reads() }
@@ -232,5 +234,6 @@ fun recapOf(
             reading.filter { YearMonth.from(it.startedOn(zone)) == current },
         )
     }
-    return Recap(year, months, genresOf(finished, genresOf), days, reading)
+    val goal = dailyGoal.coerceAtLeast(1)
+    return Recap(year, months, genresOf(finished, genresOf), days, reading, goal)
 }

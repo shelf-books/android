@@ -162,8 +162,8 @@
     <string name="welcome">Welkom bij Shelf</string>
     <string name="welcome_text">Boeken offline vinden, bijhouden en lezen.</string>
     <plurals name="books">
-        <item quantity="one">%d boek</item>
-        <item quantity="other">%d boeken</item>
+        <item quantity="one">%,d boek</item>
+        <item quantity="other">%,d boeken</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d boek in deze reeks</item>
@@ -191,8 +191,8 @@
         <item quantity="other">Nog %d pagina’s om je reeks te houden.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lezer</item>
-        <item quantity="other">%d lezers</item>
+        <item quantity="one">%,d lezer</item>
+        <item quantity="other">%,d lezers</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Lees %d pagina om een reeks te beginnen.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Nieuwe eigen bron</string>
     <string name="free_books_own_hint">Elke site, lokale server of API, beschreven als gegevens: zoeken, uitlezen, extra verzoeken, downloaden. Er draaien geen scripts. Alleen op dit apparaat opgeslagen; geëxporteerde bestanden bevatten headers zoals API-sleutels.</string>
     <string name="online_libraries">Online bibliotheken</string>
-    <string name="online_libraries_summary">Je OPDS-servers, gratis klassiekers en eigen bronnen</string>
+    <string name="online_libraries_summary">Je OPDS-servers, gratis klassiekers en eigen bronnen.</string>
     <string name="online_libraries_hint">Alleen benaderd als je bladert of een gratis e-book zoekt.</string>
     <string name="online_library_add">Bibliotheek toevoegen</string>
     <string name="online_library_edit">Bibliotheek bewerken</string>
@@ -405,8 +405,8 @@
     <string name="share">Delen</string>
     <string name="share_recap">Mijn leesjaar %1$d: %2$s en %3$s, privé bijgehouden met Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d pagina</item>
-        <item quantity="other">%d pagina’s</item>
+        <item quantity="one">%,d pagina</item>
+        <item quantity="other">%,d pagina’s</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dag</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Sprekers zoeken…</string>
     <string name="speakers_found">Sprekers gevonden: %1$d</string>
     <string name="listening">Audio</string>
-    <string name="listening_hint">Stemmen, voorlezen en luisterboeken</string>
+    <string name="listening_hint">Stemmen, voorlezen en luisterboeken.</string>
     <string name="narration">Voorlezen</string>
     <string name="character_voices_model">Download sprekerherkenning onder Stemmodellen om dit te gebruiken</string>
     <string name="system_voices">Systeemstemmen</string>

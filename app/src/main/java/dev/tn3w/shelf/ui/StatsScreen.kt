@@ -59,7 +59,14 @@ internal fun recapState(
     activity: Map<String, Int>,
     loaded: Loaded?,
     year: Int,
-) = recapOf(year, saved, activity, genresOf = { loaded.genresOf(it) })
+    settings: Settings,
+) = recapOf(
+    year,
+    saved,
+    activity,
+    genresOf = { loaded.genresOf(it) },
+    dailyGoal = settings.dailyGoal,
+)
 
 class StatsViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val _year = MutableStateFlow(LocalDate.now().year)
@@ -67,8 +74,9 @@ class StatsViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val years = combine(library.saved, library.activity) { saved, activity ->
         statsYears(saved, activity)
     }.asState()
-    val recap = combine(library.saved, library.activity, loaded, year, ::recapState)
-        .asState()
+    val recap = with(library) {
+        combine(saved, activity, loaded, year, settings, ::recapState).asState()
+    }
 
     fun choose(year: Int) = _year.update { year }
 }
@@ -284,8 +292,15 @@ private fun ActivityWeek(
                 Spacer(Modifier.size(ActivityCell))
                 return@forEach
             }
-            val label = dayLabel(day, pages[day] ?: 0)
-            ActivityDay(label, levels[day] ?: 0, day == chosen) { onSelect(day) }
+            val read = pages[day] ?: 0
+            val label = dayLabel(day, read)
+            val select = { onSelect(day) }
+            ActivityDay(
+                label, levels[day] ?: 0, day == chosen,
+                select.takeIf {
+                    read > 0
+                },
+            )
         }
     }
 }
@@ -295,21 +310,19 @@ private fun ActivityDay(
     label: String,
     level: Int,
     selected: Boolean,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
 ) {
     val colors = Look.colors
     val shape = RoundedCornerShape(4.dp)
     val color = lerp(colors.sunken, colors.accent, level.toFloat() / ACTIVITY_LEVELS)
     val outline = if (selected) Modifier.border(2.dp, colors.ink, shape) else Modifier
+    val day = Modifier.size(ActivityCell).surface(shape, color).then(outline)
+    if (onClick == null) return Box(day)
     Box(
-        Modifier.size(ActivityCell)
-            .surface(shape, color)
-            .then(outline)
-            .clickable(onClick = onClick)
-            .semantics {
-                contentDescription = label
-                this.selected = selected
-            },
+        day.clickable(onClick = onClick).semantics {
+            contentDescription = label
+            this.selected = selected
+        },
     )
 }
 

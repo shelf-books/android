@@ -162,9 +162,9 @@
     <string name="welcome">Ti diamo il benvenuto in Shelf</string>
     <string name="welcome_text">Trova, segui e leggi libri offline.</string>
     <plurals name="books">
-        <item quantity="one">%d libro</item>
-        <item quantity="many">%d di libri</item>
-        <item quantity="other">%d libri</item>
+        <item quantity="one">%,d libro</item>
+        <item quantity="many">%,d di libri</item>
+        <item quantity="other">%,d libri</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d libro in questa serie</item>
@@ -198,9 +198,9 @@
         <item quantity="other">Ancora %d pagine per mantenere la serie.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lettore</item>
-        <item quantity="many">%d di lettori</item>
-        <item quantity="other">%d lettori</item>
+        <item quantity="one">%,d lettore</item>
+        <item quantity="many">%,d di lettori</item>
+        <item quantity="other">%,d lettori</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Leggi %d pagina per iniziare una serie.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">Nuova fonte personale</string>
     <string name="free_books_own_hint">Qualsiasi sito, server locale o API, descritto come dati: ricerca, estrazione, altre richieste, download. Nessuno script viene eseguito. Salvato solo su questo dispositivo; i file esportati includono intestazioni come le chiavi API.</string>
     <string name="online_libraries">Biblioteche online</string>
-    <string name="online_libraries_summary">I tuoi server OPDS, classici gratuiti e fonti proprie</string>
+    <string name="online_libraries_summary">I tuoi server OPDS, classici gratuiti e fonti proprie.</string>
     <string name="online_libraries_hint">Contattate solo quando sfogli o cerchi un ebook gratuito.</string>
     <string name="online_library_add">Aggiungi biblioteca</string>
     <string name="online_library_edit">Modifica biblioteca</string>
@@ -416,9 +416,9 @@
     <string name="share">Condividi</string>
     <string name="share_recap">Il mio %1$d in libri: %2$s e %3$s, registrati in privato con Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d pagina</item>
-        <item quantity="many">%d di pagine</item>
-        <item quantity="other">%d pagine</item>
+        <item quantity="one">%,d pagina</item>
+        <item quantity="many">%,d di pagine</item>
+        <item quantity="other">%,d pagine</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d giorno</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">Ricerca dei parlanti…</string>
     <string name="speakers_found">Parlanti trovati: %1$d</string>
     <string name="listening">Ascolto</string>
-    <string name="listening_hint">Voci, lettura ad alta voce e audiolibri</string>
+    <string name="listening_hint">Voci, lettura ad alta voce e audiolibri.</string>
     <string name="narration">Narrazione</string>
     <string name="character_voices_model">Scarica il riconoscimento dei parlanti in Modelli vocali per usarlo</string>
     <string name="system_voices">Voci di sistema</string>

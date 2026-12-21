@@ -154,9 +154,9 @@
     <string name="welcome">Bienvenido a Shelf</string>
     <string name="welcome_text">Encuentra, sigue y lee libros sin conexión.</string>
     <plurals name="books">
-        <item quantity="one">%d libro</item>
-        <item quantity="other">%d libros</item>
-        <item quantity="many">%d libros</item>
+        <item quantity="one">%,d libro</item>
+        <item quantity="other">%,d libros</item>
+        <item quantity="many">%,d libros</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d libro en esta serie</item>
@@ -184,9 +184,9 @@
         <item quantity="many">%d páginas más para tu racha.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lector</item>
-        <item quantity="other">%d lectores</item>
-        <item quantity="many">%d lectores</item>
+        <item quantity="one">%,d lector</item>
+        <item quantity="other">%,d lectores</item>
+        <item quantity="many">%,d lectores</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Lee %d página para empezar una racha.</item>
@@ -344,7 +344,7 @@
     <string name="provider_own_new">Nueva fuente propia</string>
     <string name="free_books_own_hint">Cualquier sitio, servidor local o API, descrito como datos: buscar, extraer, más peticiones, descargar. No se ejecutan scripts. Solo se guarda en este dispositivo; los archivos exportados incluyen cabeceras como claves de API.</string>
     <string name="online_libraries">Bibliotecas en línea</string>
-    <string name="online_libraries_summary">Tus servidores OPDS, clásicos libres y fuentes propias</string>
+    <string name="online_libraries_summary">Tus servidores OPDS, clásicos libres y fuentes propias.</string>
     <string name="online_libraries_hint">Solo se contactan al explorar o buscar un ebook gratis.</string>
     <string name="online_library_add">Añadir biblioteca</string>
     <string name="online_library_edit">Editar biblioteca</string>
@@ -416,9 +416,9 @@
     <string name="share">Compartir</string>
     <string name="share_recap">Mi %1$d en libros: %2$s y %3$s, registrado en privado con Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d página</item>
-        <item quantity="many">%d de páginas</item>
-        <item quantity="other">%d páginas</item>
+        <item quantity="one">%,d página</item>
+        <item quantity="many">%,d de páginas</item>
+        <item quantity="other">%,d páginas</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d día</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">Buscando hablantes…</string>
     <string name="speakers_found">Hablantes encontrados: %1$d</string>
     <string name="listening">Escucha</string>
-    <string name="listening_hint">Voces, lectura y audiolibros</string>
+    <string name="listening_hint">Voces, lectura y audiolibros.</string>
     <string name="narration">Narración</string>
     <string name="character_voices_model">Descarga Detección de hablantes en Modelos de voz para usar esto</string>
     <string name="system_voices">Voces del sistema</string>

@@ -162,9 +162,9 @@
     <string name="welcome">Et donem la benvinguda a Shelf</string>
     <string name="welcome_text">Troba, segueix i llegeix llibres fora de línia.</string>
     <plurals name="books">
-        <item quantity="one">%d llibre</item>
-        <item quantity="many">%d de llibres</item>
-        <item quantity="other">%d llibres</item>
+        <item quantity="one">%,d llibre</item>
+        <item quantity="many">%,d de llibres</item>
+        <item quantity="other">%,d llibres</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d llibre en aquesta sèrie</item>
@@ -198,9 +198,9 @@
         <item quantity="other">%d pàgines més per mantenir la ratxa.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d lector</item>
-        <item quantity="many">%d de lectors</item>
-        <item quantity="other">%d lectors</item>
+        <item quantity="one">%,d lector</item>
+        <item quantity="many">%,d de lectors</item>
+        <item quantity="other">%,d lectors</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Llegeix %d pàgina per començar una ratxa.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">Nova font pròpia</string>
     <string name="free_books_own_hint">Qualsevol lloc web, servidor local o API, descrit com a dades: cerca, extracció, més sol·licituds, baixada. No s’executa cap script. Es desa només en aquest dispositiu; els fitxers exportats inclouen capçaleres com ara claus d’API.</string>
     <string name="online_libraries">Biblioteques en línia</string>
-    <string name="online_libraries_summary">Els teus servidors OPDS, clàssics gratuïts i fonts pròpies</string>
+    <string name="online_libraries_summary">Els teus servidors OPDS, clàssics gratuïts i fonts pròpies.</string>
     <string name="online_libraries_hint">Només s’hi connecta quan navegues o cerques un llibre electrònic gratuït.</string>
     <string name="online_library_add">Afegeix una biblioteca</string>
     <string name="online_library_edit">Edita la biblioteca</string>
@@ -416,9 +416,9 @@
     <string name="share">Comparteix</string>
     <string name="share_recap">El meu %1$d en llibres: %2$s i %3$s, seguits en privat amb Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d pàgina</item>
-        <item quantity="many">%d de pàgines</item>
-        <item quantity="other">%d pàgines</item>
+        <item quantity="one">%,d pàgina</item>
+        <item quantity="many">%,d de pàgines</item>
+        <item quantity="other">%,d pàgines</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dia</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">S’estan cercant els parlants…</string>
     <string name="speakers_found">Parlants trobats: %1$d</string>
     <string name="listening">Escoltant</string>
-    <string name="listening_hint">Veus, parla i audiollibres</string>
+    <string name="listening_hint">Veus, parla i audiollibres.</string>
     <string name="narration">Narració</string>
     <string name="character_voices_model">Baixa Detecció de parlants a Models de veu per fer servir això</string>
     <string name="system_voices">Veus del sistema</string>

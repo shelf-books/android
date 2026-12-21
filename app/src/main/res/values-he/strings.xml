@@ -164,7 +164,7 @@
     <plurals name="books">
         <item quantity="one">ספר אחד</item>
         <item quantity="two">שני ספרים</item>
-        <item quantity="other">%d ספרים</item>
+        <item quantity="other">%,d ספרים</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">ספר אחד בסדרה הזו</item>
@@ -200,7 +200,7 @@
     <plurals name="readers">
         <item quantity="one">קורא אחד</item>
         <item quantity="two">שני קוראים</item>
-        <item quantity="other">%d קוראים</item>
+        <item quantity="other">%,d קוראים</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">כדי להתחיל רצף, צריך לקרוא עמוד אחד.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">מקור חדש משלך</string>
     <string name="free_books_own_hint">כל אתר, שרת מקומי או API, שמתואר כנתונים: חיפוש, חילוץ, בקשות נוספות, הורדה. לא מורצים סקריפטים. נשמר רק במכשיר הזה; קבצים מיוצאים כוללים כותרות כמו מפתחות API.</string>
     <string name="online_libraries">ספריות מקוונות</string>
-    <string name="online_libraries_summary">שרתי OPDS שלך, קלאסיקות בחינם ומקורות משלך</string>
+    <string name="online_libraries_summary">שרתי OPDS שלך, קלאסיקות בחינם ומקורות משלך.</string>
     <string name="online_libraries_hint">פונים אליהן רק בזמן עיון או חיפוש של ספר אלקטרוני בחינם.</string>
     <string name="online_library_add">הוספת ספרייה</string>
     <string name="online_library_edit">עריכת הספרייה</string>
@@ -418,7 +418,7 @@
     <plurals name="pages_count">
         <item quantity="one">עמוד אחד</item>
         <item quantity="two">שני עמודים</item>
-        <item quantity="other">%d עמודים</item>
+        <item quantity="other">%,d עמודים</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">יום אחד</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">מחפש דוברים…</string>
     <string name="speakers_found">דוברים שנמצאו: %1$d</string>
     <string name="listening">האזנה</string>
-    <string name="listening_hint">קולות, דיבור וספרי שמע</string>
+    <string name="listening_hint">קולות, דיבור וספרי שמע.</string>
     <string name="narration">הקראה</string>
     <string name="character_voices_model">כדי להשתמש בזה, צריך להוריד את „זיהוי דוברים” במודלים הקוליים</string>
     <string name="system_voices">קולות המערכת</string>

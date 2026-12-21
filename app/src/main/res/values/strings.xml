@@ -162,8 +162,8 @@
     <string name="welcome">Welcome to Shelf</string>
     <string name="welcome_text">Find, track and read books offline.</string>
     <plurals name="books">
-        <item quantity="one">%d book</item>
-        <item quantity="other">%d books</item>
+        <item quantity="one">%,d book</item>
+        <item quantity="other">%,d books</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d book in this series</item>
@@ -191,8 +191,8 @@
         <item quantity="other">%d more pages to keep your streak.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d reader</item>
-        <item quantity="other">%d readers</item>
+        <item quantity="one">%,d reader</item>
+        <item quantity="other">%,d readers</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Read %d page to start a streak.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">New own source</string>
     <string name="free_books_own_hint">Any site, local server or API, described as data: search, extract, more requests, download. No scripts run. Stored on this device only; exported files include headers such as API keys.</string>
     <string name="online_libraries">Online libraries</string>
-    <string name="online_libraries_summary">Your OPDS servers, free classics and own sources</string>
+    <string name="online_libraries_summary">Your OPDS servers, free classics and own sources.</string>
     <string name="online_libraries_hint">Contacted only when you browse or search for a free ebook.</string>
     <string name="online_library_add">Add library</string>
     <string name="online_library_edit">Edit library</string>
@@ -408,8 +408,8 @@
     <string name="share">Share</string>
     <string name="share_recap">My %1$d in books: %2$s and %3$s, tracked privately with Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d page</item>
-        <item quantity="other">%d pages</item>
+        <item quantity="one">%,d page</item>
+        <item quantity="other">%,d pages</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d day</item>
@@ -555,7 +555,7 @@
     <string name="finding_speakers">Finding speakers…</string>
     <string name="speakers_found">Speakers found: %1$d</string>
     <string name="listening">Listening</string>
-    <string name="listening_hint">Voices, speech and audiobooks</string>
+    <string name="listening_hint">Voices, speech and audiobooks.</string>
     <string name="narration">Narration</string>
     <string name="character_voices_model">Download Speaker detection under Voice models to use this</string>
     <string name="system_voices">System voices</string>

@@ -161,7 +161,7 @@
     <string name="welcome">欢迎使用 Shelf</string>
     <string name="welcome_text">离线查找、记录和阅读书籍。</string>
     <plurals name="books">
-        <item quantity="other">%d 本书</item>
+        <item quantity="other">%,d 本书</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="other">本系列共 %d 本</item>
@@ -183,7 +183,7 @@
         <item quantity="other">再读 %d 页即可保持连续记录。</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="other">%d 位读者</item>
+        <item quantity="other">%,d 位读者</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="other">读 %d 页即可开始连续记录。</item>
@@ -337,7 +337,7 @@
     <string name="provider_own_new">新的自定义来源</string>
     <string name="free_books_own_hint">任何网站、本地服务器或 API,以数据描述:搜索、提取、更多请求、下载。不运行任何脚本。仅保存在此设备上;导出的文件包含 API 密钥等请求头。</string>
     <string name="online_libraries">在线图书馆</string>
-    <string name="online_libraries_summary">你的 OPDS 服务器、免费经典名著和自定义来源</string>
+    <string name="online_libraries_summary">你的 OPDS 服务器、免费经典名著和自定义来源。</string>
     <string name="online_libraries_hint">只在你浏览或搜索免费电子书时联系。</string>
     <string name="online_library_add">添加图书馆</string>
     <string name="online_library_edit">编辑图书馆</string>
@@ -393,7 +393,7 @@
     <string name="share">分享</string>
     <string name="share_recap">我的 %1$d 年阅读:%2$s,%3$s,用 Shelf 私密记录。</string>
     <plurals name="pages_count">
-        <item quantity="other">%d 页</item>
+        <item quantity="other">%,d 页</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="other">%d 天</item>
@@ -535,7 +535,7 @@
     <string name="finding_speakers">正在识别说话人…</string>
     <string name="speakers_found">识别到的说话人:%1$d</string>
     <string name="listening">听书</string>
-    <string name="listening_hint">语音、朗读和有声书</string>
+    <string name="listening_hint">语音、朗读和有声书。</string>
     <string name="narration">朗读</string>
     <string name="character_voices_model">请先在语音模型中下载说话人识别</string>
     <string name="system_voices">系统语音</string>

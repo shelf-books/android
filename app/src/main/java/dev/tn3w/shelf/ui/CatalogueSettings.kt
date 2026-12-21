@@ -88,6 +88,7 @@ private fun PackList(language: String, packs: List<PackInfo>?, offline: Boolean)
     val storage = produceState(0L, packs, language) {
         value = viewModel.storage(language).first
     }.value
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(R.string.packs_language, nativeName(language))
     SettingsGroup(title) {
         if (offline) OfflineNote()
@@ -109,13 +110,20 @@ private fun PackList(language: String, packs: List<PackInfo>?, offline: Boolean)
                 R.string.download_all_short, Icons.Rounded.Download, bytes(pendingBytes),
             ) { pending.forEach { viewModel.downloadPack(language, it.pack) } }
         } else if (storage > 0) {
-            ActionRow(R.string.delete_all, Icons.Rounded.Delete) {
-                viewModel.removePacks(language)
-            }
+            ActionRow(R.string.delete_all, Icons.Rounded.Delete) { confirmDelete = true }
         }
         if (!offline) CatalogueCheck(language)
         AdvancedRow(language)
     }
+    if (!confirmDelete || packs == null) return
+    val installed = packs.filter { it.state != PackState.Available }
+        .map { stringResource(PACKS.getValue(it.pack)) }
+    ConfirmSheet(
+        stringResource(R.string.delete_all),
+        installed.joinToString() + " · " + bytes(storage),
+        stringResource(R.string.delete_all),
+        onDismiss = { confirmDelete = false },
+    ) { viewModel.removePacks(language) }
 }
 
 fun <T> List<T>.toggled(item: T) = if (item in this) this - item else this + item

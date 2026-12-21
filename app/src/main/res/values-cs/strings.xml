@@ -154,10 +154,10 @@
     <string name="welcome">Vítejte v Shelf</string>
     <string name="welcome_text">Hledejte, sledujte a čtěte knihy offline.</string>
     <plurals name="books">
-        <item quantity="one">%d kniha</item>
-        <item quantity="few">%d knihy</item>
-        <item quantity="many">%d knihy</item>
-        <item quantity="other">%d knih</item>
+        <item quantity="one">%,d kniha</item>
+        <item quantity="few">%,d knihy</item>
+        <item quantity="many">%,d knihy</item>
+        <item quantity="other">%,d knih</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d kniha v této sérii</item>
@@ -190,10 +190,10 @@
         <item quantity="other">Ještě %d stran do udržení série.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d čtenář</item>
-        <item quantity="few">%d čtenáři</item>
-        <item quantity="many">%d čtenáře</item>
-        <item quantity="other">%d čtenářů</item>
+        <item quantity="one">%,d čtenář</item>
+        <item quantity="few">%,d čtenáři</item>
+        <item quantity="many">%,d čtenáře</item>
+        <item quantity="other">%,d čtenářů</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Přečtěte %d stranu a začněte sérii.</item>
@@ -353,7 +353,7 @@
     <string name="provider_own_new">Nový vlastní zdroj</string>
     <string name="free_books_own_hint">Libovolný web, místní server nebo API popsané jako data: hledání, extrakce, další požadavky, stažení. Nespouštějí se žádné skripty. Uloženo jen v tomto zařízení; exportované soubory obsahují hlavičky, např. klíče API.</string>
     <string name="online_libraries">Online knihovny</string>
-    <string name="online_libraries_summary">Vaše servery OPDS, volné klasiky a vlastní zdroje</string>
+    <string name="online_libraries_summary">Vaše servery OPDS, volné klasiky a vlastní zdroje.</string>
     <string name="online_libraries_hint">Kontaktovány jen při procházení nebo hledání e-knihy zdarma.</string>
     <string name="online_library_add">Přidat knihovnu</string>
     <string name="online_library_edit">Upravit knihovnu</string>
@@ -427,10 +427,10 @@
     <string name="share">Sdílet</string>
     <string name="share_recap">Můj rok %1$d v knihách: %2$s a %3$s, soukromě zaznamenáno v Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d stránka</item>
-        <item quantity="few">%d stránky</item>
-        <item quantity="many">%d stránky</item>
-        <item quantity="other">%d stránek</item>
+        <item quantity="one">%,d stránka</item>
+        <item quantity="few">%,d stránky</item>
+        <item quantity="many">%,d stránky</item>
+        <item quantity="other">%,d stránek</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d den</item>
@@ -581,7 +581,7 @@
     <string name="finding_speakers">Hledám mluvčí…</string>
     <string name="speakers_found">Nalezení mluvčí: %1$d</string>
     <string name="listening">Poslech</string>
-    <string name="listening_hint">Hlasy, předčítání a audioknihy</string>
+    <string name="listening_hint">Hlasy, předčítání a audioknihy.</string>
     <string name="narration">Předčítání</string>
     <string name="character_voices_model">Pro použití stáhněte Rozpoznávání mluvčích v části Hlasové modely</string>
     <string name="system_voices">Systémové hlasy</string>

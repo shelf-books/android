@@ -154,10 +154,10 @@
     <string name="welcome">Добро пожаловать в Shelf</string>
     <string name="welcome_text">Находите, отслеживайте и читайте книги офлайн.</string>
     <plurals name="books">
-        <item quantity="one">%d книга</item>
-        <item quantity="few">%d книги</item>
-        <item quantity="many">%d книг</item>
-        <item quantity="other">%d книги</item>
+        <item quantity="one">%,d книга</item>
+        <item quantity="few">%,d книги</item>
+        <item quantity="many">%,d книг</item>
+        <item quantity="other">%,d книги</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d книга в этой серии</item>
@@ -190,10 +190,10 @@
         <item quantity="other">Ещё %d страницы, чтобы сохранить серию.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d читатель</item>
-        <item quantity="few">%d читателя</item>
-        <item quantity="many">%d читателей</item>
-        <item quantity="other">%d читателя</item>
+        <item quantity="one">%,d читатель</item>
+        <item quantity="few">%,d читателя</item>
+        <item quantity="many">%,d читателей</item>
+        <item quantity="other">%,d читателя</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Прочитайте %d страницу, чтобы начать серию.</item>
@@ -353,7 +353,7 @@
     <string name="provider_own_new">Новый свой источник</string>
     <string name="free_books_own_hint">Любой сайт, локальный сервер или API, описанные данными: поиск, извлечение, дополнительные запросы, загрузка. Скрипты не выполняются. Хранится только на этом устройстве; в экспортируемые файлы входят заголовки, например ключи API.</string>
     <string name="online_libraries">Онлайн-библиотеки</string>
-    <string name="online_libraries_summary">Ваши OPDS-серверы, свободная классика и свои источники</string>
+    <string name="online_libraries_summary">Ваши OPDS-серверы, свободная классика и свои источники.</string>
     <string name="online_libraries_hint">Подключение только при просмотре или поиске бесплатной книги.</string>
     <string name="online_library_add">Добавить библиотеку</string>
     <string name="online_library_edit">Изменить библиотеку</string>
@@ -427,10 +427,10 @@
     <string name="share">Поделиться</string>
     <string name="share_recap">Мой %1$d в книгах: %2$s и %3$s, приватно записано в Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d страница</item>
-        <item quantity="few">%d страницы</item>
-        <item quantity="many">%d страниц</item>
-        <item quantity="other">%d страницы</item>
+        <item quantity="one">%,d страница</item>
+        <item quantity="few">%,d страницы</item>
+        <item quantity="many">%,d страниц</item>
+        <item quantity="other">%,d страницы</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d день</item>
@@ -581,7 +581,7 @@
     <string name="finding_speakers">Поиск говорящих…</string>
     <string name="speakers_found">Найдено говорящих: %1$d</string>
     <string name="listening">Прослушивание</string>
-    <string name="listening_hint">Голоса, чтение вслух и аудиокниги</string>
+    <string name="listening_hint">Голоса, чтение вслух и аудиокниги.</string>
     <string name="narration">Чтение вслух</string>
     <string name="character_voices_model">Чтобы включить, скачайте распознавание говорящих в разделе «Голосовые модели»</string>
     <string name="system_voices">Системные голоса</string>

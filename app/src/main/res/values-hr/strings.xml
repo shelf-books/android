@@ -162,9 +162,9 @@
     <string name="welcome">Dobro došli u Shelf</string>
     <string name="welcome_text">Pronađi, prati i čitaj knjige izvan mreže.</string>
     <plurals name="books">
-        <item quantity="one">%d knjiga</item>
-        <item quantity="few">%d knjige</item>
-        <item quantity="other">%d knjiga</item>
+        <item quantity="one">%,d knjiga</item>
+        <item quantity="few">%,d knjige</item>
+        <item quantity="other">%,d knjiga</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d knjiga u ovom serijalu</item>
@@ -198,9 +198,9 @@
         <item quantity="other">Još %d stranica da zadržiš niz.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d čitatelj</item>
-        <item quantity="few">%d čitatelja</item>
-        <item quantity="other">%d čitatelja</item>
+        <item quantity="one">%,d čitatelj</item>
+        <item quantity="few">%,d čitatelja</item>
+        <item quantity="other">%,d čitatelja</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Pročitaj %d stranicu da započneš niz.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">Novi vlastiti izvor</string>
     <string name="free_books_own_hint">Bilo koja stranica, lokalni poslužitelj ili API, opisan kao podaci: pretraživanje, izdvajanje, dodatni zahtjevi, preuzimanje. Ne pokreću se nikakve skripte. Sprema se samo na ovom uređaju; izvezene datoteke sadrže zaglavlja poput API ključeva.</string>
     <string name="online_libraries">Mrežne knjižnice</string>
-    <string name="online_libraries_summary">Tvoji OPDS poslužitelji, besplatni klasici i vlastiti izvori</string>
+    <string name="online_libraries_summary">Tvoji OPDS poslužitelji, besplatni klasici i vlastiti izvori.</string>
     <string name="online_libraries_hint">Pristupa im se samo kad pregledavaš ili tražiš besplatnu e-knjigu.</string>
     <string name="online_library_add">Dodaj knjižnicu</string>
     <string name="online_library_edit">Uredi knjižnicu</string>
@@ -416,9 +416,9 @@
     <string name="share">Podijeli</string>
     <string name="share_recap">Moja %1$d. u knjigama: %2$s i %3$s, privatno praćeno uz Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d stranica</item>
-        <item quantity="few">%d stranice</item>
-        <item quantity="other">%d stranica</item>
+        <item quantity="one">%,d stranica</item>
+        <item quantity="few">%,d stranice</item>
+        <item quantity="other">%,d stranica</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dan</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">Traženje govornika…</string>
     <string name="speakers_found">Pronađeni govornici: %1$d</string>
     <string name="listening">Slušanje</string>
-    <string name="listening_hint">Glasovi, govor i zvučne knjige</string>
+    <string name="listening_hint">Glasovi, govor i zvučne knjige.</string>
     <string name="narration">Pripovijedanje</string>
     <string name="character_voices_model">Za ovo preuzmi Prepoznavanje govornika u Glasovnim modelima</string>
     <string name="system_voices">Glasovi sustava</string>

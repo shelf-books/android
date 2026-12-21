@@ -162,10 +162,10 @@
     <string name="welcome">Ласкаво просимо до Shelf</string>
     <string name="welcome_text">Знаходьте, відстежуйте й читайте книги офлайн.</string>
     <plurals name="books">
-        <item quantity="one">%d книга</item>
-        <item quantity="few">%d книги</item>
-        <item quantity="many">%d книг</item>
-        <item quantity="other">%d книги</item>
+        <item quantity="one">%,d книга</item>
+        <item quantity="few">%,d книги</item>
+        <item quantity="many">%,d книг</item>
+        <item quantity="other">%,d книги</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d книга в цій серії</item>
@@ -205,10 +205,10 @@
         <item quantity="other">Ще %d сторінки, щоб не перервати серію.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d читач</item>
-        <item quantity="few">%d читачі</item>
-        <item quantity="many">%d читачів</item>
-        <item quantity="other">%d читача</item>
+        <item quantity="one">%,d читач</item>
+        <item quantity="few">%,d читачі</item>
+        <item quantity="many">%,d читачів</item>
+        <item quantity="other">%,d читача</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Прочитайте %d сторінку, щоб почати серію.</item>
@@ -368,7 +368,7 @@
     <string name="provider_own_new">Нове власне джерело</string>
     <string name="free_books_own_hint">Будь-який сайт, локальний сервер чи API, описаний як дані: пошук, вилучення, додаткові запити, завантаження. Жодні скрипти не виконуються. Зберігається лише на цьому пристрої; експортовані файли містять заголовки, як-от ключі API.</string>
     <string name="online_libraries">Онлайн-бібліотеки</string>
-    <string name="online_libraries_summary">Ваші OPDS-сервери, безкоштовна класика й власні джерела</string>
+    <string name="online_libraries_summary">Ваші OPDS-сервери, безкоштовна класика й власні джерела.</string>
     <string name="online_libraries_hint">До них звертаються лише тоді, коли ви переглядаєте чи шукаєте безкоштовну електронну книгу.</string>
     <string name="online_library_add">Додати бібліотеку</string>
     <string name="online_library_edit">Редагувати бібліотеку</string>
@@ -427,10 +427,10 @@
     <string name="share">Поділитися</string>
     <string name="share_recap">Мій %1$d у книгах: %2$s і %3$s, приватно відстежено в Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d сторінка</item>
-        <item quantity="few">%d сторінки</item>
-        <item quantity="many">%d сторінок</item>
-        <item quantity="other">%d сторінки</item>
+        <item quantity="one">%,d сторінка</item>
+        <item quantity="few">%,d сторінки</item>
+        <item quantity="many">%,d сторінок</item>
+        <item quantity="other">%,d сторінки</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d день</item>
@@ -581,7 +581,7 @@
     <string name="finding_speakers">Пошук мовців…</string>
     <string name="speakers_found">Знайдено мовців: %1$d</string>
     <string name="listening">Прослуховування</string>
-    <string name="listening_hint">Голоси, мовлення та аудіокниги</string>
+    <string name="listening_hint">Голоси, мовлення та аудіокниги.</string>
     <string name="narration">Озвучення</string>
     <string name="character_voices_model">Щоб скористатися цим, завантажте Розпізнавання мовців у Голосових моделях</string>
     <string name="system_voices">Системні голоси</string>

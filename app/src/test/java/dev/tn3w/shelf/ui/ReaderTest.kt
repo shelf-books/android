@@ -110,7 +110,7 @@ class ReaderTest {
 
     @Test
     fun estimatesTimeLeftFromPageTurns() {
-        val pace = listOf(30L, 60L, 90L).fold(Pace()) { pace, seconds ->
+        val pace = listOf(30L, 60L, 90L, 60L, 60L).fold(Pace()) { pace, seconds ->
             pace.turned(seconds)
         }
 
@@ -119,10 +119,18 @@ class ReaderTest {
 
     @Test
     fun waitsForEnoughTurnsAndIgnoresSkimmingAndBreaks() {
-        val pace = Pace().turned(60).turned(1).turned(3600).turned(60)
+        val pace = listOf(60L, 3L, 3600L, 60L, 60L, 60L).fold(Pace()) { pace, seconds ->
+            pace.turned(seconds)
+        }
 
         assertNull(pace.secondsFor(10))
         assertEquals(600L, pace.turned(60).secondsFor(10))
+    }
+
+    @Test
+    fun flippingPastTitlePagesSetsNoPace() {
+        val flipped = (1..8).fold(Pace()) { pace, _ -> pace.turned(3) }
+        assertNull(flipped.secondsFor(160))
     }
 
     @Test

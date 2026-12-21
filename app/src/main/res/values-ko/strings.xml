@@ -154,7 +154,7 @@
     <string name="welcome">Shelf에 오신 것을 환영합니다</string>
     <string name="welcome_text">오프라인에서 책을 찾고, 기록하고, 읽으세요.</string>
     <plurals name="books">
-        <item quantity="other">책 %d권</item>
+        <item quantity="other">책 %,d권</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="other">이 시리즈의 책 %d권</item>
@@ -172,7 +172,7 @@
         <item quantity="other">연속 기록까지 %d쪽 남았습니다.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="other">독자 %d명</item>
+        <item quantity="other">독자 %,d명</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="other">%d쪽을 읽고 연속 기록을 시작하세요.</item>
@@ -326,7 +326,7 @@
     <string name="provider_own_new">새 자체 소스</string>
     <string name="free_books_own_hint">모든 사이트, 로컬 서버 또는 API를 데이터로 기술합니다: 검색, 추출, 추가 요청, 다운로드. 스크립트는 실행되지 않습니다. 이 기기에만 저장되며, 내보낸 파일에는 API 키 같은 헤더가 포함됩니다.</string>
     <string name="online_libraries">온라인 도서관</string>
-    <string name="online_libraries_summary">내 OPDS 서버, 무료 고전, 직접 추가한 소스</string>
+    <string name="online_libraries_summary">내 OPDS 서버, 무료 고전, 직접 추가한 소스.</string>
     <string name="online_libraries_hint">둘러보거나 무료 전자책을 찾을 때만 연결합니다.</string>
     <string name="online_library_add">도서관 추가</string>
     <string name="online_library_edit">도서관 편집</string>
@@ -394,7 +394,7 @@
     <string name="share">공유</string>
     <string name="share_recap">나의 %1$d년 독서: %2$s, %3$s. Shelf로 비공개 기록.</string>
     <plurals name="pages_count">
-        <item quantity="other">%d쪽</item>
+        <item quantity="other">%,d쪽</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="other">%d일</item>
@@ -536,7 +536,7 @@
     <string name="finding_speakers">화자를 찾는 중…</string>
     <string name="speakers_found">찾은 화자: %1$d</string>
     <string name="listening">듣기</string>
-    <string name="listening_hint">음성, 읽어주기, 오디오북</string>
+    <string name="listening_hint">음성, 읽어주기, 오디오북.</string>
     <string name="narration">읽어주기</string>
     <string name="character_voices_model">사용하려면 음성 모델에서 화자 감지를 다운로드하세요</string>
     <string name="system_voices">시스템 음성</string>

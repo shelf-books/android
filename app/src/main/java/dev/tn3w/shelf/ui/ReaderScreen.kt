@@ -388,9 +388,9 @@ internal fun newPagesRead(previous: Int, settled: Int, furthest: Int) =
 internal fun handPagesRead(previous: Int, settled: Int, furthest: Int, spoken: Int?) =
     if (settled == spoken) null else newPagesRead(previous, settled, furthest)
 
-private const val MIN_PAGE_SECONDS = 2L
+private const val MIN_PAGE_SECONDS = 10L
 private const val MAX_PAGE_SECONDS = 600L
-private const val PACE_PAGES = 3
+private const val PACE_PAGES = 5
 
 data class Pace(val seconds: Long = 0, val pages: Int = 0) {
     fun turned(elapsed: Long) = if (elapsed in MIN_PAGE_SECONDS..MAX_PAGE_SECONDS) {

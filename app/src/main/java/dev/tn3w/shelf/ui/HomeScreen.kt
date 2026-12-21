@@ -51,8 +51,15 @@ class HomeViewModel(app: ShelfApp) : ShelfViewModel(app) {
         }
         .asState()
     val missing = catalogueState { catalogue.workCount == 0 }
-    val wrapped = combine(library.saved, library.activity, dates()) { saved, pages, day ->
-        wrappedYear(day)?.let { recapOf(it, saved, pages) }?.takeIf { it.showsRecap(day) }
+    val wrapped = combine(
+        library.saved,
+        library.activity,
+        dates(),
+        library.settings,
+    ) { saved, pages, day, settings ->
+        val year = wrappedYear(day) ?: return@combine null
+        recapOf(year, saved, pages, dailyGoal = settings.dailyGoal)
+            .takeIf { it.showsRecap(day) }
     }.asState()
     val habit = library.habit.asState()
     val progress = library.progress.asState()
@@ -72,7 +79,6 @@ fun HomeScreen(navigator: Navigator) {
     val wrapped by viewModel.wrapped.collectAsStateWithLifecycle()
     val reading = saved.orEmpty().filter { it.shelf == Shelf.Reading }
     val want = saved.orEmpty().filter { it.shelf == Shelf.Want }.map { it.toBook() }
-    val homeRows = rows.orEmpty()
     fun resume(entry: Saved) = scope.launch {
         val listening = library.isListening(entry.work)
         if (library.hasFile(progress?.get(entry.work)) || listening) {
@@ -116,7 +122,8 @@ fun HomeScreen(navigator: Navigator) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }
             return@LazyColumn
         }
-        items(homeRows, key = { it.key }) { row ->
+        if (rows == null) return@LazyColumn item { LoadingBar() }
+        items(rows.orEmpty(), key = { it.key }) { row ->
             val more = rowMore(row, navigator)
             BookSection(rowTitle(row), row.books, row.key, navigator::book, onMore = more)
         }

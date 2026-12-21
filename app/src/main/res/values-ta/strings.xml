@@ -161,8 +161,8 @@
     <string name="welcome">Shelf-க்கு வரவேற்கிறோம்</string>
     <string name="welcome_text">புத்தகங்களைக் கண்டுபிடி, கண்காணி, ஆஃப்லைனில் வாசி.</string>
     <plurals name="books">
-        <item quantity="one">%d புத்தகம்</item>
-        <item quantity="other">%d புத்தகங்கள்</item>
+        <item quantity="one">%,d புத்தகம்</item>
+        <item quantity="other">%,d புத்தகங்கள்</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">இந்தத் தொடரில் %d புத்தகம்</item>
@@ -190,8 +190,8 @@
         <item quantity="other">தொடர்ச்சியைத் தக்கவைக்க இன்னும் %d பக்கங்கள்.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d வாசகர்</item>
-        <item quantity="other">%d வாசகர்கள்</item>
+        <item quantity="one">%,d வாசகர்</item>
+        <item quantity="other">%,d வாசகர்கள்</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">தொடர்ச்சியைத் தொடங்க %d பக்கம் வாசி.</item>
@@ -347,7 +347,7 @@
     <string name="provider_own_new">புதிய சொந்த மூலம்</string>
     <string name="free_books_own_hint">எந்தத் தளமும், உள்ளூர் சேவையகமும் அல்லது API-யும், தரவாக விவரிக்கப்படும்: தேடல், பிரித்தெடுத்தல், மேலும் கோரிக்கைகள், பதிவிறக்கம். ஸ்கிரிப்டுகள் இயங்காது. இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும்; ஏற்றுமதி செய்த கோப்புகளில் API விசைகள் போன்ற தலைப்புகள் இருக்கும்.</string>
     <string name="online_libraries">இணைய நூலகங்கள்</string>
-    <string name="online_libraries_summary">உங்கள் OPDS சேவையகங்கள், இலவச கிளாசிக்குகள், சொந்த மூலங்கள்</string>
+    <string name="online_libraries_summary">உங்கள் OPDS சேவையகங்கள், இலவச கிளாசிக்குகள், சொந்த மூலங்கள்.</string>
     <string name="online_libraries_hint">உலாவும்போது அல்லது இலவச மின்நூலைத் தேடும்போது மட்டுமே தொடர்பு கொள்ளப்படும்.</string>
     <string name="online_library_add">நூலகத்தைச் சேர்</string>
     <string name="online_library_edit">நூலகத்தைத் திருத்து</string>
@@ -404,8 +404,8 @@
     <string name="share">பகிர்</string>
     <string name="share_recap">புத்தகங்களில் என் %1$d: %2$s, %3$s, Shelf மூலம் தனிப்பட்ட முறையில் கண்காணிக்கப்பட்டது.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d பக்கம்</item>
-        <item quantity="other">%d பக்கங்கள்</item>
+        <item quantity="one">%,d பக்கம்</item>
+        <item quantity="other">%,d பக்கங்கள்</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d நாள்</item>
@@ -550,7 +550,7 @@
     <string name="finding_speakers">பேச்சாளர்களைக் கண்டறிகிறது…</string>
     <string name="speakers_found">கண்டறிந்த பேச்சாளர்கள்: %1$d</string>
     <string name="listening">கேட்டல்</string>
-    <string name="listening_hint">குரல்கள், பேச்சு, ஒலிநூல்கள்</string>
+    <string name="listening_hint">குரல்கள், பேச்சு, ஒலிநூல்கள்.</string>
     <string name="narration">கதைசொல்லல்</string>
     <string name="character_voices_model">இதைப் பயன்படுத்த குரல் மாதிரிகளில் பேச்சாளர் கண்டறிதலைப் பதிவிறக்கவும்</string>
     <string name="system_voices">சிஸ்டம் குரல்கள்</string>

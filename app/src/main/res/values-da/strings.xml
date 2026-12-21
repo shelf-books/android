@@ -162,8 +162,8 @@
     <string name="welcome">Velkommen til Shelf</string>
     <string name="welcome_text">Find, følg og læs bøger offline.</string>
     <plurals name="books">
-        <item quantity="one">%d bog</item>
-        <item quantity="other">%d bøger</item>
+        <item quantity="one">%,d bog</item>
+        <item quantity="other">%,d bøger</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">%d bog i denne serie</item>
@@ -191,8 +191,8 @@
         <item quantity="other">%d sider mere for at holde din stime.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d læser</item>
-        <item quantity="other">%d læsere</item>
+        <item quantity="one">%,d læser</item>
+        <item quantity="other">%,d læsere</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">Læs %d side for at starte en stime.</item>
@@ -348,7 +348,7 @@
     <string name="provider_own_new">Ny egen kilde</string>
     <string name="free_books_own_hint">Ethvert websted, lokal server eller API, beskrevet som data: søg, udtræk, flere forespørgsler, download. Der køres ingen scripts. Gemmes kun på denne enhed; eksporterede filer indeholder headers som API-nøgler.</string>
     <string name="online_libraries">Onlinebiblioteker</string>
-    <string name="online_libraries_summary">Dine OPDS-servere, gratis klassikere og egne kilder</string>
+    <string name="online_libraries_summary">Dine OPDS-servere, gratis klassikere og egne kilder.</string>
     <string name="online_libraries_hint">Kontaktes kun, når du gennemser eller søger efter en gratis e-bog.</string>
     <string name="online_library_add">Tilføj bibliotek</string>
     <string name="online_library_edit">Redigér bibliotek</string>
@@ -405,8 +405,8 @@
     <string name="share">Del</string>
     <string name="share_recap">Mit %1$d i bøger: %2$s og %3$s, privat registreret med Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d side</item>
-        <item quantity="other">%d sider</item>
+        <item quantity="one">%,d side</item>
+        <item quantity="other">%,d sider</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d dag</item>
@@ -551,7 +551,7 @@
     <string name="finding_speakers">Finder talere…</string>
     <string name="speakers_found">Talere fundet: %1$d</string>
     <string name="listening">Lytning</string>
-    <string name="listening_hint">Stemmer, tale og lydbøger</string>
+    <string name="listening_hint">Stemmer, tale og lydbøger.</string>
     <string name="narration">Oplæsning</string>
     <string name="character_voices_model">Download Genkendelse af talere under Stemmemodeller for at bruge dette</string>
     <string name="system_voices">Systemstemmer</string>

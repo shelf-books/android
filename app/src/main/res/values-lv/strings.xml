@@ -162,9 +162,9 @@
     <string name="welcome">Laipni lūdzam Shelf</string>
     <string name="welcome_text">Atrodiet, sekojiet un lasiet grāmatas bezsaistē.</string>
     <plurals name="books">
-        <item quantity="zero">%d grāmatu</item>
-        <item quantity="one">%d grāmata</item>
-        <item quantity="other">%d grāmatas</item>
+        <item quantity="zero">%,d grāmatu</item>
+        <item quantity="one">%,d grāmata</item>
+        <item quantity="other">%,d grāmatas</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="zero">Šajā sērijā %d grāmatu</item>
@@ -198,9 +198,9 @@
         <item quantity="other">Vēl %d lappuses, lai saglabātu sēriju.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="zero">%d lasītāju</item>
-        <item quantity="one">%d lasītājs</item>
-        <item quantity="other">%d lasītāji</item>
+        <item quantity="zero">%,d lasītāju</item>
+        <item quantity="one">%,d lasītājs</item>
+        <item quantity="other">%,d lasītāji</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="zero">Izlasiet %d lappušu, lai sāktu sēriju.</item>
@@ -358,7 +358,7 @@
     <string name="provider_own_new">Jauns savs avots</string>
     <string name="free_books_own_hint">Jebkura vietne, lokālais serveris vai API, aprakstīts kā dati: meklēšana, izvilkšana, papildu pieprasījumi, lejupielāde. Skripti netiek palaisti. Glabājas tikai šajā ierīcē; eksportētie faili ietver galvenes, piemēram, API atslēgas.</string>
     <string name="online_libraries">Tiešsaistes bibliotēkas</string>
-    <string name="online_libraries_summary">Jūsu OPDS serveri, brīvā klasika un savi avoti</string>
+    <string name="online_libraries_summary">Jūsu OPDS serveri, brīvā klasika un savi avoti.</string>
     <string name="online_libraries_hint">Sazinās tikai, kad pārlūko vai meklē bezmaksas e-grāmatu.</string>
     <string name="online_library_add">Pievienot bibliotēku</string>
     <string name="online_library_edit">Rediģēt bibliotēku</string>
@@ -416,9 +416,9 @@
     <string name="share">Kopīgot</string>
     <string name="share_recap">Mans %1$d grāmatās: %2$s un %3$s, privāti reģistrēts ar Shelf.</string>
     <plurals name="pages_count">
-        <item quantity="zero">%d lappušu</item>
-        <item quantity="one">%d lappuse</item>
-        <item quantity="other">%d lappuses</item>
+        <item quantity="zero">%,d lappušu</item>
+        <item quantity="one">%,d lappuse</item>
+        <item quantity="other">%,d lappuses</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="zero">%d dienu</item>
@@ -566,7 +566,7 @@
     <string name="finding_speakers">Meklē runātājus…</string>
     <string name="speakers_found">Atrasti runātāji: %1$d</string>
     <string name="listening">Klausīšanās</string>
-    <string name="listening_hint">Balsis, lasīšana balsī un audiogrāmatas</string>
+    <string name="listening_hint">Balsis, lasīšana balsī un audiogrāmatas.</string>
     <string name="narration">Lasīšana balsī</string>
     <string name="character_voices_model">Lai to izmantotu, lejupielādējiet runātāju noteikšanu sadaļā Balss modeļi</string>
     <string name="system_voices">Sistēmas balsis</string>

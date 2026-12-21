@@ -161,8 +161,8 @@
     <string name="welcome">Shelf ಗೆ ಸ್ವಾಗತ</string>
     <string name="welcome_text">ಪುಸ್ತಕಗಳನ್ನು ಹುಡುಕಿ, ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಿ.</string>
     <plurals name="books">
-        <item quantity="one">%d ಪುಸ್ತಕ</item>
-        <item quantity="other">%d ಪುಸ್ತಕಗಳು</item>
+        <item quantity="one">%,d ಪುಸ್ತಕ</item>
+        <item quantity="other">%,d ಪುಸ್ತಕಗಳು</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="one">ಈ ಸರಣಿಯಲ್ಲಿ %d ಪುಸ್ತಕ</item>
@@ -190,8 +190,8 @@
         <item quantity="other">ಸರಣಿ ಉಳಿಸಿಕೊಳ್ಳಲು ಇನ್ನೂ %d ಪುಟಗಳು.</item>
     </plurals>
     <plurals name="readers">
-        <item quantity="one">%d ಓದುಗ</item>
-        <item quantity="other">%d ಓದುಗರು</item>
+        <item quantity="one">%,d ಓದುಗ</item>
+        <item quantity="other">%,d ಓದುಗರು</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="one">ಸರಣಿ ಆರಂಭಿಸಲು %d ಪುಟ ಓದಿ.</item>
@@ -347,7 +347,7 @@
     <string name="provider_own_new">ಹೊಸ ಸ್ವಂತ ಮೂಲ</string>
     <string name="free_books_own_hint">ಯಾವುದೇ ಸೈಟ್, ಸ್ಥಳೀಯ ಸರ್ವರ್ ಅಥವಾ API, ಡೇಟಾ ರೂಪದಲ್ಲಿ ವಿವರಿಸಲಾಗುತ್ತದೆ: ಹುಡುಕಾಟ, ಹೊರತೆಗೆಯುವಿಕೆ, ಹೆಚ್ಚಿನ ವಿನಂತಿಗಳು, ಡೌನ್‌ಲೋಡ್. ಯಾವುದೇ ಸ್ಕ್ರಿಪ್ಟ್ ಚಲಿಸುವುದಿಲ್ಲ. ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಸಂಗ್ರಹವಾಗುತ್ತದೆ; ರಫ್ತು ಮಾಡಿದ ಫೈಲ್‌ಗಳಲ್ಲಿ API ಕೀಗಳಂತಹ ಹೆಡರ್‌ಗಳು ಇರುತ್ತವೆ.</string>
     <string name="online_libraries">ಆನ್‌ಲೈನ್ ಲೈಬ್ರರಿಗಳು</string>
-    <string name="online_libraries_summary">ನಿಮ್ಮ OPDS ಸರ್ವರ್‌ಗಳು, ಉಚಿತ ಶ್ರೇಷ್ಠ ಕೃತಿಗಳು ಮತ್ತು ಸ್ವಂತ ಮೂಲಗಳು</string>
+    <string name="online_libraries_summary">ನಿಮ್ಮ OPDS ಸರ್ವರ್‌ಗಳು, ಉಚಿತ ಶ್ರೇಷ್ಠ ಕೃತಿಗಳು ಮತ್ತು ಸ್ವಂತ ಮೂಲಗಳು.</string>
     <string name="online_libraries_hint">ಬ್ರೌಸ್ ಮಾಡುವಾಗ ಅಥವಾ ಉಚಿತ ಇ-ಪುಸ್ತಕ ಹುಡುಕುವಾಗ ಮಾತ್ರ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="online_library_add">ಲೈಬ್ರರಿ ಸೇರಿಸಿ</string>
     <string name="online_library_edit">ಲೈಬ್ರರಿ ಸಂಪಾದಿಸಿ</string>
@@ -404,8 +404,8 @@
     <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="share_recap">ಪುಸ್ತಕಗಳಲ್ಲಿ ನನ್ನ %1$d: %2$s ಮತ್ತು %3$s, Shelf ನೊಂದಿಗೆ ಖಾಸಗಿಯಾಗಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ.</string>
     <plurals name="pages_count">
-        <item quantity="one">%d ಪುಟ</item>
-        <item quantity="other">%d ಪುಟಗಳು</item>
+        <item quantity="one">%,d ಪುಟ</item>
+        <item quantity="other">%,d ಪುಟಗಳು</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="one">%d ದಿನ</item>
@@ -550,7 +550,7 @@
     <string name="finding_speakers">ಮಾತುಗಾರರನ್ನು ಪತ್ತೆಹಚ್ಚಲಾಗುತ್ತಿದೆ…</string>
     <string name="speakers_found">ಪತ್ತೆಯಾದ ಮಾತುಗಾರರು: %1$d</string>
     <string name="listening">ಆಲಿಸುವಿಕೆ</string>
-    <string name="listening_hint">ಧ್ವನಿಗಳು, ಮಾತು ಮತ್ತು ಆಡಿಯೋಬುಕ್‌ಗಳು</string>
+    <string name="listening_hint">ಧ್ವನಿಗಳು, ಮಾತು ಮತ್ತು ಆಡಿಯೋಬುಕ್‌ಗಳು.</string>
     <string name="narration">ನಿರೂಪಣೆ</string>
     <string name="character_voices_model">ಇದನ್ನು ಬಳಸಲು ಧ್ವನಿ ಮಾದರಿಗಳಲ್ಲಿ ಮಾತನಾಡುವವರ ಪತ್ತೆಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
     <string name="system_voices">ಸಿಸ್ಟಮ್ ಧ್ವನಿಗಳು</string>

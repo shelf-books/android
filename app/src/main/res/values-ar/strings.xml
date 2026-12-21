@@ -164,9 +164,9 @@
         <item quantity="zero">لا كتب</item>
         <item quantity="one">كتاب واحد</item>
         <item quantity="two">كتابان</item>
-        <item quantity="few">%d كتب</item>
-        <item quantity="many">%d كتابًا</item>
-        <item quantity="other">%d كتاب</item>
+        <item quantity="few">%,d كتب</item>
+        <item quantity="many">%,d كتابًا</item>
+        <item quantity="other">%,d كتاب</item>
     </plurals>
     <plurals name="books_in_series">
         <item quantity="zero">لا كتب في هذه السلسلة</item>
@@ -221,9 +221,9 @@
         <item quantity="zero">لا قرّاء</item>
         <item quantity="one">قارئ واحد</item>
         <item quantity="two">قارئان</item>
-        <item quantity="few">%d قرّاء</item>
-        <item quantity="many">%d قارئًا</item>
-        <item quantity="other">%d قارئ</item>
+        <item quantity="few">%,d قرّاء</item>
+        <item quantity="many">%,d قارئًا</item>
+        <item quantity="other">%,d قارئ</item>
     </plurals>
     <plurals name="start_streak">
         <item quantity="zero">ابدأ القراءة لتبدأ سلسلة.</item>
@@ -387,7 +387,7 @@
     <string name="provider_own_new">مصدر خاص جديد</string>
     <string name="free_books_own_hint">أي موقع أو خادم محلي أو واجهة برمجة، موصوف كبيانات: بحث، استخراج، طلبات إضافية، تنزيل. لا تُشغَّل أي نصوص برمجية. يُخزَّن على هذا الجهاز فقط؛ وتتضمن الملفات المصدَّرة ترويسات مثل مفاتيح API.</string>
     <string name="online_libraries">المكتبات الإلكترونية</string>
-    <string name="online_libraries_summary">خوادم OPDS الخاصة بك والكلاسيكيات المجانية ومصادرك الخاصة</string>
+    <string name="online_libraries_summary">خوادم OPDS الخاصة بك والكلاسيكيات المجانية ومصادرك الخاصة.</string>
     <string name="online_libraries_hint">لا يُتصل بها إلا عند تصفح كتاب إلكتروني مجاني أو البحث عنه.</string>
     <string name="online_library_add">إضافة مكتبة</string>
     <string name="online_library_edit">تعديل المكتبة</string>
@@ -451,9 +451,9 @@
         <item quantity="zero">لا صفحات</item>
         <item quantity="one">صفحة واحدة</item>
         <item quantity="two">صفحتان</item>
-        <item quantity="few">%d صفحات</item>
-        <item quantity="many">%d صفحة</item>
-        <item quantity="other">%d صفحة</item>
+        <item quantity="few">%,d صفحات</item>
+        <item quantity="many">%,d صفحة</item>
+        <item quantity="other">%,d صفحة</item>
     </plurals>
     <plurals name="days_count">
         <item quantity="zero">لا أيام</item>
@@ -610,7 +610,7 @@
     <string name="finding_speakers">جارٍ البحث عن المتحدثين…</string>
     <string name="speakers_found">المتحدثون الذين عُثر عليهم: %1$d</string>
     <string name="listening">الاستماع</string>
-    <string name="listening_hint">الأصوات والكلام والكتب الصوتية</string>
+    <string name="listening_hint">الأصوات والكلام والكتب الصوتية.</string>
     <string name="narration">السرد</string>
     <string name="character_voices_model">لاستخدام هذه الميزة، نزّل «التعرّف على المتحدثين» من النماذج الصوتية</string>
     <string name="system_voices">أصوات النظام</string>
