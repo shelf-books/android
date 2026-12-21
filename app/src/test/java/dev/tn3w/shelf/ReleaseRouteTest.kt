@@ -25,7 +25,7 @@ private fun entriesOf(location: File): List<String> = if (location.isDirectory) 
 }
 
 private fun routeClasses(): List<Class<*>> {
-    val source = HomeRoute::class.java.protectionDomain.codeSource.location
+    val source = HomeRoute::class.java.protectionDomain!!.codeSource.location
     return entriesOf(File(source.toURI()))
         .filter { it.matches(Regex("dev/tn3w/shelf/\\w+Route\\.class")) }
         .map { Class.forName(it.removeSuffix(".class").replace('/', '.')) }

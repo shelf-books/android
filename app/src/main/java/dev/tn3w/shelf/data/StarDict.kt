@@ -3,16 +3,13 @@ package dev.tn3w.shelf.data
 import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
-import java.nio.channels.FileChannel
 
 private const val LINK_BYTES = 8
 
 class StarDict(folder: File) {
     private val files = folder.listFiles().orEmpty()
     private val definitions = files.first { it.extension == "dict" }
-    private val index = RandomAccessFile(files.first { it.extension == "idx" }, "r").use {
-        it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length())
-    }
+    private val index = mapFile(files.first { it.extension == "idx" })
     private val starts = entryStarts(index)
 
     fun define(text: String): String? {

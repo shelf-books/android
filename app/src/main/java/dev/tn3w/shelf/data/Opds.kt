@@ -329,8 +329,8 @@ private fun jsonFeed(root: JsonObject, base: String): Feed {
     )
 }
 
-private fun md5(text: String) = MessageDigest.getInstance("MD5")
-    .digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
+private fun md5(text: String) =
+    MessageDigest.getInstance("MD5").digest(text.toByteArray()).toHexString()
 
 internal fun digestAuthorization(
     login: Login,

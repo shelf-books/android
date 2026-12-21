@@ -11,14 +11,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.io.File
-import java.io.RandomAccessFile
-import java.nio.channels.FileChannel
 
 private const val POPULAR = 200
-
-private fun mapped(file: File) = RandomAccessFile(file, "r").use {
-    it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length())
-}
 
 private fun pack(folder: File, language: String, kind: String) = folder.listFiles()
     .orEmpty()
@@ -27,12 +21,12 @@ private fun pack(folder: File, language: String, kind: String) = folder.listFile
 private fun segments(folder: File, language: String) = folder.listFiles()
     .orEmpty()
     .filter { it.name.startsWith("$language-") && "-ranks-" !in it.name }
-    .map { Segment(mapped(it)) }
+    .map { Segment(mapFile(it)) }
 
 private fun catalogue(folder: File, language: String) = Catalogue(
     language,
     segments(folder, language),
-    Ranks(mapped(pack(folder, language, "ranks"))),
+    Ranks(mapFile(pack(folder, language, "ranks"))),
 )
 
 private fun Book.row() = buildJsonArray {

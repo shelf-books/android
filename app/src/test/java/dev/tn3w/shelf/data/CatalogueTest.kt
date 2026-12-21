@@ -269,9 +269,9 @@ class CatalogueTest {
     @Test
     fun landscapeCoversShowTheFrontHalf() {
         assertEquals(Alignment.Center, frontCover(Size(300f, 460f)))
-        val spread = frontCover(Size(339f, 142f)) as BiasAlignment
+        val spread = frontCover(Size(339f, 142f))
         assertEquals(0.69f, spread.horizontalBias, 0.01f)
-        val single = frontCover(Size(300f, 280f)) as BiasAlignment
+        val single = frontCover(Size(300f, 280f))
         assertEquals(1f, single.horizontalBias)
     }
 

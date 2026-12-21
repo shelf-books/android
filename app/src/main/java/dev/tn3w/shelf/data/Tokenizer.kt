@@ -134,8 +134,8 @@ class Tokenizer(tokens: List<String>, types: List<Int>, merges: List<String>) {
             queue += Merge(rank, left, first, second)
         }
         symbols.indices.forEach(::offer)
-        while (queue.isNotEmpty()) {
-            val merge = queue.poll()
+        while (true) {
+            val merge = queue.poll() ?: break
             val right = next[merge.left]
             val current = right < symbols.size && symbols[merge.left] === merge.first &&
                 symbols[right] === merge.second

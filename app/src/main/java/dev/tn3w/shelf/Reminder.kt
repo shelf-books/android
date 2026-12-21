@@ -9,12 +9,15 @@ import android.app.PendingIntent.FLAG_UPDATE_CURRENT
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.NotificationManagerCompat.IMPORTANCE_DEFAULT
 import androidx.core.net.toUri
 import dev.tn3w.shelf.data.Habit
 import dev.tn3w.shelf.data.Settings
 import dev.tn3w.shelf.data.Shelf
+import dev.tn3w.shelf.data.message
 import dev.tn3w.shelf.widget.EXTRA_WORK
 import dev.tn3w.shelf.widget.OPEN_BOOK
 import kotlinx.coroutines.flow.first
@@ -54,16 +57,6 @@ fun scheduleReminder(context: Context, settings: Settings) {
 fun dismissReminder(context: Context) =
     context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION)
 
-private fun Context.reminderMessage(habit: Habit): String {
-    val left = habit.goal - habit.today
-    val (message, pages) = when {
-        habit.today > 0 -> R.plurals.pages_left to left
-        habit.streak > 0 -> R.plurals.keep_streak to habit.goal
-        else -> R.plurals.start_streak to habit.goal
-    }
-    return resources.getQuantityString(message, pages, pages)
-}
-
 private fun Context.reminderTitle(habit: Habit) = if (habit.streak > 0) {
     resources.getQuantityString(R.plurals.day_streak, habit.streak, habit.streak)
 } else {
@@ -82,16 +75,23 @@ private fun Context.openReading(work: Int?): PendingIntent {
     )
 }
 
-private fun Context.showReminder(habit: Habit, work: Int?) {
-    val channel = NotificationChannelCompat
-        .Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
-        .setName(getString(R.string.reminder))
+fun Context.createChannel(
+    id: String,
+    @StringRes name: Int,
+    importance: Int = NotificationManagerCompat.IMPORTANCE_LOW,
+) {
+    val channel = NotificationChannelCompat.Builder(id, importance)
+        .setName(getString(name))
         .build()
     NotificationManagerCompat.from(this).createNotificationChannel(channel)
+}
+
+private fun Context.showReminder(habit: Habit, work: Int?) {
+    createChannel(CHANNEL, R.string.reminder, IMPORTANCE_DEFAULT)
     val notification = Notification.Builder(this, CHANNEL)
         .setSmallIcon(R.drawable.widget_flame)
         .setContentTitle(reminderTitle(habit))
-        .setContentText(reminderMessage(habit))
+        .setContentText(habit.message(resources))
         .setContentIntent(openReading(work))
         .setCategory(Notification.CATEGORY_REMINDER)
         .setAutoCancel(true)

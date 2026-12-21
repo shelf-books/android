@@ -47,7 +47,8 @@ private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif")
 private val HEADING = Regex("h([1-6])")
 private val FRONT_MATTER =
     Regex("(?<!\\p{L})(copyright|colophon|imprint|toc|contents|titlepage)(?!\\p{L})")
-private val WHITESPACE = Regex("\\s+")
+internal val WHITESPACE = Regex("\\s+")
+internal val DIGITS = Regex("\\d+")
 private val CHAPTER_LABEL = Regex(
     "(?<!\\p{L})(chapter|kapitel|chapitre|cap[ií]tulo|capitolo|hoofdstuk|глава)" +
         "\\s*[0-9ivxlcdm]+(?![\\p{L}0-9])",
@@ -361,7 +362,7 @@ internal fun readsRightToLeft(comicInfo: ByteArray) =
         .selectFirst("Manga")?.text() == "YesAndRightToLeft"
 
 internal fun naturalSortKey(name: String) =
-    name.lowercase().replace(Regex("\\d+")) { it.value.padStart(20, '0') }
+    name.lowercase().replace(DIGITS) { it.value.padStart(20, '0') }
 
 private fun fit(width: Int, height: Int, maxWidth: Int, maxHeight: Int): Pair<Int, Int> {
     require(width > 0 && height > 0) { "Empty page" }
@@ -915,21 +916,20 @@ private fun readDocx(book: ZipBook): TextDocument {
     val body = Element("body")
     for (paragraph in document.select("w|body w|p")) {
         val block = body.appendElement(headingTag(docxLevel(paragraph, styles)))
-        for (run in paragraph.select("w|r")) {
-            var target = block
-            if (run.isSwitchedOn("w|b")) target = target.appendElement("b")
-            if (run.isSwitchedOn("w|i")) target = target.appendElement("i")
-            target.appendText(
-                run.select("w|t, w|tab, w|br, w|cr")
-                    .joinToString("") {
-                        if (it.tagName() == "w:t") it.wholeText() else " "
-                    },
-            )
-            run.select("a|blip").mapNotNull { links[it.attr("r:embed")] }
-                .forEach { block.appendElement("img").attr("src", it) }
-        }
+        paragraph.select("w|r").forEach { appendRun(block, it, links) }
     }
     return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
+}
+
+private fun appendRun(block: Element, run: Element, links: Map<String, String>) {
+    var target = block
+    if (run.isSwitchedOn("w|b")) target = target.appendElement("b")
+    if (run.isSwitchedOn("w|i")) target = target.appendElement("i")
+    val text = run.select("w|t, w|tab, w|br, w|cr")
+        .joinToString("") { if (it.tagName() == "w:t") it.wholeText() else " " }
+    target.appendText(text)
+    run.select("a|blip").mapNotNull { links[it.attr("r:embed")] }
+        .forEach { block.appendElement("img").attr("src", it) }
 }
 
 private fun readOpenDocument(book: ZipBook): TextDocument {

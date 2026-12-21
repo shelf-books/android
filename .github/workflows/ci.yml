@@ -23,7 +23,7 @@ jobs:
           - check: lint
             tasks: lintGithubDebug lintFdroidRelease
           - check: test
-            tasks: testGithubDebugUnitTest testFdroidDebugUnitTest
+            tasks: testGithubDebugUnitTest testFdroidDebugUnitTest testUpdateDebugUnitTest
           - check: release
             tasks: >-
               assembleGithubDebug minifyGithubReleaseWithR8 testGithubDebugUnitTest

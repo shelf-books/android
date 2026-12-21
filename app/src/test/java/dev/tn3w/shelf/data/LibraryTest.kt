@@ -1,9 +1,8 @@
 package dev.tn3w.shelf.data
 
 import androidx.datastore.core.CorruptionException
-import androidx.datastore.preferences.core.mutablePreferencesOf
-import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.tn3w.shelf.Narration
+import dev.tn3w.shelf.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
@@ -36,11 +35,11 @@ private fun archive(vararg entries: Pair<String, String>): ByteArray {
 
 class LibraryTest {
     @Test
-    fun formatsToggleAndKeepLegacyFormat() {
-        val legacy = Saved(1, Shelf.Read, 0, format = BookFormat.Paper)
-        val both = legacy.toggledFormat(BookFormat.Ebook)
+    fun formatsToggle() {
+        val paper = Saved(1, Shelf.Read, 0).toggledFormat(BookFormat.Paper)
+        val both = paper.toggledFormat(BookFormat.Ebook)
 
-        assertEquals(listOf(BookFormat.Paper), legacy.owned())
+        assertEquals(listOf(BookFormat.Paper), paper.owned())
         assertEquals(listOf(BookFormat.Paper, BookFormat.Ebook), both.owned())
         assertEquals(
             emptyList<BookFormat>(),
@@ -83,28 +82,6 @@ class LibraryTest {
         runBlocking { serializer.writeTo(state, output) }
         assertEquals(state, decode(output.toString()))
         assertEquals(LibraryState(), decode("{}"))
-    }
-
-    @Test
-    fun legacyPreferencesMigrateIntoTypedStates() {
-        val entries = listOf(Saved(1, Shelf.Want, 3))
-        val progress = mapOf(1 to Progress("1.epub", page = 2))
-        val preferences = mutablePreferencesOf(
-            stringPreferencesKey("entries") to json.encodeToString(entries),
-            stringPreferencesKey("recent") to """["emma"]""",
-            stringPreferencesKey("settings") to """{"theme":"Sepia","serif":false}""",
-            stringPreferencesKey("dismissed") to "broken",
-            stringPreferencesKey("progress") to json.encodeToString(progress),
-            stringPreferencesKey("activity") to """{"2026-01-01":5}""",
-        )
-        val library = preferences.toLibraryState()
-        assertEquals(entries, library.entries)
-        assertEquals(listOf("emma"), library.recent)
-        assertEquals(emptySet<Int>(), library.dismissed)
-        assertEquals(Settings(serif = false), library.settings)
-        val reading = preferences.toReadingState()
-        assertEquals(ReadingState(progress, mapOf("2026-01-01" to 5)), reading)
-        assertEquals(LibraryState(), mutablePreferencesOf().toLibraryState())
     }
 
     @Test
@@ -335,17 +312,9 @@ class LibraryTest {
     }
 
     @Test
-    fun readerFontKeepsLegacyTypeface() {
-        assertEquals(ReaderFont.Serif, Settings().readerFont)
-        assertEquals(ReaderFont.Sans, Settings(serif = false).readerFont)
-        val chosen = Settings(serif = false, font = ReaderFont.Dyslexic)
-        assertEquals(ReaderFont.Dyslexic, chosen.readerFont)
-    }
-
-    @Test
     fun settingsSurviveUnknownValues() {
         val decoded = decode("""{"settings":{"theme":"Sepia","serif":false}}""")
-        assertEquals(Settings(serif = false), decoded.settings)
+        assertEquals(Settings(), decoded.settings)
     }
 
     @Test
@@ -373,6 +342,19 @@ class LibraryTest {
         val habit = habitOf(mapOf(today.minusDays(1).toString() to 5), 5, today)
         assertEquals(today, habit.day)
         assertEquals(listOf(0, 0, 0, 0, 0, 5, 0), habit.week)
+    }
+
+    @Test
+    fun habitWithoutStreakAsksToStartOne() {
+        val today = LocalDate.of(2026, 1, 10)
+        val started = habitOf(mapOf(today.toString() to 7), 10, today)
+        assertEquals(R.plurals.start_streak to 3, started.messagePlural())
+
+        val yesterday = today.minusDays(1).toString()
+        val kept = habitOf(mapOf(yesterday to 10, today.toString() to 7), 10, today)
+        assertEquals(R.plurals.pages_left to 3, kept.messagePlural())
+        val waiting = habitOf(mapOf(yesterday to 10), 10, today)
+        assertEquals(R.plurals.keep_streak to 10, waiting.messagePlural())
     }
 
     @Test
@@ -560,11 +542,9 @@ class LibraryTest {
     fun placingKeepsFormatAndPage() {
         val book = Book(SYNTHETIC + 1, "T")
         val paper = placed(book, Shelf.Want, null, now = 1)
-            .copy(format = BookFormat.Paper, page = 42)
+            .copy(formats = listOf(BookFormat.Paper), page = 42)
         val read = placed(book, Shelf.Read, paper, now = 2)
-        assertEquals(BookFormat.Paper to 42, read.format to read.page)
-        val stored = """{"work":1,"shelf":"Read","updated":0}"""
-        assertEquals(null, json.decodeFromString<Saved>(stored).format)
+        assertEquals(listOf(BookFormat.Paper) to 42, read.formats to read.page)
     }
 
     @Test

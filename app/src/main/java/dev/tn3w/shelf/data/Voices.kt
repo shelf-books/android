@@ -25,7 +25,12 @@ sealed interface QuoteStyle {
     class Marks(val pattern: Regex) : QuoteStyle
 }
 
-data class Voice(val id: String, val gender: Gender, val age: Age)
+data class Voice(
+    val id: String,
+    val gender: Gender,
+    val age: Age,
+    val credit: String = "",
+)
 
 data class Casting(val voice: Voice, val pitch: Float = 1f)
 
@@ -37,7 +42,6 @@ private val DASH = Regex("^[—–―]\\s?")
 private val DASH_SPLIT = Regex("\\s*[—–―]\\s*")
 private val SPOKEN_END = Regex("[.!?…,:。！？、]$")
 private val SENTENCE_END = Regex("(?<=[.!?…。！？]) ?")
-private val SPACES = Regex("\\s+")
 private const val SENTENCE_MARKS = ".!?…。！？"
 private val AFTER_SPOKEN = ",.:!?、。".toSet()
 private val TAG_OPENERS = ",，、".toSet()
@@ -55,7 +59,7 @@ private val AGE_LIMITS = listOf(
     64 to Age.Adult,
 )
 
-private fun words(text: String) = text.trim().split(SPACES).filter(String::isNotEmpty)
+private fun words(text: String) = text.trim().split(WHITESPACE).filter(String::isNotEmpty)
 
 private fun narration(text: String, start: Int) =
     Utterance(Utterance.Kind.Narration, text, start)

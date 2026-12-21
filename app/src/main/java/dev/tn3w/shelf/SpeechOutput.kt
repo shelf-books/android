@@ -3,10 +3,10 @@ package dev.tn3w.shelf
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.PlaybackParams
+import android.os.Bundle
 import android.os.Process
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import androidx.core.os.bundleOf
 import dev.tn3w.shelf.data.Age
 import dev.tn3w.shelf.data.Cast
 import dev.tn3w.shelf.data.Casting
@@ -28,7 +28,12 @@ private const val POLL_MILLIS = 40L
 private const val RETRY_MILLIS = 10L
 private const val PARAGRAPH_PAUSE = 0.25f
 
-data class SpeechVoice(val name: String, val label: String, val group: String = "") {
+data class SpeechVoice(
+    val name: String,
+    val label: String,
+    val group: String = "",
+    val credit: String = "",
+) {
     val title get() = listOf(label, group).filter(String::isNotBlank).joinToString(" · ")
 }
 
@@ -135,7 +140,9 @@ class TtsOutput(
         flush: Boolean,
         volume: Float,
     ) {
-        val params = bundleOf(TextToSpeech.Engine.KEY_PARAM_VOLUME to volume)
+        val params = Bundle().apply {
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume)
+        }
         segments.forEachIndexed { part, segment ->
             val casting = caster.castingOf(segment.speaker)
             system.firstOrNull { it.name == casting.voice.id }?.let { engine.voice = it }
@@ -213,7 +220,9 @@ class PocketOutput(
     private var seed = 1L
     private val worker = thread(name = "pocket") { loop() }
 
-    override val voices = pool.map { SpeechVoice(it.id, voiceLabel(it.id)) }
+    override val voices = pool.map {
+        SpeechVoice(it.id, voiceLabel(it.id), credit = it.credit)
+    }
 
     override val narrator get() = caster.narrator.id
 

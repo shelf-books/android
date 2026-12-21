@@ -43,8 +43,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH
 import android.service.media.MediaBrowserService
-import androidx.core.app.NotificationChannelCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.FileProvider
 import dev.tn3w.shelf.data.Saved
@@ -383,11 +381,7 @@ class NarrationService : MediaBrowserService() {
     }
 
     private fun notification(state: Narration, cover: Bitmap? = null): Notification {
-        val channel = NotificationChannelCompat
-            .Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
-            .setName(getString(R.string.listen))
-            .build()
-        NotificationManagerCompat.from(this).createNotificationChannel(channel)
+        createChannel(CHANNEL, R.string.listen)
         val toggle = if (state.playing) {
             action(android.R.drawable.ic_media_pause, R.string.pause, TOGGLE)
         } else {

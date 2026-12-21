@@ -14,7 +14,6 @@ val catalogueManifestSha256 =
 val catalogueFormat = 2
 val bundledLanguage = "en"
 val bundledPacks = listOf("core", "ranks")
-val localCatalogue = providers.gradleProperty("localCatalogue")
 val appLocales = file("src/main/res").list().orEmpty()
     .filter { it.matches(Regex("values-[a-z]{2,3}(-r[A-Z]{2})?")) }
     .map { it.removePrefix("values-") }
@@ -128,10 +127,6 @@ android {
         unitTests.isReturnDefaultValues = true
     }
 
-    lint {
-        warning += "MissingTranslation"
-    }
-
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -151,10 +146,6 @@ abstract class DownloadCatalogue : DefaultTask() {
     @get:Input
     abstract val filter: ListProperty<String>
 
-    @get:Input
-    @get:Optional
-    abstract val local: Property<String>
-
     @get:OutputDirectory
     abstract val output: DirectoryProperty
 
@@ -162,7 +153,7 @@ abstract class DownloadCatalogue : DefaultTask() {
     fun download() {
         val base = "https://dl.shlf.bid/${release.get()}"
         val manifestBytes = fetch("$base/manifest.json")
-        check(local.isPresent || digest(manifestBytes) == manifestSha256.get()) {
+        check(digest(manifestBytes) == manifestSha256.get()) {
             "manifest checksum mismatch"
         }
         val manifest = JsonSlurper().parse(manifestBytes) as Map<*, *>
@@ -184,10 +175,7 @@ abstract class DownloadCatalogue : DefaultTask() {
 
     private fun wanted(id: String) = filter.get().any { Regex(it).matches(id) }
 
-    private fun fetch(url: String): ByteArray {
-        val directory = local.orNull ?: return URI(url).toURL().readBytes()
-        return File(directory, url.substringAfterLast('/')).readBytes()
-    }
+    private fun fetch(url: String) = URI(url).toURL().readBytes()
 
     private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256")
         .digest(bytes)
@@ -200,7 +188,6 @@ fun catalogueTask(taskName: String, packs: List<String>) =
         manifestSha256 = catalogueManifestSha256
         format = catalogueFormat
         filter = packs.map { "$bundledLanguage-$it-.*" }
-        local = localCatalogue
         output = layout.buildDirectory.dir("generated/$taskName")
     }
 
@@ -218,7 +205,6 @@ androidComponents.onVariants { variant ->
 
 tasks.withType<Test>().configureEach {
     mustRunAfter("minifyGithubReleaseWithR8")
-    systemProperty("shelf.packs", providers.gradleProperty("shelf.packs").getOrElse(""))
 }
 
 tasks.register<JavaExec>("screenshotBooks") {
@@ -228,19 +214,10 @@ tasks.register<JavaExec>("screenshotBooks") {
     mainClass = "dev.tn3w.shelf.data.ScreenshotBooksKt"
 }
 
-tasks.register<JavaExec>("scanBench") {
-    val unitTest = tasks.named<Test>("testGithubDebugUnitTest")
-    dependsOn("downloadCatalogue", unitTest.map { it.taskDependencies })
-    classpath = files(unitTest.map { it.classpath })
-    mainClass = "dev.tn3w.shelf.data.ScanBenchKt"
-    workingDir = rootDir
-    maxHeapSize = "6g"
-}
-
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
-    implementation(libs.compose.navigation.suite)
+    implementation(libs.compose.adaptive)
     implementation(libs.compose.icons)
     implementation(libs.activity.compose)
     implementation(libs.navigation.compose)
@@ -249,7 +226,6 @@ dependencies {
     implementation(libs.splashscreen)
     implementation(libs.glance)
     implementation(libs.datastore)
-    implementation(libs.datastore.preferences)
     implementation(libs.collection)
     implementation(libs.okhttp)
     implementation(libs.okhttp.coroutines)
@@ -260,6 +236,5 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.commons.compress)
     implementation(libs.xz)
-    debugImplementation(libs.compose.tooling)
     testImplementation(libs.junit)
 }

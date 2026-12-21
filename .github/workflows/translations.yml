@@ -41,6 +41,12 @@ jobs:
           distribution: temurin
           java-version: "25"
 
+      - name: NDK and CMake
+        if: steps.apply.outputs.changed
+        run: >
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "ndk;30.0.16248370" "cmake;3.31.6" > /dev/null
+
       - name: Test and commit them
         if: steps.apply.outputs.changed
         run: |

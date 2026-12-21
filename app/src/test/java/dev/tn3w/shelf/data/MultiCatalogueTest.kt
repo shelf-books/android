@@ -19,7 +19,6 @@ private fun language(
     return Catalogue(code, listOf(segment), Ranks(ranksBuffer(books)))
 }
 
-/** Primary: popular fantasy and a little crime. Other: the crime the reader saved. */
 private val PRIMARY = (1..10).map { fixture(it, MAGIC_TAGS, score = 50) } +
     (11..20).map { fixture(it, CRIME_TAGS) } +
     (900..939).map { fixture(it, listOf("nonfiction"), score = 1) }

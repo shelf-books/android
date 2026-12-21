@@ -23,6 +23,7 @@ import androidx.glance.unit.ColorProvider
 import dev.tn3w.shelf.MainActivity
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.Habit
+import dev.tn3w.shelf.data.message
 import dev.tn3w.shelf.ui.readable
 import dev.tn3w.shelf.ui.textOn
 import java.time.format.TextStyle.NARROW
@@ -84,7 +85,7 @@ class StreakWidget : ShelfAppWidget(books = 0, width = 0) {
                 if (message) {
                     Spacer(GlanceModifier.height(6.dp))
                     Text(
-                        habitMessage(habit),
+                        habit.message(LocalContext.current.resources),
                         style = TextStyle(GlanceTheme.colors.onSurfaceVariant, 12.sp),
                         maxLines = 1,
                     )
@@ -312,17 +313,6 @@ private fun Flame(habit: Habit, size: Dp) {
         GlanceModifier.size(size),
         colorFilter = ColorFilter.tint(color),
     )
-}
-
-@Composable
-private fun habitMessage(habit: Habit): String {
-    val resources = LocalContext.current.resources
-    val left = habit.goal - habit.today
-    return when {
-        habit.done -> resources.getString(R.string.goal_reached)
-        habit.today > 0 -> resources.getQuantityString(R.plurals.pages_left, left, left)
-        else -> resources.getQuantityString(R.plurals.keep_streak, habit.goal, habit.goal)
-    }
 }
 
 @Composable

@@ -9,9 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
 import android.util.Log
-import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.first
@@ -39,11 +37,7 @@ class TransferService : Service() {
     override fun onTimeout(startId: Int, fgsType: Int) = stopSelf()
 
     private fun notification(): Notification {
-        val channel = NotificationChannelCompat
-            .Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
-            .setName(getString(R.string.transfers))
-            .build()
-        NotificationManagerCompat.from(this).createNotificationChannel(channel)
+        createChannel(CHANNEL, R.string.transfers)
         val launch = packageManager.getLaunchIntentForPackage(packageName)
         val open = PendingIntent.getActivity(this, 0, launch, FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, CHANNEL)

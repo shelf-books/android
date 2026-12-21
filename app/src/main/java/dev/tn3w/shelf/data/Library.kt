@@ -4,6 +4,7 @@ import android.Manifest.permission.INTERNET
 import android.content.Context
 import android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.net.Uri
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.buildChildDocumentsUriUsingTree
@@ -18,14 +19,10 @@ import android.webkit.MimeTypeMap
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import androidx.datastore.core.CorruptionException
-import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStore
 import androidx.datastore.dataStoreFile
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.PreferencesFileSerializer
-import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.tn3w.shelf.R
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -50,7 +47,6 @@ import kotlin.time.Duration.Companion.minutes
 private const val RECENT_LIMIT = 8
 private const val LIBRARY_FILE = "library.json"
 private const val READING_FILE = "reading.json"
-private const val LEGACY_FILE = "datastore/library.preferences_pb"
 private const val BACKUP_ENTRY = "library.json"
 private const val BOOKS_PREFIX = "books/"
 private const val KEPT_BACKUPS = 7
@@ -92,7 +88,6 @@ data class Saved(
     val review: String = "",
     val notes: String = "",
     val lists: List<String> = emptyList(),
-    val format: BookFormat? = null,
     val formats: List<BookFormat> = emptyList(),
     val page: Int = 0,
     val pastReads: List<PastRead> = emptyList(),
@@ -108,19 +103,17 @@ fun Saved.lent(to: String, now: Long) = copy(lentTo = to.trim(), lentOn = now)
 
 fun Saved.returned() = copy(lentTo = "", lentOn = 0)
 
-fun Saved.owned() = formats.ifEmpty { listOfNotNull(format) }
+fun Saved.owned() = formats
 
-fun Saved.toggledFormat(toggled: BookFormat) = copy(
-    format = null,
-    formats = owned().let { if (toggled in it) it - toggled else it + toggled },
-)
+fun Saved.toggledFormat(toggled: BookFormat) =
+    copy(formats = if (toggled in formats) formats - toggled else formats + toggled)
 
 @Serializable
 data class PastRead(val started: Long = 0, val finished: Long)
 
 internal fun pagesTurned(before: Int, after: Int) = (after - before).coerceAtLeast(0)
 
-fun listName(name: String) = name.replace(',', ' ').trim().replace(Regex("""\s+"""), " ")
+fun listName(name: String) = name.replace(',', ' ').trim().replace(WHITESPACE, " ")
 
 fun withList(lists: List<String>, name: String) =
     (lists + listName(name)).filter(String::isNotEmpty).distinctBy(String::lowercase)
@@ -220,7 +213,6 @@ internal fun placed(book: Book, shelf: Shelf, previous: Saved?, now: Long): Save
         review = kept?.review.orEmpty(),
         notes = kept?.notes.orEmpty(),
         lists = kept?.lists.orEmpty(),
-        format = kept?.format,
         formats = kept?.formats.orEmpty(),
         page = kept?.page ?: 0,
         pastReads = kept?.pastReads.orEmpty(),
@@ -312,8 +304,7 @@ data class Settings(
     val lineSpacing: Float = 1.55f,
     val paragraphSpacing: Float = 0f,
     val margin: Int = 28,
-    val serif: Boolean = true,
-    val font: ReaderFont? = null,
+    val font: ReaderFont = ReaderFont.Serif,
     val justify: Boolean = false,
     val hyphenate: Boolean = true,
     val pageColor: PageColor = PageColor.Theme,
@@ -345,10 +336,7 @@ data class Settings(
     val libraryList: Boolean = false,
     val backupFolder: String = "",
     val watchFolder: String = "",
-) {
-    val readerFont
-        get() = font ?: if (serif) ReaderFont.Serif else ReaderFont.Sans
-}
+)
 
 fun storedLanguage(chosen: String, system: String) = if (chosen == system) "" else chosen
 
@@ -381,6 +369,21 @@ data class Habit(
 ) {
     val done
         get() = today >= goal
+}
+
+internal fun Habit.messagePlural(): Pair<Int, Int> {
+    val left = goal - today
+    return when {
+        streak == 0 -> R.plurals.start_streak to left
+        today > 0 -> R.plurals.pages_left to left
+        else -> R.plurals.keep_streak to goal
+    }
+}
+
+fun Habit.message(resources: Resources): String {
+    if (done) return resources.getString(R.string.goal_reached)
+    val (plural, pages) = messagePlural()
+    return resources.getQuantityString(plural, pages, pages)
 }
 
 internal fun habitOf(
@@ -534,54 +537,14 @@ internal class JsonSerializer<T>(
         output.write(json.encodeToString(serializer, t).toByteArray())
 }
 
-private class LegacyMigration<T>(
-    private val context: Context,
-    private val name: String,
-    private val convert: (Preferences) -> T,
-) : DataMigration<T> {
-    private val legacy = context.filesDir.resolve(LEGACY_FILE)
-
-    override suspend fun shouldMigrate(currentData: T) =
-        legacy.exists() && !context.dataStoreFile(name).exists()
-
-    override suspend fun migrate(currentData: T) =
-        legacy.inputStream().use { convert(PreferencesFileSerializer.readFrom(it)) }
-
-    override suspend fun cleanUp() {
-        val stores = listOf(LIBRARY_FILE, READING_FILE).map(context::dataStoreFile)
-        if (stores.all(File::exists)) legacy.delete()
-    }
-}
-
-private inline fun <reified T> Preferences.legacy(name: String, fallback: T): T =
-    this[stringPreferencesKey(name)]
-        ?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() }
-        ?: fallback
-
-internal fun Preferences.toLibraryState() = LibraryState(
-    legacy("entries", emptyList()),
-    legacy("recent", emptyList()),
-    legacy("dismissed", emptySet()),
-    legacy("settings", Settings()),
-)
-
-internal fun Preferences.toReadingState() =
-    ReadingState(legacy("progress", emptyMap()), legacy("activity", emptyMap()))
-
 private val Context.libraryStore by dataStore(
     LIBRARY_FILE,
     JsonSerializer(LibraryState(), LibraryState.serializer()),
-    produceMigrations = {
-        listOf(LegacyMigration(it, LIBRARY_FILE, Preferences::toLibraryState))
-    },
 )
 
 private val Context.readingStore by dataStore(
     READING_FILE,
     JsonSerializer(ReadingState(), ReadingState.serializer()),
-    produceMigrations = {
-        listOf(LegacyMigration(it, READING_FILE, Preferences::toReadingState))
-    },
 )
 
 private fun <T> Flow<T>.orDefault(default: T) = catch {

@@ -303,7 +303,8 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) 
         if (body != null) request.post(body.toRequestBody(FORM))
         val response = client.newCall(request.build()).executeAsync()
         generateSequence(response) { it.priorResponse }.toList().asReversed()
-            .zipWithNext { prior, next -> log("  ${prior.code} → ${next.request.url}") }
+            .zipWithNext()
+            .forEach { (prior, next) -> log("  ${prior.code} → ${next.request.url}") }
         if (response.isSuccessful) return response
         response.close()
         throw HttpException(response.code, response.request.url.toString())

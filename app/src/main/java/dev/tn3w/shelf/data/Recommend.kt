@@ -291,6 +291,8 @@ private fun overlap(left: Vector, right: Vector): Double {
     return shared / (left.norm() * right.norm())
 }
 
+data class SeriesBooks(val name: String, val books: List<Book>)
+
 class Recommender(
     private val catalogue: Catalogue,
     private val resolve: (Int) -> Book? = { null },
@@ -1095,21 +1097,12 @@ class Recommender(
         return listOfNotNull(popular, series) + genres.filter { it.books.size >= MIN_ROW }
     }
 
-    internal fun blindRanking(book: Book, depth: Int): List<Int> {
-        val source = sourceOf(book, 1.0) ?: return emptyList()
-        val taste = tasteOf(listOf(source)) ?: return emptyList()
-        return refine(taste, rank(taste, emptyList()).filter { it.work != book.work })
-            .sortedByDescending { it.score }
-            .take(depth)
-            .map { it.work }
-    }
-
     fun recommended(seed: RecommendSeed, limit: Int = 12): List<Book> =
         recommend(seed, limit).map { it.book }
 
-    fun series(book: Book): Pair<String, List<Book>>? {
+    fun series(book: Book): SeriesBooks? {
         val series = catalogue.series(book.work) ?: return null
-        return series.name to catalogue.books(series.members)
+        return SeriesBooks(series.name, catalogue.books(series.members))
     }
 
     fun byAuthor(book: Book, limit: Int = 12): List<Book> {

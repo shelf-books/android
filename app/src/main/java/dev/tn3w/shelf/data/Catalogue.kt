@@ -205,7 +205,6 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
     val tags = segments.maxByOrNull { it.tags.size }?.tags.orEmpty()
     val tagBySlug = tags.associateBy { it.slug }
 
-    val release = segments.map { it.month }.maxWithOrNull(releaseOrder)
     private val maxScore by lazy {
         works.indices.maxOfOrNull(::scoreAt)?.takeIf { it > 0 }?.toDouble() ?: 1.0
     }

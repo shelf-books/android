@@ -92,17 +92,13 @@ private val MP4_EXTENSIONS = setOf("m4b", "m4a", "mp4")
 private val CONTAINERS = setOf("moov", "trak", "mdia", "minf", "stbl", "udta", "tref")
 private const val NERO_UNITS_PER_MILLI = 10_000
 
-private val DIGITS = Regex("\\d+")
 private val BRACKETED = Regex("\\s*[(\\[][^)\\]]*[)\\]]")
 private val NOT_ALPHANUMERIC = Regex("[^\\p{L}\\p{N}]+")
 private const val MIN_TITLE_LENGTH = 3
 
-private fun naturalKey(name: String) =
-    DIGITS.replace(name.lowercase()) { it.value.padStart(10, '0') }
-
 fun audiobookOf(files: List<AudioFile>): Audiobook {
     val ordered = files.sortedWith(
-        compareBy({ it.disc }, { it.track }, { naturalKey(it.name) }),
+        compareBy({ it.disc }, { it.track }, { naturalSortKey(it.name) }),
     )
     return Audiobook(
         ordered.map { file ->

@@ -70,7 +70,7 @@ private fun Loaded.seedOf(route: SimilarRoute): Pair<String, RecommendSeed>? {
     val first = books.firstOrNull() ?: return null
     return when {
         route.kind == SimilarKind.Saga ->
-            (recommender.series(first)?.first ?: first.title) to RecommendSeed.Saga(first)
+            (recommender.series(first)?.name ?: first.title) to RecommendSeed.Saga(first)
 
         books.size == 1 -> first.title to RecommendSeed.Work(first)
 
@@ -177,20 +177,23 @@ class TagViewModel(app: ShelfApp, id: Int) : ShelfViewModel(app) {
     fun download(language: String, pack: String) = app.download(language, pack)
 }
 
-class SeriesViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
-    val series = catalogueState { book(work)?.let(recommender::series) }
+class SeriesViewModel(app: ShelfApp, private val work: Int) : ShelfViewModel(app) {
+    val series = catalogueState { seriesBooks() }
     val tags = catalogueState {
-        val books = book(work)?.let(recommender::series)?.second.orEmpty()
-        commonTags(books, catalogue.tags).map { it.id to it.label }
+        commonTags(seriesBooks()?.books.orEmpty(), catalogue.tags).map {
+            it.id to it.label
+        }
     }
     val description = catalogueState {
-        val first = book(work)?.let(recommender::series)?.second?.firstOrNull()
+        val first = seriesBooks()?.books?.firstOrNull()
         val about = first?.let { catalogueOf(it.work)?.description(it.work) }
         about?.copy(text = withoutVolumePrefix(about.text))
     }
     val after = catalogueState {
         seedBook(work)?.let { recommender.recommended(RecommendSeed.Saga(it)) }
     }
+
+    private fun Loaded.seriesBooks() = book(work)?.let(recommender::series)
 }
 
 class AuthorViewModel(app: ShelfApp, author: Author) : ShelfViewModel(app) {
@@ -455,13 +458,13 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
     val after by viewModel.after.collectAsStateWithLifecycle()
     val tags by viewModel.tags.collectAsStateWithLifecycle()
     val description by viewModel.description.collectAsStateWithLifecycle()
-    ScreenTheme(coverTone(series?.second?.firstOrNull())) {
+    ScreenTheme(coverTone(series?.books?.firstOrNull())) {
         Column(Modifier.glow().padding(top = statusBarHeight())) {
             BackBar(navigator::back) {
-                series?.let { PageMenu(it.first, seriesWebsite(work)) }
+                series?.let { PageMenu(it.name, seriesWebsite(work)) }
             }
             BookGrid(
-                series?.second,
+                series?.books,
                 "series-$work",
                 navigator::book,
                 header = {

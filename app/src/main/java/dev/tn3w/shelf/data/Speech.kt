@@ -98,11 +98,8 @@ private val BOILERPLATE = pattern(
         "printed in|erschienen bei|published by|project gutenberg|first published|" +
         "tous droits r[eé]serv[eé]s|todos los derechos|diritti riservati",
 )
-private val WHITESPACE = Regex("\\s+")
 private val EDGE_PUNCTUATION = Regex("^[\\s*_#]+|[\\s.:!*_#]+$")
 private val BRACKETS = Regex("^\\[|]$")
-private val CLOSING_ONLY = Regex("^([^\\[]*)\\s*]$")
-private val DIGITS = Regex("\\d+")
 private val NON_LETTERS = Regex("[^\\p{L}]")
 
 private fun squash(text: String) = text.replace(' ', ' ').replace(WHITESPACE, " ").trim()

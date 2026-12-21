@@ -188,8 +188,8 @@ fun SearchScreen(navigator: Navigator) {
         val tags = loaded?.catalogue?.tags.orEmpty()
         KeywordRow(keywords, tags, { keywords = it })
         val current = viewModel.results
-        current?.let { SuggestedKeywords(it.suggested, keywords, ::pick) }
         if (current != null) {
+            SuggestedKeywords(current.suggested, keywords, ::pick)
             ResultFilters(
                 facets = current.facets,
                 filter = filter,
@@ -206,7 +206,7 @@ fun SearchScreen(navigator: Navigator) {
             val downloads by viewModel.downloads.collectAsStateWithLifecycle()
             val offline = loadedSettings()?.isOffline(LocalContext.current) ?: true
             return@Column BookGrid(books, "keywords", openBook, selection, footer = {
-                if (books?.isEmpty() == true && current?.missingPack == null) {
+                if (books?.isEmpty() == true && current.missingPack == null) {
                     val filtered = filter.narrows || onlyReadable
                     fullWidth { NoResults(filtered, ::clearFilters) }
                 }

@@ -4,7 +4,6 @@ const val MIN_QUERY = 2
 const val MAX_MATCHES = 500
 private const val CONTEXT_BEFORE = 36
 private const val CONTEXT_AFTER = 90
-private val SPACES = Regex("""\s+""")
 
 data class Match(
     val section: Int,
@@ -36,15 +35,16 @@ internal fun blockStarts(blocks: List<Block>): List<Int> {
 internal fun snippetBefore(text: String, end: Int): String {
     val start = (end - CONTEXT_BEFORE).coerceAtLeast(0)
     val clipped = text.substring(start, end)
-    if (start == 0) return clipped.replace(SPACES, " ").trimStart()
-    return "..." + clipped.substringAfter(' ', clipped).replace(SPACES, " ").trimStart()
+    if (start == 0) return clipped.replace(WHITESPACE, " ").trimStart()
+    return "..." +
+        clipped.substringAfter(' ', clipped).replace(WHITESPACE, " ").trimStart()
 }
 
 internal fun snippetAfter(text: String, start: Int): String {
     val end = (start + CONTEXT_AFTER).coerceAtMost(text.length)
     val clipped = text.substring(start, end)
-    if (end == text.length) return clipped.replace(SPACES, " ").trimEnd()
-    return clipped.substringBeforeLast(' ', clipped).replace(SPACES, " ").trimEnd() +
+    if (end == text.length) return clipped.replace(WHITESPACE, " ").trimEnd()
+    return clipped.substringBeforeLast(' ', clipped).replace(WHITESPACE, " ").trimEnd() +
         "..."
 }
 
@@ -82,7 +82,7 @@ fun matchRanges(text: String, query: String): List<IntRange> {
 }
 
 fun excerptOf(text: CharSequence, length: Int = 120): String {
-    val flat = text.toString().replace(SPACES, " ").trim()
+    val flat = text.toString().replace(WHITESPACE, " ").trim()
     if (flat.length <= length) return flat
     return flat.take(length).substringBeforeLast(' ').trimEnd() + "..."
 }

@@ -696,7 +696,7 @@ private fun VoiceList(voices: List<SpeechVoice>, state: Narration, narrator: Nar
                 val numbered = voice.label.all(Char::isDigit)
                 val name = if (numbered) "$word ${voice.label}" else voice.label
                 val select = { narrator.setVoice(voice.name) }
-                VoiceRow(name, sample, voice.name == state.voice, select) {
+                VoiceRow(name, voice.credit, sample, voice.name == state.voice, select) {
                     select()
                     if (!state.playing) narrator.play()
                 }
@@ -708,6 +708,7 @@ private fun VoiceList(voices: List<SpeechVoice>, state: Narration, narrator: Nar
 @Composable
 private fun VoiceRow(
     name: String,
+    credit: String,
     sample: String,
     selected: Boolean,
     onSelect: () -> Unit,
@@ -723,7 +724,10 @@ private fun VoiceRow(
             .padding(start = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(name, Modifier.weight(1f), content, style = Look.type.label, maxLines = 1)
+        Column(Modifier.weight(1f)) {
+            Text(name, color = content, style = Look.type.label, maxLines = 1)
+            if (credit.isNotEmpty()) Hint(credit, color = content.copy(alpha = 0.7f))
+        }
         IconAction(Icons.Rounded.PlayArrow, sample, tint = content, onClick = onSample)
     }
 }

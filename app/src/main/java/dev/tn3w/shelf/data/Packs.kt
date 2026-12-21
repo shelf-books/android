@@ -191,7 +191,7 @@ internal val ManifestEntry.isValid
 
 internal fun Manifest.withValidEntries() = copy(segments = segments.filter { it.isValid })
 
-private fun mapFile(file: File): ByteBuffer = RandomAccessFile(file, "r").use {
+internal fun mapFile(file: File): ByteBuffer = RandomAccessFile(file, "r").use {
     it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length())
 }
 
@@ -428,6 +428,11 @@ class Packs(private val context: Context) {
         return packs.any { it.pack == "core" } && packs.any { it.pack == "ranks" }
     }
 
+    private suspend fun fetchIfMissing(entry: ManifestEntry, onBytes: (Long) -> Unit) =
+        fetching.withLock {
+            if (entry.id !in localIds()) fetch(entry, onBytes)
+        }
+
     fun pendingUpdates(language: String) =
         packs(language).filter { it.state == PackState.Update }
 
@@ -443,13 +448,9 @@ class Packs(private val context: Context) {
             var done = 0L
             try {
                 for (entry in missing) {
-                    fetching.withLock {
-                        if (entry.id !in localIds()) {
-                            fetch(entry) {
-                                ensureActive()
-                                onProgress((done + it).toFloat() / total)
-                            }
-                        }
+                    fetchIfMissing(entry) {
+                        ensureActive()
+                        onProgress((done + it).toFloat() / total)
                     }
                     done += entry.size
                 }

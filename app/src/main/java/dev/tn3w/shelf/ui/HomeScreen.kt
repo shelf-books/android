@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -290,7 +291,7 @@ private fun StreakHeader(habit: Habit) {
         StreakFlame(habit)
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             StreakCount(habit.streak)
-            Hint(habitMessage(habit))
+            Hint(habit.message(LocalContext.current.resources))
         }
         Icon(
             Icons.AutoMirrored.Rounded.KeyboardArrowRight,
@@ -325,21 +326,6 @@ private fun RecapStreak(habit: Habit, onOpen: () -> Unit) {
 
 @Composable
 private fun flame() = if (Look.colors.plain) Look.colors.ink else Flame
-
-@Composable
-private fun habitMessage(habit: Habit) = when {
-    habit.done -> stringResource(R.string.goal_reached)
-
-    habit.today > 0 -> {
-        val left = habit.goal - habit.today
-        pluralStringResource(R.plurals.pages_left, left, left)
-    }
-
-    habit.streak > 0 ->
-        pluralStringResource(R.plurals.keep_streak, habit.goal, habit.goal)
-
-    else -> pluralStringResource(R.plurals.start_streak, habit.goal, habit.goal)
-}
 
 @Composable
 private fun rememberFlamePulse() = rememberInfiniteTransition().animateFloat(

@@ -8,6 +8,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -43,7 +44,7 @@ data class Details(
 )
 
 data class Related(
-    val series: Pair<String, List<Book>>?,
+    val series: SeriesBooks?,
     val byAuthor: List<Book>,
     val similar: List<Book>,
 )
@@ -235,43 +236,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                     }
                 }
             }
-            val series = related?.series?.takeIf { it.second.size > 1 }
-            if (series != null) {
-                item {
-                    val (name, books) = series
-                    val size = books.size
-                    val count =
-                        pluralStringResource(R.plurals.books_in_series, size, size)
-                    BookSection(
-                        name, books, "series", navigator::book, count,
-                        { navigator.series(work) }, shared = false, curated = false,
-                    )
-                }
-            }
-            val byAuthor = related?.byAuthor.orEmpty()
-            if (byAuthor.isNotEmpty()) {
-                item {
-                    val author = book.authors.first()
-                    val title = stringResource(R.string.more_by, author.name)
-                    BookSection(
-                        title, byAuthor, "author", navigator::book,
-                        onMore = { navigator.author(author) }, shared = false,
-                    )
-                }
-            }
-            val similar = related?.similar.orEmpty()
-            if (similar.isNotEmpty()) {
-                item {
-                    val title = stringResource(R.string.similar)
-                    val more = {
-                        navigator.similar(SimilarRoute(SimilarKind.Books, listOf(work)))
-                    }
-                    BookSection(
-                        title, similar, "similar", navigator::book,
-                        onMore = more, shared = false,
-                    )
-                }
-            }
+            related?.let { relatedSections(work, book, it, navigator) }
         }
         StatusScrim()
         if (book == null) return@ScreenTheme
@@ -297,6 +262,50 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
         ) { keepShelves ->
             viewModel.delete(book, keepShelves)
             if (!keepShelves) navigator.back()
+        }
+    }
+}
+
+private fun LazyListScope.relatedSections(
+    work: Int,
+    book: Book,
+    related: Related,
+    navigator: Navigator,
+) {
+    val series = related.series?.takeIf { it.books.size > 1 }
+    if (series != null) {
+        item {
+            val (name, books) = series
+            val size = books.size
+            val count = pluralStringResource(R.plurals.books_in_series, size, size)
+            BookSection(
+                name, books, "series", navigator::book, count,
+                { navigator.series(work) }, shared = false, curated = false,
+            )
+        }
+    }
+    val byAuthor = related.byAuthor
+    if (byAuthor.isNotEmpty()) {
+        item {
+            val author = book.authors.first()
+            val title = stringResource(R.string.more_by, author.name)
+            BookSection(
+                title, byAuthor, "author", navigator::book,
+                onMore = { navigator.author(author) }, shared = false,
+            )
+        }
+    }
+    val similar = related.similar
+    if (similar.isNotEmpty()) {
+        item {
+            val title = stringResource(R.string.similar)
+            val more = {
+                navigator.similar(SimilarRoute(SimilarKind.Books, listOf(work)))
+            }
+            BookSection(
+                title, similar, "similar", navigator::book,
+                onMore = more, shared = false,
+            )
         }
     }
 }

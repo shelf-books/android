@@ -5,7 +5,6 @@ import coil3.network.NetworkHeaders
 import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.Locale
 
@@ -67,11 +66,9 @@ private class LanguageKey(val key: String = "")
 private fun marcCode(language: String) =
     MARC_CODES[language] ?: Locale.forLanguageTag(language).isO3Language
 
-private val editionJson = Json { ignoreUnknownKeys = true }
-
 fun parseEditionCovers(text: String, language: String = ""): List<Int> {
     val key = "/languages/${marcCode(language)}".takeIf { language.isNotEmpty() }
-    return editionJson.decodeFromString<Editions>(text).entries
+    return json.decodeFromString<Editions>(text).entries
         .sortedByDescending { edition -> edition.languages.any { it.key == key } }
         .flatMap { it.covers }
         .filter { it > 0 }

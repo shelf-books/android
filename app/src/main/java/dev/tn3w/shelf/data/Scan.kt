@@ -532,10 +532,10 @@ class Scanner(
     private val catalogue: Catalogue,
     searcher: Searcher,
     recognizer: Recognizer,
-    settings: ScanSettings = ScanSettings(),
     private val others: () -> List<Catalogue> = { emptyList() },
 ) {
     private val vocabulary = ConcurrentHashMap<String, Boolean>()
+    private val settings = ScanSettings()
     private val reader = Reader(recognizer, settings) { word ->
         vocabulary.getOrPut(word) { searcher.frequency(word) > 0 }
     }

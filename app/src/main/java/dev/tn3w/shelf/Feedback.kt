@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import dev.tn3w.shelf.data.Progress
 import dev.tn3w.shelf.data.Settings
+import dev.tn3w.shelf.data.WHITESPACE
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -148,7 +149,7 @@ object Feedback {
 }
 
 fun subject(version: String, kind: FeedbackKind, title: String = ""): String {
-    val line = title.split(Regex("\\s+")).filter(String::isNotEmpty).joinToString(" ")
+    val line = title.trim().replace(WHITESPACE, " ")
     val base = "Shelf $version ${kind.subject}"
     return if (line.isEmpty()) base else "$base: ${line.take(MAX_TITLE)}"
 }

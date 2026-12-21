@@ -881,7 +881,7 @@ private fun TextReader(
 ) {
     val viewModel = state.viewModel
     val measurer = rememberTextMeasurer(cacheSize = 0)
-    val family = readerFontFamily(settings.readerFont)
+    val family = readerFontFamily(settings.font)
     val style = readerStyle(settings, Look.colors.ink, family, state.language(settings))
     val margin = settings.margin.dp
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
@@ -2081,10 +2081,7 @@ private fun ReaderViewModel.listening() = heardOf(work) != null || starting
 @Composable
 private fun rememberNotificationRequest(): (() -> Unit) -> Unit {
     val activity = LocalActivity.current
-    val request = rememberLauncherForActivityResult(RequestPermission()) { granted ->
-        val asks = activity?.shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)
-        if (!granted && asks == false) activity?.openNotificationSettings()
-    }
+    val request = rememberNotificationPermission()
     var pending by remember { mutableStateOf<(() -> Unit)?>(null) }
     pending?.let { then ->
         ConfirmSheet(
@@ -2096,7 +2093,7 @@ private fun rememberNotificationRequest(): (() -> Unit) -> Unit {
                 then()
             },
             danger = false,
-        ) { request.launch(POST_NOTIFICATIONS) }
+        ) { request() }
     }
     return { then ->
         val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -2242,13 +2239,7 @@ private fun TextSheet(onFontScale: (Float) -> Unit, onDismiss: () -> Unit) {
             val larger = stringResource(R.string.larger_text)
             IconAction(Icons.Rounded.TextIncrease, larger) { onFontScale(0.1f) }
         }
-        OptionChoice(MARGINS, settings.margin, R.string.margins) { value ->
-            update { it.copy(margin = value) }
-        }
-        TypefaceChoice(settings, update)
-        OptionChoice(PAGE_COLORS, settings.pageColor, R.string.page_color) { value ->
-            update { it.copy(pageColor = value) }
-        }
+        PageLook(settings, update)
     }
 }
 

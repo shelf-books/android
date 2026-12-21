@@ -21,7 +21,6 @@ private val REPLACEMENT = Regex("^\\s+'((?:[^']|'')*)':\\s*'((?:[^']|'')*)'\\s*$
 private val SENTENCE_MARK_COMMA = Regex("([.!?…])\\s*[,;:]")
 private val SENTENCE_END = Regex("(?<=[.!?…])\\s+")
 private val CLAUSE_END = Regex("(?<=[,;:])\\s+")
-private val SPACES = Regex("\\s+")
 
 class PocketText(
     private val tokenizer: Unigram,
@@ -32,7 +31,7 @@ class PocketText(
         var text = raw.trim()
         if (replacements.isNotEmpty()) {
             text = text.map { replacements[it] ?: it.toString() }.joinToString("")
-                .split(SPACES).filter(String::isNotEmpty).joinToString(" ")
+                .split(WHITESPACE).filter(String::isNotEmpty).joinToString(" ")
             text = text.replace(SENTENCE_MARK_COMMA, "$1")
         }
         text = text.replace('\n', ' ').replace('\r', ' ').replace("  ", " ")

@@ -528,7 +528,7 @@ private fun wrap(text: String, paint: Paint, limit: Float): List<String>? {
     return if (lines.any { paint.measureText(it) > limit }) null else lines
 }
 
-private class TitleLayout(val lines: List<String>, val paint: Paint, val size: Float)
+private class TitleLayout(val lines: List<String>, val size: Float)
 
 private fun fitTitle(
     text: String,
@@ -544,12 +544,12 @@ private fun fitTitle(
         if (lines != null && lines.size <= 4 &&
             lines.size * size * LEADING <= available
         ) {
-            return TitleLayout(lines, paint, size)
+            return TitleLayout(lines, size)
         }
         size -= step
     }
     paint.textSize = size
-    return TitleLayout(wrap(text, paint, limit) ?: listOf(text), paint, size)
+    return TitleLayout(wrap(text, paint, limit) ?: listOf(text), size)
 }
 
 private fun CoverCanvas.backdrop(top: Float, bottom: Float): Float {

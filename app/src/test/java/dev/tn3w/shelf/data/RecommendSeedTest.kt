@@ -31,7 +31,6 @@ private fun book(
     rating = rating,
 )
 
-/** Unrelated nonfiction, so that the tags under test stay informative. */
 private val FILLER = (1000..1039).map { book(it, listOf("nonfiction"), score = 1) }
 
 private fun shelf(books: List<Fixture>, language: String = "en") = (books + FILLER).let {

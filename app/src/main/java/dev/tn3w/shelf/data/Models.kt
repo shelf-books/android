@@ -86,7 +86,8 @@ internal fun isValid(model: Model) = model.licence in OPEN_LICENCES &&
     model.voices.all { isValid(it, model.files) }
 
 fun voicePool(model: Model) = model.voices.map { voice ->
-    Voice(voice.id, voice.gender, voice.years?.let(::ageOf) ?: Age.Adult)
+    val age = voice.years?.let(::ageOf) ?: Age.Adult
+    Voice(voice.id, voice.gender, age, voice.attribution)
 }
 
 fun fits(model: Model, memory: Long) = model.ram <= memory / 2

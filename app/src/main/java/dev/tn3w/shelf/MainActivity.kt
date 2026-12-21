@@ -130,8 +130,6 @@ class Navigator(
 
     fun book(book: Book, origin: String) = books.navigate(BookRoute(book.work, origin))
 
-    fun bookPage(book: Book, origin: String) = bookPage(book.work, origin)
-
     fun bookPage(work: Int, origin: String) = controller.navigate(BookRoute(work, origin))
 
     fun author(author: Author) =

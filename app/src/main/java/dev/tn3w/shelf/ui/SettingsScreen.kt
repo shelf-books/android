@@ -482,13 +482,7 @@ private fun ReadingSettings() {
         ) { value ->
             update { it.copy(paragraphSpacing = value) }
         }
-        OptionChoice(MARGINS, settings.margin, R.string.margins) { value ->
-            update { it.copy(margin = value) }
-        }
-        TypefaceChoice(settings, update)
-        OptionChoice(PAGE_COLORS, settings.pageColor, R.string.page_color) { value ->
-            update { it.copy(pageColor = value) }
-        }
+        PageLook(settings, update)
         SwitchRow(R.string.justify, null, settings.justify) { on ->
             update { it.copy(justify = on) }
         }
@@ -544,22 +538,24 @@ private fun ListeningSettings() {
 
 @Composable
 private fun rememberReminderSwitch(update: SettingsUpdate): (Boolean) -> Unit {
-    val activity = LocalActivity.current
-    val request = rememberLauncherForActivityResult(RequestPermission()) { granted ->
-        val asks = activity?.shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)
+    val request = rememberNotificationPermission { granted ->
         update { it.copy(reminder = granted) }
-        if (!granted && asks == false) activity?.openNotificationSettings()
     }
     return { on ->
         val needed = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        if (needed) {
-            request.launch(POST_NOTIFICATIONS)
-        } else {
-            update {
-                it.copy(reminder = on)
-            }
-        }
+        if (needed) request() else update { it.copy(reminder = on) }
     }
+}
+
+@Composable
+fun rememberNotificationPermission(onResult: (Boolean) -> Unit = {}): () -> Unit {
+    val activity = LocalActivity.current
+    val request = rememberLauncherForActivityResult(RequestPermission()) { granted ->
+        onResult(granted)
+        val asks = activity?.shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)
+        if (!granted && asks == false) activity.openNotificationSettings()
+    }
+    return { request.launch(POST_NOTIFICATIONS) }
 }
 
 fun Context.openNotificationSettings() = startActivity(
@@ -669,7 +665,18 @@ fun YearlyGoalSheet(goal: Int, onDismiss: () -> Unit, onChange: (Int) -> Unit) =
     )
 
 @Composable
-fun TypefaceChoice(settings: Settings, update: SettingsUpdate) {
+fun PageLook(settings: Settings, update: SettingsUpdate) {
+    OptionChoice(MARGINS, settings.margin, R.string.margins) { value ->
+        update { it.copy(margin = value) }
+    }
+    TypefaceChoice(settings, update)
+    OptionChoice(PAGE_COLORS, settings.pageColor, R.string.page_color) { value ->
+        update { it.copy(pageColor = value) }
+    }
+}
+
+@Composable
+private fun TypefaceChoice(settings: Settings, update: SettingsUpdate) {
     val viewModel = settingsViewModel()
     val offline = settings.isOffline(LocalContext.current)
     val dyslexic = usableModels().firstOrNull { it.kind == "font" }
@@ -687,10 +694,10 @@ fun TypefaceChoice(settings: Settings, update: SettingsUpdate) {
             dyslexic?.let(viewModel::downloadModel)
         }
     }
-    Choice(fonts, settings.readerFont, ::select, R.string.typeface) {
+    Choice(fonts, settings.font, ::select, R.string.typeface) {
         stringResource(it.label)
     }
-    if (settings.readerFont != ReaderFont.Dyslexic || dyslexic == null) return
+    if (settings.font != ReaderFont.Dyslexic || dyslexic == null) return
     ModelRow(DYSLEXIC_FONT, listOf(dyslexic), offline)
 }
 
@@ -699,7 +706,7 @@ private fun ReaderPreview(settings: Settings) {
     val page = Look.colors.page(settings.pageColor)
     Text(
         stringResource(R.string.reader_sample),
-        style = readerStyle(settings, page.ink, readerFontFamily(settings.readerFont)),
+        style = readerStyle(settings, page.ink, readerFontFamily(settings.font)),
         maxLines = 4,
         overflow = TextOverflow.Ellipsis,
         modifier =

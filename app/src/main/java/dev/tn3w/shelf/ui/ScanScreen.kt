@@ -165,7 +165,7 @@ fun ScanScreen(navigator: Navigator) {
     found?.let {
         ScanSheet(it.book, viewModel::scanAgain) { book, origin ->
             viewModel.leave()
-            navigator.bookPage(book, origin)
+            navigator.bookPage(book.work, origin)
         }
     }
 }

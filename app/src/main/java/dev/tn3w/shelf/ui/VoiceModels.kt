@@ -111,6 +111,9 @@ fun ModelRow(
         Column(Modifier.weight(1f)) {
             Text(title, style = Look.type.subhead)
             Hint(summary.joinToString(" · "), Modifier.padding(top = 2.dp))
+            if (model.attribution.isNotEmpty()) {
+                Hint(model.attribution, color = Look.colors.faint)
+            }
             if (choices.size > 1) {
                 QualityChips(choices, model) {
                     chosen = it.id
