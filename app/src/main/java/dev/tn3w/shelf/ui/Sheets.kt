@@ -150,6 +150,25 @@ fun SheetButtons(content: @Composable RowScope.() -> Unit) = Row(
 )
 
 @Composable
+fun ConfirmButtons(
+    confirm: String,
+    onCancel: () -> Unit,
+    enabled: Boolean = true,
+    danger: Boolean = false,
+    onConfirm: () -> Unit,
+) = SheetButtons {
+    val cancel = stringResource(R.string.cancel)
+    Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onCancel)
+    Pill(
+        confirm,
+        Modifier.weight(1f),
+        enabled = enabled,
+        danger = danger,
+        onClick = onConfirm,
+    )
+}
+
+@Composable
 fun ConfirmSheet(
     title: String,
     message: String,
@@ -159,13 +178,9 @@ fun ConfirmSheet(
     onConfirm: () -> Unit,
 ) = Sheet(onDismiss, title) {
     Text(message, color = Look.colors.soft, style = Look.type.body)
-    SheetButtons {
-        val cancel = stringResource(R.string.cancel)
-        Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onDismiss)
-        Pill(confirm, Modifier.weight(1f), danger = danger) {
-            onDismiss()
-            onConfirm()
-        }
+    ConfirmButtons(confirm, onDismiss, danger = danger) {
+        onDismiss()
+        onConfirm()
     }
 }
 
@@ -241,7 +256,7 @@ fun PromptSheet(
     }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Sheet(onDismiss, title) {
-        text?.let { Text(it, color = Look.colors.soft, style = Look.type.note) }
+        text?.let { Hint(it) }
         Field(
             value,
             { value = clean(it) },
@@ -309,13 +324,9 @@ fun TimeSheet(
     )
     Sheet(onDismiss, title) {
         TimePicker(state, Modifier.align(Alignment.CenterHorizontally))
-        SheetButtons {
-            val cancel = stringResource(R.string.cancel)
-            Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onDismiss)
-            Pill(stringResource(R.string.save), Modifier.weight(1f)) {
-                onDismiss()
-                onPick(LocalTime.of(state.hour, state.minute))
-            }
+        ConfirmButtons(stringResource(R.string.save), onDismiss) {
+            onDismiss()
+            onPick(LocalTime.of(state.hour, state.minute))
         }
     }
 }

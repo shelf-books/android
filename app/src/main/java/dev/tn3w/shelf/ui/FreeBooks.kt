@@ -236,9 +236,10 @@ private fun CatalogOffers(
                     val file = entry.files.first()
                     val cover = entry.cover?.takeIf { covers }
                     val host = cover?.let { URI(it).host }
+                    val details = listOf(entry.author, file.format.uppercase())
                     DownloadRow(
                         entry.title,
-                        listOf(entry.author, file.format.uppercase()) + size(file.bytes),
+                        details + fileSize(file.bytes),
                         cover,
                         host?.let(client::authorization),
                         downloads[file],
@@ -261,7 +262,7 @@ private fun OtherSources(names: List<String>, onSearch: () -> Unit) = Column(
 }
 
 @Composable
-private fun size(bytes: Long) = listOfNotNull(bytes.takeIf { it > 0 }?.let { bytes(it) })
+fun fileSize(bytes: Long) = listOfNotNull(bytes.takeIf { it > 0 }?.let { bytes(it) })
 
 @Composable
 private fun ProviderResult(
@@ -302,7 +303,7 @@ private fun OfferRow(
     onClick: () -> Unit,
 ) = DownloadRow(
     offer.title,
-    listOf(offer.author, offer.format.uppercase()) + size(offer.bytes),
+    listOf(offer.author, offer.format.uppercase()) + fileSize(offer.bytes),
     offer.cover.takeIf { covers },
     null,
     download,
@@ -319,7 +320,6 @@ private fun DownloadRow(
     onClick: () -> Unit,
 ) {
     val failed = download is Download.Failed
-    val icon = if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.Download
     val action = if (failed) R.string.retry_item else R.string.download_item
     val summary = if (failed) {
         stringResource(R.string.free_books_failed)
@@ -327,10 +327,7 @@ private fun DownloadRow(
         details.filter { it.isNotBlank() }.joinToString(" · ")
     }
     MediaRow(title, summary, onClick, { RemoteCover(cover, authorization) }) {
-        when (download) {
-            is Download.Running -> DownloadProgress(download.progress)
-            else -> Icon(icon, stringResource(action, title), tint = Look.colors.accent)
-        }
+        DownloadState(download, stringResource(action, title))
     }
 }
 
@@ -401,6 +398,14 @@ fun RemoteCover(
 fun DownloadProgress(value: Float) {
     val progress by animateFloatAsState(value)
     Ring(progress.takeIf { value > 0f })
+}
+
+@Composable
+fun DownloadState(download: Download?, description: String) {
+    if (download is Download.Running) return DownloadProgress(download.progress)
+    val failed = download is Download.Failed
+    val icon = if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.Download
+    Icon(icon, description, tint = Look.colors.accent)
 }
 
 @Composable

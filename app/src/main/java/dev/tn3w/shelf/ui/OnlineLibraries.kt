@@ -219,7 +219,6 @@ fun catalogSummary(catalog: Catalog) = when (catalog.id) {
     else -> catalog.host
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Presets(
     @StringRes title: Int,
@@ -227,10 +226,7 @@ private fun Presets(
     onPick: (String, String) -> Unit,
 ) {
     Eyebrow(stringResource(title))
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) { presets.forEach { (name, url) -> Tag(name) { onPick(name, url) } } }
+    Chips { presets.forEach { (name, url) -> Tag(name) { onPick(name, url) } } }
 }
 
 @Composable
@@ -540,21 +536,12 @@ private fun AudioRows(entry: Entry, download: Download?, viewModel: CatalogViewM
 @Composable
 private fun FileRow(file: Acquisition, download: Download?, onClick: () -> Unit) {
     val failed = download is Download.Failed
-    val size = file.bytes.takeIf { it > 0 }?.let { bytes(it) }
-    val details = listOfNotNull(file.format.uppercase(), size).joinToString(" · ")
-    val summary = if (failed) stringResource(R.string.free_books_failed) else details
     val format = file.format.uppercase()
+    val details = (listOf(format) + fileSize(file.bytes)).joinToString(" · ")
+    val summary = if (failed) stringResource(R.string.free_books_failed) else details
     SettingRow(file.label.ifEmpty { format }, summary, onClick = onClick) {
         DownloadState(download, stringResource(R.string.download_item, format))
     }
-}
-
-@Composable
-private fun DownloadState(download: Download?, description: String) {
-    if (download is Download.Running) return DownloadProgress(download.progress)
-    val failed = download is Download.Failed
-    val icon = if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.Download
-    Icon(icon, description, tint = Look.colors.accent)
 }
 
 @Composable
@@ -589,13 +576,9 @@ private fun SignInDialog(
         Input(R.string.online_library_password, password, KeyboardType.Password) {
             password = it
         }
-        SheetButtons {
-            val cancel = stringResource(R.string.cancel)
-            Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onDismiss)
-            Pill(
-                stringResource(R.string.sign_in), Modifier.weight(1f),
-                enabled = username.isNotBlank(),
-            ) { onSignIn(username.trim(), password) }
+        val signIn = stringResource(R.string.sign_in)
+        ConfirmButtons(signIn, onDismiss, enabled = username.isNotBlank()) {
+            onSignIn(username.trim(), password)
         }
     }
 }

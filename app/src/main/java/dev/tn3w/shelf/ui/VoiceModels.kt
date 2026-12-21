@@ -151,12 +151,15 @@ private fun QualityChips(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         choices.forEach { model ->
-            val high = model.quality == "high"
-            val label = if (high) R.string.quality_high else R.string.quality_standard
-            Tag(stringResource(label), selected = model == selected) { onSelect(model) }
+            Tag(stringResource(qualityLabel(model)), selected = model == selected) {
+                onSelect(model)
+            }
         }
     }
 }
+
+fun qualityLabel(model: Model) =
+    if (model.quality == "high") R.string.quality_high else R.string.quality_standard
 
 @Composable
 private fun totalMemory(): Long {

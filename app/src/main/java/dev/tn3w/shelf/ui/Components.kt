@@ -891,7 +891,6 @@ fun FilterChip(active: Boolean, onClick: () -> Unit) = Tag(
     onClick = onClick,
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> ChoiceGroup(
     title: String,
@@ -900,10 +899,7 @@ fun <T> ChoiceGroup(
     onSelect: (T) -> Unit,
 ) {
     Eyebrow(title, Modifier.padding(top = 6.dp))
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Chips {
         options.forEach { (label, value) ->
             Tag(label, selected = value == current) { onSelect(value) }
         }
