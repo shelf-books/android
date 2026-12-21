@@ -8,9 +8,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val catalogueRelease = "catalogue-2026-12-03-1"
+val catalogueRelease = "catalogue-2026-12-13-4"
 val catalogueManifestSha256 =
-    "8bbc3a794c1e8cdc84808393b1036e0718bd0ccdb18c7a22861bf78fd46cbb29"
+    "eb4897efc763e8e636e1208c8aa0588c4a6abecece6b322919fe49a51e4a4250"
 val catalogueFormat = 2
 val bundledLanguage = "en"
 val bundledPacks = listOf("core", "ranks")
