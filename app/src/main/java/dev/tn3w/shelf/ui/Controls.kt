@@ -216,6 +216,21 @@ fun Tag(
 }
 
 @Composable
+fun Chips(
+    modifier: Modifier = Modifier,
+    centered: Boolean = false,
+    content: @Composable FlowRowScope.() -> Unit,
+) {
+    val alignment = if (centered) Alignment.CenterHorizontally else Alignment.Start
+    FlowRow(
+        modifier,
+        Arrangement.spacedBy(8.dp, alignment),
+        Arrangement.spacedBy(8.dp),
+        content = content,
+    )
+}
+
+@Composable
 fun Toggle(
     checked: Boolean,
     onChange: ((Boolean) -> Unit)?,

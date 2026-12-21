@@ -45,7 +45,7 @@ private const val FAN_POOL = 24
 private const val HERO_FAN = 5
 private const val CARD_FAN = 3
 private val HeroCover = 84.dp
-val CardCover = 56.dp
+private val CardCover = 56.dp
 
 private val SECTIONS = listOf(
     "audience" to R.string.audience,
@@ -165,7 +165,7 @@ class TagViewModel(app: ShelfApp, id: Int) : ShelfViewModel(app) {
         if (pick != null) return@combine recommender.popular(90, pick, order, era = range)
         val tag = current.catalogue.tags.getOrNull(id)
         val parts = tag?.let { current.partsOf(it) }.orEmpty().map { it.id }
-        current.recommender.popular(90, id, order, parts = parts, era = range)
+        recommender.popular(90, id, order, parts = parts, era = range)
     }.asState()
 
     fun sortBy(order: TagSort) = _sort.update { order }
@@ -338,36 +338,42 @@ fun CardTitle(
 }
 
 @Composable
+fun FanCard(
+    books: List<Book>,
+    tone: CoverTone?,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    title: @Composable () -> Unit,
+) = CoverTheme(tone) {
+    Column(
+        modifier.tintedCard(onClick)
+            .padding(top = 20.dp, bottom = 14.dp, start = 14.dp, end = 8.dp),
+    ) {
+        CoverFan(books.take(CARD_FAN), CardCover)
+        Spacer(Modifier.height(14.dp))
+        title()
+    }
+}
+
+@Composable
 private fun GenreRow(genres: List<Pair<Genre, CoverTone?>>, onOpen: (Int) -> Unit) {
     Row(
         Modifier.padding(horizontal = ScreenPadding).padding(bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         genres.forEach { (genre, tone) ->
-            CoverTheme(tone) {
-                Column(
-                    Modifier.weight(1f)
-                        .tintedCard { onOpen(genre.tag.id) }
-                        .padding(top = 20.dp, bottom = 14.dp, start = 14.dp, end = 8.dp),
-                ) {
-                    CoverFan(genre.books.take(CARD_FAN), CardCover)
-                    Spacer(Modifier.height(14.dp))
-                    GenreTitle(genre, Look.type.subhead)
-                }
+            FanCard(genre.books, tone, Modifier.weight(1f), { onOpen(genre.tag.id) }) {
+                GenreTitle(genre, Look.type.subhead)
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TagChips(tags: List<Tag>, navigator: Navigator) {
-    FlowRow(
-        Modifier.padding(horizontal = ScreenPadding),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) { tags.forEach { tag -> Tag(tag.label) { navigator.tag(tag.id) } } }
-}
+private fun TagChips(tags: List<Tag>, navigator: Navigator) =
+    Chips(Modifier.padding(horizontal = ScreenPadding)) {
+        tags.forEach { tag -> Tag(tag.label) { navigator.tag(tag.id) } }
+    }
 
 @Composable
 fun TagScreen(id: Int, navigator: Navigator) {
@@ -436,6 +442,11 @@ private fun MissingPack(pack: String, download: Download?, onDownload: () -> Uni
     }
 }
 
+private fun LazyGridScope.tagsRow(tags: List<Pair<Int, String>>?, navigator: Navigator) {
+    if (tags.isNullOrEmpty()) return
+    fullWidth { TagFlow(tags.take(6), navigator) }
+}
+
 private fun LazyGridScope.moreRow(
     @StringRes title: Int,
     books: List<Book>?,
@@ -477,11 +488,7 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
                         ).filter { it.isNotEmpty() }.joinToString(" · ")
                         PageHeader(name, summary)
                     }
-                    if (!tags.isNullOrEmpty()) {
-                        fullWidth {
-                            TagFlow(tags.orEmpty().take(6), navigator)
-                        }
-                    }
+                    tagsRow(tags, navigator)
                     val about = description?.text?.takeIf { it.isNotBlank() }
                     if (about != null) fullWidth { About(about) }
                 },
@@ -550,11 +557,7 @@ fun AuthorScreen(author: Author, navigator: Navigator) {
                         AuthorAvatar(author, 104.dp, Modifier.padding(bottom = 10.dp))
                     }
                 }
-                if (!tags.isNullOrEmpty()) {
-                    fullWidth {
-                        TagFlow(tags.orEmpty().take(6), navigator)
-                    }
-                }
+                tagsRow(tags, navigator)
             },
             footer = {
                 val route =

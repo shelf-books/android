@@ -179,10 +179,7 @@ private fun OwnSourceRows(settings: Settings, update: SettingsUpdate, enabled: B
     recipes.forEach { recipe ->
         ProviderSwitch(Provider(recipe), settings, update, enabled) { editing = recipe }
     }
-    ActionRow(R.string.provider_own_new, Icons.Rounded.Add, null) {
-        editing =
-            STARTER_RECIPE
-    }
+    ActionRow(R.string.provider_own_new, Icons.Rounded.Add) { editing = STARTER_RECIPE }
     if (recipes.isNotEmpty()) {
         val secrets = recipes.any { it.headers.isNotEmpty() }
         val exportStatus = when {
@@ -468,12 +465,8 @@ private fun NameDialog(
         val label = stringResource(R.string.free_books_name)
         Field(name, { name = it }, label = label, error = error)
         valueLabel?.let { Field(value, { value = it }, label = stringResource(it)) }
-        SheetButtons {
-            val cancel = stringResource(R.string.cancel)
-            Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onDismiss)
-            Pill(stringResource(R.string.save), Modifier.weight(1f), enabled = valid) {
-                onConfirm(trimmed, value)
-            }
+        ConfirmButtons(stringResource(R.string.save), onDismiss, enabled = valid) {
+            onConfirm(trimmed, value)
         }
     }
 }
@@ -508,14 +501,10 @@ private fun HeaderRows(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecipeLanguages(selected: Set<String>, onChange: (Set<String>) -> Unit) {
     Eyebrow(stringResource(R.string.free_books_languages), Modifier.padding(top = 6.dp))
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Chips {
         LANGUAGES.forEach { language ->
             val on = language in selected
             Tag(nativeName(language), selected = on) {

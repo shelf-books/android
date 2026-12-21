@@ -205,9 +205,7 @@ private fun OnboardingVoices(
 @Composable
 private fun modelLabel(model: Model): String {
     if (model.kind == "speaker") return stringResource(R.string.model_speaker)
-    val high = model.quality == "high"
-    val quality = if (high) R.string.quality_high else R.string.quality_standard
-    return nativeName(model.language) + " · " + stringResource(quality)
+    return nativeName(model.language) + " · " + stringResource(qualityLabel(model))
 }
 
 @Composable

@@ -124,15 +124,14 @@ private fun FormatChips(
     onFormat: (BookFormat) -> Unit,
     onLogPage: () -> Unit,
 ) {
-    val owned = entry.owned()
     BookFormat.entries.forEach { format ->
-        val selected = format in owned
+        val selected = format in entry.formats
         val icon = if (selected) Icons.Rounded.Check else Icons.Rounded.Book
         Tag(stringResource(format.label), selected = selected, icon = icon) {
             onFormat(format)
         }
     }
-    if (BookFormat.Paper !in owned || entry.shelf != Shelf.Reading) return
+    if (BookFormat.Paper !in entry.formats || entry.shelf != Shelf.Reading) return
     val page = entry.page.takeIf { it > 0 }
         ?.let { stringResource(R.string.page_number, it) }
         ?: stringResource(R.string.log_page)
@@ -141,7 +140,7 @@ private fun FormatChips(
 
 @Composable
 private fun LendChip(entry: Saved, onLend: () -> Unit) {
-    if (!entry.isLent && BookFormat.Paper !in entry.owned()) return
+    if (!entry.isLent && BookFormat.Paper !in entry.formats) return
     val label = entry.lentTo.ifEmpty { null }
         ?.let { stringResource(R.string.lent_to, it) }
         ?: stringResource(R.string.lend)
@@ -187,7 +186,6 @@ private fun PageSheet(page: Int, onLog: (Int) -> Unit, onDismiss: () -> Unit) =
         valid = { it.isNotEmpty() },
     ) { onLog(it.toInt()) }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun YourChips(
     entry: Saved,
@@ -210,10 +208,7 @@ private fun YourChips(
             ReadingDate.Finished to entry.finishedOn(),
         )
     }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Chips {
         dates.forEach { (date, day) ->
             val label = day?.let { "${stringResource(date.label)} · ${dateLabel(it)}" }
                 ?: stringResource(date.empty)

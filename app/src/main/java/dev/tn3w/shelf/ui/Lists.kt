@@ -25,7 +25,6 @@ import dev.tn3w.shelf.Navigator
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.*
 
-private const val FAN_SIZE = 3
 private val ListCardWidth = 168.dp
 
 private data class FanCover(val shift: Float, val angle: Float, val scale: Float)
@@ -130,7 +129,7 @@ private fun listSummary(entries: List<Saved>): String {
 
 @Composable
 private fun ListCollage(entries: List<Saved>, width: Dp, modifier: Modifier = Modifier) {
-    val covers = entries.take(FAN_SIZE).map(Saved::toBook)
+    val covers = entries.take(FAN.size).map(Saved::toBook)
     Box(modifier.width(width).height(width * 0.8f), contentAlignment = Alignment.Center) {
         if (covers.isEmpty()) {
             Icon(
@@ -160,40 +159,24 @@ fun ListsRow(lists: List<BookList>, onOpen: (String) -> Unit) {
             Modifier.padding(start = ScreenPadding, top = 6.dp, bottom = 12.dp),
             style = Look.type.heading,
         )
-        val tones = tileTones(lists.map { list -> list.books.map(Saved::toBook) })
+        val covers = lists.map { list -> list.books.map(Saved::toBook) }
+        val tones = tileTones(covers)
         LazyRow(
             contentPadding = PaddingValues(horizontal = ScreenPadding),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             itemsIndexed(lists, key = { _, list -> list.name }) { index, list ->
-                ListCard(list, tones[index], Modifier.animateItem()) { onOpen(list.name) }
+                FanCard(
+                    covers[index],
+                    tones[index],
+                    Modifier.animateItem().width(ListCardWidth),
+                    { onOpen(list.name) },
+                ) { CardTitle(list.name, list.books.size, Look.type.subhead) }
             }
         }
     }
 }
 
-@Composable
-private fun ListCard(
-    list: BookList,
-    tone: CoverTone?,
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    val books = list.books.map(Saved::toBook)
-    CoverTheme(tone) {
-        Column(
-            modifier.width(ListCardWidth)
-                .tintedCard(onClick)
-                .padding(top = 20.dp, bottom = 14.dp, start = 14.dp, end = 8.dp),
-        ) {
-            CoverFan(books.take(FAN_SIZE), CardCover)
-            Spacer(Modifier.height(14.dp))
-            CardTitle(list.name, list.books.size, Look.type.subhead)
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ListSheet(
     current: List<String>,
@@ -212,10 +195,7 @@ fun ListSheet(
     }
     LaunchedEffect(Unit) { if (allLists.isEmpty()) focus.requestFocus() }
     Sheet(onDismiss, stringResource(R.string.add_to_list)) {
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        Chips {
             shown.forEach { list ->
                 val selected = current.hasList(list)
                 val icon = Icons.Rounded.Check.takeIf { selected }

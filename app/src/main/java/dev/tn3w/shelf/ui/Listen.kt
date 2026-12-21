@@ -517,7 +517,7 @@ private fun Options(state: Narration, playback: Playback) {
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         val speed = choosing == Choosing.Speed
-        OptionTag(rateLabel(state.rate), Icons.Rounded.Speed, speed) {
+        Tag(rateLabel(state.rate), selected = speed, icon = Icons.Rounded.Speed) {
             toggle(Choosing.Speed)
         }
         val sleep = when (state.sleep) {
@@ -525,7 +525,7 @@ private fun Options(state: Narration, playback: Playback) {
             Sleep.Off -> stringResource(R.string.sleep_timer)
             Sleep.ChapterEnd -> sleepLabel(state.sleep)
         }
-        OptionTag(sleep, Icons.Rounded.Bedtime, choosing == Choosing.Sleep) {
+        Tag(sleep, selected = choosing == Choosing.Sleep, icon = Icons.Rounded.Bedtime) {
             toggle(Choosing.Sleep)
         }
         if (playback is AudiobookPlayer) {
@@ -538,7 +538,9 @@ private fun Options(state: Narration, playback: Playback) {
             val current = voices.firstOrNull { it.name == state.voice }
             val label = current?.title ?: stringResource(R.string.voice)
             val icon = Icons.Rounded.RecordVoiceOver
-            OptionTag(label, icon, choosing == Choosing.Voice) { toggle(Choosing.Voice) }
+            Tag(label, selected = choosing == Choosing.Voice, icon = icon) {
+                toggle(Choosing.Voice)
+            }
         }
     }
     when (choosing) {
@@ -557,21 +559,13 @@ private fun Options(state: Narration, playback: Playback) {
 }
 
 @Composable
-private fun OptionTag(
-    text: String,
-    icon: ImageVector,
-    selected: Boolean,
-    onClick: () -> Unit,
-) = Tag(text, selected = selected, icon = icon, onClick = onClick)
-
-@Composable
 private fun AudioToggles(state: Narration, player: AudiobookPlayer) {
     val skip = stringResource(R.string.skip_silence)
-    OptionTag(skip, Icons.Rounded.ContentCut, state.skipSilence) {
+    Tag(skip, selected = state.skipSilence, icon = Icons.Rounded.ContentCut) {
         player.setSkipSilence(!state.skipSilence)
     }
     val boost = stringResource(R.string.volume_boost)
-    OptionTag(boost, Icons.AutoMirrored.Rounded.VolumeUp, state.boost) {
+    Tag(boost, selected = state.boost, icon = Icons.AutoMirrored.Rounded.VolumeUp) {
         player.setBoost(!state.boost)
     }
 }
@@ -588,7 +582,7 @@ private fun BookmarksTag(work: Int, selected: Boolean, onClick: () -> Unit) {
     val count = audiobookOf(work)?.bookmarks?.size ?: 0
     val label = stringResource(R.string.bookmarks)
     val text = if (count > 0) "$label · $count" else label
-    OptionTag(text, Icons.Rounded.BookmarkBorder, selected, onClick)
+    Tag(text, selected = selected, icon = Icons.Rounded.BookmarkBorder, onClick = onClick)
 }
 
 @Composable
@@ -667,17 +661,15 @@ private fun BookmarkRow(
 
 private fun elapsed(second: Int) = DateUtils.formatElapsedTime(second.toLong())
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> Choices(
     options: List<T>,
     current: T,
     label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
-) = FlowRow(
+) = Chips(
     Modifier.fillMaxWidth().surface(Corners.well, Look.colors.sunken).padding(10.dp),
-    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-    verticalArrangement = Arrangement.spacedBy(8.dp),
+    centered = true,
 ) { options.forEach { Tag(label(it), selected = it == current) { onSelect(it) } } }
 
 @Composable

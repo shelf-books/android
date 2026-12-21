@@ -96,17 +96,7 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
     fun logPage(work: Int, page: Int) = detached { library.logPage(work, page) }
 
     fun changeHighlight(work: Int, highlight: Highlight, removed: Boolean = false) =
-        detached {
-            library.changeHighlights(work) { marks ->
-                marks.mapNotNull {
-                    when {
-                        it.created != highlight.created -> it
-                        removed -> null
-                        else -> highlight
-                    }
-                }
-            }
-        }
+        detached { library.changeHighlights(work) { it.edited(highlight, removed) } }
 
     fun setHidden(book: Book, hidden: Boolean) = detached {
         if (hidden) library.dismiss(book.work) else library.undismiss(setOf(book.work))
@@ -532,14 +522,8 @@ fun DescriptionText(description: Description) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TagFlow(tags: List<Pair<Int, String>>, navigator: Navigator) {
-    FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = ScreenPadding).padding(top = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        tags.forEach { (id, label) -> Tag(label) { navigator.tag(id) } }
-    }
-}
+fun TagFlow(tags: List<Pair<Int, String>>, navigator: Navigator) = Chips(
+    Modifier.fillMaxWidth().padding(horizontal = ScreenPadding).padding(top = 18.dp),
+    centered = true,
+) { tags.forEach { (id, label) -> Tag(label) { navigator.tag(id) } } }

@@ -6,6 +6,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NotesTest {
+    @Test
+    fun editedReplacesOrRemovesByCreation() {
+        val first = Highlight(0, 0, 4, "Moss", created = 1)
+        val second = Highlight(0, 5, 9, "Lark", created = 2)
+        val changed = second.copy(note = "Grey wings")
+
+        assertEquals(listOf(first, changed), listOf(first, second).edited(changed))
+        assertEquals(listOf(first), listOf(first, second).edited(second, removed = true))
+    }
+
     private val quote = Highlight(1, 10, 20, "It was a dark night", created = 1)
 
     @Test

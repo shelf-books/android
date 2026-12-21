@@ -200,18 +200,14 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     }
 
     fun updateHighlight(highlight: Highlight) = detached {
-        library.changeHighlights(work) { marks ->
-            marks.map { if (it.created == highlight.created) highlight else it }
-        }
+        library.changeHighlights(work) { it.edited(highlight) }
     }
 
     fun removeHighlight(highlight: Highlight) {
         editing = null
         removed = highlight
         detached {
-            library.changeHighlights(work) { marks ->
-                marks.filter { it.created != highlight.created }
-            }
+            library.changeHighlights(work) { it.edited(highlight, removed = true) }
         }
     }
 

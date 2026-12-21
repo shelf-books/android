@@ -67,7 +67,7 @@ private fun SupportSheet(message: String?, onDismiss: () -> Unit) {
     val uri = LocalUriHandler.current
     val context = LocalContext.current
     Sheet(onDismiss, stringResource(R.string.support_shelf)) {
-        message?.let { Text(it, color = Look.colors.soft, style = Look.type.note) }
+        message?.let { Hint(it) }
         SheetChoice(
             R.string.star_github,
             R.string.star_github_hint,

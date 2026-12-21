@@ -65,10 +65,8 @@ private val PARAGRAPH_SPACINGS = mapOf(
 )
 val MARGINS =
     mapOf(16 to R.string.margin_narrow, 28 to R.string.normal, 44 to R.string.margin_wide)
-private val FONT_TYPES = arrayOf("*/*")
 private const val DYSLEXIC_FONT = "OpenDyslexic"
 val PAGE_COLORS = PageColor.entries.associateWith { it.label }
-private val THEMES = ThemeMode.entries.associateWith { it.label }
 
 @Keep
 enum class SettingsPage(
@@ -371,22 +369,14 @@ private fun FeedbackSheet(
     val kind = if (logs) FeedbackKind.Problem else FeedbackKind.Feature
     val ready = title.isNotBlank() && message.isNotBlank()
     Sheet(onDismiss, stringResource(R.string.send_feedback)) {
-        Text(
-            stringResource(R.string.feedback_any_language),
-            color = Look.colors.soft,
-            style = Look.type.note,
-        )
+        Hint(stringResource(R.string.feedback_any_language))
         val titleHint = stringResource(R.string.feedback_title)
         Field(title, { title = it.take(100) }, hint = titleHint)
         Field(message, { message = it }, hint = stringResource(kind.hint), lines = 4..8)
         SwitchRow(R.string.attach_logs, R.string.attach_logs_hint, logs) { logs = it }
-        SheetButtons {
-            val cancel = stringResource(R.string.cancel)
-            Pill(cancel, Modifier.weight(1f), kind = PillKind.Line, onClick = onDismiss)
-            Pill(stringResource(R.string.send), Modifier.weight(1f), enabled = ready) {
-                onDismiss()
-                onSend(kind, title, message)
-            }
+        ConfirmButtons(stringResource(R.string.send), onDismiss, enabled = ready) {
+            onDismiss()
+            onSend(kind, title, message)
         }
     }
 }
@@ -414,7 +404,8 @@ private fun GeneralSettings(navigator: Navigator) {
 
 @Composable
 private fun DisplaySettings(settings: Settings, update: SettingsUpdate) {
-    OptionChoice(THEMES, settings.theme) { mode -> update { it.copy(theme = mode) } }
+    val themes = ThemeMode.entries.associateWith { it.label }
+    OptionChoice(themes, settings.theme) { mode -> update { it.copy(theme = mode) } }
     SwitchRow(
         R.string.black_theme,
         R.string.black_theme_hint,
@@ -687,7 +678,7 @@ private fun TypefaceChoice(settings: Settings, update: SettingsUpdate) {
         it != ReaderFont.Dyslexic || dyslexic != null
     }
     fun select(font: ReaderFont) {
-        if (font == ReaderFont.Own) return picker.launch(FONT_TYPES)
+        if (font == ReaderFont.Own) return picker.launch(arrayOf("*/*"))
         update { it.copy(font = font) }
         val missing = viewModel.models.installed("font") == null
         if (font == ReaderFont.Dyslexic && missing && !offline) {
@@ -706,14 +697,13 @@ private fun ReaderPreview(settings: Settings) {
     val page = Look.colors.page(settings.pageColor)
     Text(
         stringResource(R.string.reader_sample),
-        style = readerStyle(settings, page.ink, readerFontFamily(settings.font)),
-        maxLines = 4,
-        overflow = TextOverflow.Ellipsis,
-        modifier =
         Modifier.fillMaxWidth()
             .padding(horizontal = ScreenPadding, vertical = 10.dp)
             .surface(Corners.well, page.paper)
             .padding(horizontal = (settings.margin * 0.6f).dp, vertical = 16.dp),
+        style = readerStyle(settings, page.ink, readerFontFamily(settings.font)),
+        maxLines = 4,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -980,7 +970,6 @@ private fun AppLanguageChoice() {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LanguageChips(
     options: List<String>,
@@ -1003,11 +992,7 @@ fun LanguageChips(
     }
     val rest = (options - collapsed.toSet()).sortedBy { nativeName(it).lowercase() }
     val shown = if (expanded) collapsed + rest else collapsed
-    FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = ScreenPadding, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Chips(Modifier.fillMaxWidth().padding(horizontal = ScreenPadding, vertical = 10.dp)) {
         shown.forEach { option ->
             val icon = when {
                 option == selected -> Icons.Rounded.Check
@@ -1017,7 +1002,7 @@ fun LanguageChips(
             val label = if (option.isEmpty()) auto else nativeName(option)
             Tag(label, selected = option == selected, icon = icon) { onSelect(option) }
         }
-        if (collapsed.size == options.size) return@FlowRow
+        if (collapsed.size == options.size) return@Chips
         val label = if (expanded) R.string.show_less else R.string.show_all
         val icon = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore
         Tag(stringResource(label), icon = icon) { expanded = !expanded }

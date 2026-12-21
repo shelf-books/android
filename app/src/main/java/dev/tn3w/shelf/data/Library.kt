@@ -103,8 +103,6 @@ fun Saved.lent(to: String, now: Long) = copy(lentTo = to.trim(), lentOn = now)
 
 fun Saved.returned() = copy(lentTo = "", lentOn = 0)
 
-fun Saved.owned() = formats
-
 fun Saved.toggledFormat(toggled: BookFormat) =
     copy(formats = if (toggled in formats) formats - toggled else formats + toggled)
 
@@ -441,9 +439,7 @@ private fun localWork(hash: Int) = -1 - (hash and Int.MAX_VALUE)
 fun ownBook(title: String, author: String) =
     bookOf(localWork((title + author).hashCode()), title, author)
 
-private val TEMPORARY_EXTENSIONS = setOf("part", "tmp")
-
-private fun File.isTemporary() = extension in TEMPORARY_EXTENSIONS
+private fun File.isTemporary() = extension in setOf("part", "tmp")
 
 internal fun contentWork(input: InputStream, output: OutputStream): Int {
     val digest = MessageDigest.getInstance("SHA-256")
@@ -1386,10 +1382,9 @@ internal fun sameContent(first: File, second: File): Boolean {
     if (!first.exists() || first.length() != second.length()) return false
     return first.inputStream().buffered().use { left ->
         second.inputStream().buffered().use { right ->
-            generateSequence { left.read() }.takeWhile { it >= 0 }.all {
-                it ==
-                    right.read()
-            }
+            generateSequence { left.read() }
+                .takeWhile { it >= 0 }
+                .all { it == right.read() }
         }
     }
 }
@@ -1487,12 +1482,8 @@ internal fun LibraryState.synced(peer: Backup): LibraryState {
     val linked = linked + peer.linked
     val removed = maxPerKey(removed, peer.removed)
     val moved = { work: Int -> work.moved(linked::get) }
-    val kept = newestPerWork(
-        (entries + peer.entries).map {
-            it.copy(work = moved(it.work))
-        },
-    )
-        .filter { it.updated > (removed[it.work] ?: 0) }
+    val merged = (entries + peer.entries).map { it.copy(work = moved(it.work)) }
+    val kept = newestPerWork(merged).filter { it.updated > (removed[it.work] ?: 0) }
     return copy(
         entries = kept,
         dismissed = dismissed + peer.dismissed.map(moved),

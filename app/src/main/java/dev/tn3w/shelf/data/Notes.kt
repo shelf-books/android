@@ -33,6 +33,14 @@ enum class NotesFormat(val mimeType: String, val extension: String) {
     }
 }
 
+fun List<Highlight>.edited(highlight: Highlight, removed: Boolean = false) = mapNotNull {
+    when {
+        it.created != highlight.created -> it
+        removed -> null
+        else -> highlight
+    }
+}
+
 fun List<Highlight>.inReadingOrder() =
     sortedWith(compareBy(Highlight::section, Highlight::start, Highlight::end))
 

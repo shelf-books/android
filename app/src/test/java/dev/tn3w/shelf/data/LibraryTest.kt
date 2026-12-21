@@ -39,12 +39,11 @@ class LibraryTest {
         val paper = Saved(1, Shelf.Read, 0).toggledFormat(BookFormat.Paper)
         val both = paper.toggledFormat(BookFormat.Ebook)
 
-        assertEquals(listOf(BookFormat.Paper), paper.owned())
-        assertEquals(listOf(BookFormat.Paper, BookFormat.Ebook), both.owned())
+        assertEquals(listOf(BookFormat.Paper), paper.formats)
+        assertEquals(listOf(BookFormat.Paper, BookFormat.Ebook), both.formats)
         assertEquals(
             emptyList<BookFormat>(),
-            both.toggledFormat(BookFormat.Paper)
-                .toggledFormat(BookFormat.Ebook).owned(),
+            both.toggledFormat(BookFormat.Paper).toggledFormat(BookFormat.Ebook).formats,
         )
     }
 
