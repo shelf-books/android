@@ -160,7 +160,7 @@ abstract class DownloadCatalogue : DefaultTask() {
 
     @TaskAction
     fun download() {
-        val base = "https://github.com/shelf-books/android/releases/download/${release.get()}"
+        val base = "https://dl.shlf.bid/${release.get()}"
         val manifestBytes = fetch("$base/manifest.json")
         check(local.isPresent || digest(manifestBytes) == manifestSha256.get()) {
             "manifest checksum mismatch"

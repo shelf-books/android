@@ -168,7 +168,7 @@ fun SourceRows(language: String, settings: Settings) {
         if (uris.isNotEmpty()) viewModel.importCatalogue(language, uris)
     }
 
-    val source = settings.catalogueSource.ifEmpty { REPOSITORY }
+    val source = settings.catalogueSource.ifEmpty { CATALOGUE_REPOSITORY }
     LinkRow(stringResource(R.string.catalogue_source), source.removePrefix("https://")) {
         editing = true
     }
@@ -180,7 +180,7 @@ fun SourceRows(language: String, settings: Settings) {
         R.string.catalogue_source,
         R.string.catalogue_source_hint,
         settings.catalogueSource,
-        REPOSITORY,
+        CATALOGUE_REPOSITORY,
         ::isValidSource,
         onDismiss = { editing = false },
     ) { viewModel.changeCatalogueSource(it) }

@@ -113,6 +113,7 @@ val releaseOrder = Comparator<String> { first, second ->
 }
 
 const val REPOSITORY = "shelf-books/android"
+const val CATALOGUE_REPOSITORY = "shelf-books/catalogue"
 private val GITHUB_REPOSITORY = Regex("""[\w.-]+/[\w.-]+""")
 
 fun releasesUrl(source: String) = when {

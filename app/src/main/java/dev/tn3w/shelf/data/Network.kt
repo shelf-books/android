@@ -84,8 +84,9 @@ class OfflineException : IOException("offline mode blocks network access")
 
 @Volatile var networkAllowed = false
 
+private val MIRRORED_REPOSITORIES = "tn3w/Shelf|$REPOSITORY|$CATALOGUE_REPOSITORY"
 private val RELEASE_DOWNLOADS =
-    Regex("^https://github\\.com/(tn3w/Shelf|$REPOSITORY)/releases/download/")
+    Regex("^https://github\\.com/($MIRRORED_REPOSITORIES)/releases/download/")
 const val DOWNLOAD_MIRROR = "https://dl.shlf.bid/"
 
 fun mirrored(url: String) = url.replace(RELEASE_DOWNLOADS, DOWNLOAD_MIRROR)

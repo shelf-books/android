@@ -258,7 +258,7 @@ class ShelfApp :
         }
 
     suspend fun changeSource(source: String) {
-        val custom = if (source == REPOSITORY) "" else source
+        val custom = if (source == CATALOGUE_REPOSITORY) "" else source
         library.updateSettings { it.copy(catalogueSource = custom) }
         packs.source = custom
         packs.forgetManifest()
