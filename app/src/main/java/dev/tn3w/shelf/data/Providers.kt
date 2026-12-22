@@ -175,7 +175,9 @@ fun ownSources(recipes: List<Recipe>, catalogs: List<Catalog>, language: String)
         catalogs.filter { !it.isBundled && !it.isAudiobookshelf && it.serves(language) }
             .map { OwnSource(it.id, it.name, catalog = it) }
 
-data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) {
+private val NO_LOG: (String) -> Unit = {}
+
+data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_LOG) {
     val id
         get() = recipe.id
     val name

@@ -371,6 +371,14 @@ class PackForTest {
     }
 
     @Test
+    fun searchSuggestsOnlyThemesWithBooks() {
+        val howl = Fixture(10, "Moon Howl", themes = listOf("werewolves"))
+        val catalogue = Catalogue("en", listOf(segment(listOf(howl))), null)
+        val suggested = catalogue.wish("werewolves pirates").tags
+        assertEquals(listOf("werewolves"), suggested.map { it.slug })
+    }
+
+    @Test
     fun catalogueTakesThemesFromNewerSegments() {
         val base = segment(listOf(Fixture(10, "Plain", tags = listOf("fiction"))))
         val howl = Fixture(20, "Moon Howl", themes = listOf("werewolves"))

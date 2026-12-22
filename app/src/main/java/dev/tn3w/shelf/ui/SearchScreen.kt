@@ -64,7 +64,7 @@ private fun Loaded.results(
     }
     val isbn = catalogue.bookOfIsbn(query)
     val refining = filter != SearchFilter() || !keywords.isEmpty
-    val wish = wishOf(query, catalogue.tags)
+    val wish = catalogue.wish(query)
     val chosen = keywords.included + keywords.excluded
     return Results(
         if (refining) emptyList() else searcher.complete(lookup, unfiltered),

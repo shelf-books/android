@@ -287,6 +287,9 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
 
     fun tagCount(tag: Int) = tagCounts[tag] ?: 0
 
+    fun wish(query: String) =
+        wishOf(query, tags.filter { it.category != THEME || tagCount(it.id) > 0 })
+
     fun book(work: Int) = locate(work)?.let(::book)
 
     fun books(works: Iterable<Int>) = works.mapNotNull(::book)
