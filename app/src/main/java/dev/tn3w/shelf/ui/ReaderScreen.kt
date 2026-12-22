@@ -125,6 +125,8 @@ private data class TextPage(
     val continued: Boolean = false,
 )
 
+private data class Lookup(val word: String, val sentence: String)
+
 private data class Hits(val query: String = "", val matches: List<Match> = emptyList())
 
 private sealed interface Opened {
@@ -190,11 +192,16 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     var editing by mutableStateOf<Editing?>(null)
     var removed by mutableStateOf<Highlight?>(null)
-    var defining by mutableStateOf<String?>(null)
+    var defining by mutableStateOf<Lookup?>(null)
+    val words = library.words.asState()
     var footnote by mutableStateOf<String?>(null)
 
     suspend fun define(word: String, language: String) = withContext(Dispatchers.IO) {
         runCatching { app.define(word, language) }.getOrNull()
+    }
+
+    fun toggleWord(word: SavedWord, saved: Boolean) = detached {
+        if (saved) library.removeWord(word) else library.saveWord(word)
     }
 
     fun addHighlight(highlight: Highlight) = detached {
@@ -1301,10 +1308,14 @@ private class Annotator(
         }
         .reduceOrNull(Rect::union)
 
-    fun textOf(chosen: TextSelection): String {
-        val section = pages.filter { it.section == chosen.section }.map { it.plain() }
-        return selectedText(section, chosen.range.min, chosen.range.max)
-    }
+    fun textOf(chosen: TextSelection) =
+        selectedText(sectionOf(chosen), chosen.range.min, chosen.range.max)
+
+    fun sentenceOf(chosen: TextSelection) =
+        sentenceAround(sectionOf(chosen), chosen.range.min)
+
+    private fun sectionOf(chosen: TextSelection) =
+        pages.filter { it.section == chosen.section }.map { it.plain() }
 
     fun highlightOf(
         chosen: TextSelection,
@@ -1478,7 +1489,7 @@ private fun SelectionActions(state: ReaderState, annotator: Annotator) {
             annotator.clear()
         },
         onDefine = {
-            viewModel.defining = word
+            viewModel.defining = Lookup(word, annotator.sentenceOf(chosen))
             annotator.clear()
         }.takeIf { word.none(Char::isWhitespace) },
     )
@@ -1487,7 +1498,7 @@ private fun SelectionActions(state: ReaderState, annotator: Annotator) {
 @Composable
 private fun DefinitionSheet(state: ReaderState) {
     val viewModel = state.viewModel
-    val word = viewModel.defining ?: return
+    val (word, sentence) = viewModel.defining ?: return
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     val settings = loadedSettings() ?: Settings()
@@ -1498,20 +1509,36 @@ private fun DefinitionSheet(state: ReaderState) {
     }
     Sheet(onDismiss = { viewModel.defining = null }, title = word) {
         val text = definition ?: stringResource(R.string.no_definition)
-        val html = '<' in text
-        val styled = if (html) AnnotatedString.fromHtml(text) else AnnotatedString(text)
-        Text(styled, style = Look.type.body)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        DefinitionText(text)
+        Chips {
+            val added = System.currentTimeMillis()
+            val meaning = definition.orEmpty()
+            val entry = SavedWord(
+                word, language, sentence, meaning, viewModel.work, state.title, added,
+            )
+            SaveWordPill(viewModel, entry, enabled = definition != "")
             val listen = stringResource(R.string.listen)
             Pill(listen, icon = Icons.AutoMirrored.Rounded.VolumeUp) {
                 speech.speak(word)
             }
-            if (settings.isOffline(context)) return@Row
+            if (settings.isOffline(context)) return@Chips
             Pill(stringResource(R.string.wikipedia), kind = PillKind.Bare) {
                 uri.openUri("https://$language.wikipedia.org/wiki/${Uri.encode(word)}")
             }
         }
     }
+}
+
+@Composable
+private fun SaveWordPill(viewModel: ReaderViewModel, word: SavedWord, enabled: Boolean) {
+    val words by viewModel.words.collectAsStateWithLifecycle()
+    val saved = words.orEmpty().any { it.key == word.key }
+    Pill(
+        stringResource(if (saved) R.string.word_saved else R.string.save_word),
+        icon = if (saved) Icons.Rounded.Check else Icons.Rounded.Add,
+        kind = if (saved) PillKind.Soft else PillKind.Line,
+        enabled = enabled && words != null,
+    ) { viewModel.toggleWord(word, saved) }
 }
 
 @Composable

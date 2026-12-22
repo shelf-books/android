@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Otsi sõnu võrguühenduseta: vajuta lugedes sõnale pikalt ja puuduta „Vaata järele“.</string>
     <string name="define">Vaata järele</string>
     <string name="no_definition">Definitsiooni ei leitud. Sõnastikke saab alla laadida seadetes.</string>
+    <string name="save_word">Salvesta sõna</string>
+    <string name="word_saved">Sõna salvestatud</string>
+    <string name="words">Sõnad</string>
+    <string name="review_words">Korda sõnu</string>
+    <string name="show_definition">Näita definitsiooni</string>
+    <string name="again">Uuesti</string>
+    <string name="knew_it">Teadsin</string>
+    <string name="words_done">Praeguseks kõik. Sõnad tulevad tagasi, kui on aeg neid korrata.</string>
+    <string name="word_removed">Sõna eemaldatud</string>
+    <string name="export_words">Ekspordi sõnad Anki jaoks</string>
     <string name="not_enough_space">Salvestusruumi pole piisavalt.</string>
     <string name="listen_failed">Kõnesüntesaator pole saadaval</string>
     <string name="no_text">Sellel raamatul pole loetavat teksti</string>

@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Αναζήτηση λέξης εκτός σύνδεσης: πάτησέ την παρατεταμένα κατά την ανάγνωση και πάτησε «Αναζήτηση».</string>
     <string name="define">Λεξικό</string>
     <string name="no_definition">Δεν βρέθηκε ορισμός. Μπορείς να κατεβάσεις λεξικά από τις Ρυθμίσεις.</string>
+    <string name="save_word">Αποθήκευση λέξης</string>
+    <string name="word_saved">Η λέξη αποθηκεύτηκε</string>
+    <string name="words">Λέξεις</string>
+    <string name="review_words">Επανάληψη λέξεων</string>
+    <string name="show_definition">Εμφάνιση ορισμού</string>
+    <string name="again">Ξανά</string>
+    <string name="knew_it">Την ήξερα</string>
+    <string name="words_done">Τέλος για τώρα. Οι λέξεις θα επιστρέψουν όταν έρθει η ώρα να τις ξαναδείς.</string>
+    <string name="word_removed">Η λέξη αφαιρέθηκε</string>
+    <string name="export_words">Εξαγωγή λέξεων για Anki</string>
     <string name="not_enough_space">Δεν υπάρχει αρκετός αποθηκευτικός χώρος.</string>
     <string name="listen_failed">Η μηχανή ομιλίας δεν είναι διαθέσιμη</string>
     <string name="no_text">Αυτό το βιβλίο δεν έχει αναγνώσιμο κείμενο</string>

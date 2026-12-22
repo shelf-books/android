@@ -538,6 +538,16 @@
     <string name="dictionaries_hint">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪದ ನೋಡಿ: ಓದುವಾಗ ಅದನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ “ಅರ್ಥ ನೋಡಿ” ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="define">ಅರ್ಥ ನೋಡಿ</string>
     <string name="no_definition">ವ್ಯಾಖ್ಯಾನ ಕಂಡುಬಂದಿಲ್ಲ. ನಿಘಂಟುಗಳನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.</string>
+    <string name="save_word">ಪದ ಉಳಿಸಿ</string>
+    <string name="word_saved">ಪದ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="words">ಪದಗಳು</string>
+    <string name="review_words">ಪದಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ</string>
+    <string name="show_definition">ವ್ಯಾಖ್ಯಾನ ತೋರಿಸಿ</string>
+    <string name="again">ಮತ್ತೊಮ್ಮೆ</string>
+    <string name="knew_it">ಗೊತ್ತಿತ್ತು</string>
+    <string name="words_done">ಸದ್ಯಕ್ಕೆ ಮುಗಿಯಿತು. ಮತ್ತೆ ನೋಡುವ ಸಮಯ ಬಂದಾಗ ನಿಮ್ಮ ಪದಗಳು ಮರಳುತ್ತವೆ.</string>
+    <string name="word_removed">ಪದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="export_words">Anki ಗಾಗಿ ಪದಗಳನ್ನು ರಫ್ತು ಮಾಡಿ</string>
     <string name="not_enough_space">ಸಾಕಷ್ಟು ಸಂಗ್ರಹಣಾ ಸ್ಥಳವಿಲ್ಲ.</string>
     <string name="listen_failed">ಸ್ಪೀಚ್ ಎಂಜಿನ್ ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="no_text">ಈ ಪುಸ್ತಕದಲ್ಲಿ ಓದಬಹುದಾದ ಪಠ್ಯವಿಲ್ಲ</string>

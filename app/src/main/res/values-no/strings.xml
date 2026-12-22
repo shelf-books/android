@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Slå opp et ord uten nett: trykk lenge på det mens du leser, og trykk på «Slå opp».</string>
     <string name="define">Slå opp</string>
     <string name="no_definition">Fant ingen definisjon. Ordbøker kan lastes ned i Innstillinger.</string>
+    <string name="save_word">Lagre ord</string>
+    <string name="word_saved">Ord lagret</string>
+    <string name="words">Ord</string>
+    <string name="review_words">Repeter ord</string>
+    <string name="show_definition">Vis definisjon</string>
+    <string name="again">Igjen</string>
+    <string name="knew_it">Kunne det</string>
+    <string name="words_done">Ferdig for nå. Ordene kommer tilbake når det er på tide å se dem igjen.</string>
+    <string name="word_removed">Ord fjernet</string>
+    <string name="export_words">Eksporter ord for Anki</string>
     <string name="not_enough_space">Ikke nok lagringsplass.</string>
     <string name="listen_failed">Talemotoren er ikke tilgjengelig</string>
     <string name="no_text">Denne boken har ingen lesbar tekst</string>

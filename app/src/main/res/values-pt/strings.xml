@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Consulte palavras offline: mantenha uma palavra pressionada durante a leitura e toque em “Consultar”.</string>
     <string name="define">Consultar</string>
     <string name="no_definition">Nenhuma definição encontrada. Os dicionários podem ser baixados nas Configurações.</string>
+    <string name="save_word">Salvar palavra</string>
+    <string name="word_saved">Palavra salva</string>
+    <string name="words">Palavras</string>
+    <string name="review_words">Revisar palavras</string>
+    <string name="show_definition">Mostrar definição</string>
+    <string name="again">De novo</string>
+    <string name="knew_it">Eu sabia</string>
+    <string name="words_done">Tudo pronto por enquanto. Suas palavras voltam quando for hora de revê-las.</string>
+    <string name="word_removed">Palavra removida</string>
+    <string name="export_words">Exportar palavras para o Anki</string>
     <string name="not_enough_space">Espaço de armazenamento insuficiente.</string>
     <string name="listen_failed">Mecanismo de voz indisponível</string>
     <string name="no_text">Este livro não tem texto legível</string>

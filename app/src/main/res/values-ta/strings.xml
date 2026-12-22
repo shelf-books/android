@@ -538,6 +538,16 @@
     <string name="dictionaries_hint">ஆஃப்லைனில் சொல்லைப் பாருங்கள்: படிக்கும்போது அதை நீண்ட நேரம் அழுத்தி “பொருள் பார்” என்பதைத் தட்டவும்.</string>
     <string name="define">பொருள் பார்</string>
     <string name="no_definition">வரையறை கிடைக்கவில்லை. அகராதிகளை அமைப்புகளில் பதிவிறக்கலாம்.</string>
+    <string name="save_word">சொல்லைச் சேமி</string>
+    <string name="word_saved">சொல் சேமிக்கப்பட்டது</string>
+    <string name="words">சொற்கள்</string>
+    <string name="review_words">சொற்களை மீள்பார்</string>
+    <string name="show_definition">பொருளைக் காட்டு</string>
+    <string name="again">மீண்டும்</string>
+    <string name="knew_it">தெரிந்தது</string>
+    <string name="words_done">இப்போதைக்கு முடிந்தது. மீண்டும் பார்க்கும் நேரம் வரும்போது சொற்கள் திரும்ப வரும்.</string>
+    <string name="word_removed">சொல் அகற்றப்பட்டது</string>
+    <string name="export_words">Anki-க்கு சொற்களை ஏற்றுமதி செய்</string>
     <string name="not_enough_space">போதுமான சேமிப்பிடம் இல்லை.</string>
     <string name="listen_failed">பேச்சு இயந்திரம் கிடைக்கவில்லை</string>
     <string name="no_text">இந்தப் புத்தகத்தில் வாசிக்கக்கூடிய உரை இல்லை</string>

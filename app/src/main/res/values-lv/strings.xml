@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Meklējiet vārdus bezsaistē: lasot ilgi turiet vārdu un pieskarieties “Skatīt vārdnīcā”.</string>
     <string name="define">Skatīt vārdnīcā</string>
     <string name="no_definition">Definīcija nav atrasta. Vārdnīcas var lejupielādēt iestatījumos.</string>
+    <string name="save_word">Saglabāt vārdu</string>
+    <string name="word_saved">Vārds saglabāts</string>
+    <string name="words">Vārdi</string>
+    <string name="review_words">Atkārtot vārdus</string>
+    <string name="show_definition">Rādīt definīciju</string>
+    <string name="again">Vēlreiz</string>
+    <string name="knew_it">Zināju</string>
+    <string name="words_done">Pagaidām viss. Vārdi atgriezīsies, kad būs laiks tos atkārtot.</string>
+    <string name="word_removed">Vārds noņemts</string>
+    <string name="export_words">Eksportēt vārdus lietošanai Anki</string>
     <string name="not_enough_space">Nepietiek krātuves vietas.</string>
     <string name="listen_failed">Runas dzinējs nav pieejams</string>
     <string name="no_text">Šajā grāmatā nav lasāma teksta</string>

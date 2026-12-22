@@ -569,6 +569,16 @@
     <string name="dictionaries_hint">Sprawdzaj słowa offline: podczas czytania przytrzymaj słowo i stuknij „Sprawdź”.</string>
     <string name="define">Sprawdź</string>
     <string name="no_definition">Nie znaleziono definicji. Słowniki można pobrać w Ustawieniach.</string>
+    <string name="save_word">Zapisz słowo</string>
+    <string name="word_saved">Słowo zapisane</string>
+    <string name="words">Słowa</string>
+    <string name="review_words">Powtórz słowa</string>
+    <string name="show_definition">Pokaż definicję</string>
+    <string name="again">Jeszcze raz</string>
+    <string name="knew_it">Znam</string>
+    <string name="words_done">Na razie to wszystko. Słowa wrócą, gdy przyjdzie czas na powtórkę.</string>
+    <string name="word_removed">Usunięto słowo</string>
+    <string name="export_words">Eksportuj słowa dla Anki</string>
     <string name="not_enough_space">Za mało miejsca na dysku.</string>
     <string name="listen_failed">Silnik mowy niedostępny</string>
     <string name="no_text">Ta książka nie zawiera tekstu do odczytu</string>

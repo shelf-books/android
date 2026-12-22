@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Consulta una paraula fora de línia: mantén-la premuda mentre llegeixes i toca «Consulta».</string>
     <string name="define">Consulta</string>
     <string name="no_definition">No s’ha trobat cap definició. Pots baixar diccionaris a Configuració.</string>
+    <string name="save_word">Desa la paraula</string>
+    <string name="word_saved">Paraula desada</string>
+    <string name="words">Paraules</string>
+    <string name="review_words">Repassa les paraules</string>
+    <string name="show_definition">Mostra la definició</string>
+    <string name="again">Un altre cop</string>
+    <string name="knew_it">La sabia</string>
+    <string name="words_done">Tot fet per ara. Les paraules tornaran quan sigui el moment de repassar-les.</string>
+    <string name="word_removed">S’ha eliminat la paraula</string>
+    <string name="export_words">Exporta les paraules per a Anki</string>
     <string name="not_enough_space">No hi ha prou espai d’emmagatzematge.</string>
     <string name="listen_failed">El motor de veu no està disponible</string>
     <string name="no_text">Aquest llibre no té text llegible</string>

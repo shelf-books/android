@@ -45,6 +45,7 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
         }
     }.asState()
     val lastRead = library.lastRead.asState()
+    val words = library.words.asState()
 
     fun importFile(uri: Uri) =
         detached { app.open(library.importFile(uri, app::findInCatalogue)) }
@@ -95,6 +96,7 @@ fun LibraryScreen(navigator: Navigator) {
         .mapNotNull { catalogueTags?.getOrNull(it) }
     val sort = settings?.librarySort ?: LibrarySort.Added
     val listView = settings?.libraryList == true
+    val words by viewModel.words.collectAsStateWithLifecycle()
     val lastRead by viewModel.lastRead.collectAsStateWithLifecycle()
     val shown = saved
         ?.filtered(
@@ -130,6 +132,10 @@ fun LibraryScreen(navigator: Navigator) {
                 }
             },
         ) {
+            if (!words.isNullOrEmpty()) {
+                val label = stringResource(R.string.words)
+                IconAction(Icons.Rounded.School, label, onClick = navigator::words)
+            }
             IconAction(Icons.Rounded.Add, stringResource(R.string.add_books)) {
                 adding = true
             }

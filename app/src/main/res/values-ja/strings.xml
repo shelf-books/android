@@ -523,6 +523,16 @@
     <string name="dictionaries_hint">オフラインで単語を調べる：読書中に単語を長押しし、「調べる」をタップします。</string>
     <string name="define">調べる</string>
     <string name="no_definition">定義が見つかりません。辞書は設定からダウンロードできます。</string>
+    <string name="save_word">単語を保存</string>
+    <string name="word_saved">単語を保存しました</string>
+    <string name="words">単語</string>
+    <string name="review_words">単語を復習</string>
+    <string name="show_definition">定義を表示</string>
+    <string name="again">もう一度</string>
+    <string name="knew_it">覚えていた</string>
+    <string name="words_done">今回はここまでです。復習の時期になると、単語がまた表示されます。</string>
+    <string name="word_removed">単語を削除しました</string>
+    <string name="export_words">Anki 用に単語を書き出す</string>
     <string name="not_enough_space">ストレージの空き容量が足りません。</string>
     <string name="listen_failed">音声合成エンジンを利用できません</string>
     <string name="no_text">この本には読み上げ可能なテキストがありません</string>

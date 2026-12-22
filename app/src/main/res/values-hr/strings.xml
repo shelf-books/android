@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Potraži riječ izvan mreže: dugo je pritisni tijekom čitanja i dodirni „Potraži”.</string>
     <string name="define">Potraži</string>
     <string name="no_definition">Definicija nije pronađena. Rječnike možeš preuzeti u Postavkama.</string>
+    <string name="save_word">Spremi riječ</string>
+    <string name="word_saved">Riječ spremljena</string>
+    <string name="words">Riječi</string>
+    <string name="review_words">Ponovi riječi</string>
+    <string name="show_definition">Prikaži definiciju</string>
+    <string name="again">Ponovno</string>
+    <string name="knew_it">Znam</string>
+    <string name="words_done">Gotovo za sada. Riječi će se vratiti kad bude vrijeme za ponavljanje.</string>
+    <string name="word_removed">Riječ uklonjena</string>
+    <string name="export_words">Izvezi riječi za Anki</string>
     <string name="not_enough_space">Nema dovoljno prostora za pohranu.</string>
     <string name="listen_failed">Mehanizam za govor nije dostupan</string>
     <string name="no_text">Ova knjiga nema čitljiv tekst</string>

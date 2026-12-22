@@ -569,6 +569,16 @@
     <string name="dictionaries_hint">Ищите слова офлайн: удерживайте слово во время чтения и нажмите «Найти».</string>
     <string name="define">Найти</string>
     <string name="no_definition">Определение не найдено. Словари можно скачать в настройках.</string>
+    <string name="save_word">Сохранить слово</string>
+    <string name="word_saved">Слово сохранено</string>
+    <string name="words">Слова</string>
+    <string name="review_words">Повторить слова</string>
+    <string name="show_definition">Показать определение</string>
+    <string name="again">Ещё раз</string>
+    <string name="knew_it">Знаю</string>
+    <string name="words_done">Пока всё. Слова вернутся, когда придёт время их повторить.</string>
+    <string name="word_removed">Слово удалено</string>
+    <string name="export_words">Экспорт слов для Anki</string>
     <string name="not_enough_space">Недостаточно места в хранилище.</string>
     <string name="listen_failed">Синтез речи недоступен</string>
     <string name="no_text">В этой книге нет читаемого текста</string>

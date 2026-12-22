@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Zoek woorden offline op: houd tijdens het lezen een woord ingedrukt en tik op ‘Opzoeken’.</string>
     <string name="define">Opzoeken</string>
     <string name="no_definition">Geen definitie gevonden. Woordenboeken kun je downloaden in Instellingen.</string>
+    <string name="save_word">Woord opslaan</string>
+    <string name="word_saved">Woord opgeslagen</string>
+    <string name="words">Woorden</string>
+    <string name="review_words">Woorden herhalen</string>
+    <string name="show_definition">Definitie tonen</string>
+    <string name="again">Opnieuw</string>
+    <string name="knew_it">Wist ik</string>
+    <string name="words_done">Klaar voor nu. Je woorden komen terug als het tijd is om ze weer te zien.</string>
+    <string name="word_removed">Woord verwijderd</string>
+    <string name="export_words">Woorden exporteren voor Anki</string>
     <string name="not_enough_space">Niet genoeg opslagruimte.</string>
     <string name="listen_failed">Spraakengine niet beschikbaar</string>
     <string name="no_text">Dit boek bevat geen leesbare tekst</string>

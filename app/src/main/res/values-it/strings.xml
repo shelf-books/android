@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Cerca le parole offline: tieni premuta una parola durante la lettura e tocca “Definisci”.</string>
     <string name="define">Definisci</string>
     <string name="no_definition">Nessuna definizione trovata. Puoi scaricare i dizionari nelle Impostazioni.</string>
+    <string name="save_word">Salva parola</string>
+    <string name="word_saved">Parola salvata</string>
+    <string name="words">Parole</string>
+    <string name="review_words">Ripassa le parole</string>
+    <string name="show_definition">Mostra definizione</string>
+    <string name="again">Di nuovo</string>
+    <string name="knew_it">La sapevo</string>
+    <string name="words_done">Per ora è tutto. Le parole torneranno quando sarà il momento di rivederle.</string>
+    <string name="word_removed">Parola rimossa</string>
+    <string name="export_words">Esporta parole per Anki</string>
     <string name="not_enough_space">Spazio di archiviazione insufficiente.</string>
     <string name="listen_failed">Sintesi vocale non disponibile</string>
     <string name="no_text">Questo libro non ha testo leggibile</string>

@@ -598,6 +598,16 @@
     <string name="dictionaries_hint">ابحث عن كلمة دون اتصال: اضغط عليها مطولًا أثناء القراءة وانقر على «بحث».</string>
     <string name="define">بحث</string>
     <string name="no_definition">لم يُعثر على تعريف. يمكن تنزيل القواميس من الإعدادات.</string>
+    <string name="save_word">حفظ الكلمة</string>
+    <string name="word_saved">حُفظت الكلمة</string>
+    <string name="words">الكلمات</string>
+    <string name="review_words">مراجعة الكلمات</string>
+    <string name="show_definition">إظهار التعريف</string>
+    <string name="again">مرة أخرى</string>
+    <string name="knew_it">عرفتها</string>
+    <string name="words_done">انتهيت الآن. ستعود كلماتك عندما يحين وقت مراجعتها.</string>
+    <string name="word_removed">أُزيلت الكلمة</string>
+    <string name="export_words">تصدير الكلمات إلى Anki</string>
     <string name="not_enough_space">لا توجد مساحة تخزين كافية.</string>
     <string name="listen_failed">محرك الكلام غير متاح</string>
     <string name="no_text">لا يحتوي هذا الكتاب على نص قابل للقراءة</string>

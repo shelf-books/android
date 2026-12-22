@@ -63,6 +63,7 @@ private fun ExportRow() {
     Sheet({ open = false }, stringResource(R.string.export_as), padded = false) {
         CsvExportRow()
         NotesRows()
+        WordsRow()
     }
 }
 
@@ -85,6 +86,18 @@ private fun NotesRow(@StringRes title: Int, action: SettingsAction, format: Note
         R.string.export_failed,
     ) { viewModel.library.exportNotes(it, format) }
 }
+
+@Composable
+private fun WordsRow() = FileRow(
+    R.string.export_words,
+    SettingsAction.WordsExport,
+    Icons.Rounded.Upload,
+    CreateDocument("text/csv"),
+    "shelf-words.csv",
+    R.string.done,
+    R.string.export_failed,
+    settingsViewModel().library::exportWords,
+)
 
 @Composable
 private fun BackupRows() {

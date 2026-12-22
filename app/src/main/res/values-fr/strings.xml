@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Cherchez un mot hors ligne : appuyez longuement dessus pendant la lecture, puis touchez « Définir ».</string>
     <string name="define">Définir</string>
     <string name="no_definition">Aucune définition trouvée. Des dictionnaires peuvent être téléchargés dans les Réglages.</string>
+    <string name="save_word">Enregistrer le mot</string>
+    <string name="word_saved">Mot enregistré</string>
+    <string name="words">Mots</string>
+    <string name="review_words">Réviser les mots</string>
+    <string name="show_definition">Afficher la définition</string>
+    <string name="again">À revoir</string>
+    <string name="knew_it">Je savais</string>
+    <string name="words_done">C’est tout pour l’instant. Vos mots reviendront quand il sera temps de les revoir.</string>
+    <string name="word_removed">Mot supprimé</string>
+    <string name="export_words">Exporter les mots pour Anki</string>
     <string name="not_enough_space">Espace de stockage insuffisant.</string>
     <string name="listen_failed">Synthèse vocale indisponible</string>
     <string name="no_text">Ce livre ne contient aucun texte lisible</string>

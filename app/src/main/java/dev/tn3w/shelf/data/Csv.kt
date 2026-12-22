@@ -141,7 +141,7 @@ private fun csvField(value: String): String {
     return "\"${safe.replace("\"", "\"\"")}\""
 }
 
-private fun csvText(rows: List<List<String>>) = rows.joinToString("") { row ->
+internal fun csvText(rows: List<List<String>>) = rows.joinToString("") { row ->
     row.joinToString(",", postfix = "\n", transform = ::csvField)
 }
 

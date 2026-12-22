@@ -569,6 +569,16 @@
     <string name="dictionaries_hint">Vyhledávejte slova offline: podržte slovo při čtení a klepněte na „Vyhledat“.</string>
     <string name="define">Vyhledat</string>
     <string name="no_definition">Definice nenalezena. Slovníky lze stáhnout v Nastavení.</string>
+    <string name="save_word">Uložit slovo</string>
+    <string name="word_saved">Slovo uloženo</string>
+    <string name="words">Slova</string>
+    <string name="review_words">Opakovat slova</string>
+    <string name="show_definition">Zobrazit definici</string>
+    <string name="again">Znovu</string>
+    <string name="knew_it">Znám</string>
+    <string name="words_done">Prozatím hotovo. Slova se vrátí, až bude čas si je zopakovat.</string>
+    <string name="word_removed">Slovo odstraněno</string>
+    <string name="export_words">Exportovat slova pro Anki</string>
     <string name="not_enough_space">Nedostatek úložného prostoru.</string>
     <string name="listen_failed">Syntéza řeči není dostupná</string>
     <string name="no_text">Tato kniha neobsahuje čitelný text</string>

@@ -252,7 +252,7 @@ fun speechOf(document: TextDocument) = passagesOf(spokenPieces(piecesOf(document
 
 fun speechOf(pages: List<String>) = passagesOf(spokenPieces(pagePieces(pages)))
 
-private val ABBREVIATION = Regex(
+internal val ABBREVIATION = Regex(
     "(\\b(Mr|Mrs|Ms|Dr|St|Prof|Jr|Sr|vs|Mme|Mlle|Hr|Fr|Nr|No|etc|pp?)|\\b\\p{Lu})\\.$",
 )
 private val SENTENCE_BREAK = Regex("(?<=[.!?…][”\"’»)]{0,2})\\s+(?=[\\p{Lu}“\"‘»(¿¡])")

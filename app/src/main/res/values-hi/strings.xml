@@ -538,6 +538,16 @@
     <string name="dictionaries_hint">ऑफ़लाइन शब्द देखें: पढ़ते समय उसे देर तक दबाएं और “अर्थ देखें” टैप करें।</string>
     <string name="define">अर्थ देखें</string>
     <string name="no_definition">कोई परिभाषा नहीं मिली। शब्दकोश सेटिंग्स में डाउनलोड किए जा सकते हैं।</string>
+    <string name="save_word">शब्द सहेजें</string>
+    <string name="word_saved">शब्द सहेजा गया</string>
+    <string name="words">शब्द</string>
+    <string name="review_words">शब्द दोहराएं</string>
+    <string name="show_definition">परिभाषा दिखाएं</string>
+    <string name="again">फिर से</string>
+    <string name="knew_it">पता था</string>
+    <string name="words_done">अभी के लिए इतना ही। दोहराने का समय होने पर शब्द फिर आएंगे।</string>
+    <string name="word_removed">शब्द हटाया गया</string>
+    <string name="export_words">Anki के लिए शब्द निर्यात करें</string>
     <string name="not_enough_space">पर्याप्त स्टोरेज नहीं है।</string>
     <string name="listen_failed">स्पीच इंजन उपलब्ध नहीं</string>
     <string name="no_text">इस किताब में पढ़ने योग्य टेक्स्ट नहीं है</string>

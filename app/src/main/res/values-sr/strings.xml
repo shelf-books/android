@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Потражи реч офлајн: дуго је притисни током читања и додирни „Потражи”.</string>
     <string name="define">Потражи</string>
     <string name="no_definition">Дефиниција није пронађена. Речнике можеш да преузмеш у Подешавањима.</string>
+    <string name="save_word">Сачувај реч</string>
+    <string name="word_saved">Реч је сачувана</string>
+    <string name="words">Речи</string>
+    <string name="review_words">Понови речи</string>
+    <string name="show_definition">Прикажи дефиницију</string>
+    <string name="again">Поново</string>
+    <string name="knew_it">Знам</string>
+    <string name="words_done">Готово за сада. Речи ће се вратити кад дође време за понављање.</string>
+    <string name="word_removed">Реч је уклоњена</string>
+    <string name="export_words">Извези речи за Anki</string>
     <string name="not_enough_space">Нема довољно простора за складиштење.</string>
     <string name="listen_failed">Механизам за говор није доступан</string>
     <string name="no_text">Ова књига нема читљив текст</string>

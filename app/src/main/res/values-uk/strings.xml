@@ -569,6 +569,16 @@
     <string name="dictionaries_hint">Шукайте слова офлайн: утримуйте слово під час читання й торкніться «Знайти».</string>
     <string name="define">Знайти</string>
     <string name="no_definition">Визначення не знайдено. Словники можна завантажити в Налаштуваннях.</string>
+    <string name="save_word">Зберегти слово</string>
+    <string name="word_saved">Слово збережено</string>
+    <string name="words">Слова</string>
+    <string name="review_words">Повторити слова</string>
+    <string name="show_definition">Показати визначення</string>
+    <string name="again">Ще раз</string>
+    <string name="knew_it">Знаю</string>
+    <string name="words_done">Поки що все. Слова повернуться, коли настане час їх повторити.</string>
+    <string name="word_removed">Слово видалено</string>
+    <string name="export_words">Експортувати слова для Anki</string>
     <string name="not_enough_space">Недостатньо місця.</string>
     <string name="listen_failed">Синтезатор мовлення недоступний</string>
     <string name="no_text">У цій книзі немає тексту для читання</string>

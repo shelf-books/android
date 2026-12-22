@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Slå et ord op offline: tryk længe på det under læsning, og tryk på “Slå op”.</string>
     <string name="define">Slå op</string>
     <string name="no_definition">Ingen definition fundet. Ordbøger kan downloades i Indstillinger.</string>
+    <string name="save_word">Gem ord</string>
+    <string name="word_saved">Ord gemt</string>
+    <string name="words">Ord</string>
+    <string name="review_words">Repetér ord</string>
+    <string name="show_definition">Vis definition</string>
+    <string name="again">Igen</string>
+    <string name="knew_it">Kunne det</string>
+    <string name="words_done">Færdig for nu. Dine ord kommer igen, når det er tid til at se dem.</string>
+    <string name="word_removed">Ord fjernet</string>
+    <string name="export_words">Eksportér ord til Anki</string>
     <string name="not_enough_space">Ikke nok lagerplads.</string>
     <string name="listen_failed">Taleprogrammet er ikke tilgængeligt</string>
     <string name="no_text">Denne bog har ingen læsbar tekst</string>

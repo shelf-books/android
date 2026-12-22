@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">חיפוש מילה בלי חיבור: לוחצים לחיצה ארוכה על המילה בזמן הקריאה ומקישים על „חיפוש”.</string>
     <string name="define">מילון</string>
     <string name="no_definition">לא נמצאה הגדרה. אפשר להוריד מילונים בהגדרות.</string>
+    <string name="save_word">שמירת המילה</string>
+    <string name="word_saved">המילה נשמרה</string>
+    <string name="words">מילים</string>
+    <string name="review_words">חזרה על מילים</string>
+    <string name="show_definition">הצגת ההגדרה</string>
+    <string name="again">שוב</string>
+    <string name="knew_it">ידעתי</string>
+    <string name="words_done">סיימנו לעת עתה. המילים יחזרו כשיגיע הזמן לראות אותן שוב.</string>
+    <string name="word_removed">המילה הוסרה</string>
+    <string name="export_words">ייצוא מילים ל־Anki</string>
     <string name="not_enough_space">אין מספיק מקום אחסון.</string>
     <string name="listen_failed">מנוע הדיבור לא זמין</string>
     <string name="no_text">בספר הזה אין טקסט קריא</string>

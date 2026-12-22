@@ -96,6 +96,10 @@ data class SimilarRoute(val kind: SimilarKind, val ids: List<Int>, val name: Str
 
 @Serializable object StatsRoute
 
+@Serializable object WordsRoute
+
+@Serializable object WordReviewRoute
+
 @Serializable
 data class CatalogRoute(val id: String, val url: String = "", val title: String = "")
 
@@ -159,6 +163,10 @@ class Navigator(
     fun scan() = controller.navigate(ScanRoute) { launchSingleTop = true }
 
     fun stats() = controller.navigate(StatsRoute) { launchSingleTop = true }
+
+    fun words() = controller.navigate(WordsRoute) { launchSingleTop = true }
+
+    fun reviewWords() = controller.navigate(WordReviewRoute) { launchSingleTop = true }
 
     fun wrapped(year: Int) = controller.navigate(WrappedRoute(year)) {
         launchSingleTop = true
@@ -652,6 +660,8 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
         }
         screen<ScanRoute> { ScanScreen(navigator) }
         screen<StatsRoute>(scrim = true) { Readable { StatsScreen(navigator) } }
+        screen<WordsRoute>(scrim = true) { Readable { WordsScreen(navigator) } }
+        screen<WordReviewRoute> { Readable { WordReviewScreen(navigator) } }
         screen<CatalogRoute> { CatalogScreen(it.toRoute<CatalogRoute>(), navigator) }
         screen<WrappedRoute> { WrappedScreen(it.toRoute<WrappedRoute>().year, navigator) }
         screen<SettingsRoute> {

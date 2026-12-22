@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Szavak offline keresése: olvasás közben nyomj hosszan a szóra, és koppints a „Keresés” gombra.</string>
     <string name="define">Jelentés</string>
     <string name="no_definition">Nincs meghatározás. Szótárakat a Beállításokban tölthetsz le.</string>
+    <string name="save_word">Szó mentése</string>
+    <string name="word_saved">Szó elmentve</string>
+    <string name="words">Szavak</string>
+    <string name="review_words">Szavak ismétlése</string>
+    <string name="show_definition">Meghatározás megjelenítése</string>
+    <string name="again">Újra</string>
+    <string name="knew_it">Tudtam</string>
+    <string name="words_done">Mostanra kész. A szavak visszatérnek, amikor ideje átismételni őket.</string>
+    <string name="word_removed">Szó eltávolítva</string>
+    <string name="export_words">Szavak exportálása az Ankihoz</string>
     <string name="not_enough_space">Nincs elég tárhely.</string>
     <string name="listen_failed">A beszédmotor nem érhető el</string>
     <string name="no_text">Ebben a könyvben nincs olvasható szöveg</string>

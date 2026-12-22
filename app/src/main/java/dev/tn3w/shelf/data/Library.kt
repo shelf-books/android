@@ -359,6 +359,7 @@ data class Backup(
     val removed: Map<Int, Long> = emptyMap(),
     val covers: Map<Int, ChosenCover> = emptyMap(),
     val linked: Map<Int, Int> = emptyMap(),
+    val words: List<SavedWord> = emptyList(),
 )
 
 data class Habit(
@@ -516,6 +517,7 @@ data class ReadingState(
     val audiobooks: Map<Int, Audiobook> = emptyMap(),
     val listening: Set<Int> = emptySet(),
     val edited: Map<Int, Long> = emptyMap(),
+    val words: List<SavedWord> = emptyList(),
 )
 
 private fun ReadingState.touched(work: Int) =
@@ -638,6 +640,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     val bookmarks = reading.map { it.bookmarks }.shared()
 
     val highlights = reading.map { it.highlights }.shared()
+
+    val words = reading.map { state ->
+        state.words.filterNot { it.removed }.sortedByDescending { it.added }
+    }.shared()
 
     val audiobooks = reading.map { it.audiobooks }.shared()
 
@@ -1115,6 +1121,17 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         it.touched(work).copy(highlights = it.highlights.changed(work, change))
     }
 
+    suspend fun saveWord(word: SavedWord) = readingStore.change {
+        it.copy(words = it.words.with(word.copy(updated = System.currentTimeMillis())))
+    }
+
+    suspend fun removeWord(word: SavedWord) = saveWord(word.forgotten())
+
+    suspend fun exportWords(uri: Uri): Boolean {
+        val saved = words.first()
+        return context.writeTo(uri) { it.write(ankiCsv(saved).toByteArray()) }
+    }
+
     private suspend fun forgetMarks(work: Int) = readingStore.change {
         it.touched(work).copy(
             bookmarks = it.bookmarks - work,
@@ -1426,6 +1443,7 @@ internal fun backupOf(library: LibraryState, reading: ReadingState) = Backup(
     library.removed,
     library.covers,
     library.linked,
+    reading.words,
 )
 
 internal fun LibraryState.merge(imported: Backup) = copy(
@@ -1444,6 +1462,7 @@ internal fun ReadingState.merge(imported: Backup) = copy(
     highlights = joined(highlights, imported.highlights) {
         Triple(it.section, it.start, it.end)
     },
+    words = restoredWords(words, imported.words),
 )
 
 private fun <T> joined(
@@ -1516,6 +1535,7 @@ internal fun ReadingState.synced(peer: Backup): ReadingState {
         bookmarks = taken(bookmarks, peer.bookmarks),
         highlights = taken(highlights, peer.highlights),
         edited = maxPerKey(edited, peer.edited),
+        words = syncedWords(words, peer.words),
     )
 }
 
@@ -1552,6 +1572,7 @@ internal fun ReadingState.redirect(alias: (Int) -> Int?) = copy(
     audiobooks = audiobooks.mapKeys { it.key.moved(alias) },
     listening = listening.mapTo(HashSet()) { it.moved(alias) },
     edited = edited.mapKeys { it.key.moved(alias) },
+    words = words.map { it.copy(work = it.work.moved(alias)) },
 )
 
 internal fun catalogueMatches(entries: List<Saved>, find: BookFinder) = entries

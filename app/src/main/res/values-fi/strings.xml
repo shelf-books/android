@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Hae sanoja ilman verkkoyhteyttä: paina sanaa pitkään lukiessasi ja napauta ”Hae”.</string>
     <string name="define">Hae</string>
     <string name="no_definition">Määritelmää ei löytynyt. Sanakirjoja voi ladata asetuksista.</string>
+    <string name="save_word">Tallenna sana</string>
+    <string name="word_saved">Sana tallennettu</string>
+    <string name="words">Sanat</string>
+    <string name="review_words">Kertaa sanoja</string>
+    <string name="show_definition">Näytä määritelmä</string>
+    <string name="again">Uudelleen</string>
+    <string name="knew_it">Tiesin</string>
+    <string name="words_done">Valmista tältä erää. Sanat palaavat, kun on aika kerrata ne.</string>
+    <string name="word_removed">Sana poistettu</string>
+    <string name="export_words">Vie sanat Ankia varten</string>
     <string name="not_enough_space">Tallennustilaa ei ole tarpeeksi.</string>
     <string name="listen_failed">Puhemoottori ei ole käytettävissä</string>
     <string name="no_text">Tässä kirjassa ei ole luettavaa tekstiä</string>

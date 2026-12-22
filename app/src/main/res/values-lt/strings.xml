@@ -569,6 +569,16 @@
     <string name="dictionaries_hint">Žodžio reikšmės ieškokite neprisijungę: skaitydami ilgai paspauskite žodį ir bakstelėkite „Ieškoti“.</string>
     <string name="define">Ieškoti</string>
     <string name="no_definition">Apibrėžimo nerasta. Žodynus galite atsisiųsti nustatymuose.</string>
+    <string name="save_word">Išsaugoti žodį</string>
+    <string name="word_saved">Žodis išsaugotas</string>
+    <string name="words">Žodžiai</string>
+    <string name="review_words">Kartoti žodžius</string>
+    <string name="show_definition">Rodyti apibrėžimą</string>
+    <string name="again">Dar kartą</string>
+    <string name="knew_it">Žinojau</string>
+    <string name="words_done">Kol kas viskas. Žodžiai sugrįš, kai ateis laikas juos pakartoti.</string>
+    <string name="word_removed">Žodis pašalintas</string>
+    <string name="export_words">Eksportuoti žodžius į Anki</string>
     <string name="not_enough_space">Nepakanka vietos saugykloje.</string>
     <string name="listen_failed">Kalbos variklis nepasiekiamas</string>
     <string name="no_text">Šioje knygoje nėra skaitomo teksto</string>

@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Busca palabras sin conexión: mantén pulsada una palabra mientras lees y toca «Consultar».</string>
     <string name="define">Consultar</string>
     <string name="no_definition">No se encontró ninguna definición. Puedes descargar diccionarios en Ajustes.</string>
+    <string name="save_word">Guardar palabra</string>
+    <string name="word_saved">Palabra guardada</string>
+    <string name="words">Palabras</string>
+    <string name="review_words">Repasar palabras</string>
+    <string name="show_definition">Mostrar definición</string>
+    <string name="again">Otra vez</string>
+    <string name="knew_it">La sabía</string>
+    <string name="words_done">Todo listo por ahora. Tus palabras volverán cuando toque repasarlas.</string>
+    <string name="word_removed">Palabra eliminada</string>
+    <string name="export_words">Exportar palabras para Anki</string>
     <string name="not_enough_space">No hay suficiente espacio de almacenamiento.</string>
     <string name="listen_failed">Motor de voz no disponible</string>
     <string name="no_text">Este libro no tiene texto legible</string>

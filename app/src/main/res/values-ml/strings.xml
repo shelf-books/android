@@ -538,6 +538,16 @@
     <string name="dictionaries_hint">ഓഫ്‌ലൈനായി വാക്ക് നോക്കുക: വായിക്കുമ്പോൾ അത് ദീർഘനേരം അമർത്തി “അർത്ഥം നോക്കുക” ടാപ്പ് ചെയ്യുക.</string>
     <string name="define">അർത്ഥം നോക്കുക</string>
     <string name="no_definition">നിർവചനം കണ്ടെത്തിയില്ല. നിഘണ്ടുക്കൾ ക്രമീകരണങ്ങളിൽ ഡൗൺലോഡ് ചെയ്യാം.</string>
+    <string name="save_word">വാക്ക് സംരക്ഷിക്കുക</string>
+    <string name="word_saved">വാക്ക് സംരക്ഷിച്ചു</string>
+    <string name="words">വാക്കുകൾ</string>
+    <string name="review_words">വാക്കുകൾ ആവർത്തിക്കുക</string>
+    <string name="show_definition">നിർവചനം കാണിക്കുക</string>
+    <string name="again">വീണ്ടും</string>
+    <string name="knew_it">അറിയാമായിരുന്നു</string>
+    <string name="words_done">ഇപ്പോഴത്തേക്ക് കഴിഞ്ഞു. വീണ്ടും കാണാൻ സമയമാകുമ്പോൾ വാക്കുകൾ തിരിച്ചുവരും.</string>
+    <string name="word_removed">വാക്ക് നീക്കി</string>
+    <string name="export_words">Anki-ക്കായി വാക്കുകൾ എക്സ്പോർട്ട് ചെയ്യുക</string>
     <string name="not_enough_space">ആവശ്യത്തിന് സംഭരണ ഇടമില്ല.</string>
     <string name="listen_failed">സ്പീച്ച് എഞ്ചിൻ ലഭ്യമല്ല</string>
     <string name="no_text">ഈ പുസ്തകത്തിൽ വായിക്കാവുന്ന വാചകമില്ല</string>

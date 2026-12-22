@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Slå upp ord offline: tryck länge på ett ord medan du läser och tryck på ”Slå upp”.</string>
     <string name="define">Slå upp</string>
     <string name="no_definition">Ingen definition hittades. Ordböcker kan laddas ned i Inställningar.</string>
+    <string name="save_word">Spara ord</string>
+    <string name="word_saved">Ordet sparat</string>
+    <string name="words">Ord</string>
+    <string name="review_words">Repetera ord</string>
+    <string name="show_definition">Visa definition</string>
+    <string name="again">Igen</string>
+    <string name="knew_it">Kunde det</string>
+    <string name="words_done">Klart för nu. Orden kommer tillbaka när det är dags att se dem igen.</string>
+    <string name="word_removed">Ordet borttaget</string>
+    <string name="export_words">Exportera ord för Anki</string>
     <string name="not_enough_space">Inte tillräckligt med lagringsutrymme.</string>
     <string name="listen_failed">Talsyntes otillgänglig</string>
     <string name="no_text">Boken har ingen läsbar text</string>

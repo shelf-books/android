@@ -524,6 +524,16 @@
     <string name="dictionaries_hint">Tra từ ngoại tuyến: nhấn giữ từ khi đang đọc rồi nhấn “Tra từ”.</string>
     <string name="define">Tra từ</string>
     <string name="no_definition">Không tìm thấy định nghĩa. Bạn có thể tải từ điển trong Cài đặt.</string>
+    <string name="save_word">Lưu từ</string>
+    <string name="word_saved">Đã lưu từ</string>
+    <string name="words">Từ vựng</string>
+    <string name="review_words">Ôn tập từ</string>
+    <string name="show_definition">Hiện định nghĩa</string>
+    <string name="again">Lại</string>
+    <string name="knew_it">Đã biết</string>
+    <string name="words_done">Tạm thời đã xong. Các từ sẽ trở lại khi đến lúc ôn tập.</string>
+    <string name="word_removed">Đã xóa từ</string>
+    <string name="export_words">Xuất từ vựng cho Anki</string>
     <string name="not_enough_space">Không đủ dung lượng lưu trữ.</string>
     <string name="listen_failed">Không dùng được công cụ đọc thành tiếng</string>
     <string name="no_text">Sách này không có văn bản đọc được</string>

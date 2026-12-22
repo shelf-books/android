@@ -523,6 +523,16 @@
     <string name="dictionaries_hint">离线查词：阅读时长按单词，然后点按“查词”。</string>
     <string name="define">查词</string>
     <string name="no_definition">未找到释义。可在设置中下载词典。</string>
+    <string name="save_word">保存单词</string>
+    <string name="word_saved">单词已保存</string>
+    <string name="words">单词</string>
+    <string name="review_words">复习单词</string>
+    <string name="show_definition">显示释义</string>
+    <string name="again">再来一次</string>
+    <string name="knew_it">认识</string>
+    <string name="words_done">暂时完成了。到了该复习的时候，单词会再次出现。</string>
+    <string name="word_removed">单词已移除</string>
+    <string name="export_words">导出单词到 Anki</string>
     <string name="not_enough_space">存储空间不足。</string>
     <string name="listen_failed">语音引擎不可用</string>
     <string name="no_text">本书没有可读的文字</string>

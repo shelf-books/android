@@ -115,6 +115,7 @@ enum class SettingsAction {
     CsvExport,
     NotesExport,
     ReadwiseExport,
+    WordsExport,
 }
 
 data class ActionStatus(val busy: Boolean = false, @StringRes val message: Int? = null)

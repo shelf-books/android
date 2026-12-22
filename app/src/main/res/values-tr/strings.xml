@@ -539,6 +539,16 @@
     <string name="dictionaries_hint">Bir sözcüğü çevrimdışı ara: okurken üzerine uzun bas ve “Ara”ya dokun.</string>
     <string name="define">Sözlükte ara</string>
     <string name="no_definition">Tanım bulunamadı. Sözlükler Ayarlar’dan indirilebilir.</string>
+    <string name="save_word">Sözcüğü kaydet</string>
+    <string name="word_saved">Sözcük kaydedildi</string>
+    <string name="words">Sözcükler</string>
+    <string name="review_words">Sözcükleri tekrar et</string>
+    <string name="show_definition">Tanımı göster</string>
+    <string name="again">Tekrar</string>
+    <string name="knew_it">Biliyordum</string>
+    <string name="words_done">Şimdilik bu kadar. Sözcükler, tekrar zamanı gelince geri dönecek.</string>
+    <string name="word_removed">Sözcük kaldırıldı</string>
+    <string name="export_words">Sözcükleri Anki için dışa aktar</string>
     <string name="not_enough_space">Yeterli depolama alanı yok.</string>
     <string name="listen_failed">Konuşma motoru kullanılamıyor</string>
     <string name="no_text">Bu kitapta okunabilir metin yok</string>

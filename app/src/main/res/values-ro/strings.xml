@@ -554,6 +554,16 @@
     <string name="dictionaries_hint">Caută un cuvânt offline: apasă lung pe el în timp ce citești și atinge „Caută”.</string>
     <string name="define">Definiție</string>
     <string name="no_definition">Nu s-a găsit nicio definiție. Dicționarele pot fi descărcate în Setări.</string>
+    <string name="save_word">Salvează cuvântul</string>
+    <string name="word_saved">Cuvânt salvat</string>
+    <string name="words">Cuvinte</string>
+    <string name="review_words">Repetă cuvintele</string>
+    <string name="show_definition">Arată definiția</string>
+    <string name="again">Din nou</string>
+    <string name="knew_it">Știam</string>
+    <string name="words_done">Gata deocamdată. Cuvintele revin când e timpul să le repeți.</string>
+    <string name="word_removed">Cuvânt eliminat</string>
+    <string name="export_words">Exportă cuvintele pentru Anki</string>
     <string name="not_enough_space">Spațiu de stocare insuficient.</string>
     <string name="listen_failed">Motorul de vorbire nu este disponibil</string>
     <string name="no_text">Această carte nu are text lizibil</string>

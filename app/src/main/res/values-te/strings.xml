@@ -538,6 +538,16 @@
     <string name="dictionaries_hint">ఆఫ్‌లైన్‌లో పదాన్ని చూడండి: చదువుతున్నప్పుడు దాన్ని ఎక్కువసేపు నొక్కి “అర్థం చూడండి” నొక్కండి.</string>
     <string name="define">అర్థం చూడండి</string>
     <string name="no_definition">నిర్వచనం కనుగొనబడలేదు. నిఘంటువులను సెట్టింగ్‌లలో డౌన్‌లోడ్ చేయవచ్చు.</string>
+    <string name="save_word">పదాన్ని సేవ్ చేయండి</string>
+    <string name="word_saved">పదం సేవ్ అయింది</string>
+    <string name="words">పదాలు</string>
+    <string name="review_words">పదాలను పునశ్చరణ చేయండి</string>
+    <string name="show_definition">నిర్వచనం చూపించు</string>
+    <string name="again">మళ్లీ</string>
+    <string name="knew_it">తెలుసు</string>
+    <string name="words_done">ప్రస్తుతానికి పూర్తయింది. మళ్లీ చూడాల్సిన సమయం వచ్చినప్పుడు పదాలు తిరిగి వస్తాయి.</string>
+    <string name="word_removed">పదం తీసివేయబడింది</string>
+    <string name="export_words">Anki కోసం పదాలను ఎగుమతి చేయండి</string>
     <string name="not_enough_space">తగినంత నిల్వ స్థలం లేదు.</string>
     <string name="listen_failed">స్పీచ్ ఇంజిన్ అందుబాటులో లేదు</string>
     <string name="no_text">ఈ పుస్తకంలో చదవగలిగే వచనం లేదు</string>
