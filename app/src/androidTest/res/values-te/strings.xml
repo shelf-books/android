@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">మీ పుస్తకాలు, ఆఫ్‌లైన్‌లో</string>
+    <string name="headline_reader">చదవండి, వినండి</string>
+    <string name="headline_search">ఏ పుస్తకమైనా కనుగొనండి</string>
+    <string name="headline_book">ప్రతి పుస్తకం వివరంగా</string>
+    <string name="headline_wrapped">మీ పఠన సంవత్సరం</string>
+    <string name="headline_library">గుడ్‌రీడ్స్ నుండి మారండి</string>
+    <string name="headline_explore">తదుపరి పుస్తకం కనుగొనండి</string>
+    <string name="headline_scan">ఏ కవర్‌నైనా స్కాన్ చేయండి</string>
+</resources>

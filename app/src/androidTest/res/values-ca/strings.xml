@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Els teus llibres, offline</string>
+    <string name="headline_reader">Llegeix i escolta</string>
+    <string name="headline_search">Troba qualsevol llibre</string>
+    <string name="headline_book">Cada llibre al detall</string>
+    <string name="headline_wrapped">Reviu el teu any lector</string>
+    <string name="headline_library">Vine des de Goodreads</string>
+    <string name="headline_explore">La teva pròxima lectura</string>
+    <string name="headline_scan">Escaneja qualsevol coberta</string>
+</resources>

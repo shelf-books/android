@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Τα βιβλία σου, offline</string>
+    <string name="headline_reader">Διάβασε και άκουσε</string>
+    <string name="headline_search">Βρες κάθε βιβλίο</string>
+    <string name="headline_book">Κάθε βιβλίο αναλυτικά</string>
+    <string name="headline_wrapped">Η χρονιά σου σε βιβλία</string>
+    <string name="headline_library">Έλα από το Goodreads</string>
+    <string name="headline_explore">Βρες το επόμενο βιβλίο</string>
+    <string name="headline_scan">Σάρωσε κάθε εξώφυλλο</string>
+</resources>

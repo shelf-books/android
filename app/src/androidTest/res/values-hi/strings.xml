@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">आपकी किताबें, ऑफ़लाइन</string>
+    <string name="headline_reader">पढ़ें और सुनें</string>
+    <string name="headline_search">कोई भी किताब खोजें</string>
+    <string name="headline_book">हर किताब विस्तार से</string>
+    <string name="headline_wrapped">आपका पढ़ाई का साल</string>
+    <string name="headline_library">गुडरीड्स से आएँ</string>
+    <string name="headline_explore">अगली किताब खोजें</string>
+    <string name="headline_scan">कोई भी कवर स्कैन करें</string>
+</resources>

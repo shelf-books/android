@@ -1,3 +1,4 @@
+import math
 import subprocess
 from functools import cache
 from pathlib import Path
@@ -10,31 +11,35 @@ SIZE = (1080, 1920)
 CANVAS = (2160, 3840)
 CENTER = CANVAS[0] // 2
 PHONE_WIDTH = 1500
-PHONE_TOP = 1260
+PHONE_TOP = 1080
 BEZEL = 26
 CAMERA = (540, 70, 22)
-HEADLINE_WEIGHT = 850
+HEADLINE_WEIGHT = 800
+LOGO_HEIGHT = 230
+WAVES = [(1500, 190, 1500, 0.4), (2250, 230, 1150, 2.1), (3050, 200, 1350, 4.0)]
 
 LIGHT = dict(
-    top="#FFFAF6", bottom="#F7D3BE", glow="#FFFFFF", ink="#2B2420", muted="#5E4D43",
-    accent="#B4441F", on_accent="#FFFFFF", chip="#FFFFFF", shadow="#5C2610",
-    shadow_strength=150, icon=("#F6EFE6", "#E4572E", "#2B2420", "#D9A441"),
+    top="#FFF6EE", bottom="#FBE3D3", waves=("#FBDCC8", "#F6C6A9", "#EFAE8B"),
+    ink="#2B2420", shadow="#5C2610", shadow_strength=150,
+    icon=("#F6EFE6", "#E4572E", "#2B2420", "#D9A441"),
 )
 DARK = dict(
-    top="#2A1E18", bottom="#0D0A08", glow="#8A3412", ink="#FFF4EC", muted="#D8C6B9",
-    accent="#FFB59C", on_accent="#5C1A00", chip="#2D2722", shadow="#000000",
-    shadow_strength=200, icon=("#1C1714", "#F26B3A", "#EFE6DC", "#E0B04F"),
+    top="#1D1411", bottom="#2A1912", waves=("#38190F", "#532313", "#722F18"),
+    ink="#FFF4EC", shadow="#000000", shadow_strength=200,
+    icon=("#1C1714", "#F26B3A", "#EFE6DC", "#E0B04F"),
 )
 
 
 @cache
 def font(size, weight):
     face = ImageFont.truetype(FONT, size)
-    face.set_variation_by_axes([32, weight])
+    face.set_variation_by_axes([weight])
     return face
 
 
 SCRIPTS = [
+    ("\u0590", "\u05ff", "Open Sans"),
+    ("\u0600", "\u06ff", "Noto Sans Arabic"),
     ("\u3040", "\u30ff", "Noto Sans CJK JP"),
     ("\uac00", "\ud7af", "Noto Sans CJK KR"),
     ("\u1100", "\u11ff", "Noto Sans CJK KR"),
@@ -79,18 +84,13 @@ def balanced(text, face):
     return min(splits, key=lambda lines: widest(lines, face), default=[text])
 
 
-def headline_size(headlines, width=1900, largest=216):
+@cache
+def headline_size(headlines, width=1900, largest=232):
     for size in range(largest, 60, -4):
         face = face_for(" ".join(headlines), size, HEADLINE_WEIGHT)
         if all(widest(balanced(text, face), face) <= width for text in headlines):
             return size
     return 60
-
-
-def fitting(text, weight, size, width=1800):
-    while face_for(text, size, weight).getlength(text) > width:
-        size -= 2
-    return face_for(text, size, weight)
 
 
 def gradient(top, bottom):
@@ -99,12 +99,22 @@ def gradient(top, bottom):
     return Image.composite(*colors, mask)
 
 
-def background(palette):
+def wave(index, base, height, length, phase):
+    """One long wave that runs on from tile to tile."""
+    left, step = index * CANVAS[0], 12
+    crest = [(x, base + height * math.sin((left + x) / length + phase)
+              + height / 2 * math.sin((left + x) / length * 0.43 + phase * 2))
+             for x in range(0, CANVAS[0] + step, step)]
+    mask = Image.new("L", CANVAS)
+    corners = [CANVAS, (0, CANVAS[1])]
+    ImageDraw.Draw(mask).polygon([*crest, *corners], fill=255)
+    return mask
+
+
+def background(index, palette):
     canvas = gradient(palette["top"], palette["bottom"])
-    glow = Image.new("L", (CANVAS[0] // 8, CANVAS[1] // 8))
-    ImageDraw.Draw(glow).ellipse((-40, 110, 310, 400), fill=150)
-    glow = glow.filter(ImageFilter.GaussianBlur(40)).resize(CANVAS, Image.BICUBIC)
-    canvas.paste(palette["glow"], mask=glow)
+    for color, shape in zip(palette["waves"], WAVES):
+        canvas.paste(color, mask=wave(index, *shape))
     return canvas
 
 
@@ -178,71 +188,32 @@ def brand(canvas, top, palette):
                                 fill=palette["ink"], anchor="lm")
 
 
-def pill_width(text, face):
-    return face.getlength(text) + round(face.size * 2.1)
-
-
-def pill(draw, left, top, text, face, fill, color, outline=None):
-    height = round(face.size * 2.1)
-    width = pill_width(text, face)
-    box = (left, top, left + width, top + height)
-    draw.rounded_rectangle(box, height // 2, fill=fill, outline=outline, width=3)
-    draw.text((left + width / 2, top + height / 2), text, font=face, fill=color,
-              anchor="mm")
-    return width
-
-
-def badge(canvas, top, text, palette):
-    face = fitting(text, 700, 76)
-    left = CENTER - pill_width(text, face) / 2
-    pill(ImageDraw.Draw(canvas), left, top, text, face, palette["accent"],
-         palette["on_accent"])
-
-
-def chips(canvas, top, text, palette):
-    face, gap = face_for(text, 64, 700), 20
-    labels = text.split(" · ")
-    total = sum(pill_width(label, face) for label in labels) + gap * (len(labels) - 1)
-    left = CENTER - total / 2
-    draw = ImageDraw.Draw(canvas)
-    for label in labels:
-        left += pill(draw, left, top, label, face, palette["chip"], palette["accent"],
-                     palette["accent"]) + gap
-
-
-def subline(canvas, top, text, palette):
-    ImageDraw.Draw(canvas).text((CENTER, top), text, font=fitting(text, 600, 84),
-                                fill=palette["muted"], anchor="ma")
-
-
-def header(canvas, index, headline, detail, size, palette, area):
-    draw = ImageDraw.Draw(canvas)
+def header(canvas, index, headline, size, palette):
     face = face_for(headline, size, HEADLINE_WEIGHT)
-    rows = []
-    if index == 0:
-        rows += [(150, lambda top: brand(canvas, top, palette)), (64, None)]
-    for line in balanced(headline, face):
-        rows.append((round(size * 1.08), lambda top, line=line: draw.text(
-            (CENTER, top), line, font=face, fill=palette["ink"], anchor="ma")))
-    below = {0: (badge, 160), 2: (chips, 134)}.get(index, (subline, 100))
-    rows += [(50 if index else 64, None),
-             (below[1], lambda top: below[0](canvas, top, detail, palette))]
-    top = area + (PHONE_TOP - sum(height for height, _ in rows)) // 2 + 20
-    for height, paint in rows:
-        if paint:
-            paint(top)
-        top += height
+    lines, spacing = balanced(headline, face), round(size * 1.08)
+    logo = LOGO_HEIGHT if index == 0 else 0
+    top = (PHONE_TOP - logo - spacing * len(lines)) // 2 + 20
+    if logo:
+        brand(canvas, top, palette)
+    for row, line in enumerate(lines):
+        ImageDraw.Draw(canvas).text((CENTER, top + logo + row * spacing), line, font=face,
+                                    fill=palette["ink"], anchor="ma")
 
 
-def compose(screen, index, headline, detail, size, dark=False, flipped=False):
+@cache
+def stage(index, box, dark):
     palette = DARK if dark else LIGHT
-    canvas = background(palette)
+    canvas = background(index, palette)
+    shadow(canvas, box, 132, palette)
+    return canvas
+
+
+def compose(screen, index, headline, size, dark=False):
+    palette = DARK if dark else LIGHT
     device = phone(screen)
     left = CENTER - device.width // 2
-    top = CANVAS[1] - PHONE_TOP - device.height if flipped else PHONE_TOP
-    box = (left, top, left + device.width, top + device.height)
-    shadow(canvas, box, 132, palette)
-    canvas.paste(device, (left, top), device)
-    area = CANVAS[1] - PHONE_TOP if flipped else 0
-    header(canvas, index, headline, detail, size, palette, area)
+    box = (left, PHONE_TOP, left + device.width, PHONE_TOP + device.height)
+    canvas = stage(index, box, dark).copy()
+    canvas.paste(device, box[:2], device)
+    header(canvas, index, headline, size, palette)
     return canvas.resize(SIZE, Image.LANCZOS)

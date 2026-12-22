@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">നിങ്ങളുടെ പുസ്തകങ്ങൾ, ഓഫ്‌ലൈനായി</string>
+    <string name="headline_reader">വായിക്കൂ, കേൾക്കൂ</string>
+    <string name="headline_search">ഏത് പുസ്തകവും കണ്ടെത്തൂ</string>
+    <string name="headline_book">ഓരോ പുസ്തകവും വിശദമായി</string>
+    <string name="headline_wrapped">നിങ്ങളുടെ വായനാവർഷം</string>
+    <string name="headline_library">ഗുഡ്‌റീഡ്സ്-ൽ നിന്ന് മാറൂ</string>
+    <string name="headline_explore">അടുത്ത വായന കണ്ടെത്തൂ</string>
+    <string name="headline_scan">ഏത് കവറും സ്കാൻ ചെയ്യൂ</string>
+</resources>

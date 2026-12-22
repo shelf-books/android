@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">あなたの本を、 オフラインで</string>
+    <string name="headline_reader">読んで、 聴いて</string>
+    <string name="headline_search">どんな本も すぐ見つかる</string>
+    <string name="headline_book">どんな本も くわしく</string>
+    <string name="headline_wrapped">あなたの 読書の一年</string>
+    <string name="headline_library">Goodreads から乗り換え</string>
+    <string name="headline_explore">次に読む本を 見つけよう</string>
+    <string name="headline_scan">どんな表紙も スキャン</string>
+</resources>

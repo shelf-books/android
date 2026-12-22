@@ -13,9 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESOURCES = ROOT / "app/src/main/res"
+HEADLINES = ROOT / "app/src/androidTest/res"
+ANDROID_CODES = {"he": "iw"}
 STORE = ROOT / "app/fastlane/metadata/android"
 ACCEPTED = "https://shlf.bid/translations/android/accepted"
-STORE_LIMITS = {"title": 30, "short_description": 80, "full_description": 4000}
+STORE_LIMITS = {"short_description": 80, "full_description": 4000}
 CHANGELOG_LIMIT = 500
 QUANTITIES = {"zero", "one", "two", "few", "many"}
 STRING = re.compile(
@@ -37,13 +39,14 @@ def encode(text):
     return text
 
 
-def strings_file(language):
-    folder = "values" if language == "en" else f"values-{language.replace('-', '-r')}"
-    return RESOURCES / folder / "strings.xml"
+def strings_file(language, resources=RESOURCES):
+    code = ANDROID_CODES.get(language, language).replace("-", "-r")
+    folder = "values" if language == "en" else f"values-{code}"
+    return resources / folder / "strings.xml"
 
 
-def read_strings(language):
-    file = strings_file(language)
+def read_strings(language, resources=RESOURCES):
+    file = strings_file(language, resources)
     texts = {}
     for name, text, plural, items in STRING.findall(
         file.read_text() if file.exists() else ""
@@ -55,8 +58,8 @@ def read_strings(language):
     return texts
 
 
-def write_strings(language, changes):
-    file = strings_file(language)
+def write_strings(language, changes, resources=RESOURCES):
+    file = strings_file(language, resources)
     plurals = {}
     entries = {}
     for key, text in changes.items():
@@ -77,9 +80,10 @@ def write_strings(language, changes):
 
 
 def app_languages():
-    folders = RESOURCES.glob("values-*/strings.xml")
-    return {file.parent.name.removeprefix("values-").replace("-r", "-")
-            for file in folders}
+    names = {code: language for language, code in ANDROID_CODES.items()}
+    codes = [file.parent.name.removeprefix("values-").replace("-r", "-")
+             for file in RESOURCES.glob("values-*/strings.xml")]
+    return {names.get(code, code) for code in codes}
 
 
 def store_folders():
@@ -101,14 +105,20 @@ def read_store(folder):
             for name, file in files.items() if file.exists()}
 
 
+def read_headlines(language):
+    """The texts on the store screenshots."""
+    return read_strings(language, HEADLINES)
+
+
 def texts_of(language, folders):
     base = language.split("-")[0]
     store = read_store(folders[language]) if language in folders else {}
-    return {**read_strings(base), **read_strings(language), **store}
+    return {**read_strings(base), **read_strings(language),
+            **read_headlines(base), **read_headlines(language), **store}
 
 
 def export(output):
-    source = {**read_store("en-US"), **read_strings("en")}
+    source = {**read_store("en-US"), **read_strings("en"), **read_headlines("en")}
     folders = store_folders()
     texts = []
     for key, text in source.items():
@@ -132,7 +142,8 @@ def apply():
     with urllib.request.urlopen(request) as response:
         accepted = json.load(response)
     folders = store_folders()
-    known = {*read_store("en-US"), *read_strings("en")}
+    headlines = read_headlines("en")
+    known = {*read_store("en-US"), *read_strings("en"), *headlines}
     for language, texts in accepted.items():
         current = texts_of(language, folders)
         new = {key: text for key, text in texts.items()
@@ -144,7 +155,9 @@ def apply():
             plurals = {key.split("#")[0] for key in strings if "#" in key}
             forms = {key: text for key, text in current.items()
                      if "#" in key and key.split("#")[0] in plurals}
+            shown = {key: strings.pop(key) for key in headlines if key in strings}
             write_strings(language, forms | strings)
+            write_strings(language, shown, HEADLINES)
         for key in new.keys() - strings.keys():
             folder = STORE / folders.get(language, language)
             file = folder / f"{key.removeprefix('store/')}.txt"

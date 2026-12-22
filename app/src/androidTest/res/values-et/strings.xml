@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Sinu raamatud, offline</string>
+    <string name="headline_reader">Loe ja kuula</string>
+    <string name="headline_search">Leia iga raamat</string>
+    <string name="headline_book">Iga raamat lähemalt</string>
+    <string name="headline_wrapped">Sinu lugemisaasta</string>
+    <string name="headline_library">Tule üle Goodreadsist</string>
+    <string name="headline_explore">Leia järgmine lugemine</string>
+    <string name="headline_scan">Skaneeri iga kaant</string>
+</resources>

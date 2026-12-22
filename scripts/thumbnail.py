@@ -3,15 +3,16 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from tiles import LIGHT, font, icon, pill, pill_width, rounded_mask
+from tiles import LIGHT, font, icon, rounded_mask
 
 ROOT = Path(__file__).resolve().parent.parent
-SCREENSHOTS = ROOT / "app/fastlane/metadata/android/en-US/images/phoneScreenshots"
+SCREENSHOTS = ROOT / ".github/assets/screenshots/plain/light"
 OUTPUT = ROOT / ".github/assets/thumbnail.jpg"
 SIZE = (1280, 640)
 SCALE = 2
 CANVAS = (SIZE[0] * SCALE, SIZE[1] * SCALE)
-SCREEN = (178, 645, 902, 1920)
+ACCENT = "#B4441F"
+MUTED = "#5E4D43"
 LEFT = 170
 PHONES = [("6_library", 1500, 470, 500), ("7_explore", 2220, 470, 500),
           ("1_home", 1860, 300, 580)]
@@ -34,7 +35,7 @@ def shadow(canvas, box, radius, blur=50, offset=30):
 
 
 def phone(name, width):
-    screen = Image.open(SCREENSHOTS / f"{name}.jpg").crop(SCREEN)
+    screen = Image.open(SCREENSHOTS / f"{name}.jpg")
     bezel = round(width * 0.025)
     display_width = width - 2 * bezel
     display_size = (display_width, round(screen.height * display_width / screen.width))
@@ -71,14 +72,11 @@ def text(canvas):
     draw = ImageDraw.Draw(canvas)
     headline = font(168, 850)
     draw.text((LEFT - 8, 440), "Your books,", font=headline, fill=LIGHT["ink"])
-    draw.text((LEFT - 8, 630), "offline.", font=headline, fill=LIGHT["accent"])
+    draw.text((LEFT - 8, 630), "offline.", font=headline, fill=ACCENT)
     draw.text((LEFT, 870), "Find, track and read books on Android.",
-              font=font(58, 600), fill=LIGHT["muted"])
-    face, left = font(46, 700), LEFT
-    for label in ["No account", "No ads", "Open source"]:
-        pill(draw, left, 990, label, face, LIGHT["chip"], LIGHT["accent"],
-             LIGHT["accent"])
-        left += pill_width(label, face) + 20
+              font=font(52, 600), fill=MUTED)
+    draw.text((LEFT, 990), "No account · No ads · Open source",
+              font=font(46, 700), fill=ACCENT)
 
 
 def thumbnail():

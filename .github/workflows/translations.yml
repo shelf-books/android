@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
     paths:
-      - app/src/main/res/values*/strings.xml
+      - app/src/*/res/values*/strings.xml
       - app/fastlane/metadata/android/**.txt
       - scripts/translations.py
       - .github/workflows/translations.yml

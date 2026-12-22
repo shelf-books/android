@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Dine bøger, offline</string>
+    <string name="headline_reader">Læs og lyt</string>
+    <string name="headline_search">Find enhver bog</string>
+    <string name="headline_book">Hver bog i detaljer</string>
+    <string name="headline_wrapped">Genoplev dit læseår</string>
+    <string name="headline_library">Skift fra Goodreads</string>
+    <string name="headline_explore">Find din næste bog</string>
+    <string name="headline_scan">Scan ethvert omslag</string>
+</resources>

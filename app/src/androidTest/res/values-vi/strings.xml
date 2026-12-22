@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Sách của bạn, ngoại tuyến</string>
+    <string name="headline_reader">Đọc và nghe</string>
+    <string name="headline_search">Tìm mọi cuốn sách</string>
+    <string name="headline_book">Chi tiết từng cuốn sách</string>
+    <string name="headline_wrapped">Nhìn lại một năm đọc sách</string>
+    <string name="headline_library">Chuyển từ Goodreads</string>
+    <string name="headline_explore">Tìm cuốn sách tiếp theo</string>
+    <string name="headline_scan">Quét mọi bìa sách</string>
+</resources>

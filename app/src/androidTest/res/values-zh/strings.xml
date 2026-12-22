@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">你的书, 离线可用</string>
+    <string name="headline_reader">阅读 与聆听</string>
+    <string name="headline_search">找到 任何一本书</string>
+    <string name="headline_book">了解 每一本书</string>
+    <string name="headline_wrapped">回顾你的 阅读年</string>
+    <string name="headline_library">从 Goodreads 迁移</string>
+    <string name="headline_explore">发现 下一本好书</string>
+    <string name="headline_scan">扫描任意封面</string>
+</resources>

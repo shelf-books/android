@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Jūsu grāmatas, bezsaistē</string>
+    <string name="headline_reader">Lasiet un klausieties</string>
+    <string name="headline_search">Atrodiet jebkuru grāmatu</string>
+    <string name="headline_book">Katra grāmata sīkāk</string>
+    <string name="headline_wrapped">Jūsu lasīšanas gads</string>
+    <string name="headline_library">Pārejiet no Goodreads</string>
+    <string name="headline_explore">Atklājiet nākamo grāmatu</string>
+    <string name="headline_scan">Skenējiet jebkuru vāku</string>
+</resources>

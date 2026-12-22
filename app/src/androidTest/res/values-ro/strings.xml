@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Cărțile tale, offline</string>
+    <string name="headline_reader">Citește și ascultă</string>
+    <string name="headline_search">Găsește orice carte</string>
+    <string name="headline_book">Fiecare carte în detaliu</string>
+    <string name="headline_wrapped">Retrăiește anul de lectură</string>
+    <string name="headline_library">Treci de la Goodreads</string>
+    <string name="headline_explore">Descoperă următoarea carte</string>
+    <string name="headline_scan">Scanează orice copertă</string>
+</resources>

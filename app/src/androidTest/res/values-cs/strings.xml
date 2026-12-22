@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Vaše knihy, offline</string>
+    <string name="headline_reader">Čtěte i poslouchejte</string>
+    <string name="headline_search">Najděte jakoukoli knihu</string>
+    <string name="headline_book">Každá kniha podrobně</string>
+    <string name="headline_wrapped">Váš čtenářský rok</string>
+    <string name="headline_library">Přejděte z Goodreads</string>
+    <string name="headline_explore">Objevte další četbu</string>
+    <string name="headline_scan">Naskenujte jakoukoli obálku</string>
+</resources>

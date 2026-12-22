@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">كتبك دون اتصال</string>
+    <string name="headline_reader">اقرأ واستمع</string>
+    <string name="headline_search">اعثر على أي كتاب</string>
+    <string name="headline_book">كل كتاب بالتفصيل</string>
+    <string name="headline_wrapped">استعد عام قراءتك</string>
+    <string name="headline_library">انتقل من جودريدز</string>
+    <string name="headline_explore">اكتشف قراءتك التالية</string>
+    <string name="headline_scan">امسح أي غلاف</string>
+</resources>

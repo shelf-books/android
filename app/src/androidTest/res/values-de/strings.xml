@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Deine Bücher, offline</string>
+    <string name="headline_reader">Lesen und hören</string>
+    <string name="headline_search">Finde jedes Buch</string>
+    <string name="headline_book">Jedes Buch im Detail</string>
+    <string name="headline_wrapped">Dein Lesejahr im Rückblick</string>
+    <string name="headline_library">Wechsel von Goodreads</string>
+    <string name="headline_explore">Entdecke neue Bücher</string>
+    <string name="headline_scan">Scanne jedes Cover</string>
+</resources>

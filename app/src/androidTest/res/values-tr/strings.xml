@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Kitapların, çevrimdışı</string>
+    <string name="headline_reader">Oku ve dinle</string>
+    <string name="headline_search">Her kitabı bul</string>
+    <string name="headline_book">Her kitap ayrıntılarıyla</string>
+    <string name="headline_wrapped">Okuma yılını yeniden yaşa</string>
+    <string name="headline_library">Goodreads’ten geç</string>
+    <string name="headline_explore">Sıradaki kitabını keşfet</string>
+    <string name="headline_scan">Her kapağı tara</string>
+</resources>

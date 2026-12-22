@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Твоје књиге, офлајн</string>
+    <string name="headline_reader">Читај и слушај</string>
+    <string name="headline_search">Пронађи сваку књигу</string>
+    <string name="headline_book">Свака књига у детаље</string>
+    <string name="headline_wrapped">Твоја година читања</string>
+    <string name="headline_library">Пређи са Goodreads-а</string>
+    <string name="headline_explore">Откриј следећу књигу</string>
+    <string name="headline_scan">Скенирај сваку корицу</string>
+</resources>

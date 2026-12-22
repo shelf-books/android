@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">உங்கள் புத்தகங்கள், ஆஃப்லைனில்</string>
+    <string name="headline_reader">படியுங்கள், கேளுங்கள்</string>
+    <string name="headline_search">எந்தப் புத்தகத்தையும் தேடுங்கள்</string>
+    <string name="headline_book">ஒவ்வொரு புத்தகமும் விரிவாக</string>
+    <string name="headline_wrapped">உங்கள் வாசிப்பு ஆண்டு</string>
+    <string name="headline_library">குட்ரீட்ஸ்-இலிருந்து மாறுங்கள்</string>
+    <string name="headline_explore">அடுத்த புத்தகத்தைக் கண்டறியுங்கள்</string>
+    <string name="headline_scan">எந்த அட்டையையும் ஸ்கேன் செய்யுங்கள்</string>
+</resources>

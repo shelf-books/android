@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">הספרים שלך, בלי אינטרנט</string>
+    <string name="headline_reader">לקרוא ולהאזין</string>
+    <string name="headline_search">למצוא כל ספר</string>
+    <string name="headline_book">כל ספר בפירוט</string>
+    <string name="headline_wrapped">שנת הקריאה שלך</string>
+    <string name="headline_library">מעבר מ־Goodreads</string>
+    <string name="headline_explore">לגלות את הספר הבא</string>
+    <string name="headline_scan">סריקת כל עטיפה</string>
+</resources>

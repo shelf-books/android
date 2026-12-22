@@ -21,8 +21,8 @@ No account. No ads. No tracking. Free and open source.
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/1_home.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.jpg" width="22%" alt="home"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/2_listen.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/2_listen.jpg" width="22%" alt="listen"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/3_reader.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/3_reader.jpg" width="22%" alt="reader"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/2_reader.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/2_reader.jpg" width="22%" alt="reader"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/3_search.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.jpg" width="22%" alt="search"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/4_book.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/4_book.jpg" width="22%" alt="book"></picture>
 <br>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/5_wrapped.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/5_wrapped.jpg" width="22%" alt="wrapped"></picture>

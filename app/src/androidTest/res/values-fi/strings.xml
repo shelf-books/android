@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Kirjasi, offline</string>
+    <string name="headline_reader">Lue ja kuuntele</string>
+    <string name="headline_search">Löydä mikä tahansa kirja</string>
+    <string name="headline_book">Jokainen kirja tarkemmin</string>
+    <string name="headline_wrapped">Lukuvuotesi koosteena</string>
+    <string name="headline_library">Vaihda Goodreadsista</string>
+    <string name="headline_explore">Löydä seuraava luettava</string>
+    <string name="headline_scan">Skannaa mikä tahansa kansi</string>
+</resources>

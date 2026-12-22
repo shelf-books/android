@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Jūsų knygos neprisijungus</string>
+    <string name="headline_reader">Skaitykite ir klausykite</string>
+    <string name="headline_search">Raskite bet kurią knygą</string>
+    <string name="headline_book">Kiekviena knyga išsamiai</string>
+    <string name="headline_wrapped">Jūsų skaitymo metai</string>
+    <string name="headline_library">Pereikite iš „Goodreads“</string>
+    <string name="headline_explore">Atraskite kitą knygą</string>
+    <string name="headline_scan">Nuskaitykite viršelį</string>
+</resources>

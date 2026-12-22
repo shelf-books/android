@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">내 책, 오프라인으로</string>
+    <string name="headline_reader">읽고 듣기</string>
+    <string name="headline_search">어떤 책이든 찾기</string>
+    <string name="headline_book">모든 책을 자세히</string>
+    <string name="headline_wrapped">나의 독서 한 해</string>
+    <string name="headline_library">Goodreads에서 옮기기</string>
+    <string name="headline_explore">다음 책 발견하기</string>
+    <string name="headline_scan">표지를 스캔하세요</string>
+</resources>

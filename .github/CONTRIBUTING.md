@@ -90,5 +90,5 @@ App texts and the store listing are translated on
 
 A new language first needs its `values-<code>` folder; open an issue to ask for one.
 
-Store texts have limits: title 30 characters, short description 80, full description 4000,
+Store texts have limits: short description 80, full description 4000,
 changelog 500.

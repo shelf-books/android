@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="headline_home">Könyveid, offline</string>
+    <string name="headline_reader">Olvass és hallgass</string>
+    <string name="headline_search">Találj meg bármely könyvet</string>
+    <string name="headline_book">Minden könyv részletesen</string>
+    <string name="headline_wrapped">Az olvasási éved</string>
+    <string name="headline_library">Válts a Goodreadsről</string>
+    <string name="headline_explore">Találd meg a következőt</string>
+    <string name="headline_scan">Olvass be bármely borítót</string>
+</resources>
