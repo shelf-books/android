@@ -65,6 +65,7 @@ private val KANA = listOf('\u3040'..'\u30ff', '\u31f0'..'\u31ff', '\uff66'..'\uf
 private val KANJI = listOf('\u3400'..'\u4dbf', '\u4e00'..'\u9fff', '\uf900'..'\ufaff')
 private val FULLWIDTH = '\uff01'..'\uff5e'
 private const val FULLWIDTH_OFFSET = 0xfee0
+private const val SHARP_S = "ßẞ"
 
 private val FOLD = buildMap {
     listOf(
@@ -76,7 +77,7 @@ private val FOLD = buildMap {
         "ñńňÑŃŇ" to 'n',
         "çćčÇĆČ" to 'c',
         "ýÿÝ" to 'y',
-        "ßšśŠŚșȘşŞ" to 's',
+        "ßẞšśŠŚșȘşŞ" to 's',
         "žźżŽŹŻ" to 'z',
         "łľĺŁĽĹ" to 'l',
         "řŕŘŔ" to 'r',
@@ -160,6 +161,7 @@ fun tokenize(text: String): List<String> {
             continue
         }
         word.append(folded)
+        if (character in SHARP_S) word.append('s')
         if (word.length >= MAX_TOKEN_LENGTH) pushWord()
     }
     pushBigrams()

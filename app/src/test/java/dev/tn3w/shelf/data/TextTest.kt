@@ -13,7 +13,7 @@ class TextTest {
     @Test
     fun tokenizeFoldsAccentsCaseAndApostrophes() {
         assertEquals(listOf("dont", "panic", "ca", "va"), tokenize("Don't Panic! Ça va"))
-        assertEquals(listOf("ete", "strase"), tokenize("éte Straße"))
+        assertEquals(listOf("ete", "strasse"), tokenize("éte Straße"))
         assertEquals(listOf("muller", "o", "neill"), tokenize("Müller O-Neill"))
         assertEquals(listOf("zolw", "prilis"), tokenize("Żółw příliš"))
         assertEquals(
@@ -21,6 +21,14 @@ class TextTest {
             tokenize("Hjælp Őszi Științe Işık Đurđica"),
         )
         assertEquals(listOf("채식주의자", "한강"), tokenize("채식주의자 - 한강"))
+    }
+
+    @Test
+    fun sharpSMatchesItsSpellingWithTwoLetters() {
+        val spellings = "Schloß SCHLOẞ Schloss"
+        assertEquals(List(3) { "schloss" }, tokenize(spellings))
+        val long = "a".repeat(23) + "ßb"
+        assertEquals(listOf("a".repeat(23) + "ss", "b"), tokenize(long))
     }
 
     @Test
