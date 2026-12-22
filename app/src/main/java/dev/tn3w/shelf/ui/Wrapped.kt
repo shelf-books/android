@@ -329,8 +329,7 @@ private fun TextStyle.serif() =
     copy(fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif)
 
 @Composable
-private fun Kicker(text: String, order: Int = 0) =
-    Caption(text, order, White.copy(alpha = 0.85f))
+private fun Kicker(text: String) = Caption(text, 0, White.copy(alpha = 0.85f))
 
 @Composable
 private fun Headline(text: String, order: Int, style: TextStyle = HeroStyle) = Text(

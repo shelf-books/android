@@ -6,14 +6,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.KeyboardDoubleArrowLeft
 import androidx.compose.material.icons.rounded.KeyboardDoubleArrowRight
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +35,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -185,48 +184,18 @@ fun ConfirmSheet(
 }
 
 @Composable
-fun OptionRow(
-    label: String,
-    selected: Boolean = false,
-    icon: ImageVector? = null,
-    onClick: () -> Unit,
-) {
+fun OptionRow(label: String, icon: ImageVector, onClick: () -> Unit) {
     val colors = Look.colors
     Row(
         Modifier.fillMaxWidth()
-            .selectable(selected, onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 54.dp)
             .padding(horizontal = ScreenPadding),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        icon?.let { Icon(it, null, Modifier.size(22.dp), colors.soft) }
-        Text(
-            label,
-            Modifier.weight(1f),
-            if (selected) colors.accent else colors.ink,
-            style = if (selected) Look.type.subhead else Look.type.body,
-        )
-        if (selected) Icon(Icons.Rounded.Check, null, Modifier.size(22.dp), colors.accent)
-    }
-}
-
-@Composable
-fun <T> OptionSheet(
-    title: String,
-    options: List<Pair<String, T>>,
-    current: T?,
-    onDismiss: () -> Unit,
-    icon: (T) -> ImageVector? = { null },
-    onSelect: (T) -> Unit,
-) = Sheet(onDismiss, title, padded = false) {
-    Column {
-        options.forEach { (label, value) ->
-            OptionRow(label, value == current, icon(value)) {
-                onDismiss()
-                onSelect(value)
-            }
-        }
+        Icon(icon, null, Modifier.size(22.dp), colors.soft)
+        Text(label, Modifier.weight(1f), colors.ink, style = Look.type.body)
     }
 }
 
@@ -237,9 +206,7 @@ fun PromptSheet(
     onDismiss: () -> Unit,
     text: String? = null,
     hint: String = "",
-    lines: IntRange = 1..1,
     secret: Boolean = false,
-    @StringRes confirm: Int = R.string.save,
     keyboard: KeyboardOptions = KeyboardOptions.Default,
     clean: (String) -> String = { it },
     valid: (String) -> Boolean = { true },
@@ -263,7 +230,6 @@ fun PromptSheet(
             Modifier.focusRequester(focus),
             hint = hint,
             invalid = !ready && value.isNotEmpty(),
-            lines = lines,
             secret = secret,
             keyboard = keyboard,
             onDone = ::save,
@@ -274,9 +240,8 @@ fun PromptSheet(
                 onDismiss()
                 onReset?.invoke()
             }
-            Pill(stringResource(confirm), Modifier.weight(1f), enabled = ready) {
-                save()
-            }
+            val confirm = stringResource(R.string.save)
+            Pill(confirm, Modifier.weight(1f), enabled = ready, onClick = ::save)
         }
     }
 }

@@ -66,6 +66,7 @@ fun SupportPrompt(saved: List<Saved>?, settings: Settings, onAsked: () -> Unit) 
 private fun SupportSheet(message: String?, onDismiss: () -> Unit) {
     val uri = LocalUriHandler.current
     val context = LocalContext.current
+    val shareText = stringResource(R.string.share_shelf_text, REPOSITORY_URL)
     Sheet(onDismiss, stringResource(R.string.support_shelf)) {
         message?.let { Hint(it) }
         SheetChoice(
@@ -79,14 +80,6 @@ private fun SupportSheet(message: String?, onDismiss: () -> Unit) {
             R.string.share_shelf_hint,
             Icons.Rounded.Share,
             onDismiss,
-        ) { shareShelf(context) }
+        ) { context.shareText(shareText) }
     }
-}
-
-private fun shareShelf(context: Context) {
-    val text = context.getString(R.string.share_shelf_text, REPOSITORY_URL)
-    val send = Intent(Intent.ACTION_SEND)
-        .setType("text/plain")
-        .putExtra(Intent.EXTRA_TEXT, text)
-    context.startActivity(Intent.createChooser(send, null))
 }

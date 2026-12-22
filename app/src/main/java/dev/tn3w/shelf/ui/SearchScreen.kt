@@ -129,7 +129,9 @@ fun SearchScreen(navigator: Navigator) {
     var onlyReadable by rememberSaveable { mutableStateOf(false) }
     val readable by viewModel.readable.collectAsStateWithLifecycle()
     val readableOnly = readable.orEmpty().takeIf { onlyReadable }
+    fun isShown(book: Book) = readableOnly == null || book.work in readableOnly
     val filter = SearchFilter(tag, era?.let(ERAS::get), sort)
+    val filtered = filter.narrows || onlyReadable
     val saved by viewModel.saved.collectAsStateWithLifecycle()
     val recent by viewModel.recent.collectAsStateWithLifecycle()
     var addingOwn by rememberSaveable { mutableStateOf(false) }
@@ -208,18 +210,10 @@ fun SearchScreen(navigator: Navigator) {
             )
         }
         if (query.isBlank() && !keywords.isEmpty) {
-            val books = current?.books
-                ?.filter { readableOnly == null || it.work in readableOnly }
-            val downloads by viewModel.downloads.collectAsStateWithLifecycle()
-            val offline = loadedSettings()?.isOffline(LocalContext.current) ?: true
-            return@Column BookGrid(books, "keywords", openBook, selection, footer = {
-                if (books?.isEmpty() == true && current.missingPack == null) {
-                    val filtered = filter.narrows || onlyReadable
-                    fullWidth { NoResults(filtered, ::clearFilters) }
-                }
-                val missing = current?.missingPack.takeUnless { offline }
-                missingPackFooter(missing, downloads, viewModel::download)
-            })
+            val books = current?.books?.filter(::isShown)
+            return@Column KeywordResults(viewModel, books, selection, openBook) {
+                NoResults(filtered, ::clearFilters)
+            }
         }
         val padding = PaddingValues(bottom = bottomSpace())
         LazyColumn(state = listState, contentPadding = padding) {
@@ -230,12 +224,9 @@ fun SearchScreen(navigator: Navigator) {
             }
             val nothing = current.authors.isEmpty() && current.books.isEmpty()
             val ownedWorks = owned.map { it.work }.toSet()
-            val found = current.books.filter { book ->
-                book.work !in ownedWorks &&
-                    (readableOnly == null || book.work in readableOnly)
-            }
+            val found = current.books.filter { it.work !in ownedWorks && isShown(it) }
             if (found.isEmpty() && owned.isEmpty() && (nothing || onlyReadable)) {
-                item { NoResults(filter.narrows || onlyReadable, ::clearFilters) }
+                item { NoResults(filtered, ::clearFilters) }
             }
             val typed = query.trim().lowercase()
             val completions = current.completions.filter { it != typed }
@@ -268,6 +259,24 @@ fun SearchScreen(navigator: Navigator) {
         }
     }
     if (addingOwn) OwnBookSheet(query, navigator) { addingOwn = false }
+}
+
+@Composable
+private fun KeywordResults(
+    viewModel: SearchViewModel,
+    books: List<Book>?,
+    selection: Selection,
+    onOpen: (Book, String) -> Unit,
+    noResults: @Composable () -> Unit,
+) {
+    val missingPack = viewModel.results?.missingPack
+    val downloads by viewModel.downloads.collectAsStateWithLifecycle()
+    val offline = loadedSettings()?.isOffline(LocalContext.current) ?: true
+    BookGrid(books, "keywords", onOpen, selection, footer = {
+        if (books?.isEmpty() == true && missingPack == null) fullWidth(noResults)
+        val missing = missingPack.takeUnless { offline }
+        missingPackFooter(missing, downloads, viewModel::download)
+    })
 }
 
 @Composable

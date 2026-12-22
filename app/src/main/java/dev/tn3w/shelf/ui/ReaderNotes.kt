@@ -411,14 +411,16 @@ fun NotesList(
         }
     }
     if (!exporting) return
-    OptionSheet(
-        stringResource(R.string.export_notes),
-        NotesAction.entries.map { stringResource(it.label) to it },
-        null,
-        { exporting = false },
-        { it.icon },
-        onExport,
-    )
+    Sheet({ exporting = false }, stringResource(R.string.export_notes), padded = false) {
+        Column {
+            NotesAction.entries.forEach { action ->
+                OptionRow(stringResource(action.label), action.icon) {
+                    exporting = false
+                    onExport(action)
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -442,13 +444,7 @@ private fun NoteRow(
                 Eyebrow(highlight.chapter, Modifier.weight(1f), Look.colors.accent)
                 PageNumber(page)
             }
-            Text(
-                highlight.text,
-                style = Look.type.body,
-                maxLines = 4,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (highlight.note.isNotBlank()) NoteLine(highlight.note)
+            HighlightText(highlight)
         }
         val noted = highlight.note.isNotEmpty()
         val label = if (noted) R.string.edit_note else R.string.add_note
@@ -503,15 +499,20 @@ private fun BookHighlight(highlight: Highlight, onClick: () -> Unit) {
             if (highlight.chapter.isNotBlank()) {
                 Eyebrow(highlight.chapter, color = Look.colors.accent)
             }
-            Text(
-                highlight.text,
-                style = Look.type.body,
-                maxLines = 4,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (highlight.note.isNotBlank()) NoteLine(highlight.note)
+            HighlightText(highlight)
         }
     }
+}
+
+@Composable
+private fun HighlightText(highlight: Highlight) {
+    Text(
+        highlight.text,
+        style = Look.type.body,
+        maxLines = 4,
+        overflow = TextOverflow.Ellipsis,
+    )
+    if (highlight.note.isNotBlank()) NoteLine(highlight.note)
 }
 
 @Composable
@@ -533,11 +534,11 @@ private fun NoteLine(note: String) {
     }
 }
 
-fun Context.shareText(text: String, subject: String) {
+fun Context.shareText(text: String, subject: String? = null) {
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, subject)
         .putExtra(Intent.EXTRA_TEXT, text)
+    subject?.let { send.putExtra(Intent.EXTRA_SUBJECT, it) }
     startActivity(Intent.createChooser(send, null))
 }
 

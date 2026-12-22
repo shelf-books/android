@@ -55,12 +55,12 @@ private val SYNC_FILE = Regex("""shelf-sync-\w+\.json""")
 private val AUTOMATIC_BACKUP = Regex("""shelf-\d{4}-\d{2}-\d{2}\.zip""")
 private val BOOK_FILE = Regex("""(-?\d+)(\.\w+|-cover-\d+)""")
 val FONT_SCALES = 0.7f..1.8f
-
-fun steppedFontScale(scale: Float, change: Float) =
-    (((scale + change) * 10).roundToInt() / 10f).coerceIn(FONT_SCALES)
 val SPACING_RANGE = 1.35f..1.8f
 val PARAGRAPH_SPACING_RANGE = 0f..1f
 val MARGIN_RANGE = 16..44
+
+fun steppedFontScale(scale: Float, change: Float) =
+    (((scale + change) * 10).roundToInt() / 10f).coerceIn(FONT_SCALES)
 
 enum class Shelf(@StringRes val label: Int) {
     Reading(R.string.reading),
@@ -208,19 +208,14 @@ internal fun placed(book: Book, shelf: Shelf, previous: Saved?, now: Long): Save
         kept?.shelf == Shelf.Read -> kept.finished
         else -> now
     }
-    return book.toSaved(shelf).copy(
+    return (kept ?: book.toSaved(shelf)).copy(
+        shelf = shelf,
         updated = now,
-        rating = kept?.rating ?: 0,
-        isbn = kept?.isbn.orEmpty(),
-        review = kept?.review.orEmpty(),
-        notes = kept?.notes.orEmpty(),
-        lists = kept?.lists.orEmpty(),
-        formats = kept?.formats.orEmpty(),
-        page = kept?.page ?: 0,
-        pastReads = kept?.pastReads.orEmpty(),
+        title = book.title,
+        author = book.author,
+        cover = book.cover,
+        libraryCover = book.libraryCover,
         language = kept?.language?.ifEmpty { null } ?: book.language,
-        lentTo = kept?.lentTo.orEmpty(),
-        lentOn = kept?.lentOn ?: 0,
         added = kept?.added?.takeIf { it > 0 } ?: now,
         started = started,
         finished = finished,
@@ -494,6 +489,8 @@ data class ChosenCover(val image: String = "", val time: Long = 0)
 
 private const val SHARED_COVER_PREFIX = "shelf-cover-"
 
+private fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
+
 internal fun newestCovers(first: Map<Int, ChosenCover>, second: Map<Int, ChosenCover>) =
     (first.keys + second.keys).associateWith { work ->
         listOfNotNull(first[work], second[work]).maxBy { it.time }
@@ -520,8 +517,8 @@ data class ReadingState(
     val edited: Map<Int, Long> = emptyMap(),
 )
 
-internal fun ReadingState.touched(work: Int, time: Long = System.currentTimeMillis()) =
-    copy(edited = edited + (work to time))
+private fun ReadingState.touched(work: Int) =
+    copy(edited = edited + (work to System.currentTimeMillis()))
 
 internal fun ReadingState.listeningSwitched(from: Int?, to: Int?) =
     copy(listening = listening - setOfNotNull(from) + setOfNotNull(to))
@@ -917,11 +914,11 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     private fun isReadable(fileName: String) =
         extensionOf(fileName) in READABLE_EXTENSIONS
 
-    fun coverFile(book: Book) = bookFile("${book.work}-cover-${book.cover}")
+    fun coverFile(book: Book) = bookFile(coverName(book.work, book.cover))
 
     private fun embeddedCover(work: Int, book: File): Int {
         val cover = Random.nextInt(1, Int.MAX_VALUE)
-        val target = bookFile("$work-cover-$cover")
+        val target = bookFile(coverName(work, cover))
         if (writeCover(book, target)) return cover
         target.delete()
         return 0
@@ -931,7 +928,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val chosen = state.first().covers[work]?.image.orEmpty()
         if (chosen.isNotEmpty()) return
         val cover = withContext(Dispatchers.IO) { embeddedCover(work, book) }
-        if (cover != 0) chooseCover(work, "$work-cover-$cover")
+        if (cover != 0) chooseCover(work, coverName(work, cover))
     }
 
     suspend fun addEmbeddedCovers() = withContext(Dispatchers.IO) {
@@ -962,7 +959,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun saveCover(work: Int, uri: Uri): Int? = withContext(Dispatchers.IO) {
         val cover = Random.nextInt(1, Int.MAX_VALUE)
-        val name = "$work-cover-$cover"
+        val name = coverName(work, cover)
         val target = bookFile(name).apply { parentFile?.mkdirs() }
         if (copy(uri, target) == null) {
             target.delete()
@@ -983,10 +980,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun uploadCover(work: Int, uri: Uri) {
         val cover = saveCover(work, uri) ?: return
-        chooseCover(work, "$work-cover-$cover")
+        chooseCover(work, coverName(work, cover))
     }
 
-    private fun deleteCovers(work: Int, keep: String = "") = booksDir
+    private fun deleteCovers(work: Int, keep: String) = booksDir
         .listFiles { file -> file.name.startsWith("$work-cover-") && file.name != keep }
         .orEmpty()
         .forEach { it.delete() }
@@ -1174,25 +1171,23 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         return context.writeTo(uri) { writeArchive(it, backup) }
     }
 
-    suspend fun backUpToFolder(today: LocalDate = LocalDate.now()) =
-        withContext(Dispatchers.IO) {
-            val folder = settings.first().backupFolder.ifEmpty { return@withContext }
-            val tree = folder.toUri()
-            val resolver = context.contentResolver
-            val backups = context.documentsIn(tree)
-            val name = automaticBackupName(today)
-            if (name in backups) return@withContext
-            val parent = buildDocumentUriUsingTree(tree, getTreeDocumentId(tree))
-            val created = createDocument(resolver, parent, "application/zip", name)
-                ?: return@withContext
-            if (!exportTo(created)) {
-                deleteDocument(resolver, created)
-                return@withContext
-            }
-            staleBackups(backups.keys + name).forEach {
-                deleteDocument(resolver, backups.getValue(it))
-            }
+    suspend fun backUpToFolder() = withContext(Dispatchers.IO) {
+        val folder = settings.first().backupFolder.ifEmpty { return@withContext }
+        val tree = folder.toUri()
+        val resolver = context.contentResolver
+        val backups = context.documentsIn(tree)
+        val name = automaticBackupName(LocalDate.now())
+        if (name in backups) return@withContext
+        val created = createDocument(resolver, rootOf(tree), "application/zip", name)
+            ?: return@withContext
+        if (!exportTo(created)) {
+            deleteDocument(resolver, created)
+            return@withContext
         }
+        staleBackups(backups.keys + name).forEach {
+            deleteDocument(resolver, backups.getValue(it))
+        }
+    }
 
     suspend fun syncFromFolder() = withContext(Dispatchers.IO) {
         val folder = settings.first().backupFolder.ifEmpty { return@withContext }
@@ -1216,11 +1211,11 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         missing.forEach { name ->
             val source = documents["$SHARED_COVER_PREFIX$name"] ?: return@forEach
             val target = bookFile(name).apply { parentFile?.mkdirs() }
-            context.readFrom(source) { input -> target.outputStream().use(input::copyTo) }
+            copy(source, target)
         }
     }
 
-    private suspend fun shareCovers(tree: Uri, parent: Uri) {
+    private suspend fun shareCovers(tree: Uri) {
         val resolver = context.contentResolver
         val documents = context.documentsIn(tree)
         val wanted = uploadedCovers(state.first().covers)
@@ -1235,7 +1230,8 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         unshared.forEach { name ->
             val type = "application/octet-stream"
             val title = "$SHARED_COVER_PREFIX$name"
-            val created = createDocument(resolver, parent, type, title) ?: return@forEach
+            val created = createDocument(resolver, rootOf(tree), type, title)
+                ?: return@forEach
             context.writeTo(created) { output ->
                 bookFile(name).inputStream().use { it.copyTo(output) }
             }
@@ -1247,15 +1243,14 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val tree = folder.toUri()
         val resolver = context.contentResolver
         val name = syncFileName(context.deviceId())
-        val parent = buildDocumentUriUsingTree(tree, getTreeDocumentId(tree))
         val file = context.documentsIn(tree)[name]
-            ?: createDocument(resolver, parent, "application/json", name)
+            ?: createDocument(resolver, rootOf(tree), "application/json", name)
             ?: return@withContext
         val text = json.encodeToString(backupOf(state.first(), reading.first()))
         runCatching {
             resolver.openOutputStream(file, "wt")?.use { it.write(text.toByteArray()) }
         }
-        shareCovers(tree, parent)
+        shareCovers(tree)
     }
 
     private fun writeArchive(output: OutputStream, backup: Backup) =
@@ -1279,15 +1274,29 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 }
 
-private fun Context.documentsIn(tree: Uri): Map<String, Uri> {
-    val children = buildChildDocumentsUriUsingTree(tree, getTreeDocumentId(tree))
-    val columns = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME)
+private fun rootOf(tree: Uri) = buildDocumentUriUsingTree(tree, getTreeDocumentId(tree))
+
+private fun Context.childrenOf(
+    tree: Uri,
+    parent: String,
+): List<Triple<String, String, String>> {
+    val children = buildChildDocumentsUriUsingTree(tree, parent)
+    val columns = arrayOf(
+        Document.COLUMN_DOCUMENT_ID,
+        Document.COLUMN_DISPLAY_NAME,
+        Document.COLUMN_MIME_TYPE,
+    )
     return contentResolver.query(children, columns, null, null, null)?.use { cursor ->
-        generateSequence { cursor.takeIf { it.moveToNext() } }.associate {
-            it.getString(1) to buildDocumentUriUsingTree(tree, it.getString(0))
-        }
+        generateSequence { cursor.takeIf { it.moveToNext() } }
+            .map { Triple(it.getString(0), it.getString(1), it.getString(2)) }
+            .toList()
     }.orEmpty()
 }
+
+private fun Context.documentsIn(tree: Uri): Map<String, Uri> =
+    childrenOf(tree, getTreeDocumentId(tree)).associate { (id, name) ->
+        name to buildDocumentUriUsingTree(tree, id)
+    }
 
 data class FolderFile(val uri: String, val name: String, val folder: String) {
     val extension get() = name.substringAfterLast('.', "").lowercase()
@@ -1298,18 +1307,8 @@ private fun Context.filesIn(
     parent: String = getTreeDocumentId(tree),
     folder: String = "",
 ): List<FolderFile> {
-    val children = buildChildDocumentsUriUsingTree(tree, parent)
-    val columns = arrayOf(
-        Document.COLUMN_DOCUMENT_ID,
-        Document.COLUMN_DISPLAY_NAME,
-        Document.COLUMN_MIME_TYPE,
-    )
-    val rows = contentResolver.query(children, columns, null, null, null)?.use { cursor ->
-        generateSequence { cursor.takeIf { it.moveToNext() } }
-            .map { Triple(it.getString(0), it.getString(1), it.getString(2)) }
-            .toList()
-    }.orEmpty()
-    val visible = rows.filterNot { (_, name) -> name.startsWith('.') }
+    val visible = childrenOf(tree, parent)
+        .filterNot { (_, name) -> name.startsWith('.') }
     return visible.flatMap { (id, name, type) ->
         val isFolder = type == Document.MIME_TYPE_DIR
         if (isFolder) return@flatMap filesIn(tree, id, "$folder/$name")
@@ -1530,7 +1529,7 @@ internal fun LibraryState.redirect(
     }
     val ownCovers = entries
         .filter { it.work < 0 && it.cover != 0 && alias(it.work) != null }
-        .associate { it.work to ChosenCover("${it.work}-cover-${it.cover}", now) }
+        .associate { it.work to ChosenCover(coverName(it.work, it.cover), now) }
     val allCovers = ownCovers + (covers - ownCovers.keys)
     return copy(
         entries = newestPerWork(entries.map { it.copy(work = it.work.moved(alias)) }),

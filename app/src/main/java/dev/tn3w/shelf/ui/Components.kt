@@ -187,11 +187,8 @@ fun learnedCoverTone(book: Book?): CoverTone? {
     val context = LocalContext.current
     val source = book?.let { coverSource(it) }
     LaunchedEffect(source) {
-        if (book == null || source == null ||
-            toneKey(book) in tones
-        ) {
-            return@LaunchedEffect
-        }
+        if (book == null || source == null) return@LaunchedEffect
+        if (toneKey(book) in tones) return@LaunchedEffect
         val request = ImageRequest.Builder(context).data(source).build()
         val result = context.imageLoader.execute(request) as? SuccessResult
         result?.let { learnTone(book, it.image) }
@@ -310,16 +307,7 @@ fun BookCover(
         val base = settings.coverProxyBase()?.takeUnless { direct }
         val proxied = proxiedCover(book, base, pixels)
         val earlier = remember(book.work) { shownCovers[book.work] }
-        if (!loaded && earlier == null) CoverPlaceholder(book)
-        if (!loaded && earlier != null) {
-            Image(
-                earlier,
-                null,
-                Modifier.fillMaxSize(),
-                frontCover(earlier.intrinsicSize),
-                ContentScale.Crop,
-            )
-        }
+        if (!loaded) CoverPlaceholder(book, earlier)
         AsyncImage(
             model = proxied?.let { proxiedImage(it, settings) } ?: source,
             contentDescription = description,
@@ -412,7 +400,12 @@ private fun DrawnCover(book: Book, description: String, onShown: (Image) -> Unit
 }
 
 @Composable
-private fun CoverPlaceholder(book: Book) {
+private fun CoverPlaceholder(book: Book, earlier: Painter?) {
+    if (earlier != null) {
+        val alignment = frontCover(earlier.intrinsicSize)
+        val filled = Modifier.fillMaxSize()
+        return Image(earlier, null, filled, alignment, ContentScale.Crop)
+    }
     val sheen = Brush.verticalGradient(listOf(Color.White.copy(0.14f), Color.Transparent))
     Column(
         Modifier.fillMaxSize().background(sheen).padding(10.dp),
@@ -595,7 +588,7 @@ private fun BookTile(
     }
     if (!menu || onDismiss == null) return
     Sheet({ menu = false }, book.title, book.author, padded = false) {
-        OptionRow(stringResource(R.string.not_for_me), icon = Icons.Rounded.Block) {
+        OptionRow(stringResource(R.string.not_for_me), Icons.Rounded.Block) {
             menu = false
             onDismiss(book)
         }
@@ -771,7 +764,7 @@ fun EditableCover(
     onPicked: (Uri) -> Unit,
     modifier: Modifier = Modifier,
     choices: CoverChoices? = null,
-    changing: Boolean = choices != null,
+    changing: Boolean,
     cover: @Composable () -> Unit,
 ) {
     var choosing by rememberSaveable { mutableStateOf(false) }
@@ -1103,11 +1096,23 @@ fun GroupedBookGrid(
     origin: String,
     onOpen: (Book, String) -> Unit,
     onSeries: (Int) -> Unit,
-    header: LazyGridScope.() -> Unit = {},
-    footer: LazyGridScope.() -> Unit = {},
+    header: LazyGridScope.() -> Unit,
+    footer: LazyGridScope.() -> Unit,
 ) {
     val hiding = LocalHiding.current
-    TileGrid { groupedTiles(groups, origin, onOpen, onSeries, hiding, header, footer) }
+    TileGrid {
+        header()
+        if (groups == null) return@TileGrid skeletonTiles()
+        val labelled = groups.size > 1 || groups.firstOrNull()?.series != null
+        groups.forEach { group ->
+            if (labelled) fullWidth { GroupHeader(group, onSeries) }
+            val shown = group.books.filterNot { it.work in hiding.works }
+            bookTiles(shown, origin, onOpen, onDismiss = hiding.hide) {
+                if (it.year > 0) "${it.year}" else ""
+            }
+        }
+        footer()
+    }
 }
 
 @Composable
@@ -1124,28 +1129,6 @@ private fun GroupHeader(group: AuthorGroup, onSeries: (Int) -> Unit) {
             onSeries(group.books.first().work)
         }
     }
-}
-
-private fun LazyGridScope.groupedTiles(
-    groups: List<AuthorGroup>?,
-    origin: String,
-    onOpen: (Book, String) -> Unit,
-    onSeries: (Int) -> Unit,
-    hiding: Hiding,
-    header: LazyGridScope.() -> Unit,
-    footer: LazyGridScope.() -> Unit,
-) {
-    header()
-    if (groups == null) return skeletonTiles()
-    val labelled = groups.size > 1 || groups.firstOrNull()?.series != null
-    groups.forEach { group ->
-        if (labelled) fullWidth { GroupHeader(group, onSeries) }
-        val shown = group.books.filterNot { it.work in hiding.works }
-        bookTiles(shown, origin, onOpen, onDismiss = hiding.hide) {
-            if (it.year > 0) "${it.year}" else ""
-        }
-    }
-    footer()
 }
 
 fun LazyGridScope.fullWidth(content: @Composable () -> Unit) =

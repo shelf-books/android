@@ -573,13 +573,6 @@ fun seriesWebsite(work: Int) = "$COVER_PROXY/series/$work"
 
 fun bookWebsite(work: Int, language: String) = "$COVER_PROXY/b/$work/$language"
 
-fun Context.shareLink(title: String, website: String) {
-    val send = Intent(Intent.ACTION_SEND)
-        .setType("text/plain")
-        .putExtra(Intent.EXTRA_TEXT, "$title $website")
-    startActivity(Intent.createChooser(send, null))
-}
-
 fun authorWebsite(author: Author) =
     "$COVER_PROXY/a/${author.number}".takeIf { author.number < SYNTHETIC }
 
@@ -593,12 +586,12 @@ private fun PageMenu(title: String, website: String?) {
     IconAction(Icons.Rounded.MoreVert, label, tint = Look.colors.soft) { open = true }
     if (!open) return
     Sheet({ open = false }, title, padded = false) {
-        OptionRow(stringResource(R.string.share), icon = Icons.Rounded.Share) {
+        OptionRow(stringResource(R.string.share), Icons.Rounded.Share) {
             open = false
-            context.shareLink(title, website)
+            context.shareText("$title $website")
         }
         val icon = Icons.AutoMirrored.Rounded.OpenInNew
-        OptionRow(stringResource(R.string.open_website), icon = icon) {
+        OptionRow(stringResource(R.string.open_website), icon) {
             open = false
             uriHandler.openUri(website)
         }

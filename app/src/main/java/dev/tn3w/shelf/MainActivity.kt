@@ -612,10 +612,7 @@ private fun BookPane(
     val navigator = remember(controller, pane) { Navigator(controller, pane, pane) }
     NavHost(pane, startDestination = NoBookRoute, modifier) {
         composable<NoBookRoute> {}
-        screen<BookRoute> {
-            val route = it.toRoute<BookRoute>()
-            BookScreen(route.work, route.origin, navigator)
-        }
+        bookScreen(navigator)
     }
 }
 
@@ -639,10 +636,7 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
         screen<LibraryRoute>(scrim = true) { LibraryScreen(navigator) }
         screen<ExploreRoute>(scrim = true) { ExploreScreen(navigator) }
         screen<SearchRoute>(scrim = true) { Readable { SearchScreen(navigator) } }
-        screen<BookRoute> {
-            val route = it.toRoute<BookRoute>()
-            BookScreen(route.work, route.origin, navigator)
-        }
+        bookScreen(navigator)
         screen<AuthorRoute> {
             val route = it.toRoute<AuthorRoute>()
             AuthorScreen(Author(route.number, route.name), navigator)
@@ -664,6 +658,11 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
             Readable { SettingsScreen(it.toRoute<SettingsRoute>().page, navigator) }
         }
     }
+}
+
+private fun NavGraphBuilder.bookScreen(navigator: Navigator) = screen<BookRoute> {
+    val route = it.toRoute<BookRoute>()
+    BookScreen(route.work, route.origin, navigator)
 }
 
 private inline fun <reified T : Any> NavGraphBuilder.screen(

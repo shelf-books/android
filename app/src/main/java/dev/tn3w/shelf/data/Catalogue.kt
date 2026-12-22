@@ -367,10 +367,7 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
             .toIntArray()
     }
 
-    fun popularWorks(limit: Int, tag: Int? = null) =
-        if (tag == null) topOfAll(limit) else topWorks(tagWorks(tag), limit)
-
-    private fun topOfAll(limit: Int): List<Int> {
+    fun popularWorks(limit: Int): List<Int> {
         if (limit <= 0) return emptyList()
         val heap = PriorityQueue<Int>(limit + 1) { left, right ->
             scoreAt(left).compareTo(scoreAt(right))

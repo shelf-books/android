@@ -114,13 +114,12 @@ fun Rule(modifier: Modifier = Modifier) =
 fun IconAction(
     icon: ImageVector,
     description: String,
-    modifier: Modifier = Modifier,
     tint: Color = LocalContentColor.current,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     Box(
-        modifier.size(LocalTouchTarget.current)
+        Modifier.size(LocalTouchTarget.current)
             .clip(CircleShape)
             .clickable(enabled, role = Role.Button, onClick = onClick)
             .alpha(if (enabled) 1f else DISABLED_ALPHA),
@@ -516,7 +515,6 @@ private fun spin(): Float {
 fun Meter(
     progress: Float?,
     modifier: Modifier = Modifier.fillMaxWidth(),
-    color: Color = Look.colors.accent,
     height: Dp = 4.dp,
 ) {
     val colors = Look.colors
@@ -531,33 +529,28 @@ fun Meter(
     ) {
         if (progress != null) {
             val filled = Size(size.width * progress.coerceIn(0f, 1f), size.height)
-            return@Canvas drawRoundRect(color, size = filled)
+            return@Canvas drawRoundRect(colors.accent, size = filled)
         }
         val length = size.width * 0.35f
         val left = (size.width + length) * phase - length
-        drawRoundRect(color, Offset(left, 0f), Size(length, size.height))
+        drawRoundRect(colors.accent, Offset(left, 0f), Size(length, size.height))
     }
 }
 
 @Composable
-fun Ring(
-    progress: Float?,
-    modifier: Modifier = Modifier,
-    size: Dp = 22.dp,
-    color: Color = Look.colors.accent,
-) {
-    val track = Look.colors.line
-    val plain = Look.colors.plain
+fun Ring(progress: Float?, modifier: Modifier = Modifier, size: Dp = 22.dp) {
+    val colors = Look.colors
     val turn = if (progress == null) spin() else 0f
     Canvas(modifier.size(size)) {
         val stroke = Stroke(size.toPx() / 8, cap = StrokeCap.Round)
-        val thin = if (plain) Stroke(1.dp.toPx()) else stroke
+        val thin = if (colors.plain) Stroke(1.dp.toPx()) else stroke
         val inset = stroke.width / 2
         val box = Size(this.size.width - stroke.width, this.size.height - stroke.width)
         val corner = Offset(inset, inset)
-        drawArc(track, 0f, 360f, false, corner, box, style = thin)
+        drawArc(colors.line, 0f, 360f, false, corner, box, style = thin)
         val sweep = 360f * (progress?.coerceIn(0f, 1f) ?: 0.28f)
-        drawArc(color, turn * 360f - 90f, sweep, false, corner, box, style = stroke)
+        val start = turn * 360f - 90f
+        drawArc(colors.accent, start, sweep, false, corner, box, style = stroke)
     }
 }
 
@@ -576,8 +569,8 @@ fun Dot(filled: Boolean, size: Dp, color: Color = Look.colors.ink) {
 fun LoadingBar() = Meter(null, Modifier.fillMaxWidth().padding(ScreenPadding))
 
 @Composable
-fun Loading(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+fun Loading() {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Ring(null, size = 32.dp)
     }
 }

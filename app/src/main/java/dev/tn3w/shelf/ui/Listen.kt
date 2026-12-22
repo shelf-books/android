@@ -154,7 +154,8 @@ fun ListenDock(
             if (heard == null) return@DockRow
             if (heard.state.failed) return@DockRow Failed(work, title, heard, onSettings)
             if (!active) return@DockRow
-            Steps(heard)
+            Step(heard, forward = false)
+            Step(heard, forward = true)
             val more = if (expanded) R.string.show_less else R.string.more
             val arrow = Icons.Rounded.run { if (expanded) ExpandMore else ExpandLess }
             IconAction(arrow, stringResource(more)) { onExpand(!expanded) }
@@ -211,7 +212,11 @@ private fun StopAction(heard: Heard) {
 private fun status(heard: Heard?): String? {
     val state = heard?.state ?: return null
     if (state.failed) return stringResource(failureOf(heard))
-    if (!state.active) return null
+    return if (state.active) timeLeft(state) else null
+}
+
+@Composable
+private fun timeLeft(state: Narration): String {
     val locale = LocalConfiguration.current.locales[0]
     return stringResource(R.string.time_left, duration(state.secondsLeft, locale))
 }
@@ -259,20 +264,22 @@ private fun PlayCircle(playing: Boolean, size: Dp, onClick: () -> Unit) {
     ) { Icon(icon, stringResource(label), Modifier.size(size / 2), colors.onAccent) }
 }
 
-private val SPEECH_STEPS = listOf(
-    Icons.AutoMirrored.Rounded.KeyboardArrowLeft to R.string.previous_sentence,
-    Icons.AutoMirrored.Rounded.KeyboardArrowRight to R.string.next_sentence,
-)
-private val AUDIO_STEPS = listOf(
-    Icons.Rounded.Replay10 to R.string.rewind,
-    Icons.Rounded.Forward10 to R.string.fast_forward,
-)
+private val PREVIOUS_SENTENCE =
+    Icons.AutoMirrored.Rounded.KeyboardArrowLeft to R.string.previous_sentence
+private val NEXT_SENTENCE =
+    Icons.AutoMirrored.Rounded.KeyboardArrowRight to R.string.next_sentence
+private val REWIND = Icons.Rounded.Replay10 to R.string.rewind
+private val FAST_FORWARD = Icons.Rounded.Forward10 to R.string.fast_forward
 
 @Composable
-private fun Steps(heard: Heard) {
-    val (back, forward) = if (heard.isAudio) AUDIO_STEPS else SPEECH_STEPS
-    IconAction(back.first, stringResource(back.second)) { heard.playback.skip(-1) }
-    IconAction(forward.first, stringResource(forward.second)) { heard.playback.skip(1) }
+private fun Step(heard: Heard, forward: Boolean) {
+    val (icon, label) = when {
+        heard.isAudio -> if (forward) FAST_FORWARD else REWIND
+        else -> if (forward) NEXT_SENTENCE else PREVIOUS_SENTENCE
+    }
+    IconAction(icon, stringResource(label)) {
+        heard.playback.skip(if (forward) 1 else -1)
+    }
 }
 
 @Composable
@@ -401,14 +408,9 @@ private fun FullPlayer(heard: Heard) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ChapterStep(previous = true, heard.playback)
-            val (back, forward) = if (heard.isAudio) AUDIO_STEPS else SPEECH_STEPS
-            IconAction(back.first, stringResource(back.second)) {
-                heard.playback.skip(-1)
-            }
+            Step(heard, forward = false)
             PlayCircle(state.playing, 72.dp, heard.playback::toggle)
-            IconAction(forward.first, stringResource(forward.second)) {
-                heard.playback.skip(1)
-            }
+            Step(heard, forward = true)
             ChapterStep(previous = false, heard.playback)
         }
     }
@@ -438,14 +440,14 @@ private fun ListenMenu(
             action()
         }
         val settings = stringResource(R.string.voice_settings)
-        OptionRow(settings, icon = Icons.Rounded.Tune) { choose(onSettings) }
+        OptionRow(settings, Icons.Rounded.Tune) { choose(onSettings) }
         onImport?.let {
             val import = stringResource(R.string.import_book)
-            OptionRow(import, icon = Icons.Rounded.FileOpen) { choose(it) }
+            OptionRow(import, Icons.Rounded.FileOpen) { choose(it) }
         }
         if (isAudio) {
             val remove = stringResource(R.string.remove_audiobook)
-            OptionRow(remove, icon = Icons.Rounded.LinkOff) {
+            OptionRow(remove, Icons.Rounded.LinkOff) {
                 choose {
                     audiobooks.detach(work)
                     onRemoved()
@@ -453,7 +455,7 @@ private fun ListenMenu(
             }
         } else {
             val add = stringResource(R.string.add_audiobook)
-            OptionRow(add, icon = Icons.Rounded.Headphones) {
+            OptionRow(add, Icons.Rounded.Headphones) {
                 choose { picker.launch(arrayOf("audio/*")) }
             }
         }
@@ -499,9 +501,8 @@ private fun Scrub(state: Narration, playback: Playback, modifier: Modifier = Mod
 private fun ProgressHints(state: Narration, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         val percent = 100 * state.index / maxOf(1, state.count - 1)
-        val locale = LocalConfiguration.current.locales[0]
         Hint("$percent%")
-        Hint(stringResource(R.string.time_left, duration(state.secondsLeft, locale)))
+        Hint(timeLeft(state))
     }
 }
 

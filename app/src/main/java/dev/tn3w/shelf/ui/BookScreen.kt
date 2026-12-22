@@ -239,7 +239,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                 book, hidden.takeIf { entry == null }, removable, viewModel,
                 onImport = import.takeIf { !hasFile && freeFirst },
                 onGetFree = getFree.takeIf { canGetFree && !freeFirst },
-                onShare = website?.let { { context.shareLink(book.title, it) } },
+                onShare = website?.let { { context.shareText("${book.title} $it") } },
                 onWebsite = website?.let { { uriHandler.openUri(it) } },
                 onDismiss = { menu = false },
                 onRemove = { confirmDelete = true },
@@ -318,7 +318,7 @@ private fun BookMenu(
     @Composable
     fun Option(label: Int, icon: ImageVector, action: (() -> Unit)?) {
         if (action == null) return
-        OptionRow(stringResource(label), icon = icon) {
+        OptionRow(stringResource(label), icon) {
             onDismiss()
             action()
         }
@@ -331,14 +331,14 @@ private fun BookMenu(
         if (hidden != null) {
             val icon = if (hidden) Icons.Rounded.Visibility else Icons.Rounded.Block
             val label = if (hidden) R.string.show_again else R.string.not_for_me
-            OptionRow(stringResource(label), icon = icon) {
+            OptionRow(stringResource(label), icon) {
                 onDismiss()
                 viewModel.setHidden(book, !hidden)
             }
         }
         if (removable) {
             val label = stringResource(R.string.delete_book)
-            OptionRow(label, icon = Icons.Rounded.DeleteOutline) {
+            OptionRow(label, Icons.Rounded.DeleteOutline) {
                 onDismiss()
                 onRemove()
             }

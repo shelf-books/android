@@ -127,8 +127,8 @@ fun wrappedYear(today: LocalDate) = when (today.month) {
 private fun dayOf(millis: Long, zone: ZoneId) =
     millis.takeIf { it > 0 }?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
 
-fun millisOf(day: LocalDate, zone: ZoneId = ZoneId.systemDefault()) =
-    day.atStartOfDay(zone).toInstant().toEpochMilli()
+fun millisOf(day: LocalDate) =
+    day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
 fun Saved.finishedOn(zone: ZoneId = ZoneId.systemDefault()) =
     if (shelf == Shelf.Read) dayOf(finishedAt, zone) else null
@@ -136,7 +136,7 @@ fun Saved.finishedOn(zone: ZoneId = ZoneId.systemDefault()) =
 fun Saved.startedOn(zone: ZoneId = ZoneId.systemDefault()) =
     if (shelf == Shelf.Want) null else dayOf(started, zone)
 
-fun Saved.lentDay(zone: ZoneId = ZoneId.systemDefault()) = dayOf(lentOn, zone)
+fun Saved.lentDay() = dayOf(lentOn, ZoneId.systemDefault())
 
 fun Saved.daysToFinish(zone: ZoneId = ZoneId.systemDefault()): Int? {
     val start = startedOn(zone) ?: return null
