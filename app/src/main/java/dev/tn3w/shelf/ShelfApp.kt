@@ -119,8 +119,8 @@ class ShelfApp :
         scanCopy.readBytes()
     }
 
-    fun keepBundled() {
-        packs.copyBundled()
+    suspend fun keepBundled() {
+        packs.copyBundled(bookLanguage(library.settings.first()))
         if (!BuildConfig.BUNDLED_SCAN_MODEL) return
         replaceFile(scanCopy) { temporary ->
             assets.open(SCAN_MODEL).use { input ->

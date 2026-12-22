@@ -293,8 +293,9 @@ class Packs(private val context: Context) {
     private fun installed(language: String) =
         (bundled + downloaded()).filter { it.language == language }
 
-    fun copyBundled() {
-        bundled.filterNot { binOf(it.id).exists() }.forEach { file ->
+    fun copyBundled(language: String) {
+        val files = bundled.filter { it.language == language }
+        files.filterNot { binOf(it.id).exists() }.forEach { file ->
             replaceFile(binOf(file.id)) { temporary ->
                 context.assets.open("${file.id}.bin").use { input ->
                     temporary.outputStream().use { input.copyTo(it) }

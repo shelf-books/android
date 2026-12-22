@@ -12,12 +12,11 @@ val catalogueRelease = "catalogue-2026-12-22"
 val catalogueManifestSha256 =
     "5397a28b03506244fb53dd271a40265c929dcbc76d25df9b72af9d6c8fb91b14"
 val catalogueFormat = 2
-val bundledLanguage = "en"
-val bundledPacks = listOf("core", "ranks")
+val bundledPacks = "(de|en|es|pt|zh)-(core|ranks)-.*"
 val appLocales = file("src/main/res").list().orEmpty()
     .filter { it.matches(Regex("values-[a-z]{2,3}(-r[A-Z]{2})?")) }
     .map { it.removePrefix("values-") }
-    .plus(bundledLanguage)
+    .plus("en")
     .sorted()
 
 data class Distribution(
@@ -145,7 +144,7 @@ abstract class DownloadCatalogue : DefaultTask() {
     abstract val format: Property<Int>
 
     @get:Input
-    abstract val filter: ListProperty<String>
+    abstract val filter: Property<String>
 
     @get:OutputDirectory
     abstract val output: DirectoryProperty
@@ -166,15 +165,14 @@ abstract class DownloadCatalogue : DefaultTask() {
         directory.mkdirs()
         directory.resolve("manifest.json").writeBytes(manifestBytes)
         val segments = (manifest["segments"] as List<*>).map { it as Map<*, *> }
-        for (segment in segments.filter { wanted(it["id"] as String) }) {
+        val wanted = Regex(filter.get())
+        for (segment in segments.filter { wanted.matches(it["id"] as String) }) {
             val id = segment["id"]
             val bytes = fetch(segment["url"] as String)
             check(digest(bytes) == segment["sha256"]) { "checksum mismatch for $id" }
             directory.resolve("$id.bin").writeBytes(bytes)
         }
     }
-
-    private fun wanted(id: String) = filter.get().any { Regex(it).matches(id) }
 
     private fun fetch(url: String) = URI(url).toURL().readBytes()
 
@@ -183,17 +181,17 @@ abstract class DownloadCatalogue : DefaultTask() {
         .joinToString("") { "%02x".format(it) }
 }
 
-fun catalogueTask(taskName: String, packs: List<String>) =
+fun catalogueTask(taskName: String, packs: String) =
     tasks.register<DownloadCatalogue>(taskName) {
         release = catalogueRelease
         manifestSha256 = catalogueManifestSha256
         format = catalogueFormat
-        filter = packs.map { "$bundledLanguage-$it-.*" }
+        filter = packs
         output = layout.buildDirectory.dir("generated/$taskName")
     }
 
 val catalogueAssets = catalogueTask("downloadCatalogue", bundledPacks)
-val manifestAssets = catalogueTask("downloadManifest", emptyList())
+val manifestAssets = catalogueTask("downloadManifest", "")
 
 androidComponents.onVariants { variant ->
     val distribution = distributions.getValue(variant.flavorName.orEmpty())
