@@ -651,4 +651,7 @@
     <string name="share_shelf_hint">Реци пријатељу који чита</string>
     <string name="share_shelf_text">Shelf: бесплатна офлајн апликација за књиге без огласа и без налога. %s</string>
     <string name="support_prompt">Свиђа ти се Shelf? Звездица на GitHub-у помаже другима да га пронађу. Питамо само овај пут.</string>
+    <string name="scan_button">Дугме за скенирање у претрази</string>
+    <string name="scan_button_hint">Прикажи дугме камере за скенирање корица и бар-кодова.</string>
+    <string name="scan_nothing">Ништа није пронађено. Покушајте поново уз више светла или ближе.</string>
 </resources>

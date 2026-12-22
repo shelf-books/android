@@ -34,6 +34,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.*
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.dp
@@ -390,6 +392,10 @@ private fun GeneralSettings(navigator: Navigator) {
             update { it.copy(eInk = on) }
         }
         if (!settings.eInk) DisplaySettings(settings, update)
+        val scan = settings.scanButton
+        SwitchRow(R.string.scan_button, R.string.scan_button_hint, scan) { on ->
+            update { it.copy(scanButton = on) }
+        }
     }
     SettingsGroup(stringResource(R.string.language)) {
         AppLanguageChoice()
@@ -440,6 +446,7 @@ private fun ReadingSettings() {
             update { it.copy(yearlyGoal = goal) }
         }
     }
+    val textSize = stringResource(R.string.text_size)
     SettingsGroup(stringResource(R.string.reader)) {
         ReaderPreview(settings.copy(fontScale = scale))
         Row(
@@ -449,7 +456,7 @@ private fun ReadingSettings() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                stringResource(R.string.text_size),
+                textSize,
                 Modifier.weight(1f),
                 style = Look.type.subhead,
             )
@@ -458,7 +465,8 @@ private fun ReadingSettings() {
         Scrubber(
             scale,
             { scale = it },
-            Modifier.padding(horizontal = ScreenPadding - 9.dp),
+            Modifier.padding(horizontal = ScreenPadding - 9.dp)
+                .semantics { contentDescription = textSize },
             range = FONT_SCALES,
             steps = 10,
             onFinished = { update { it.copy(fontScale = scale) } },
@@ -690,6 +698,7 @@ private fun TypefaceChoice(settings: Settings, update: SettingsUpdate) {
     }
     if (settings.font != ReaderFont.Dyslexic || dyslexic == null) return
     ModelRow(DYSLEXIC_FONT, listOf(dyslexic), offline)
+    Credits(listOf(dyslexic))
 }
 
 @Composable
@@ -927,7 +936,7 @@ fun SwitchRow(
     hint?.let { stringResource(it) },
     enabled = enabled,
     onClick = { onChange(!checked) },
-) { Toggle(checked, onChange, enabled, RowToggle) }
+) { Toggle(checked, null, enabled, RowToggle) }
 
 val TickShape = RoundedCornerShape(6.dp)
 

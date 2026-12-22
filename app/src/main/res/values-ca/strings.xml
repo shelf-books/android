@@ -651,4 +651,7 @@
     <string name="share_shelf_hint">Explica-ho a un amic que llegeixi</string>
     <string name="share_shelf_text">Shelf: una aplicació de llibres gratuïta i fora de línia, sense anuncis ni comptes. %s</string>
     <string name="support_prompt">T’agrada Shelf? Una estrella a GitHub ajuda altres persones a trobar-lo. És l’únic cop que t’ho demanem.</string>
+    <string name="scan_button">Botó d’escaneig a la cerca</string>
+    <string name="scan_button_hint">Mostra el botó de la càmera per escanejar cobertes i codis de barres.</string>
+    <string name="scan_nothing">No s’ha trobat res. Torna-ho a provar amb més llum o més a prop.</string>
 </resources>

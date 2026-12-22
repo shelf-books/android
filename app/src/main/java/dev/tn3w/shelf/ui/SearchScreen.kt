@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -133,6 +134,8 @@ fun SearchScreen(navigator: Navigator) {
     val recent by viewModel.recent.collectAsStateWithLifecycle()
     var addingOwn by rememberSaveable { mutableStateOf(false) }
     val selection = rememberSelection()
+    val focus = LocalFocusManager.current
+    val listState = rememberLazyListState()
 
     LaunchedEffect(query, loaded, filter, keywords) {
         val current = loaded ?: return@LaunchedEffect
@@ -147,6 +150,7 @@ fun SearchScreen(navigator: Navigator) {
             }
         }
         viewModel.searched = key
+        listState.scrollToItem(0)
     }
 
     fun saveQuery() = viewModel.remember(query)
@@ -182,7 +186,10 @@ fun SearchScreen(navigator: Navigator) {
             query = query,
             onChange = { query = it },
             hint = stringResource(R.string.search_hint),
-            onSubmit = { saveQuery() },
+            onSubmit = {
+                saveQuery()
+                focus.clearFocus()
+            },
             onScan = onScan,
         )
         val tags = loaded?.catalogue?.tags.orEmpty()
@@ -214,7 +221,8 @@ fun SearchScreen(navigator: Navigator) {
                 missingPackFooter(missing, downloads, viewModel::download)
             })
         }
-        LazyColumn(contentPadding = PaddingValues(bottom = bottomSpace())) {
+        val padding = PaddingValues(bottom = bottomSpace())
+        LazyColumn(state = listState, contentPadding = padding) {
             if (current == null) {
                 onScan?.let { scanRow(it) }
                 recentSearches(recent.orEmpty(), { query = it }, viewModel::clearSearches)
@@ -347,16 +355,15 @@ private fun ResultFilters(
     onlyReadable: Boolean,
     onReadable: (Boolean) -> Unit,
 ) {
-    var open by rememberSaveable { mutableStateOf(false) }
+    val sorts = ResultSort.entries - ResultSort.Relevance
     FilterRow {
-        FilterChip(filter.sort != ResultSort.Relevance || onlyReadable) { open = true }
+        FilterMenuChip(
+            stringResource(R.string.sort),
+            sorts.map { stringResource(it.label) to it },
+            filter.sort,
+        ) { onSort(it ?: ResultSort.Relevance) }
         if (facets.isNotEmpty()) GenreChip(facets, filter.tag, onTag)
         EraChip(filter.era?.let(ERAS::indexOf), onEra)
-    }
-    if (!open) return
-    Sheet({ open = false }, stringResource(R.string.sort_filter)) {
-        val sorts = ResultSort.entries.map { stringResource(it.label) to it }
-        ChoiceGroup(stringResource(R.string.sort), sorts, filter.sort, onSort)
         ReadyChip(onlyReadable, onReadable)
     }
 }
@@ -380,6 +387,7 @@ private fun scan(navigator: Navigator): (() -> Unit)? {
     val manager = context.packageManager
     if (!manager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) return null
     if (!(context.applicationContext as ShelfApp).canScan) return null
+    if (loadedSettings()?.scanButton == false) return null
     return {
         if (ContextCompat.checkSelfPermission(context, CAMERA) == PERMISSION_GRANTED) {
             navigator.scan()

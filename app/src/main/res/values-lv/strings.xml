@@ -651,4 +651,7 @@
     <string name="share_shelf_hint">Pastāstiet draugam, kurš lasa</string>
     <string name="share_shelf_text">Shelf: bezmaksas bezsaistes grāmatu lietotne bez reklāmām un konta. %s</string>
     <string name="support_prompt">Patīk Shelf? Zvaigzne GitHub palīdz citiem to atrast. Mēs jautājam tikai šo vienu reizi.</string>
+    <string name="scan_button">Skenēšanas poga meklēšanā</string>
+    <string name="scan_button_hint">Rādīt kameras pogu vāku un svītrkodu skenēšanai.</string>
+    <string name="scan_nothing">Nekas netika atrasts. Mēģiniet vēlreiz ar vairāk gaismas vai tuvāk.</string>
 </resources>

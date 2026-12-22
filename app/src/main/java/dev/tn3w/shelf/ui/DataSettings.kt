@@ -20,10 +20,11 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.*
+import java.time.LocalDate
 
-private const val BACKUP_FILE = "shelf-library.zip"
+private val backupFile get() = "shelf-library-${LocalDate.now()}.zip"
 private val BACKUP_TYPES = arrayOf("application/zip", "application/octet-stream")
-private const val CSV_FILE = "shelf-library.csv"
+private val csvFile get() = "shelf-library-${LocalDate.now()}.csv"
 
 @Composable
 fun DataSettings() {
@@ -93,7 +94,7 @@ private fun BackupRows() {
         SettingsAction.BackupExport,
         Icons.Rounded.Upload,
         CreateDocument("application/zip"),
-        BACKUP_FILE,
+        backupFile,
         R.string.backup_exported,
         R.string.export_failed,
         viewModel.library::exportTo,
@@ -171,7 +172,7 @@ private fun CsvExportRow() {
         SettingsAction.CsvExport,
         Icons.Rounded.Upload,
         CreateDocument("text/csv"),
-        CSV_FILE,
+        csvFile,
         R.string.csv_exported,
         R.string.export_failed,
         viewModel.library::exportCsv,

@@ -35,6 +35,14 @@ private fun archive(vararg entries: Pair<String, String>): ByteArray {
 
 class LibraryTest {
     @Test
+    fun fontScaleStepsDoNotDrift() {
+        val scale = (1..3).fold(1f) { scale, _ -> steppedFontScale(scale, -0.1f) }
+        val back = (1..3).fold(scale) { current, _ -> steppedFontScale(current, 0.1f) }
+        assertEquals(1f, back)
+        assertEquals(FONT_SCALES.endInclusive, steppedFontScale(1.8f, 0.1f))
+    }
+
+    @Test
     fun formatsToggle() {
         val paper = Saved(1, Shelf.Read, 0).toggledFormat(BookFormat.Paper)
         val both = paper.toggledFormat(BookFormat.Ebook)

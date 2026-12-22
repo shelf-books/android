@@ -10,10 +10,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import dev.tn3w.shelf.data.Block
 import dev.tn3w.shelf.data.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +35,35 @@ class ReaderTest {
         }
 
         assertEquals(listOf(0..17, 18..23, 24..30), paragraphRanges(text))
+    }
+
+    @Test
+    fun bookmarkExcerptSkipsHeadingsAndSeparatesParagraphs() {
+        val heading = ParagraphStyle(textAlign = TextAlign.Center)
+        val text = buildAnnotatedString {
+            withStyle(heading) { append("IV.") }
+            withStyle(ParagraphStyle()) { append("Rain fell.") }
+            withStyle(ParagraphStyle()) { append("Then sun.") }
+        }
+
+        assertEquals("Rain fell. Then sun.", pageExcerpt(text))
+    }
+
+    @Test
+    fun scrolledPagesEndBetweenParagraphs() {
+        assertEquals(30, paragraphEnd(listOf(10, 30, 50), start = 0, end = 44))
+        assertEquals(50, paragraphEnd(listOf(10, 30, 50), start = 30, end = 50))
+        assertEquals(44, paragraphEnd(listOf(10, 30, 50), start = 30, end = 44))
+    }
+
+    @Test
+    fun readShareCountsCharactersAcrossSections() {
+        val sections = listOf(
+            listOf(Block("One."), Block("Two.")),
+            emptyList(),
+            listOf(Block("Three.")),
+        )
+        assertEquals(listOf(0, 8, 8, 14), charactersBefore(sections))
     }
 
     @Test

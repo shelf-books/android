@@ -666,4 +666,7 @@
     <string name="share_shelf_hint">Розкажіть другові, який читає</string>
     <string name="share_shelf_text">Shelf: безкоштовний офлайн-застосунок для книг без реклами й облікового запису. %s</string>
     <string name="support_prompt">Подобається Shelf? Зірка на GitHub допомагає іншим його знайти. Ми питаємо лише цей раз.</string>
+    <string name="scan_button">Кнопка сканування в пошуку</string>
+    <string name="scan_button_hint">Показувати кнопку камери для сканування обкладинок і штрихкодів.</string>
+    <string name="scan_nothing">Нічого не знайдено. Спробуйте ще раз за кращого освітлення або ближче.</string>
 </resources>

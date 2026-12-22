@@ -666,4 +666,7 @@
     <string name="share_shelf_hint">Papasakokite skaitančiam draugui</string>
     <string name="share_shelf_text">Shelf: nemokama knygų programėlė, veikianti neprisijungus, be reklamų ir paskyrų. %s</string>
     <string name="support_prompt">Patinka Shelf? Žvaigždutė GitHub padeda kitiems ją rasti. Prašome tik šį kartą.</string>
+    <string name="scan_button">Skenavimo mygtukas paieškoje</string>
+    <string name="scan_button_hint">Rodyti kameros mygtuką viršeliams ir brūkšniniams kodams skenuoti.</string>
+    <string name="scan_nothing">Nieko nerasta. Bandykite dar kartą su daugiau šviesos arba arčiau.</string>
 </resources>

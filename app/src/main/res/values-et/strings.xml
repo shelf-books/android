@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Räägi sõbrale, kes loeb</string>
     <string name="share_shelf_text">Shelf: tasuta võrguühenduseta raamaturakendus ilma reklaamide ja kontota. %s</string>
     <string name="support_prompt">Kas Shelf meeldib? Täht GitHubis aitab teistel selle leida. Küsime ainult seekord.</string>
+    <string name="scan_button">Skannimisnupp otsingus</string>
+    <string name="scan_button_hint">Näita kaameranuppu kaante ja ribakoodide skannimiseks.</string>
+    <string name="scan_nothing">Midagi ei leitud. Proovi uuesti parema valguse käes või lähemalt.</string>
 </resources>

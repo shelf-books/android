@@ -640,4 +640,7 @@
     <string name="share_shelf_hint">Tell a friend who reads</string>
     <string name="share_shelf_text">Shelf: a free, offline book app with no ads and no account. %s</string>
     <string name="support_prompt">Enjoying Shelf? A star on GitHub helps others find it. This is the only time we ask.</string>
+    <string name="scan_button">Scan button in search</string>
+    <string name="scan_button_hint">Show the camera button for scanning covers and barcodes.</string>
+    <string name="scan_nothing">Nothing found. Try again with more light or closer.</string>
 </resources>

@@ -329,9 +329,7 @@ fun OwnBookSheet(query: String, navigator: Navigator, onDismiss: () -> Unit) {
     val authorFocus = remember { FocusRequester() }
     val book = ownBook(title.trim(), author.trim())
     val shownTitle = book.title.ifEmpty { stringResource(R.string.title) }
-    val shownAuthor = book.author.ifEmpty { stringResource(R.string.author) }
-    val placeholder =
-        book.copy(title = shownTitle, authors = listOf(Author(0, shownAuthor)))
+    val placeholder = book.copy(title = shownTitle)
     var preview by remember { mutableStateOf(placeholder) }
     var match by remember { mutableStateOf<Book?>(null) }
     var useMatch by rememberSaveable { mutableStateOf(true) }

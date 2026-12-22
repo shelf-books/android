@@ -31,6 +31,7 @@ import dev.tn3w.shelf.ShelfApp
 import dev.tn3w.shelf.SimilarKind
 import dev.tn3w.shelf.SimilarRoute
 import dev.tn3w.shelf.data.*
+import dev.tn3w.shelf.openedBook
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -149,7 +150,8 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
     val progress by viewModel.library.progress.collectAsStateWithLifecycle(emptyMap())
     val highlights by viewModel.library.highlights.collectAsStateWithLifecycle(emptyMap())
     val entry = saved.firstOrNull { it.work == work }
-    val book = details?.book ?: entry?.toBook()
+    val opened = remember(work) { openedBook?.takeIf { it.work == work } }
+    val book = details?.book ?: entry?.toBook() ?: opened
     val position = progress[work]
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val dismissed by viewModel.library.dismissed.collectAsStateWithLifecycle(emptySet())

@@ -40,6 +40,7 @@ import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -54,6 +55,9 @@ private val SYNC_FILE = Regex("""shelf-sync-\w+\.json""")
 private val AUTOMATIC_BACKUP = Regex("""shelf-\d{4}-\d{2}-\d{2}\.zip""")
 private val BOOK_FILE = Regex("""(-?\d+)(\.\w+|-cover-\d+)""")
 val FONT_SCALES = 0.7f..1.8f
+
+fun steppedFontScale(scale: Float, change: Float) =
+    (((scale + change) * 10).roundToInt() / 10f).coerceIn(FONT_SCALES)
 val SPACING_RANGE = 1.35f..1.8f
 val PARAGRAPH_SPACING_RANGE = 0f..1f
 val MARGIN_RANGE = 16..44
@@ -240,14 +244,16 @@ data class Progress(
     val rightToLeft: Boolean? = null,
     val listened: Boolean = false,
     val spoken: Int = 0,
+    val read: Float? = null,
 ) {
     val fraction
-        get() = if (pages > 0) (page + 1f) / pages else null
+        get() = read ?: if (pages > 0) (page + 1f) / pages else null
 
     fun listenedTo(audiobook: Audiobook): Progress {
         if (pages <= 0 || audiobook.seconds <= 0) return this
         val heard = (audiobook.second.toLong() * pages / audiobook.seconds).toInt()
-        return copy(page = heard.coerceIn(0, pages - 1), listened = true, spoken = 0)
+        val page = heard.coerceIn(0, pages - 1)
+        return copy(page = page, listened = true, spoken = 0, read = null)
     }
 
     fun pageAt(passage: Int, start: Int, count: Int): Int {
@@ -294,6 +300,7 @@ data class Settings(
     val blackTheme: Boolean = false,
     val wallpaperColors: Boolean = true,
     val eInk: Boolean = false,
+    val scanButton: Boolean = true,
     val dailyGoal: Int = 10,
     val yearlyGoal: Int = 0,
     val reminder: Boolean = false,
@@ -584,7 +591,12 @@ internal fun keptPosition(stored: Progress?, start: Progress, next: Progress?): 
     val onPage = stored != null && stored.file == start.file && !stored.isBefore(start) &&
         (next == null || stored.isBefore(next))
     if (!onPage) return start
-    return stored.copy(page = start.page, pages = start.pages, listened = false)
+    return stored.copy(
+        page = start.page,
+        pages = start.pages,
+        listened = false,
+        read = start.read,
+    )
 }
 
 private fun ReadingState.withProgress(work: Int, progress: Progress, pagesRead: Int) =

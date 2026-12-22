@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Szólj egy barátodnak, aki olvas</string>
     <string name="share_shelf_text">Shelf: ingyenes, offline könyvalkalmazás hirdetések és fiók nélkül. %s</string>
     <string name="support_prompt">Tetszik a Shelf? Egy csillag a GitHubon segít másoknak megtalálni. Csak most az egyszer kérjük.</string>
+    <string name="scan_button">Beolvasás gomb a keresésben</string>
+    <string name="scan_button_hint">A kamera gomb megjelenítése borítók és vonalkódok beolvasásához.</string>
+    <string name="scan_nothing">Nincs találat. Próbáld újra több fénnyel vagy közelebbről.</string>
 </resources>

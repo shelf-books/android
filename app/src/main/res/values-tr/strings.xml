@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Kitap okuyan bir arkadaşına anlat</string>
     <string name="share_shelf_text">Shelf: reklamsız ve hesapsız, ücretsiz, çevrimdışı bir kitap uygulaması. %s</string>
     <string name="support_prompt">Shelf’i beğendin mi? GitHub’da bir yıldız başkalarının onu bulmasına yardım eder. Bunu yalnızca bir kez soruyoruz.</string>
+    <string name="scan_button">Aramada tarama düğmesi</string>
+    <string name="scan_button_hint">Kapakları ve barkodları taramak için kamera düğmesini göster.</string>
+    <string name="scan_nothing">Hiçbir şey bulunamadı. Daha fazla ışıkla veya daha yakından tekrar deneyin.</string>
 </resources>

@@ -236,6 +236,7 @@ fun ExploreScreen(navigator: Navigator) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }
             return@LazyColumn
         }
+        if (genres == null) return@LazyColumn item { LoadingBar() }
         hero?.let { item { HeroCard(it, tones.first()) { navigator.tag(it.tag.id) } } }
         val rows = tiles.zip(tones).drop(1).chunked(2)
         if (rows.isNotEmpty()) {

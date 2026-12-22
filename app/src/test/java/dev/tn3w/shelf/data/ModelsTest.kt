@@ -1,5 +1,6 @@
 package dev.tn3w.shelf.data
 
+import dev.tn3w.shelf.ui.sharedCredits
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -29,6 +30,15 @@ private fun manifest(vararg models: Model, format: Int = 1): String {
 }
 
 class ModelsTest {
+    @Test
+    fun creditsDifferingOnlyByLanguageAreShownOnce() {
+        val models = listOf("de", "en").map { language ->
+            model()
+                .copy(language = language, attribution = "Word List ($language), CC0")
+        }
+        assertEquals(listOf("Word List, CC0"), sharedCredits(models))
+    }
+
     @Test
     fun bundledManifestListsSpeakerAndVoices() {
         val models = parseModels(File("src/main/assets/voices.json").readText())

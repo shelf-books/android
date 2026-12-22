@@ -536,7 +536,8 @@ private fun Options(state: Narration, playback: Playback) {
         }
         if (voices.isNotEmpty()) {
             val current = voices.firstOrNull { it.name == state.voice }
-            val label = current?.title ?: stringResource(R.string.voice)
+            val word = stringResource(R.string.voice)
+            val label = current?.let { voiceName(it, word) } ?: word
             val icon = Icons.Rounded.RecordVoiceOver
             Tag(label, selected = choosing == Choosing.Voice, icon = icon) {
                 toggle(Choosing.Voice)
@@ -685,8 +686,7 @@ private fun VoiceList(voices: List<SpeechVoice>, state: Narration, narrator: Nar
                 Eyebrow(group, Modifier.padding(start = 10.dp, top = 8.dp, bottom = 4.dp))
             }
             members.forEach { voice ->
-                val numbered = voice.label.all(Char::isDigit)
-                val name = if (numbered) "$word ${voice.label}" else voice.label
+                val name = voiceName(voice, word, withGroup = false)
                 val select = { narrator.setVoice(voice.name) }
                 VoiceRow(name, voice.credit, sample, voice.name == state.voice, select) {
                     select()
@@ -695,6 +695,18 @@ private fun VoiceList(voices: List<SpeechVoice>, state: Narration, narrator: Nar
             }
         }
     }
+}
+
+private fun voiceName(
+    voice: SpeechVoice,
+    word: String,
+    withGroup: Boolean = true,
+): String {
+    val numbered = voice.label.all(Char::isDigit)
+    val name = if (numbered) "$word ${voice.label}" else voice.label
+    return listOf(name, voice.group.takeIf { withGroup }.orEmpty())
+        .filter(String::isNotBlank)
+        .joinToString(" · ")
 }
 
 @Composable
@@ -720,7 +732,10 @@ private fun VoiceRow(
             Text(name, color = content, style = Look.type.label, maxLines = 1)
             if (credit.isNotEmpty()) Hint(credit, color = content.copy(alpha = 0.7f))
         }
-        IconAction(Icons.Rounded.PlayArrow, sample, tint = content, onClick = onSample)
+        val description = "$sample · $name"
+        IconAction(
+            Icons.Rounded.PlayArrow, description, tint = content, onClick = onSample,
+        )
     }
 }
 

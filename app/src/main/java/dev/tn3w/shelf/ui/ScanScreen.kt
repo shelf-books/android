@@ -57,6 +57,7 @@ import dev.tn3w.shelf.Navigator
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.ShelfApp
 import dev.tn3w.shelf.data.*
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -128,7 +129,16 @@ fun ScanScreen(navigator: Navigator) {
     val scanner by viewModel.scanner.collectAsStateWithLifecycle()
     val found = viewModel.found
     val haptics = LocalHapticFeedback.current
+    var taps by remember { mutableIntStateOf(0) }
+    var missed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { viewModel.resume() }
+    LaunchedEffect(taps) {
+        if (taps == 0) return@LaunchedEffect
+        delay(TAP_MILLIS + 500L)
+        missed = viewModel.found == null
+        delay(3000)
+        missed = false
+    }
     LightBars()
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
@@ -138,6 +148,7 @@ fun ScanScreen(navigator: Navigator) {
                 analyze = current::next,
                 onFailed = viewModel::fail,
                 onShown = viewModel::unfreeze,
+                onTap = { taps++ },
             ) { work, frame, marks ->
                 if (!viewModel.show(work, frame, marks)) return@CameraPreview
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -149,8 +160,9 @@ fun ScanScreen(navigator: Navigator) {
             Box(Modifier.padding(top = statusBarHeight())) { BackBar(navigator::back) }
         }
         if (found == null && !viewModel.paused) {
+            val hint = if (missed) R.string.scan_nothing else R.string.scan_hint
             Text(
-                stringResource(viewModel.failure ?: R.string.scan_hint),
+                stringResource(viewModel.failure ?: hint),
                 Modifier.align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .padding(32.dp)
@@ -205,6 +217,7 @@ private fun CameraPreview(
     analyze: (Gray, Boolean) -> Step,
     onFailed: (Int) -> Unit,
     onShown: () -> Unit,
+    onTap: () -> Unit,
     onFound: (Int, Bitmap?, Marks) -> Unit,
 ) {
     val context = LocalContext.current
@@ -234,6 +247,7 @@ private fun CameraPreview(
         detectTapGestures {
             haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
             camera.capture()
+            onTap()
         }
     }
     Box(Modifier.fillMaxSize().then(tap)) {

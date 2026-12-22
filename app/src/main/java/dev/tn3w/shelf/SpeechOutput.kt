@@ -33,9 +33,7 @@ data class SpeechVoice(
     val label: String,
     val group: String = "",
     val credit: String = "",
-) {
-    val title get() = listOf(label, group).filter(String::isNotBlank).joinToString(" · ")
-}
+)
 
 internal fun voiceLabel(id: String) =
     id.split('_').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }

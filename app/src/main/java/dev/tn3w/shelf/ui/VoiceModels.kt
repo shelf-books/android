@@ -47,7 +47,24 @@ fun Dictionaries(offline: Boolean) {
         dictionaries.groupBy { it.language }.forEach { (language, choices) ->
             ModelRow(nativeName(language), choices, offline)
         }
+        Credits(dictionaries)
     }
+}
+
+internal fun sharedCredits(models: List<Model>) = models
+    .map { it.attribution.replace(" (${it.language})", "") }
+    .filter(String::isNotEmpty)
+    .distinct()
+
+@Composable
+fun Credits(models: List<Model>) {
+    val credits = sharedCredits(models)
+    if (credits.isEmpty()) return
+    Hint(
+        credits.joinToString("\n"),
+        Modifier.padding(horizontal = ScreenPadding, vertical = 8.dp),
+        color = Look.colors.faint,
+    )
 }
 
 @Composable
@@ -67,6 +84,7 @@ fun VoiceModelRows(
         val title = stringResource(R.string.model_speaker)
         ModelRow(title, listOf(speaker), offline, picked, onPick)
     }
+    Credits(voices.values.flatten() + usable.filter { it.kind == "speaker" })
     if (!showOthers || others.isEmpty()) return
     val icon = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore
     SettingRow(
@@ -111,9 +129,6 @@ fun ModelRow(
         Column(Modifier.weight(1f)) {
             Text(title, style = Look.type.subhead)
             Hint(summary.joinToString(" · "), Modifier.padding(top = 2.dp))
-            if (model.attribution.isNotEmpty()) {
-                Hint(model.attribution, color = Look.colors.faint)
-            }
             if (choices.size > 1) {
                 QualityChips(choices, model) {
                     chosen = it.id

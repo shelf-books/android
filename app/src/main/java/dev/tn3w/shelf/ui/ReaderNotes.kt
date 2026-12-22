@@ -108,6 +108,12 @@ class StackedText(val parts: List<TextPart>) {
         return part.layout.charAt(part.local(position))?.plus(part.start)
     }
 
+    fun lineStartAt(y: Float): Int {
+        val part = partAt(y)
+        val line = part.layout.getLineForVerticalPosition(y - part.top)
+        return part.start + part.layout.getLineStart(line)
+    }
+
     fun wordAt(position: Offset): TextRange {
         val part = partAt(position.y)
         val word = part.layout.getWordBoundary(

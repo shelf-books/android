@@ -60,6 +60,7 @@ fun sourceOf(document: Document, progress: Progress): Source? = when (document) 
                 page = progress.pageAt(index, start, passages.size),
                 listened = false,
                 spoken = passage.text.length,
+                read = null,
             )
         }
     }

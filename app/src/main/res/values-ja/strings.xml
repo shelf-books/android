@@ -620,4 +620,7 @@
     <string name="share_shelf_hint">本好きの友だちに教える</string>
     <string name="share_shelf_text">Shelf：広告もアカウントもない、無料のオフライン読書アプリ。%s</string>
     <string name="support_prompt">Shelf を気に入っていただけましたか？GitHub のスターがほかの人が見つける助けになります。お願いするのはこの一度だけです。</string>
+    <string name="scan_button">検索にスキャンボタンを表示</string>
+    <string name="scan_button_hint">表紙やバーコードをスキャンするカメラボタンを表示します。</string>
+    <string name="scan_nothing">見つかりませんでした。明るい場所で、もっと近づけて再試行してください。</string>
 </resources>

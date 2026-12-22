@@ -651,4 +651,7 @@
     <string name="lent_to">Emprestado a %s</string>
     <string name="lent_out">Emprestados</string>
     <string name="returned">Devolvido</string>
+    <string name="scan_button">Botão de digitalizar na pesquisa</string>
+    <string name="scan_button_hint">Mostra o botão da câmara para digitalizar capas e códigos de barras.</string>
+    <string name="scan_nothing">Nada encontrado. Tente novamente com mais luz ou mais perto.</string>
 </resources>

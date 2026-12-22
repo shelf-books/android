@@ -35,6 +35,7 @@ import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -245,14 +246,14 @@ fun Toggle(
     val thumb = lerp(colors.soft, colors.onAccent, position)
     val toggle = onChange?.let {
         Modifier.toggleable(checked, enabled, Role.Switch, onValueChange = it)
-    }
+    } ?: Modifier.semantics { toggleableState = ToggleableState(checked) }
     Box(
         modifier.alpha(if (enabled) 1f else DISABLED_ALPHA)
             .size(50.dp, 30.dp)
             .clip(CircleShape)
             .background(track)
             .border(1.dp, lerp(colors.line, colors.accent, position), CircleShape)
-            .then(toggle ?: Modifier)
+            .then(toggle)
             .padding(4.dp),
     ) {
         Box(

@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Erzähl es jemandem, der gern liest</string>
     <string name="share_shelf_text">Shelf: eine kostenlose Offline-Bücher-App ohne Werbung und ohne Konto. %s</string>
     <string name="support_prompt">Gefällt dir Shelf? Ein Stern auf GitHub hilft anderen, es zu finden. Wir fragen nur dieses eine Mal.</string>
+    <string name="scan_button">Scan-Knopf in der Suche</string>
+    <string name="scan_button_hint">Zeigt den Kameraknopf zum Scannen von Covern und Barcodes.</string>
+    <string name="scan_nothing">Nichts gefunden. Versuche es mit mehr Licht oder näher dran.</string>
 </resources>

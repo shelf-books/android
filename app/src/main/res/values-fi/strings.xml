@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Kerro lukevalle ystävälle</string>
     <string name="share_shelf_text">Shelf: ilmainen offline-kirjasovellus ilman mainoksia ja tiliä. %s</string>
     <string name="support_prompt">Pidätkö Shelfistä? Tähti GitHubissa auttaa muita löytämään sen. Kysymme vain tämän kerran.</string>
+    <string name="scan_button">Skannauspainike haussa</string>
+    <string name="scan_button_hint">Näytä kamerapainike kansien ja viivakoodien skannaamiseen.</string>
+    <string name="scan_nothing">Mitään ei löytynyt. Yritä uudelleen paremmassa valossa tai lähempää.</string>
 </resources>

@@ -635,4 +635,7 @@
     <string name="share_shelf_hint">ಓದುವ ಸ್ನೇಹಿತರಿಗೆ ತಿಳಿಸಿ</string>
     <string name="share_shelf_text">Shelf: ಜಾಹೀರಾತು ಮತ್ತು ಖಾತೆ ಇಲ್ಲದ ಉಚಿತ, ಆಫ್‌ಲೈನ್ ಪುಸ್ತಕ ಆ್ಯಪ್. %s</string>
     <string name="support_prompt">Shelf ಇಷ್ಟವಾಯಿತೇ? GitHub ನಲ್ಲಿ ಒಂದು ಸ್ಟಾರ್ ಇತರರು ಅದನ್ನು ಕಂಡುಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ನಾವು ಕೇಳುವುದು ಇದೊಂದೇ ಬಾರಿ.</string>
+    <string name="scan_button">ಹುಡುಕಾಟದಲ್ಲಿ ಸ್ಕ್ಯಾನ್ ಬಟನ್</string>
+    <string name="scan_button_hint">ಮುಖಪುಟಗಳು ಮತ್ತು ಬಾರ್‌ಕೋಡ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಯಾಮೆರಾ ಬಟನ್ ತೋರಿಸಿ.</string>
+    <string name="scan_nothing">ಏನೂ ಸಿಗಲಿಲ್ಲ. ಹೆಚ್ಚು ಬೆಳಕಿನಲ್ಲಿ ಅಥವಾ ಹತ್ತಿರದಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

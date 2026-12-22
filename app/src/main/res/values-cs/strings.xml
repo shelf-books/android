@@ -666,4 +666,7 @@
     <string name="share_shelf_hint">Řekněte to kamarádovi, který čte</string>
     <string name="share_shelf_text">Shelf: bezplatná offline aplikace na knihy bez reklam a bez účtu. %s</string>
     <string name="support_prompt">Líbí se vám Shelf? Hvězdička na GitHubu pomůže ostatním ho najít. Ptáme se jen jednou.</string>
+    <string name="scan_button">Tlačítko skenování ve vyhledávání</string>
+    <string name="scan_button_hint">Zobrazí tlačítko fotoaparátu pro skenování obálek a čárových kódů.</string>
+    <string name="scan_nothing">Nic nenalezeno. Zkuste to znovu s více světla nebo blíž.</string>
 </resources>

@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Πες το σε έναν φίλο που διαβάζει</string>
     <string name="share_shelf_text">Shelf: μια δωρεάν εφαρμογή βιβλίων εκτός σύνδεσης, χωρίς διαφημίσεις και χωρίς λογαριασμό. %s</string>
     <string name="support_prompt">Σου αρέσει το Shelf; Ένα αστέρι στο GitHub βοηθά άλλους να το βρουν. Είναι η μόνη φορά που το ζητάμε.</string>
+    <string name="scan_button">Κουμπί σάρωσης στην αναζήτηση</string>
+    <string name="scan_button_hint">Εμφάνιση του κουμπιού κάμερας για σάρωση εξωφύλλων και γραμμωτών κωδικών.</string>
+    <string name="scan_nothing">Δεν βρέθηκε τίποτα. Δοκιμάστε ξανά με περισσότερο φως ή πιο κοντά.</string>
 </resources>

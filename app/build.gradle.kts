@@ -8,9 +8,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val catalogueRelease = "catalogue-2026-12-13-4"
+val catalogueRelease = "catalogue-2026-12-21-25"
 val catalogueManifestSha256 =
-    "eb4897efc763e8e636e1208c8aa0588c4a6abecece6b322919fe49a51e4a4250"
+    "3127c9358558e096b2c0cc934701b17e39ba0f6f6f3a73a7da2e5093e599eb8a"
 val catalogueFormat = 2
 val bundledLanguage = "en"
 val bundledPacks = listOf("core", "ranks")
@@ -51,8 +51,8 @@ android {
         applicationId = "dev.tn3w.shelf"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20
-        versionName = "1.8.0"
+        versionCode = 21
+        versionName = "1.9.0"
         buildConfigField("int", "CATALOGUE_FORMAT", "$catalogueFormat")
         externalNativeBuild {
             cmake {

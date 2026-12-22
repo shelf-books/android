@@ -126,6 +126,11 @@ private fun foldCharacter(character: Char): Char? {
     return FOLD[character]
 }
 
+private fun hasInitials(name: String, initials: List<String>): Boolean {
+    val words = tokenize(name)
+    return initials.all { initial -> words.any { it.startsWith(initial) } }
+}
+
 fun tokenize(text: String): List<String> {
     val tokens = mutableListOf<String>()
     val word = StringBuilder()
@@ -264,7 +269,7 @@ class Searcher(private val catalogue: Catalogue) {
 
     private fun termMatches(token: String, isLast: Boolean): List<TermMatch> {
         val matches = mutableListOf<TermMatch>()
-        val exactFrequency = segments.sumOf { it.term(token)?.frequency ?: 0 }
+        val exactFrequency = exactFrequency(token)
         if (exactFrequency > 0) matches += TermMatch(token, 1.0)
         var completionFrequency = 0
         if (isLast && token.length >= 2) {
@@ -331,16 +336,24 @@ class Searcher(private val catalogue: Catalogue) {
         return scored.filterValues { it > 0.0 }
     }
 
-    private fun isInSeriesNamed(book: Book, query: String): Boolean {
-        val series = catalogue.series(book.work) ?: return false
-        return tokenize(series.name).joinToString(" ") == query
+    private fun seriesNameOf(book: Book) =
+        catalogue.series(book.work)?.let { tokenize(it.name).joinToString(" ") }
+
+    private fun seriesStart(books: List<Book>, query: String): Book? {
+        val starts = books
+            .filter { catalogue.series(it.work)?.members?.firstOrNull() == it.work }
+            .sortedByDescending { catalogue.popularity(it.work) }
+        val named = starts.firstOrNull { seriesNameOf(it) == query } ?: return null
+        val author = named.authors.firstOrNull()
+        return starts.first {
+            val name = seriesNameOf(it).orEmpty()
+            name == query ||
+                (name.startsWith("$query ") && it.authors.firstOrNull() == author)
+        }
     }
 
-    private fun seriesBonus(book: Book, query: String): Double {
-        val series = catalogue.series(book.work) ?: return 0.0
-        if (tokenize(series.name).joinToString(" ") != query) return 0.0
-        return if (series.members.firstOrNull() == book.work) SERIES_START else 0.0
-    }
+    private fun exactFrequency(token: String) =
+        segments.sumOf { it.term(token)?.frequency ?: 0 }
 
     private fun queryOf(book: Book, perToken: List<TokenScores>) =
         perToken.map { it.terms[book.work] ?: it.token }
@@ -364,7 +377,11 @@ class Searcher(private val catalogue: Catalogue) {
         }
     }
 
-    private fun bonus(book: Book, perToken: List<TokenScores>): Double {
+    private fun bonus(
+        book: Book,
+        perToken: List<TokenScores>,
+        namesATitle: Boolean,
+    ): Double {
         val query = queryOf(book, perToken)
         val confidence = perToken.sumOf { it.scores[book.work] ?: 0.0 } / perToken.size
         val lastToken = perToken.last().token
@@ -392,9 +409,9 @@ class Searcher(private val catalogue: Catalogue) {
         if (titleHits in 1 until query.size && query.size <= titleHits + authorHits) {
             bonus += COMBO
         }
-        if (authorHits == query.size && titleHits < query.size) {
-            bonus += AUTHOR
-        }
+        val isOtherWord = completing && exactFrequency(lastToken) >= SPARSE_EXACT
+        val namesTheAuthor = authorHits == query.size && titleHits < query.size
+        if (namesTheAuthor && !namesATitle && !isOtherWord) bonus += AUTHOR * confidence
         return bonus
     }
 
@@ -467,10 +484,13 @@ class Searcher(private val catalogue: Catalogue) {
             .toList()
         val joined = tokens.joinToString(" ")
         val books = head.mapNotNull(catalogue::book)
-        val namesASeries = books.any { isInSeriesNamed(it, joined) }
+        fun titleOf(book: Book) = tokenize(mainTitle(book.title)).joinToString(" ")
+        val namesASeries = books.any { seriesNameOf(it) == joined }
         fun isAboutTheSeries(book: Book) = namesASeries &&
-            tokenize(mainTitle(book.title)).joinToString(" ") == joined &&
-            !isInSeriesNamed(book, joined)
+            withoutArticle(titleOf(book)) == withoutArticle(joined) &&
+            seriesNameOf(book) != joined
+        val start = seriesStart(books, joined)
+        val namesATitle = start != null && titleOf(start) == joined
         val ranked = books
             .map { book ->
                 job?.ensureActive()
@@ -481,8 +501,9 @@ class Searcher(private val catalogue: Catalogue) {
                     (RANK_POPULARITY + POPULARITY) * popularityOf(book.work) * matched
                 val companion = book.isCompanion || isAboutTheSeries(book)
                 val penalty = if (companion) COMPANION_PENALTY else 0.0
-                book to scored.getValue(book.work) + bonus(book, perToken) + boost +
-                    seriesBonus(book, joined) - penalty
+                val startBonus = if (book.work == start?.work) SERIES_START else 0.0
+                book to scored.getValue(book.work) +
+                    bonus(book, perToken, namesATitle) + boost + startBonus - penalty
             }
             .sortedByDescending { it.second }
             .let { withoutCompanions(it, perToken) }
@@ -551,7 +572,11 @@ class Searcher(private val catalogue: Catalogue) {
 
     fun authors(lookup: Lookup, limit: Int = 3, job: Job? = null): List<Author> {
         if (lookup.tokens.isEmpty()) return emptyList()
-        val perToken = lookup.matches.map { tokenMatches ->
+        val (initials, words) = lookup.tokens.indices.partition {
+            lookup.tokens[it].length == 1 &&
+                lookup.tokens.any { token -> token.length > 1 }
+        }
+        val perToken = words.map(lookup.matches::get).map { tokenMatches ->
             val texts = tokenMatches.map { it.text }
             segments
                 .flatMap { segment ->
@@ -568,6 +593,9 @@ class Searcher(private val catalogue: Catalogue) {
             perToken.map { it.keys }.reduce { left, right -> left intersect right }
         return common
             .mapNotNull { perToken.first()[it] }
+            .filter { (author) ->
+                hasInitials(author.name, initials.map(lookup.tokens::get))
+            }
             .sortedByDescending { it.second }
             .take(limit)
             .map { (author) -> Author(author.number, author.name) }

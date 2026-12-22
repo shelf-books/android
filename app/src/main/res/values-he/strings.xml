@@ -651,4 +651,7 @@
     <string name="share_shelf_hint">לספר לחבר או חברה שקוראים</string>
     <string name="share_shelf_text">Shelf: אפליקציית ספרים חינמית שעובדת בלי אינטרנט, בלי פרסומות ובלי חשבון. %s</string>
     <string name="support_prompt">נהנים מ־Shelf? כוכב ב־GitHub עוזר לאחרים למצוא אותו. זו הפעם היחידה שנבקש.</string>
+    <string name="scan_button">כפתור סריקה בחיפוש</string>
+    <string name="scan_button_hint">הצגת כפתור המצלמה לסריקת כריכות וברקודים.</string>
+    <string name="scan_nothing">לא נמצא דבר. נסו שוב עם יותר אור או מקרוב יותר.</string>
 </resources>

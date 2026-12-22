@@ -120,6 +120,9 @@ private val DockSpace = 70.dp
 private val DockShape = RoundedCornerShape(29.dp)
 private val RailWidth = 84.dp
 
+var openedBook: Book? = null
+    private set
+
 class Navigator(
     private val controller: NavHostController,
     private val books: NavHostController = controller,
@@ -128,7 +131,10 @@ class Navigator(
 ) {
     val requestedShelf = MutableStateFlow<Shelf?>(null)
 
-    fun book(book: Book, origin: String) = books.navigate(BookRoute(book.work, origin))
+    fun book(book: Book, origin: String) {
+        openedBook = book
+        books.navigate(BookRoute(book.work, origin))
+    }
 
     fun bookPage(work: Int, origin: String) = controller.navigate(BookRoute(work, origin))
 

@@ -53,6 +53,16 @@ private fun isCompanion(title: String) = Book(1, title).isCompanion
 
 class SearchTest {
     @Test
+    fun initialsFindAuthorsWithFullFirstNames() {
+        val names = { query: String ->
+            searcher.authors(searcher.lookup(query)).map { it.name }
+        }
+        assertEquals(listOf("Bea Baker"), names("B. Baker"))
+        assertEquals(listOf("Bea Baker"), names("b baker"))
+        assertEquals(emptyList<String>(), names("J. Baker"))
+    }
+
+    @Test
     fun exactTitleBeatsPrefixAndTypo() {
         assertEquals(listOf(1, 2, 3), works("dune").filter { it != 4 })
     }
@@ -127,6 +137,36 @@ class SearchTest {
             Searcher(catalogue).search("tom quill").map {
                 it.work
             },
+        )
+    }
+
+    @Test
+    fun bestKnownStartOfTheSearchedSeriesComesFirst() {
+        val longer = "Tom Quill and the Islands"
+        val catalogue = catalogue(
+            listOf(
+                Fixture(1, "The Paper Boat", "Ida Marsh", series = "Tom Quill"),
+                Fixture(2, "The Second Tide", "Ida Marsh", series = "Tom Quill"),
+                Fixture(3, "The Glass Reef", "Ida Marsh", series = longer, score = 9),
+                Fixture(4, "The Low Harbour", "Ida Marsh", series = longer),
+            ),
+        )
+        assertEquals(3, Searcher(catalogue).search("tom quill").first().work)
+    }
+
+    @Test
+    fun booksOfASearchedTitleRankBeforeAuthorsWithThatName() {
+        val series = "Quarry"
+        val catalogue = catalogue(
+            listOf(
+                Fixture(1, "Quarry", "Ida Marsh", series = series, score = 5),
+                Fixture(2, "Quarry Children", "Ida Marsh", series = series, score = 5),
+                Fixture(3, "Night Trains", "Ann Quarry", score = 5),
+            ),
+        )
+        assertEquals(
+            listOf(1, 2),
+            Searcher(catalogue).search("quarry").take(2).map { it.work },
         )
     }
 

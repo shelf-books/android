@@ -636,4 +636,7 @@
     <string name="share_shelf_hint">Fortæl det til en ven, der læser</string>
     <string name="share_shelf_text">Shelf: en gratis offline-bogapp uden reklamer og uden konto. %s</string>
     <string name="support_prompt">Glad for Shelf? En stjerne på GitHub hjælper andre med at finde den. Det er den eneste gang, vi spørger.</string>
+    <string name="scan_button">Scanknap i søgning</string>
+    <string name="scan_button_hint">Vis kameraknappen til at scanne omslag og stregkoder.</string>
+    <string name="scan_nothing">Intet fundet. Prøv igen med mere lys eller tættere på.</string>
 </resources>

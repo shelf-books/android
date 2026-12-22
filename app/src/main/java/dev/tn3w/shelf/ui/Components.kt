@@ -3,6 +3,7 @@ package dev.tn3w.shelf.ui
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import android.util.LruCache
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -18,6 +19,8 @@ import androidx.compose.foundation.shape.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -26,6 +29,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
@@ -38,6 +42,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.BitmapImage
 import coil3.Image
@@ -242,6 +247,8 @@ private fun Modifier.bound() = drawWithContent {
     drawRect(shade, size = Size(spine, size.height))
 }
 
+private val shownCovers = LruCache<Int, Painter>(32)
+
 @Composable
 fun BookCover(
     book: Book,
@@ -302,7 +309,17 @@ fun BookCover(
         val pixels = with(LocalDensity.current) { maxWidth.roundToPx() }
         val base = settings.coverProxyBase()?.takeUnless { direct }
         val proxied = proxiedCover(book, base, pixels)
-        if (!loaded) CoverPlaceholder(book)
+        val earlier = remember(book.work) { shownCovers[book.work] }
+        if (!loaded && earlier == null) CoverPlaceholder(book)
+        if (!loaded && earlier != null) {
+            Image(
+                earlier,
+                null,
+                Modifier.fillMaxSize(),
+                frontCover(earlier.intrinsicSize),
+                ContentScale.Crop,
+            )
+        }
         AsyncImage(
             model = proxied?.let { proxiedImage(it, settings) } ?: source,
             contentDescription = description,
@@ -310,6 +327,7 @@ fun BookCover(
             alignment = alignment,
             onSuccess = {
                 loaded = true
+                shownCovers.put(book.work, it.painter)
                 alignment = frontCover(it.painter.intrinsicSize)
                 learn(it.result.image)
             },
@@ -913,13 +931,32 @@ fun <T : Any> FilterMenuChip(
     current: T?,
     onSelect: (T?) -> Unit,
 ) {
-    var open by rememberSaveable { mutableStateOf(false) }
+    var open by remember(options) { mutableStateOf(false) }
     val label = options.firstOrNull { it.second == current }?.first
     val icon = if (label == null) Icons.Rounded.ExpandMore else Icons.Rounded.Close
-    Tag(label ?: name, selected = label != null, icon = icon) {
-        if (label == null) open = true else onSelect(null)
+    Box {
+        Tag(label ?: name, selected = label != null, icon = icon) {
+            if (label == null) open = true else onSelect(null)
+        }
+        DropdownMenu(
+            open,
+            { open = false },
+            Modifier.heightIn(max = 360.dp),
+            properties = PopupProperties(focusable = false),
+            shape = Corners.well,
+            containerColor = Look.colors.raised,
+        ) {
+            options.forEach { (text, value) ->
+                DropdownMenuItem(
+                    { Text(text, style = Look.type.body, color = Look.colors.ink) },
+                    {
+                        open = false
+                        onSelect(value)
+                    },
+                )
+            }
+        }
     }
-    if (open) OptionSheet(name, options, current, { open = false }, onSelect = onSelect)
 }
 
 @Composable
