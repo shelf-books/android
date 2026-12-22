@@ -32,8 +32,11 @@ import dev.tn3w.shelf.SimilarKind
 import dev.tn3w.shelf.SimilarRoute
 import dev.tn3w.shelf.data.*
 import dev.tn3w.shelf.openedBook
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 
 data class Details(
@@ -55,6 +58,9 @@ data class Related(
 class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
     private val _offers = MutableStateFlow<Map<Any, Download>>(emptyMap())
     val offers = _offers.asStateFlow()
+    private var transferring: Job? = null
+    var findFree by mutableStateOf(false)
+    var openFrom by mutableStateOf<String?>(null)
     val details = catalogueState {
         val source = catalogueOf(work) ?: return@catalogueState null
         val book = source.book(work) ?: return@catalogueState null
@@ -132,14 +138,27 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
             _offers.update { it + (key to Download.Running(progress)) }
         report(0f)
         viewModelScope.launch {
-            if (!transfer(::report) { work(it) }) {
+            val result = runCatching {
+                transfer(::report) {
+                    transferring = currentCoroutineContext().job
+                    work(it)
+                }
+            }
+            val error = result.exceptionOrNull()
+            if (error is CancellationException) return@launch _offers.update { it - key }
+            if (error is NoSpaceException) app.show(R.string.not_enough_space)
+            if (result.getOrNull() != true) {
                 return@launch _offers.update { it + (key to Download.Failed) }
             }
-            report(1f)
-            delay(DOWNLOAD_SETTLE_MILLIS)
             _offers.update { it - key }
-            app.open(book.work)
+            findFree = false
+            openFrom = null
+            if ((key as? Offer)?.recording == null) app.open(book.work)
         }
+    }
+
+    fun cancelDownload() {
+        transferring?.cancel()
     }
 }
 
@@ -168,20 +187,22 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
     val import = { picker.launch(arrayOf("*/*")) }
     val settings = loadedSettings()
     val online = settings?.isOffline(LocalContext.current) == false
-    var findFree by rememberSaveable { mutableStateOf(false) }
-    var openFrom by rememberSaveable { mutableStateOf<String?>(null) }
-    val canFetch = online && !hasFile && book?.isLocal == false
+    val audiobooks by viewModel.library.audiobooks.collectAsStateWithLifecycle(emptyMap())
+    val hasAudio = work in audiobooks
+    val canGet = online && !(hasFile && hasAudio) && book?.isLocal == false
+    val canFetch = canGet && !hasFile
+    val mayBeFree = details?.mayBeFree == true
+    val getFree = { viewModel.findFree = true }
     val language = settings?.let(viewModel::bookLanguage).orEmpty()
     val sources = rememberOwnSources(language).takeIf { canFetch }.orEmpty()
     val default = sources.firstOrNull { it.id == settings?.defaultSource }
     val fetch = when {
         default != null -> {
             val label = stringResource(R.string.open_from, default.name)
-            Fetch(label) { openFrom = default.id }
+            Fetch(label) { viewModel.openFrom = default.id }
         }
 
-        canFetch && details?.mayBeFree == true ->
-            Fetch(stringResource(R.string.get_free_ebook)) { findFree = true }
+        canFetch && mayBeFree -> Fetch(stringResource(R.string.get_free_ebook), getFree)
 
         else -> null
     }
@@ -255,16 +276,21 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                 book, hidden.takeIf { entry == null }, removable, viewModel,
                 onImport = import.takeIf { fetch != null },
                 sources = sources - setOfNotNull(default),
-                onSource = { openFrom = it.id },
+                onSource = { viewModel.openFrom = it.id },
+                onGetAudio = getFree.takeIf { canGet && hasFile && mayBeFree },
                 onShare = website?.let { { context.shareText("${book.title} $it") } },
                 onWebsite = website?.let { { uriHandler.openUri(it) } },
                 onDismiss = { menu = false },
                 onRemove = { confirmDelete = true },
             )
         }
-        if (findFree && !hasFile) FreeBookSheet(book, viewModel) { findFree = false }
-        sources.firstOrNull { it.id == openFrom }?.let {
-            OwnSourceSheet(book, it, viewModel) { openFrom = null }
+        if (viewModel.findFree && canGet) {
+            FreeBookSheet(book, viewModel, hasFile, hasAudio) {
+                viewModel.findFree = false
+            }
+        }
+        sources.firstOrNull { it.id == viewModel.openFrom }?.let {
+            OwnSourceSheet(book, it, viewModel) { viewModel.openFrom = null }
         }
         if (!confirmDelete) return@ScreenTheme
         DeleteSheet(
@@ -331,6 +357,7 @@ private fun BookMenu(
     onImport: (() -> Unit)?,
     sources: List<OwnSource>,
     onSource: (OwnSource) -> Unit,
+    onGetAudio: (() -> Unit)?,
     onShare: (() -> Unit)?,
     onWebsite: (() -> Unit)?,
     onDismiss: () -> Unit,
@@ -352,6 +379,7 @@ private fun BookMenu(
                 onSource(it)
             }
         }
+        Option(R.string.free_audiobook, Icons.Rounded.Headphones, onGetAudio)
         Option(R.string.share, Icons.Rounded.Share, onShare)
         Option(R.string.open_website, Icons.AutoMirrored.Rounded.OpenInNew, onWebsite)
         if (hidden != null) {

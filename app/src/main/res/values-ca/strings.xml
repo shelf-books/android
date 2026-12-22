@@ -355,6 +355,7 @@
     <string name="transfer_running">S’està acabant una baixada o importació</string>
     <string name="free_books_no_source">Cap de les fonts triades té llibres en aquesta llengua.</string>
     <string name="free_ebook">Llibre electrònic gratuït</string>
+    <string name="free_audiobook">Audiollibre gratuït</string>
     <string name="free_books_retry">Torna-ho a provar</string>
     <string name="provider_own">Font pròpia</string>
     <string name="provider_own_new">Nova font pròpia</string>

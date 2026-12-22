@@ -345,6 +345,7 @@
     <string name="transfer_running">Letöltés vagy importálás befejezése</string>
     <string name="free_books_no_source">Egyik kiválasztott forrásban sincs könyv ezen a nyelven.</string>
     <string name="free_ebook">Ingyenes e-könyv</string>
+    <string name="free_audiobook">Ingyenes hangoskönyv</string>
     <string name="free_books_retry">Újra</string>
     <string name="provider_own">Saját forrás</string>
     <string name="provider_own_new">Új saját forrás</string>

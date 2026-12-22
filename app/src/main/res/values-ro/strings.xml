@@ -355,6 +355,7 @@
     <string name="transfer_running">Se finalizează descărcarea sau importul</string>
     <string name="free_books_no_source">Niciuna dintre sursele alese nu are cărți în această limbă.</string>
     <string name="free_ebook">Carte electronică gratuită</string>
+    <string name="free_audiobook">Carte audio gratuită</string>
     <string name="free_books_retry">Încearcă din nou</string>
     <string name="provider_own">Sursă proprie</string>
     <string name="provider_own_new">Sursă proprie nouă</string>

@@ -365,6 +365,7 @@
     <string name="transfer_running">Baigiamas atsisiuntimas ar importas</string>
     <string name="free_books_no_source">Nė viename pasirinktame šaltinyje nėra knygų šia kalba.</string>
     <string name="free_ebook">Nemokama e. knyga</string>
+    <string name="free_audiobook">Nemokama garsinė knyga</string>
     <string name="free_books_retry">Bandyti dar kartą</string>
     <string name="provider_own">Savas šaltinis</string>
     <string name="provider_own_new">Naujas savas šaltinis</string>

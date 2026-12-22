@@ -355,6 +355,7 @@
     <string name="transfer_running">מסיים הורדה או ייבוא</string>
     <string name="free_books_no_source">לאף אחד מהמקורות שנבחרו אין ספרים בשפה הזו.</string>
     <string name="free_ebook">ספר אלקטרוני בחינם</string>
+    <string name="free_audiobook">ספר שמע בחינם</string>
     <string name="free_books_retry">ניסיון נוסף</string>
     <string name="provider_own">מקור משלך</string>
     <string name="provider_own_new">מקור חדש משלך</string>

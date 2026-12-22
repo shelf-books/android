@@ -341,6 +341,7 @@
     <string name="transfer_running">Terminando la descarga o importación</string>
     <string name="free_books_no_source">Ninguna fuente elegida tiene libros en este idioma.</string>
     <string name="free_ebook">Libro libre</string>
+    <string name="free_audiobook">Audiolibro libre</string>
     <string name="free_books_retry">Reintentar</string>
     <string name="provider_own">Fuente propia</string>
     <string name="provider_own_new">Nueva fuente propia</string>

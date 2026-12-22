@@ -386,6 +386,7 @@
     <string name="free_books_unreachable">Indisponível</string>
     <string name="free_books_no_source">Nenhuma fonte escolhida tem livros neste idioma.</string>
     <string name="free_ebook">E-book gratuito</string>
+    <string name="free_audiobook">Audiolivro gratuito</string>
     <string name="provider_own">Fonte própria</string>
     <string name="provider_own_new">Nova fonte própria</string>
     <string name="online_libraries">Bibliotecas online</string>

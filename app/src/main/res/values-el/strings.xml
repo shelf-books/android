@@ -345,6 +345,7 @@
     <string name="transfer_running">Ολοκλήρωση λήψης ή εισαγωγής</string>
     <string name="free_books_no_source">Καμία από τις επιλεγμένες πηγές δεν έχει βιβλία σε αυτή τη γλώσσα.</string>
     <string name="free_ebook">Δωρεάν ηλεκτρονικό βιβλίο</string>
+    <string name="free_audiobook">Δωρεάν ηχοβιβλίο</string>
     <string name="free_books_retry">Δοκίμασε ξανά</string>
     <string name="provider_own">Δική σου πηγή</string>
     <string name="provider_own_new">Νέα δική σας πηγή</string>

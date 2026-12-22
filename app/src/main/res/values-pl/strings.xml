@@ -350,6 +350,7 @@
     <string name="transfer_running">Kończenie pobierania lub importu</string>
     <string name="free_books_no_source">Żadne wybrane źródło nie ma książek w tym języku.</string>
     <string name="free_ebook">Darmowy e-book</string>
+    <string name="free_audiobook">Darmowa książka audio</string>
     <string name="free_books_retry">Spróbuj ponownie</string>
     <string name="provider_own">Własne źródło</string>
     <string name="provider_own_new">Nowe własne źródło</string>

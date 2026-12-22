@@ -344,6 +344,7 @@
     <string name="transfer_running">डाउनलोड या आयात पूरा हो रहा है</string>
     <string name="free_books_no_source">चुने गए किसी भी स्रोत में इस भाषा की किताबें नहीं हैं।</string>
     <string name="free_ebook">मुफ़्त ई-बुक</string>
+    <string name="free_audiobook">मुफ़्त ऑडियोबुक</string>
     <string name="free_books_retry">फिर से कोशिश करें</string>
     <string name="provider_own">अपना स्रोत</string>
     <string name="provider_own_new">नया अपना स्रोत</string>

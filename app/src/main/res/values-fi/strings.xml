@@ -332,6 +332,7 @@
     <string name="transfer_running">Viimeistellään latausta tai tuontia</string>
     <string name="free_books_no_source">Millään valitulla lähteellä ei ole kirjoja tällä kielellä.</string>
     <string name="free_ebook">Vapaa e-kirja</string>
+    <string name="free_audiobook">Vapaa äänikirja</string>
     <string name="free_books_retry">Yritä uudelleen</string>
     <string name="provider_own">Oma lähde</string>
     <string name="provider_own_new">Uusi oma lähde</string>

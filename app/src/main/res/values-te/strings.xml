@@ -344,6 +344,7 @@
     <string name="transfer_running">డౌన్‌లోడ్ లేదా దిగుమతిని పూర్తి చేస్తోంది</string>
     <string name="free_books_no_source">ఎంచుకున్న ఏ మూలంలోనూ ఈ భాషలో పుస్తకాలు లేవు.</string>
     <string name="free_ebook">ఉచిత ఈబుక్</string>
+    <string name="free_audiobook">ఉచిత ఆడియోబుక్</string>
     <string name="free_books_retry">మళ్లీ ప్రయత్నించండి</string>
     <string name="provider_own">సొంత మూలం</string>
     <string name="provider_own_new">కొత్త స్వంత మూలం</string>

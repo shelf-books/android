@@ -335,6 +335,7 @@
     <string name="transfer_running">Đang hoàn tất tải xuống hoặc nhập</string>
     <string name="free_books_no_source">Không nguồn nào đã chọn có sách bằng ngôn ngữ này.</string>
     <string name="free_ebook">Ebook miễn phí</string>
+    <string name="free_audiobook">Sách nói miễn phí</string>
     <string name="free_books_retry">Thử lại</string>
     <string name="provider_own">Nguồn riêng</string>
     <string name="provider_own_new">Nguồn riêng mới</string>

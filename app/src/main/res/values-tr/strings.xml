@@ -345,6 +345,7 @@
     <string name="transfer_running">İndirme veya içe aktarma tamamlanıyor</string>
     <string name="free_books_no_source">Seçilen kaynakların hiçbirinde bu dilde kitap yok.</string>
     <string name="free_ebook">Ücretsiz e-kitap</string>
+    <string name="free_audiobook">Ücretsiz sesli kitap</string>
     <string name="free_books_retry">Tekrar dene</string>
     <string name="provider_own">Kendi kaynağın</string>
     <string name="provider_own_new">Yeni kendi kaynağın</string>

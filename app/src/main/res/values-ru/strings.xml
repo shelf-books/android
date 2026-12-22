@@ -350,6 +350,7 @@
     <string name="transfer_running">Завершение загрузки или импорта</string>
     <string name="free_books_no_source">Ни в одном выбранном источнике нет книг на этом языке.</string>
     <string name="free_ebook">Бесплатная книга</string>
+    <string name="free_audiobook">Бесплатная аудиокнига</string>
     <string name="free_books_retry">Повторить</string>
     <string name="provider_own">Свой источник</string>
     <string name="provider_own_new">Новый свой источник</string>

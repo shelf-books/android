@@ -345,6 +345,7 @@
     <string name="transfer_running">Afslutter download eller import</string>
     <string name="free_books_no_source">Ingen af de valgte kilder har bøger på dette sprog.</string>
     <string name="free_ebook">Gratis e-bog</string>
+    <string name="free_audiobook">Gratis lydbog</string>
     <string name="free_books_retry">Prøv igen</string>
     <string name="provider_own">Egen kilde</string>
     <string name="provider_own_new">Ny egen kilde</string>

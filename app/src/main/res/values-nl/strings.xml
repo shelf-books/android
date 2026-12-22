@@ -345,6 +345,7 @@
     <string name="transfer_running">Download of import wordt afgerond</string>
     <string name="free_books_no_source">Geen gekozen bron heeft boeken in deze taal.</string>
     <string name="free_ebook">Gratis e-book</string>
+    <string name="free_audiobook">Gratis luisterboek</string>
     <string name="free_books_retry">Opnieuw proberen</string>
     <string name="provider_own">Eigen bron</string>
     <string name="provider_own_new">Nieuwe eigen bron</string>

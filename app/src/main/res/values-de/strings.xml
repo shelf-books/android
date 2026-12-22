@@ -332,6 +332,7 @@
     <string name="transfer_running">Download oder Import wird abgeschlossen</string>
     <string name="free_books_no_source">Keine gewählte Quelle hat Bücher in dieser Sprache.</string>
     <string name="free_ebook">Freies E-Book</string>
+    <string name="free_audiobook">Freies Hörbuch</string>
     <string name="free_books_retry">Erneut versuchen</string>
     <string name="provider_own">Eigene Quelle</string>
     <string name="provider_own_new">Neue eigene Quelle</string>

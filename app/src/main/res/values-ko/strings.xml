@@ -323,6 +323,7 @@
     <string name="transfer_running">다운로드 또는 가져오기 마무리 중</string>
     <string name="free_books_no_source">선택한 소스에 이 언어의 책이 없습니다.</string>
     <string name="free_ebook">무료 전자책</string>
+    <string name="free_audiobook">무료 오디오북</string>
     <string name="free_books_retry">다시 시도</string>
     <string name="provider_own">내 소스</string>
     <string name="provider_own_new">새 자체 소스</string>

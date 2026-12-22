@@ -332,6 +332,7 @@
     <string name="transfer_running">Slutför nedladdning eller import</string>
     <string name="free_books_no_source">Ingen vald källa har böcker på det här språket.</string>
     <string name="free_ebook">Fri e-bok</string>
+    <string name="free_audiobook">Fri ljudbok</string>
     <string name="free_books_retry">Försök igen</string>
     <string name="provider_own">Egen källa</string>
     <string name="provider_own_new">Ny egen källa</string>

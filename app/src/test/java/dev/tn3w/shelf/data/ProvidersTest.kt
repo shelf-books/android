@@ -170,7 +170,8 @@ class ProvidersTest {
         val audio = server.copy(id = "audio", server = Server.Audiobookshelf)
         val french = server.copy(id = "french", languages = setOf("fr"))
         val catalogs = BUNDLED_CATALOGS + listOf(server, audio, french)
-        val found = ownSources(listOf(htmlRecipe()), catalogs, "en")
+        val recordings = htmlRecipe().copy(format = "mp3", id = "recordings")
+        val found = ownSources(listOf(htmlRecipe(), recordings), catalogs, "en")
         assertEquals(listOf("local", "attic"), found.map { it.id })
     }
 
@@ -241,6 +242,57 @@ class ProvidersTest {
         assertTrue("title:(pride and prejudice) AND creator:(austen*)" in search)
         assertTrue("language:(eng OR English OR en)" in search)
         assertTrue("NOT access-restricted-item:true" in search)
+    }
+
+    @Test
+    fun librivoxOffersRecordingsOfTheBookOnly() {
+        pages["/advancedsearch.php"] = """{"response":{"docs":[
+            {"identifier":"one","title":"The Lamp Keeper (version 2)",
+                "creator":["Otto Brand","Mira Quill"]},
+            {"identifier":"empty","title":"The Lamp Keeper","creator":"Mira Quill"},
+            {"identifier":"play","title":"The Lamp Keeper","creator":"Tom Reed"},
+            {"identifier":"part","title":"The Lamp Keeper, Volume 1",
+                "creator":"Mira Quill"}]}}"""
+        pages["/metadata/one"] = """{"metadata":{
+            "description":"Read in English by <a href='x'>Ada Finch</a>."},"files":[
+            {"name":"lamp_1_64kb.mp3","format":"64Kbps MP3","title":"One",
+                "length":"01:30","size":"700"},
+            {"name":"lamp_2_64kb.mp3","format":"64Kbps MP3","title":"Two",
+                "length":"30","size":"300"}]}"""
+        pages["/metadata/empty"] = """{"files":[{"name":"a.pdf"}]}"""
+        val source = local("librivox", "https://archive.org")
+        val offer = source.offers(Query("The Lamp Keeper", "Mira Quill", "de")).single()
+        assertEquals("The Lamp Keeper (version 2)", offer.title)
+        assertEquals("Otto Brand, Mira Quill", offer.author)
+        assertEquals("Ada Finch", offer.recording?.reader)
+        assertEquals(1000L, offer.bytes)
+        assertEquals(listOf("One", "Two"), offer.recording?.tracks?.map { it.title })
+        val first = offer.recording?.tracks?.first()?.uri.orEmpty()
+        assertTrue(first.endsWith("/download/one/lamp_1_64kb.mp3"))
+        val search = requests.first { it.startsWith("q=") }
+        assertTrue("title:(the lamp keeper) AND creator:(quill)" in search)
+        assertTrue("language:(ger OR deu OR German)" in search)
+    }
+
+    @Test
+    fun librivoxKeepsApostrophesInTheSearch() {
+        pages["/advancedsearch.php"] = """{"response":{"docs":[]}}"""
+        val source = local("librivox", "https://archive.org")
+        source.offers(Query("The Keeper's Lamp: A Story", "Mira Quill", "en"))
+        assertTrue("title:(the keeper's lamp) AND" in requests.first())
+    }
+
+    @Test
+    fun librivoxFailsWhenNoRecordingLoads() {
+        pages["/advancedsearch.php"] = """{"response":{"docs":[
+            {"identifier":"gone","title":"The Lamp Keeper","creator":"Mira Quill"}]}}"""
+        val source = local("librivox", "https://archive.org")
+        val query = Query("The Lamp Keeper", "Mira Quill", "en")
+        assertTrue(
+            runCatching {
+                source.offers(query)
+            }.exceptionOrNull() is HttpException,
+        )
     }
 
     @Test

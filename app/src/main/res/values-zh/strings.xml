@@ -334,6 +334,7 @@
     <string name="transfer_running">正在完成下载或导入</string>
     <string name="free_books_no_source">所选来源都没有这种语言的书。</string>
     <string name="free_ebook">免费电子书</string>
+    <string name="free_audiobook">免费有声书</string>
     <string name="free_books_retry">再试一次</string>
     <string name="provider_own">自定义来源</string>
     <string name="provider_own_new">新的自定义来源</string>

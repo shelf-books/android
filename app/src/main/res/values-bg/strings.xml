@@ -345,6 +345,7 @@
     <string name="transfer_running">Завършване на изтегляне или импортиране</string>
     <string name="free_books_no_source">Нито един от избраните източници няма книги на този език.</string>
     <string name="free_ebook">Безплатна е-книга</string>
+    <string name="free_audiobook">Безплатна аудиокнига</string>
     <string name="free_books_retry">Опитай отново</string>
     <string name="provider_own">Собствен източник</string>
     <string name="provider_own_new">Нов собствен източник</string>

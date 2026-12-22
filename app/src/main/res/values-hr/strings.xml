@@ -355,6 +355,7 @@
     <string name="transfer_running">Dovršavanje preuzimanja ili uvoza</string>
     <string name="free_books_no_source">Nijedan odabrani izvor nema knjige na ovom jeziku.</string>
     <string name="free_ebook">Besplatna e-knjiga</string>
+    <string name="free_audiobook">Besplatna zvučna knjiga</string>
     <string name="free_books_retry">Pokušaj ponovno</string>
     <string name="provider_own">Vlastiti izvor</string>
     <string name="provider_own_new">Novi vlastiti izvor</string>

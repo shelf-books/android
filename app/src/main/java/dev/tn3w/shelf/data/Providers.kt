@@ -58,6 +58,7 @@ private val URL_ATTRIBUTES = setOf("href", "src", "url", "action", "poster")
 private val HOST = Regex("""://(?:\{\w+\}\.)?([^/:?#{]+)""")
 private val ISBN_VARIABLE = Regex("""\{\+?isbns?\}""")
 private val SINGLE_ISBN = Regex("""\{\+?isbn\}""")
+private val NOT_IN_TERMS = Regex("""[^\p{L}\p{M}\p{N}'’]+""")
 private const val ISBN_TRIES = 5
 private const val BUNDLED_SOURCES = "sources"
 private val BIBLIOGRAPHIC_CODES = mapOf("de" to "ger", "fr" to "fre")
@@ -85,6 +86,7 @@ data class Offer(
     val bytes: Long = 0,
     val format: String = "epub",
     val variables: Map<String, String> = emptyMap(),
+    val recording: Recording? = null,
 )
 
 @Serializable
@@ -115,7 +117,10 @@ data class Recipe(
     val languages: Set<String> = emptySet(),
     val headers: Map<String, String> = emptyMap(),
     val id: String = "",
-)
+) {
+    val isAudio
+        get() = format in AUDIO_EXTENSIONS
+}
 
 val STARTER_RECIPE = Recipe(
     name = "Project Gutenberg (HTML)",
@@ -165,7 +170,7 @@ data class OwnSource(
 )
 
 fun ownSources(recipes: List<Recipe>, catalogs: List<Catalog>, language: String) =
-    recipes.map(::Provider).filter { it.serves(language) }
+    recipes.filterNot { it.isAudio }.map(::Provider).filter { it.serves(language) }
         .map { OwnSource(it.id, it.name, provider = it) } +
         catalogs.filter { !it.isBundled && !it.isAudiobookshelf && it.serves(language) }
             .map { OwnSource(it.id, it.name, catalog = it) }
@@ -190,7 +195,7 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) 
             .map { async { runSuspendCatching { complete(it) } } }
             .awaitAll()
         val offers = completed.mapNotNull { it.getOrNull() }
-            .filter { it.bytes <= MAX_BOOK_BYTES }
+            .filter { recipe.isAudio || it.bytes <= MAX_BOOK_BYTES }
         val error = completed.firstNotNullOfOrNull { it.exceptionOrNull() }
         if (offers.isEmpty() && error != null) throw error
         offers.take(OFFER_LIMIT)
@@ -226,7 +231,8 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) 
         val format = fields["format"]?.lowercase()?.takeIf { it in READABLE_EXTENSIONS }
         val cover = fields["cover"]
             ?.let { runCatching { resolve(item.base, it) }.getOrNull() }
-        val author = fields["author"].orEmpty()
+        val authors = recipe.search.fields["author"]?.takeIf { recipe.isAudio }?.all(item)
+        val author = authors?.joinToString { it.value } ?: fields["author"].orEmpty()
         val chosen = format ?: recipe.format
         return Offer(this, title, author, item.base, cover, 0, chosen, variables + fields)
     }
@@ -250,11 +256,17 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) 
         if (lacks(variables, recipe.download)) return null
         val cover = recipe.cover.takeUnless { it.isEmpty() || lacks(variables, it) }
             ?.let { resolve(base, expand(it, variables)) }
+        val link = resolve(base, expand(recipe.download, variables))
+        val recording = variables["recording"]?.takeIf { recipe.isAudio }
+            ?.let { parseRecording(it, link) }
+        if (recipe.isAudio && recording == null) return null
+        val audioBytes = recording?.tracks.orEmpty().sumOf { it.bytes }
         return offer.copy(
-            link = resolve(base, expand(recipe.download, variables)),
+            link = link,
             cover = cover ?: offer.cover,
-            bytes = variables["size"]?.toLongOrNull() ?: 0,
+            bytes = variables["size"]?.toLongOrNull() ?: audioBytes,
             variables = variables,
+            recording = recording,
         )
     }
 
@@ -342,10 +354,16 @@ internal fun rank(
     limit: Int = OFFER_LIMIT,
     exact: Boolean = false,
 ): List<Offer> = offers
-    .filter { exact || query.matches(it.title, it.author) }
+    .filter { exact || query.matches(it) }
     .distinctBy { it.link to it.variables }
     .sortedBy { tokenize(it.title).size }
     .take(limit)
+
+private fun Query.matches(offer: Offer) = if (offer.provider.recipe.isAudio) {
+    matchesRecording(offer.title, offer.author)
+} else {
+    matches(offer.title, offer.author)
+}
 
 internal fun Query.matches(otherTitle: String, otherAuthor: String): Boolean {
     val wanted = tokenize(mainTitle(title)).filterNot { it in ARTICLES }
@@ -484,9 +502,11 @@ private fun Query.variables(): Map<String, String> {
         "title" to title,
         "author" to author,
         "titleWords" to tokenize(mainTitle(title)).joinToString(" "),
+        "titleTerms" to mainTitle(title).lowercase().replace(NOT_IN_TERMS, " ").trim(),
         "surname" to surname(author),
         "language" to language,
         "language3" to (BIBLIOGRAPHIC_CODES[language] ?: locale.isO3Language),
+        "languageCode" to locale.isO3Language,
         "languageName" to locale.getDisplayLanguage(Locale.ENGLISH),
         "isbn" to isbns.firstOrNull().orEmpty(),
         "isbns" to isbns.joinToString(","),
@@ -500,7 +520,10 @@ fun Recipe.problems(): List<String> = buildList {
     if (name.isBlank()) add("name is empty")
     if (search.items == null) add("search needs items")
     if ("title" !in search.fields) add("search needs a title field")
-    if (format !in READABLE_EXTENSIONS) add("format $format cannot be read")
+    if (!isAudio && format !in READABLE_EXTENSIONS) add("format $format cannot be read")
+    if (isAudio && steps.none { "recording" in it.fields }) {
+        add("audio needs a recording field")
+    }
     var known = QUERY_VARIABLES
     (listOf(search) + steps).forEachIndexed { index, step ->
         templateProblem(step.url, known, url = true, absolute = index == 0)?.let(::add)

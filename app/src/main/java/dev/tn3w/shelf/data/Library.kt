@@ -663,7 +663,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     fun bookFile(name: String) = booksDir.resolve(name)
 
     suspend fun deleteTemporaryFiles() = withContext(Dispatchers.IO) {
-        booksDir.listFiles(File::isTemporary).orEmpty().forEach(File::delete)
+        listOf(booksDir, audioDir)
+            .flatMap { it.listFiles(File::isTemporary).orEmpty().toList() }
+            .forEach(File::deleteRecursively)
         context.cacheDir.listFiles { file -> file.name.startsWith(EXTRACTED_PREFIX) }
             .orEmpty()
             .forEach(File::deleteRecursively)
@@ -684,8 +686,35 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         return true
     }
 
-    suspend fun download(book: Book, offer: Offer, onProgress: (Float) -> Unit) =
-        attach(book, "${book.work}.${offer.format}") { fetchBook(offer, it, onProgress) }
+    suspend fun download(
+        book: Book,
+        offer: Offer,
+        onProgress: (Float) -> Unit,
+    ): Boolean {
+        val tracks = offer.recording?.tracks
+        if (tracks != null) return downloadAudio(book, offer, tracks, onProgress)
+        val name = "${book.work}.${offer.format}"
+        return attach(book, name) { fetchBook(offer, it, onProgress) }
+    }
+
+    private suspend fun downloadAudio(
+        book: Book,
+        offer: Offer,
+        tracks: List<AudioFile>,
+        onProgress: (Float) -> Unit,
+    ): Boolean {
+        if (context.filesDir.usableSpace < offer.bytes) throw NoSpaceException()
+        val files = savedAudio(tracks) { file, target ->
+            val index = tracks.indexOf(file)
+            fetchBook(offer.copy(link = file.uri), target) {
+                onProgress((index + it) / tracks.size)
+            }
+            checkNotNull(context.audioFile(Uri.fromFile(target))) { "no audio" }
+        }
+        if (saved.first().none { it.work == book.work }) place(book, Shelf.Reading)
+        storeAudio(book.work, files)
+        return true
+    }
 
     suspend fun download(
         book: Book,
@@ -704,11 +733,15 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val written = withContext(Dispatchers.IO) {
             val target = bookFile(name).apply { parentFile?.mkdirs() }
             val checked = bookFile("checking-$name")
-            runSuspendCatching {
-                write(checked)
-                check(opens(checked)) { "cannot open $name" }
-                check(checked.renameTo(target)) { "cannot replace $name" }
-            }.also { checked.delete() }.isSuccess
+            try {
+                runSuspendCatching {
+                    write(checked)
+                    check(opens(checked)) { "cannot open $name" }
+                    check(checked.renameTo(target)) { "cannot replace $name" }
+                }.isSuccess
+            } finally {
+                checked.delete()
+            }
         }
         if (!written) return false
         withContext(Dispatchers.IO) {
@@ -809,17 +842,25 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         files: List<AudioFile>,
         find: BookFinder,
         fetch: suspend (AudioFile, File) -> Unit,
-    ): Int = withContext(Dispatchers.IO) {
-        val folder = audioDir.resolve(UUID.randomUUID().toString()).apply { mkdirs() }
-        val local = runSuspendCatching {
-            files.mapIndexed { index, file ->
-                val target = folder.resolve("$index-${file.name.replace('/', '_')}")
-                fetch(file, target)
-                file.copy(uri = Uri.fromFile(target).toString())
+    ): Int = importAudio(savedAudio(files, fetch), find)
+
+    private suspend fun savedAudio(
+        files: List<AudioFile>,
+        fetch: suspend (AudioFile, File) -> Unit,
+    ): List<AudioFile> = withContext(Dispatchers.IO) {
+        val folder = audioDir.resolve(UUID.randomUUID().toString())
+        val partial = audioDir.resolve("${folder.name}.part").apply { mkdirs() }
+        try {
+            val local = files.mapIndexed { index, file ->
+                val name = "$index-${file.name.replace('/', '_')}"
+                fetch(file, partial.resolve(name))
+                file.copy(uri = Uri.fromFile(folder.resolve(name)).toString())
             }
+            check(partial.renameTo(folder)) { "cannot keep the audio" }
+            local
+        } finally {
+            partial.deleteRecursively()
         }
-        if (local.isFailure) folder.deleteRecursively()
-        importAudio(local.getOrThrow(), find)
     }
 
     suspend fun importAudio(files: List<AudioFile>, find: BookFinder): Int {

@@ -334,6 +334,7 @@
     <string name="transfer_running">ダウンロードまたはインポートを完了しています</string>
     <string name="free_books_no_source">選んだソースにこの言語の本はありません。</string>
     <string name="free_ebook">無料の電子書籍</string>
+    <string name="free_audiobook">無料のオーディオブック</string>
     <string name="free_books_retry">もう一度試す</string>
     <string name="provider_own">独自のソース</string>
     <string name="provider_own_new">新しい独自ソース</string>

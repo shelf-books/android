@@ -83,6 +83,7 @@ data class AudioFile(
     val disc: Int = 0,
     val millis: Long = 0,
     val chapters: List<Mark> = emptyList(),
+    val bytes: Long = 0,
 )
 
 val AUDIO_EXTENSIONS =

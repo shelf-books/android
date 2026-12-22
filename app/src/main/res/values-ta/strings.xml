@@ -344,6 +344,7 @@
     <string name="transfer_running">பதிவிறக்கம் அல்லது இறக்குமதியை முடிக்கிறது</string>
     <string name="free_books_no_source">தேர்ந்தெடுத்த எந்த மூலத்திலும் இந்த மொழியில் புத்தகங்கள் இல்லை.</string>
     <string name="free_ebook">இலவச மின்னூல்</string>
+    <string name="free_audiobook">இலவச ஒலிநூல்</string>
     <string name="free_books_retry">மீண்டும் முயல்</string>
     <string name="provider_own">சொந்த மூலம்</string>
     <string name="provider_own_new">புதிய சொந்த மூலம்</string>

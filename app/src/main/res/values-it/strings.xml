@@ -355,6 +355,7 @@
     <string name="transfer_running">Completamento di download o importazione</string>
     <string name="free_books_no_source">Nessuna fonte scelta ha libri in questa lingua.</string>
     <string name="free_ebook">Ebook gratuito</string>
+    <string name="free_audiobook">Audiolibro gratuito</string>
     <string name="free_books_retry">Riprova</string>
     <string name="provider_own">Fonte propria</string>
     <string name="provider_own_new">Nuova fonte personale</string>

@@ -350,6 +350,7 @@
     <string name="transfer_running">Dokončování stahování nebo importu</string>
     <string name="free_books_no_source">Žádný vybraný zdroj nemá knihy v tomto jazyce.</string>
     <string name="free_ebook">Volná e-kniha</string>
+    <string name="free_audiobook">Volná audiokniha</string>
     <string name="free_books_retry">Zkusit znovu</string>
     <string name="provider_own">Vlastní zdroj</string>
     <string name="provider_own_new">Nový vlastní zdroj</string>

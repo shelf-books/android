@@ -355,6 +355,7 @@
     <string name="transfer_running">Pabeidz lejupielādi vai importēšanu</string>
     <string name="free_books_no_source">Nevienā izvēlētajā avotā nav grāmatu šajā valodā.</string>
     <string name="free_ebook">Bezmaksas e-grāmata</string>
+    <string name="free_audiobook">Bezmaksas audiogrāmata</string>
     <string name="free_books_retry">Mēģināt vēlreiz</string>
     <string name="provider_own">Savs avots</string>
     <string name="provider_own_new">Jauns savs avots</string>

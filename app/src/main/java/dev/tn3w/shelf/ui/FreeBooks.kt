@@ -91,7 +91,14 @@ fun OwnSourceSheet(
     val failures = remember { mutableStateMapOf<String, Boolean>() }
     val locked = offers.values.any { it is Download.Running }
     val title = stringResource(R.string.open_from, source.name)
-    Sheet(onDismiss, title, book.title, locked = locked, padded = false) {
+    Sheet(
+        onDismiss,
+        title,
+        book.title,
+        locked = locked,
+        padded = false,
+        action = { if (locked) CancelDownload(viewModel) },
+    ) {
         if (isbns == null) return@Sheet LoadingBar()
         val providers = listOfNotNull(source.provider)
         Offers(book, query, providers, covers, viewModel, failures, openOnly = true)
@@ -125,26 +132,45 @@ fun ProviderSwitch(
 }
 
 @Composable
-fun FreeBookSheet(book: Book, viewModel: BookViewModel, onDismiss: () -> Unit) {
+private fun CancelDownload(viewModel: BookViewModel) = Pill(
+    stringResource(R.string.cancel),
+    kind = PillKind.Bare,
+    onClick = viewModel::cancelDownload,
+)
+
+@Composable
+fun FreeBookSheet(
+    book: Book,
+    viewModel: BookViewModel,
+    hasFile: Boolean,
+    hasAudio: Boolean,
+    onDismiss: () -> Unit,
+) {
     val (settings, update) = rememberSettings() ?: return
-    var choosing by rememberSaveable { mutableStateOf(settings.providers.isEmpty()) }
     val language = viewModel.bookLanguage(settings)
     val recipes = allRecipes().filter { Provider(it).serves(language) }
+        .filter { if (it.isAudio) !hasAudio else !hasFile }
     val enabled = settings.enabledProviders(recipes).filter { it.serves(language) }
     val allCatalogs by viewModel.catalogs.all.collectAsStateWithLifecycle()
-    val catalogs = allCatalogs.filter { it.serves(language) }
+    val catalogs = allCatalogs.filter { !hasFile && it.serves(language) }
     val chosenCatalogs = catalogs.filter { it.id in settings.providers }
+    var choosing by rememberSaveable {
+        mutableStateOf(enabled.isEmpty() && chosenCatalogs.isEmpty())
+    }
     val isbns = bookIsbns(book, enabled.any { it.usesIsbn })
     val query = Query(book.title, book.author, language, isbns.orEmpty())
     val offers by viewModel.offers.collectAsStateWithLifecycle()
     val downloading = offers.values.any { it is Download.Running }
     Sheet(
         onDismiss,
-        stringResource(R.string.free_ebook),
+        stringResource(if (hasFile) R.string.free_audiobook else R.string.free_ebook),
         book.title,
         locked = downloading,
         padded = false,
         action = {
+            if (downloading) {
+                return@Sheet CancelDownload(viewModel)
+            }
             if (choosing) return@Sheet
             val sources = stringResource(R.string.free_books_sources)
             Pill(sources, icon = Icons.Rounded.Tune, kind = PillKind.Bare) {
@@ -182,7 +208,7 @@ fun FreeBookSheet(book: Book, viewModel: BookViewModel, onDismiss: () -> Unit) {
             stringResource(R.string.search),
             Modifier.fillMaxWidth().padding(horizontal = ScreenPadding),
             Icons.Rounded.Search,
-            enabled = settings.providers.isNotEmpty(),
+            enabled = enabled.isNotEmpty() || chosenCatalogs.isNotEmpty(),
         ) { choosing = false }
     }
 }
@@ -359,14 +385,16 @@ private fun OfferRow(
     download: Download?,
     covers: Boolean,
     onClick: () -> Unit,
-) = DownloadRow(
-    offer.title,
-    listOf(offer.author, offer.format.uppercase()) + fileSize(offer.bytes),
-    offer.cover.takeIf { covers },
-    null,
-    download,
-    onClick,
-)
+) {
+    val size = fileSize(offer.bytes)
+    val details = offer.recording?.let { recording ->
+        val seconds = recording.tracks.sumOf { it.millis } / 1000
+        val length = duration(seconds, LocalConfiguration.current.locales[0])
+        listOf(length) + size + recording.reader
+    } ?: (listOf(offer.author, offer.format.uppercase()) + size)
+    val cover = offer.cover.takeIf { covers }
+    DownloadRow(offer.title, details, cover, null, download, onClick)
+}
 
 @Composable
 private fun DownloadRow(
