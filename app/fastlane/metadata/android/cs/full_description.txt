@@ -1,14 +1,15 @@
 Shelf je soukromá offline aplikace na knihy. Celý katalog je ve vašem telefonu, sestavený z Open Library, British Library a národních knihoven. Bez účtu, bez reklam, bez sledování.
 
-* Vyhledávání odolné vůči překlepům podle názvu, autora, série a ISBN
+* Vyhledávání odolné vůči překlepům podle názvu, autora, série a ISBN, s filtry žánru a roku
 * Naskenujte obálku nebo čárový kód a najděte knihu
-* Police Chci číst, Čtu a Přečteno, denní cíl a čtenářské série
+* Police Chci číst, Čtu a Přečteno, denní a roční cíl, čtenářské série a připomenutí
 * Objevujte žánry, série a autory, s doporučeními počítanými v telefonu
-* Čtěte EPUB, Kindle, PDF, komiksy, soubory Word a další
+* Čtěte EPUB, Kindle, PDF, komiksy, soubory Word a další, po stránkách nebo plynulým posouváním
 * Poslouchejte audioknihy nebo si nechte předčítat jakoukoli knihu hlasy přímo v telefonu
 * Zvýraznění, poznámky, hodnocení, recenze a vlastní seznamy
-* Statistiky čtení a shrnutí roku ke sdílení
+* Půjčujte knihy a mějte přehled, kdo je má
+* Statistiky čtení, teplotní mapa dnů čtení a shrnutí roku ke sdílení
 * Import z Goodreads a StoryGraph
-* Katalogy v angličtině, němčině, francouzštině, španělštině, estonštině, švédštině, polštině, češtině, korejštině, finštině, japonštině, lotyštině, portugalštině, ruštině, italštině, čínštině, hindštině a telugštině
+* Katalogy ve 33 jazycích, samotná aplikace ve 37
 
 Jeden přepínač vypne veškerou síť. Vaše knihovna nikdy neopustí telefon.

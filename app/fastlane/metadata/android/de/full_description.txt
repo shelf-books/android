@@ -1,14 +1,15 @@
 Shelf ist eine private Offline-Bücher-App. Der ganze Katalog liegt auf deinem Handy, gebaut aus Open Library, der British Library und Nationalbibliotheken. Kein Konto, keine Werbung, kein Tracking.
 
-* Fehlertolerante Suche nach Titeln, Autoren, Reihen und ISBNs
+* Fehlertolerante Suche nach Titeln, Autoren, Reihen und ISBNs, mit Filtern für Genre und Jahr
 * Buchcover oder Barcode scannen und Buch finden
-* Merkliste, Lese ich und Gelesen, Tagesziel und Leseserien
+* Merkliste, Lese ich und Gelesen, Tages- und Jahresziel, Leseserien und eine Erinnerung
 * Genres, Reihen und Autoren entdecken, mit Empfehlungen direkt auf dem Handy
-* EPUB, Kindle, PDF, Comics, Word-Dateien und mehr lesen
+* EPUB, Kindle, PDF, Comics, Word-Dateien und mehr lesen, Seite für Seite oder durchgehend gescrollt
 * Hörbücher hören oder jedes Buch vorlesen lassen, mit Stimmen direkt auf dem Handy
 * Markierungen, Notizen, Bewertungen, Rezensionen und eigene Listen
-* Lesestatistik und ein Jahresrückblick zum Teilen
+* Bücher verleihen und im Blick behalten, wer sie hat
+* Lesestatistik, eine Heatmap deiner Lesetage und ein Jahresrückblick zum Teilen
 * Import aus Goodreads und StoryGraph
-* Kataloge auf Englisch, Deutsch, Französisch, Spanisch, Estnisch, Schwedisch, Polnisch, Tschechisch, Koreanisch, Finnisch, Japanisch, Lettisch, Portugiesisch, Russisch, Italienisch, Chinesisch, Hindi und Telugu
+* Kataloge in 33 Sprachen, die App selbst in 37
 
 Ein Schalter trennt alle Netzwerkzugriffe. Deine Bibliothek verlässt nie dein Handy.

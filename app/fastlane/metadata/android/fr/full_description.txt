@@ -1,14 +1,15 @@
 Shelf est une appli de livres privée et hors ligne. Tout le catalogue est sur votre téléphone, construit à partir d’Open Library, de la British Library et de bibliothèques nationales. Sans compte, sans pub, sans pistage.
 
-* Recherche tolérante aux fautes par titre, auteur, série et ISBN
+* Recherche tolérante aux fautes par titre, auteur, série et ISBN, avec filtres par genre et année
 * Scannez une couverture ou un code-barres pour trouver un livre
-* Étagères À lire, En cours et Lus, objectif quotidien et séries de lecture
+* Étagères À lire, En cours et Lus, objectifs quotidien et annuel, séries de lecture et rappel
 * Explorez genres, séries et auteurs, avec des recommandations calculées sur votre téléphone
-* Lisez EPUB, Kindle, PDF, BD, fichiers Word et plus
+* Lisez EPUB, Kindle, PDF, BD, fichiers Word et plus, page par page ou en défilement continu
 * Écoutez des livres audio ou faites lire n’importe quel livre par des voix qui tournent sur votre téléphone
 * Surlignages, notes, avis, critiques et listes personnelles
-* Statistiques de lecture et bilan annuel à partager
+* Prêtez vos livres et sachez toujours qui les a
+* Statistiques de lecture, carte thermique de vos jours de lecture et bilan annuel à partager
 * Import depuis Goodreads et StoryGraph
-* Catalogues en anglais, allemand, français, espagnol, estonien, suédois, polonais, tchèque, coréen, finnois, japonais, letton, portugais, russe, italien, chinois, hindi et télougou
+* Catalogues en 33 langues, l’appli elle-même en 37
 
 Un seul interrupteur coupe tout le réseau. Votre bibliothèque ne quitte jamais votre téléphone.

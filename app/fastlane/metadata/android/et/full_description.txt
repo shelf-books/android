@@ -1,14 +1,15 @@
 Shelf on privaatne võrguühenduseta raamatuäpp. Kogu kataloog on sinu telefonis, koostatud Open Libraryst, British Libraryst ja rahvusraamatukogudest. Ilma kontota, reklaamideta ja jälgimiseta.
 
-* Trükivigu andestav otsing pealkirjade, autorite, sarjade ja ISBN-ide järgi
+* Trükivigu andestav otsing pealkirjade, autorite, sarjade ja ISBN-ide järgi, žanri- ja aastafiltriga
 * Skanni raamatu kaas või vöötkood ja leia raamat
-* Riiulid Tahan lugeda, Loen ja Loetud, päevane eesmärk ja lugemisrütm
+* Riiulid Tahan lugeda, Loen ja Loetud, päeva ja aasta eesmärk, lugemisseeriad ja meeldetuletus
 * Avasta žanre, sarju ja autoreid, soovitused arvutatakse telefonis
-* Loe EPUB-, Kindle-, PDF-, koomiksi-, Wordi- ja muid faile
+* Loe EPUB-, Kindle-, PDF-, koomiksi-, Wordi- ja muid faile lehekülghaaval või ühtlaselt kerides
 * Kuula audioraamatuid või lase mis tahes raamatut ette lugeda telefonis töötavate häältega
 * Esiletõstud, märkmed, hinded, arvustused ja oma loendid
-* Lugemisstatistika ja jagatav aasta kokkuvõte
+* Laena raamatuid välja ja pea meeles, kelle käes need on
+* Lugemisstatistika, lugemispäevade soojuskaart ja jagatav aasta kokkuvõte
 * Import Goodreadsist ja StoryGraphist
-* Kataloogid inglise, saksa, prantsuse, hispaania, eesti, rootsi, poola, tšehhi, korea, soome, jaapani, läti, portugali, vene, itaalia, hiina, hindi ja telugu keeles
+* Kataloogid 33 keeles, rakendus ise 37 keeles
 
 Üks lüliti katkestab kogu võrgu. Sinu raamatukogu ei lahku kunagi telefonist.
