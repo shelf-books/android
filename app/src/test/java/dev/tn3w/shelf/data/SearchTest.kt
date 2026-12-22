@@ -63,6 +63,28 @@ class SearchTest {
     }
 
     @Test
+    fun gluedInitialsAndFullFirstNamesFindAuthorsWithInitials() {
+        val authors = Searcher(
+            catalogue(
+                listOf(
+                    Fixture(1, "Lamps", "J. K. Rowdon"),
+                    Fixture(2, "Quiet Harbour", "T. King"),
+                    Fixture(3, "Sand Castles", "JK Rowden", score = 9),
+                ),
+            ),
+        )
+        val names = { query: String ->
+            authors.authors(authors.lookup(query)).map { it.name }
+        }
+        for (query in listOf("jk rowdon", "Jane K. Rowdon")) {
+            assertEquals(query, "J. K. Rowdon", names(query).first())
+        }
+        for (query in listOf("jr rowdon", "Mary K. Rowdon", "the king")) {
+            assertEquals(query, emptyList<String>(), names(query))
+        }
+    }
+
+    @Test
     fun wordsMissingFromTheRanksAreCountedInTheSegments() {
         val books = listOf(
             Fixture(1, "Quiet Harbour", "Kim Lane"),

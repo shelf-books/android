@@ -27,9 +27,11 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -361,6 +363,7 @@ private fun pageStep(key: Key, volumeKeys: Boolean, rightToLeft: Boolean) = when
 }
 
 private const val MAX_TURN = 3
+private const val LONGEST_PARAGRAPH = 50
 private val PAGINATION = Dispatchers.Default.limitedParallelism(4)
 private val MAX_LINE_WIDTH = 640.dp
 
@@ -656,8 +659,11 @@ private class PageLayout(
     val scroll: Boolean,
 )
 
-internal fun paragraphEnd(starts: Collection<Int>, start: Int, end: Int) =
-    starts.filter { it in start + 1..end }.maxOrNull() ?: end
+internal fun paragraphEnd(ends: Collection<Int>, start: Int, end: Int): Int {
+    ends.filter { it in start + 1..end }.maxOrNull()?.let { return it }
+    val longest = start + (end - start) * LONGEST_PARAGRAPH
+    return ends.filter { it in end..longest }.minOrNull() ?: end
+}
 
 internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
     val page = text.subSequence(start, end)
@@ -993,6 +999,12 @@ private fun TextReader(
             null
         }
         FollowSpoken(pager, spokenPage)
+        LaunchedEffect(spokenPage, narration.offset) {
+            if (!scroll || spokenPage != pager.currentPage) return@LaunchedEffect
+            val offset = narration.offset - current[spokenPage].start
+            val space = spacePixels(spokenPage)
+            scrolled.followText(spokenPage, offset, space, height, annotator)
+        }
         BackHandler(annotator.selection != null) { annotator.clear() }
         val zoom = remember { mutableStateOf(Zoom()) }
         LaunchedEffect(zoom.value.zoomed) { if (zoom.value.zoomed) annotator.clear() }
@@ -1017,11 +1029,14 @@ private fun TextReader(
             val offset = position.offset - current[initial].start
             scrolled.scrollToText(initial, offset, spacePixels(initial), annotator)
             restored = true
-            snapshotFlow { scrolled.list.isScrollInProgress }.drop(1).collect { moving ->
-                if (moving) return@collect
-                position = pageProgress(scrolled.currentPage)
-                viewModel.save(position, pagesRead = 0)
-            }
+            val list = scrolled.list
+            snapshotFlow { list.isScrollInProgress to list.firstVisibleItemScrollOffset }
+                .drop(1)
+                .collect { (moving) ->
+                    if (moving) return@collect
+                    position = pageProgress(scrolled.currentPage)
+                    viewModel.save(position, pagesRead = 0)
+                }
         }
         Pages(
             pager,
@@ -1865,12 +1880,35 @@ private class ScrolledPages(val list: LazyListState, private val count: () -> In
     override suspend fun animateScrollToPage(page: Int) =
         list.animateScrollToItem(existing(page))
 
+    suspend fun turn(step: Int, reduced: Boolean) {
+        val layout = list.layoutInfo
+        val screen = layout.viewportSize.height - 2 * layout.beforeContentPadding
+        val distance = (step * screen).toFloat()
+        if (reduced) list.scrollBy(distance) else list.animateScrollBy(distance)
+    }
+
+    private fun topOf(page: Int, offset: Int, space: Float, annotator: Annotator): Int? {
+        val layout = annotator.layouts[page] ?: return null
+        val top = layout.cursorRect(minOf(offset, layout.parts.last().end)).top
+        return (space + top).roundToInt()
+    }
+
     suspend fun scrollToText(page: Int, offset: Int, space: Float, annotator: Annotator) {
         scrollToPage(page)
         if (offset <= 0) return
-        val layout = annotator.layouts[page] ?: return
-        val top = layout.cursorRect(minOf(offset, layout.parts.last().end)).top
-        list.scrollToItem(page, (space + top).roundToInt())
+        list.scrollToItem(page, topOf(page, offset, space, annotator) ?: return)
+    }
+
+    suspend fun followText(
+        page: Int,
+        offset: Int,
+        space: Float,
+        height: Int,
+        annotator: Annotator,
+    ) {
+        val top = topOf(page, offset, space, annotator) ?: return
+        if (top < list.firstVisibleItemScrollOffset + height) return
+        list.animateScrollToItem(page, top)
     }
 }
 
@@ -1914,6 +1952,11 @@ private fun Pages(
     val reduced = LocalReducedMotion.current
     fun turn(page: Int) = scope.launch {
         if (reduced) pager.scrollToPage(page) else pager.animateScrollToPage(page)
+    }
+
+    fun step(pages: Int) = scope.launch {
+        if (pager is ScrolledPages) return@launch pager.turn(pages, reduced)
+        turn(pager.currentPage + pages)
     }
 
     var jump by remember(pager.pageCount) { mutableStateOf<Jump?>(null) }
@@ -1988,8 +2031,8 @@ private fun Pages(
     val controls = stringResource(R.string.toggle_controls)
     val nextPage = stringResource(R.string.next_page)
     val previousPage = stringResource(R.string.previous_page)
-    fun turnAction(label: String, page: Int) = CustomAccessibilityAction(label) {
-        turn(page)
+    fun turnAction(label: String, pages: Int) = CustomAccessibilityAction(label) {
+        step(pages)
         true
     }
 
@@ -1999,8 +2042,8 @@ private fun Pages(
             true
         }
         customActions = listOf(
-            turnAction(nextPage, index + 1),
-            turnAction(previousPage, index - 1),
+            turnAction(nextPage, 1),
+            turnAction(previousPage, -1),
         )
     }
 
@@ -2029,11 +2072,9 @@ private fun Pages(
             .focusRequester(focus)
             .focusable()
             .onPreviewKeyEvent { event ->
-                val step = pageStep(event.key, state.volumeKeys, rightToLeft)
-                if (step != null && event.type == KeyEventType.KeyDown) {
-                    turn(pager.currentPage + step)
-                }
-                step != null
+                val pages = pageStep(event.key, state.volumeKeys, rightToLeft)
+                if (pages != null && event.type == KeyEventType.KeyDown) step(pages)
+                pages != null
             },
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides pageDirection) {

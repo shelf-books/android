@@ -53,7 +53,12 @@ class ReaderTest {
     fun scrolledPagesEndBetweenParagraphs() {
         assertEquals(30, paragraphEnd(listOf(10, 30, 50), start = 0, end = 44))
         assertEquals(50, paragraphEnd(listOf(10, 30, 50), start = 30, end = 50))
-        assertEquals(44, paragraphEnd(listOf(10, 30, 50), start = 30, end = 44))
+    }
+
+    @Test
+    fun scrolledPagesKeepParagraphsTallerThanTheScreenWhole() {
+        assertEquals(50, paragraphEnd(listOf(10, 30, 50), start = 30, end = 44))
+        assertEquals(40, paragraphEnd(listOf(10, 9000), start = 10, end = 40))
     }
 
     @Test

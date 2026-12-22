@@ -133,6 +133,18 @@ private fun List<String>.startWordsOf(name: String): Boolean {
     return all { start -> words.any { it.startsWith(start) } }
 }
 
+private fun List<String>.abbreviates(name: String): Boolean {
+    val words = tokenize(name)
+    if (size < 2 || words.isEmpty() || !words.last().startsWith(last())) return false
+    val given = dropLast(1)
+    val known = words.dropLast(1)
+    if (given.singleOrNull() == known.joinToString("") { it.take(1) }) return true
+    return given.size == known.size && given.any { it.length == 1 } &&
+        given.zip(known).all { (typed, word) ->
+            typed.startsWith(word) || word.startsWith(typed)
+        }
+}
+
 fun tokenize(text: String): List<String> {
     val tokens = mutableListOf<String>()
     val word = StringBuilder()
@@ -583,9 +595,17 @@ class Searcher(private val catalogue: Catalogue) {
         val hasInitials = lookup.tokens.any { it.length == 1 }
         val popular = popularAuthors.takeIf { hasInitials }.orEmpty()
             .filter { lookup.tokens.startWordsOf(it.name) }
-        return (popular + authorsByWords(lookup, limit, job))
-            .distinctBy { it.number }
-            .take(limit)
+        val found = popular + authorsByWords(lookup, limit, job)
+        val named = found.any { lookup.tokens.startWordsOf(it.name) }
+        val abbreviated = if (named) emptyList() else authorsByInitials(lookup, job)
+        return (abbreviated + found).distinctBy { it.number }.take(limit)
+    }
+
+    private fun authorsByInitials(lookup: Lookup, job: Job?): List<Author> {
+        if (lookup.tokens.size < 2) return emptyList()
+        val surname = Lookup(lookup.tokens.takeLast(1), lookup.matches.takeLast(1))
+        return authorsByWords(surname, Int.MAX_VALUE, job)
+            .filter { lookup.tokens.abbreviates(it.name) }
     }
 
     private fun authorsByWords(lookup: Lookup, limit: Int, job: Job?): List<Author> {
