@@ -33,7 +33,7 @@ private val PLURAL_FORMS = mapOf(
     listOf("one", "few", "many", "other") to listOf("pl", "cs", "ru", "uk", "lt"),
     listOf("zero", "one", "two", "few", "many", "other") to listOf("ar"),
     listOf("zero", "one", "other") to listOf("lv"),
-    listOf("other") to listOf("ko", "ja", "zh"),
+    listOf("other") to listOf("ko", "ja", "zh", "vi"),
 ).flatMap { (forms, languages) -> languages.map { it to forms.toSet() } }.toMap()
 
 private fun plurals(language: String): Map<String, Map<String, String>> {
