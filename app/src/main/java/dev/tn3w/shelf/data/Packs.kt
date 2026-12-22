@@ -214,6 +214,11 @@ internal fun newest(vararg manifests: Manifest?) = manifests
     .filterNotNull()
     .maxWithOrNull(compareBy(releaseOrder) { it.month })
 
+internal fun obsoletePacks(owned: Set<String>, offered: Set<String>): Set<String> {
+    val awaited = PARENT_PACKS.filterKeys { it in offered && it !in owned }.values
+    return owned - offered - awaited.toSet()
+}
+
 class Packs(private val context: Context) {
     private val directory = context.filesDir.resolve("catalogue").apply {
         mkdirs()
@@ -380,14 +385,15 @@ class Packs(private val context: Context) {
 
     suspend fun refreshManifest(): Manifest = withContext(Dispatchers.IO) {
         val text = fetchText(manifestUrl())
-        val manifest = json.decodeFromString<Manifest>(text).withValidEntries()
-        check(manifest.format == CATALOGUE_FORMAT) {
-            "catalogue format ${manifest.format} is no longer supported"
+        val fetched = json.decodeFromString<Manifest>(text).withValidEntries()
+        check(fetched.format == CATALOGUE_FORMAT) {
+            "catalogue format ${fetched.format} is no longer supported"
         }
         storeManifest(text.toByteArray())
-        removeObsolete(manifest)
+        val current = manifest ?: fetched
+        removeObsolete(current)
         changed()
-        manifest
+        current
     }
 
     private suspend fun manifestUrl(): String {
@@ -419,8 +425,12 @@ class Packs(private val context: Context) {
     }
 
     private fun removeObsolete(manifest: Manifest) {
-        val offered = manifest.segments.map { it.language to it.pack }.toSet()
-        deleteAll(downloaded().filter { it.language to it.pack !in offered })
+        val offered = manifest.segments.groupBy({ it.language }, { it.pack })
+        downloaded().groupBy { it.language }.forEach { (language, files) ->
+            val owned = installed(language).map { it.pack }.toSet()
+            val obsolete = obsoletePacks(owned, offered[language].orEmpty().toSet())
+            deleteAll(files.filter { it.pack in obsolete })
+        }
     }
 
     fun isComplete(language: String): Boolean {
@@ -455,6 +465,7 @@ class Packs(private val context: Context) {
                     done += entry.size
                 }
                 prune(language, entries)
+                removeObsolete(manifest)
             } finally {
                 changed()
             }

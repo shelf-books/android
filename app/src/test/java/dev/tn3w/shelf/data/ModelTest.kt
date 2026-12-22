@@ -44,6 +44,15 @@ class ModelTest {
     }
 
     @Test
+    fun splitPackStaysUntilItsReplacementsAreInstalled() {
+        val offered = setOf("core", "science", "arts")
+        val split = setOf("core", "nonfiction", "science")
+        assertEquals(emptySet<String>(), obsoletePacks(split, offered))
+        assertEquals(setOf("nonfiction"), obsoletePacks(split + "arts", offered))
+        assertEquals(setOf("kids"), obsoletePacks(setOf("core", "kids"), offered))
+    }
+
+    @Test
     fun manifestDropsEntriesWithForeignIds() {
         fun entry(id: String, language: String = "en", pack: String = "core") =
             ManifestEntry(id, language, pack, "2026-01", 1, "", "https://example.org/$id")
