@@ -228,5 +228,155 @@
     ["从 Goodreads 迁移", "通过 CSV 导入书架"],
     ["发现 下一本好书", "在手机上生成的推荐"],
     ["扫描任意封面", "在手机上识别"]
+  ],
+  "ar": [
+    ["كتبك دون اتصال", "بلا حساب · بلا إعلانات"],
+    ["استمع إلى الكتب الصوتية", "ملفاتك الخاصة، مع الفصول"],
+    ["اقرأ ملفاتك الخاصة", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["اعثر على أي كتاب", "بحث سريع دون اتصال"],
+    ["استعد عام قراءتك", "إحصاءات وسلاسل وملخص سنوي"],
+    ["انتقل من Goodreads", "استورد رفوفك عبر CSV"],
+    ["اكتشف قراءتك التالية", "توصيات تُعَدّ على هاتفك"],
+    ["امسح أي غلاف", "يتعرّف عليه هاتفك"]
+  ],
+  "bg": [
+    ["Твоите книги, офлайн", "Без акаунт · Без реклами"],
+    ["Слушай аудиокниги", "Твоите файлове, с глави"],
+    ["Чети своите файлове", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Намери всяка книга", "Бързо офлайн търсене"],
+    ["Твоята година в книги", "Статистика, поредни дни, равносметка"],
+    ["Премини от Goodreads", "Импортирай рафтове чрез CSV"],
+    ["Открий следващата книга", "Препоръки, създадени на телефона"],
+    ["Сканирай всяка корица", "Разпознава се на телефона"]
+  ],
+  "ca": [
+    ["Els teus llibres, offline", "Sense compte · Sense anuncis"],
+    ["Escolta audiollibres", "Els teus fitxers, amb capítols"],
+    ["Llegeix els teus fitxers", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Troba qualsevol llibre", "Cerca ràpida fora de línia"],
+    ["Reviu el teu any lector", "Estadístiques, ratxes i resum anual"],
+    ["Vine des de Goodreads", "Importa prestatges amb CSV"],
+    ["La teva pròxima lectura", "Suggeriments fets al teu telèfon"],
+    ["Escaneja qualsevol coberta", "Reconeguda al teu telèfon"]
+  ],
+  "da": [
+    ["Dine bøger, offline", "Ingen konto · Ingen reklamer"],
+    ["Lyt til lydbøger", "Dine egne filer, med kapitler"],
+    ["Læs dine egne filer", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Find enhver bog", "Hurtig offlinesøgning"],
+    ["Genoplev dit læseår", "Statistik, stimer og årsoverblik"],
+    ["Skift fra Goodreads", "Importér hylder via CSV"],
+    ["Find din næste bog", "Forslag lavet på din telefon"],
+    ["Scan ethvert omslag", "Genkendes på din telefon"]
+  ],
+  "el": [
+    ["Τα βιβλία σου, offline", "Χωρίς λογαριασμό · Χωρίς διαφημίσεις"],
+    ["Άκουσε ηχοβιβλία", "Τα δικά σου αρχεία, με κεφάλαια"],
+    ["Διάβασε τα αρχεία σου", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Βρες κάθε βιβλίο", "Γρήγορη αναζήτηση εκτός σύνδεσης"],
+    ["Η χρονιά σου σε βιβλία", "Στατιστικά, σερί, ετήσια ανασκόπηση"],
+    ["Έλα από το Goodreads", "Εισαγωγή ραφιών μέσω CSV"],
+    ["Βρες το επόμενο βιβλίο", "Προτάσεις φτιαγμένες στο κινητό σου"],
+    ["Σάρωσε κάθε εξώφυλλο", "Αναγνωρίζεται στο κινητό σου"]
+  ],
+  "he": [
+    ["הספרים שלך, בלי אינטרנט", "בלי חשבון · בלי פרסומות"],
+    ["האזנה לספרי שמע", "הקבצים שלך, עם פרקים"],
+    ["קריאת הקבצים שלך", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["למצוא כל ספר", "חיפוש מהיר בלי חיבור"],
+    ["שנת הקריאה שלך", "סטטיסטיקה, רצפים וסיכום שנתי"],
+    ["מעבר מ־Goodreads", "ייבוא מדפים באמצעות CSV"],
+    ["לגלות את הספר הבא", "המלצות שנוצרות בטלפון שלך"],
+    ["סריקת כל עטיפה", "זיהוי בטלפון שלך"]
+  ],
+  "hr": [
+    ["Tvoje knjige, izvan mreže", "Bez računa · Bez oglasa"],
+    ["Slušaj zvučne knjige", "Vlastite datoteke, s poglavljima"],
+    ["Čitaj svoje datoteke", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Pronađi svaku knjigu", "Brza pretraga izvan mreže"],
+    ["Tvoja godina čitanja", "Statistika, nizovi i godišnji pregled"],
+    ["Prijeđi s Goodreadsa", "Uvezi police putem CSV-a"],
+    ["Otkrij sljedeću knjigu", "Preporuke izrađene na telefonu"],
+    ["Skeniraj svaku naslovnicu", "Prepoznaje se na telefonu"]
+  ],
+  "hu": [
+    ["Könyveid, offline", "Nincs fiók · Nincs hirdetés"],
+    ["Hallgass hangoskönyveket", "Saját fájlok, fejezetekkel"],
+    ["Olvasd a saját fájljaidat", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Találj meg bármely könyvet", "Gyors offline keresés"],
+    ["Az olvasási éved", "Statisztika, sorozatok, éves összegzés"],
+    ["Válts a Goodreadsről", "Polcok importálása CSV-ből"],
+    ["Találd meg a következőt", "Ajánlások a saját telefonodon"],
+    ["Olvass be bármely borítót", "A telefonod ismeri fel"]
+  ],
+  "lt": [
+    ["Jūsų knygos neprisijungus", "Be paskyros · Be reklamų"],
+    ["Klausykitės garsinių knygų", "Jūsų failai, su skyriais"],
+    ["Skaitykite savo failus", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Raskite bet kurią knygą", "Greita paieška neprisijungus"],
+    ["Jūsų skaitymo metai", "Statistika, serijos ir metų apžvalga"],
+    ["Pereikite iš „Goodreads“", "Importuokite lentynas per CSV"],
+    ["Atraskite kitą knygą", "Pasiūlymai, parengti jūsų telefone"],
+    ["Nuskaitykite viršelį", "Atpažįstama jūsų telefone"]
+  ],
+  "no": [
+    ["Bøkene dine, uten nett", "Ingen konto · Ingen reklame"],
+    ["Lytt til lydbøker", "Dine egne filer, med kapitler"],
+    ["Les dine egne filer", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Finn hvilken som helst bok", "Raskt søk uten nett"],
+    ["Se tilbake på leseåret", "Statistikk, rekker og årsoppsummering"],
+    ["Bytt fra Goodreads", "Importer hyller via CSV"],
+    ["Finn din neste bok", "Forslag laget på telefonen din"],
+    ["Skann ethvert omslag", "Gjenkjennes på telefonen din"]
+  ],
+  "ro": [
+    ["Cărțile tale, offline", "Fără cont · Fără reclame"],
+    ["Ascultă cărți audio", "Fișierele tale, cu capitole"],
+    ["Citește-ți fișierele", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Găsește orice carte", "Căutare offline rapidă"],
+    ["Retrăiește anul de lectură", "Statistici, serii și rezumat anual"],
+    ["Treci de la Goodreads", "Importă rafturi prin CSV"],
+    ["Descoperă următoarea carte", "Recomandări create pe telefonul tău"],
+    ["Scanează orice copertă", "Recunoscută pe telefonul tău"]
+  ],
+  "sr": [
+    ["Твоје књиге, офлајн", "Без налога · Без огласа"],
+    ["Слушај аудио-књиге", "Твоји фајлови, са поглављима"],
+    ["Читај своје фајлове", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Пронађи сваку књигу", "Брза офлајн претрага"],
+    ["Твоја година читања", "Статистика, низови и годишњи преглед"],
+    ["Пређи са Goodreads-а", "Увези полице преко CSV-а"],
+    ["Откриј следећу књигу", "Препоруке направљене на телефону"],
+    ["Скенирај сваку корицу", "Препознаје се на телефону"]
+  ],
+  "tr": [
+    ["Kitapların, çevrimdışı", "Hesap yok · Reklam yok"],
+    ["Sesli kitap dinle", "Kendi dosyaların, bölümleriyle"],
+    ["Kendi dosyalarını oku", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Her kitabı bul", "Hızlı çevrimdışı arama"],
+    ["Okuma yılını yeniden yaşa", "İstatistikler, seriler ve yıl özeti"],
+    ["Goodreads’ten geç", "Raflarını CSV ile içe aktar"],
+    ["Sıradaki kitabını keşfet", "Telefonunda hazırlanan öneriler"],
+    ["Her kapağı tara", "Telefonunda tanınır"]
+  ],
+  "uk": [
+    ["Ваші книги, офлайн", "Без облікового запису · Без реклами"],
+    ["Слухайте аудіокниги", "Власні файли, з розділами"],
+    ["Читайте власні файли", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Знайдіть будь-яку книгу", "Швидкий офлайн-пошук"],
+    ["Ваш рік у книгах", "Статистика, серії та підсумки року"],
+    ["Переходьте з Goodreads", "Імпорт полиць через CSV"],
+    ["Знайдіть наступну книгу", "Добірки, створені на телефоні"],
+    ["Скануйте обкладинки", "Розпізнаються на вашому телефоні"]
+  ],
+  "vi": [
+    ["Sách của bạn, ngoại tuyến", "Không tài khoản · Không quảng cáo"],
+    ["Nghe sách nói", "Tệp của bạn, có chia chương"],
+    ["Đọc tệp của riêng bạn", "EPUB · PDF · FB2 · CBZ · TXT"],
+    ["Tìm mọi cuốn sách", "Tìm kiếm ngoại tuyến nhanh chóng"],
+    ["Nhìn lại một năm đọc sách", "Thống kê, chuỗi ngày và tổng kết năm"],
+    ["Chuyển từ Goodreads", "Nhập kệ sách qua CSV"],
+    ["Tìm cuốn sách tiếp theo", "Đề xuất tạo ngay trên điện thoại"],
+    ["Quét mọi bìa sách", "Nhận dạng ngay trên điện thoại"]
   ]
 }
