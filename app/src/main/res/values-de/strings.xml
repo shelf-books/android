@@ -135,6 +135,8 @@
     <string name="smaller_text">Kleinerer Text</string>
     <string name="source_code">Quellcode</string>
     <string name="start">Meine Datei öffnen</string>
+    <string name="open_from">Öffnen über %s</string>
+    <string name="book_button">Knopf bei Büchern ohne Datei</string>
     <string name="storage_used">Heruntergeladen: %s</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_light">Hell</string>

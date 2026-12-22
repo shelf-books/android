@@ -143,6 +143,8 @@
     <string name="smaller_text">Daha küçük metin</string>
     <string name="source_code">Kaynak kodu</string>
     <string name="start">Dosyamı aç</string>
+    <string name="open_from">%s kaynağından aç</string>
+    <string name="book_button">Dosyası olmayan kitapların düğmesi</string>
     <string name="storage_used">İndirilen: %s</string>
     <string name="theme_dark">Koyu</string>
     <string name="theme_light">Açık</string>

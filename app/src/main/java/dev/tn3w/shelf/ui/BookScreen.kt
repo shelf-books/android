@@ -44,6 +44,8 @@ data class Details(
     val website: String,
 )
 
+private class Fetch(val label: String, val action: () -> Unit)
+
 data class Related(
     val series: SeriesBooks?,
     val byAuthor: List<Book>,
@@ -164,11 +166,25 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
         if (uri != null && book != null) viewModel.import(book, uri)
     }
     val import = { picker.launch(arrayOf("*/*")) }
-    val online = loadedSettings()?.isOffline(LocalContext.current) == false
+    val settings = loadedSettings()
+    val online = settings?.isOffline(LocalContext.current) == false
     var findFree by rememberSaveable { mutableStateOf(false) }
-    val canGetFree = online && !hasFile && book?.isLocal == false
-    val freeFirst = canGetFree && details?.mayBeFree == true
-    val getFree = { findFree = true }
+    var openFrom by rememberSaveable { mutableStateOf<String?>(null) }
+    val canFetch = online && !hasFile && book?.isLocal == false
+    val language = settings?.let(viewModel::bookLanguage).orEmpty()
+    val sources = rememberOwnSources(language).takeIf { canFetch }.orEmpty()
+    val default = sources.firstOrNull { it.id == settings?.defaultSource }
+    val fetch = when {
+        default != null -> {
+            val label = stringResource(R.string.open_from, default.name)
+            Fetch(label) { openFrom = default.id }
+        }
+
+        canFetch && details?.mayBeFree == true ->
+            Fetch(stringResource(R.string.get_free_ebook)) { findFree = true }
+
+        else -> null
+    }
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
 
@@ -188,7 +204,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                 val language = entry?.language?.ifEmpty { null } ?: book.language
                 BookHeader(
                     book, language, entry?.shelf, position, hasFile, origin, navigator,
-                    viewModel, import, getFree.takeIf { freeFirst },
+                    viewModel, import, fetch,
                 )
             }
             val tags = details?.tags.orEmpty()
@@ -237,8 +253,9 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
             val removable = book.isLocal || entry != null || position != null
             BookMenu(
                 book, hidden.takeIf { entry == null }, removable, viewModel,
-                onImport = import.takeIf { !hasFile && freeFirst },
-                onGetFree = getFree.takeIf { canGetFree && !freeFirst },
+                onImport = import.takeIf { fetch != null },
+                sources = sources - setOfNotNull(default),
+                onSource = { openFrom = it.id },
                 onShare = website?.let { { context.shareText("${book.title} $it") } },
                 onWebsite = website?.let { { uriHandler.openUri(it) } },
                 onDismiss = { menu = false },
@@ -246,6 +263,9 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
             )
         }
         if (findFree && !hasFile) FreeBookSheet(book, viewModel) { findFree = false }
+        sources.firstOrNull { it.id == openFrom }?.let {
+            OwnSourceSheet(book, it, viewModel) { openFrom = null }
+        }
         if (!confirmDelete) return@ScreenTheme
         DeleteSheet(
             book.title,
@@ -309,7 +329,8 @@ private fun BookMenu(
     removable: Boolean,
     viewModel: BookViewModel,
     onImport: (() -> Unit)?,
-    onGetFree: (() -> Unit)?,
+    sources: List<OwnSource>,
+    onSource: (OwnSource) -> Unit,
     onShare: (() -> Unit)?,
     onWebsite: (() -> Unit)?,
     onDismiss: () -> Unit,
@@ -325,7 +346,12 @@ private fun BookMenu(
     }
     Column {
         Option(R.string.start, Icons.Rounded.FileOpen, onImport)
-        Option(R.string.get_free_ebook, Icons.AutoMirrored.Rounded.MenuBook, onGetFree)
+        sources.forEach {
+            OptionRow(stringResource(R.string.open_from, it.name), Icons.Rounded.Dns) {
+                onDismiss()
+                onSource(it)
+            }
+        }
         Option(R.string.share, Icons.Rounded.Share, onShare)
         Option(R.string.open_website, Icons.AutoMirrored.Rounded.OpenInNew, onWebsite)
         if (hidden != null) {
@@ -386,7 +412,7 @@ private fun BookHeader(
     navigator: Navigator,
     viewModel: BookViewModel,
     onImport: () -> Unit,
-    onGetFree: (() -> Unit)?,
+    fetch: Fetch?,
 ) {
     val audiobooks by viewModel.library.audiobooks.collectAsStateWithLifecycle(emptyMap())
     val hasAudio = book.work in audiobooks
@@ -450,7 +476,7 @@ private fun BookHeader(
         ) {
             val read = Modifier.weight(1f)
             ReadButton(
-                book, position, hasFile, onGetFree, navigator, viewModel, onImport, read,
+                book, position, hasFile, fetch, navigator, viewModel, onImport, read,
             )
             val label = stringResource(R.string.listen)
             Pill(label, icon = Icons.Rounded.Headphones, kind = PillKind.Soft) {
@@ -466,7 +492,7 @@ private fun ReadButton(
     book: Book,
     position: Progress?,
     hasFile: Boolean,
-    onGetFree: (() -> Unit)?,
+    fetch: Fetch?,
     navigator: Navigator,
     viewModel: BookViewModel,
     onImport: () -> Unit,
@@ -475,7 +501,7 @@ private fun ReadButton(
     val scope = rememberCoroutineScope()
     val fraction = position?.fraction?.takeIf { hasFile }
     val label = when {
-        onGetFree != null -> stringResource(R.string.get_free_ebook)
+        fetch != null -> fetch.label
 
         !hasFile -> stringResource(R.string.start)
 
@@ -487,7 +513,7 @@ private fun ReadButton(
         else -> stringResource(R.string.read)
     }
     Pill(label, modifier, Icons.AutoMirrored.Rounded.MenuBook) {
-        if (onGetFree != null) return@Pill onGetFree()
+        if (fetch != null) return@Pill fetch.action()
         if (!hasFile) return@Pill onImport()
         scope.launch {
             navigator.reader(book.work, listen = viewModel.library.isListening(book.work))

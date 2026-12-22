@@ -143,6 +143,8 @@
     <string name="smaller_text">Мањи текст</string>
     <string name="source_code">Изворни код</string>
     <string name="start">Отвори моју датотеку</string>
+    <string name="open_from">Отвори из %s</string>
+    <string name="book_button">Дугме за књиге без датотеке</string>
     <string name="storage_used">Преузето: %s</string>
     <string name="theme_dark">Тамна</string>
     <string name="theme_light">Светла</string>

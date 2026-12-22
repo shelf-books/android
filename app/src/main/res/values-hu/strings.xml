@@ -143,6 +143,8 @@
     <string name="smaller_text">Kisebb szöveg</string>
     <string name="source_code">Forráskód</string>
     <string name="start">Saját fájl megnyitása</string>
+    <string name="open_from">Megnyitás innen: %s</string>
+    <string name="book_button">Gomb a fájl nélküli könyveknél</string>
     <string name="storage_used">Letöltve: %s</string>
     <string name="theme_dark">Sötét</string>
     <string name="theme_light">Világos</string>

@@ -143,6 +143,8 @@
     <string name="smaller_text">Chữ nhỏ hơn</string>
     <string name="source_code">Mã nguồn</string>
     <string name="start">Mở tệp của tôi</string>
+    <string name="open_from">Mở từ %s</string>
+    <string name="book_button">Nút cho sách không có tệp</string>
     <string name="storage_used">Đã tải xuống: %s</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_light">Sáng</string>

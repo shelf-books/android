@@ -142,6 +142,8 @@
     <string name="smaller_text">ചെറിയ അക്ഷരം</string>
     <string name="source_code">സോഴ്‌സ് കോഡ്</string>
     <string name="start">എന്റെ ഫയൽ തുറക്കുക</string>
+    <string name="open_from">%s-ൽ നിന്ന് തുറക്കുക</string>
+    <string name="book_button">ഫയലില്ലാത്ത പുസ്തകങ്ങളുടെ ബട്ടൺ</string>
     <string name="storage_used">ഡൗൺലോഡ് ചെയ്തത്: %s</string>
     <string name="theme_dark">ഇരുണ്ടത്</string>
     <string name="theme_light">തെളിഞ്ഞത്</string>

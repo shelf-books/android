@@ -143,6 +143,8 @@
     <string name="smaller_text">Testo più piccolo</string>
     <string name="source_code">Codice sorgente</string>
     <string name="start">Apri il mio file</string>
+    <string name="open_from">Apri da %s</string>
+    <string name="book_button">Pulsante dei libri senza file</string>
     <string name="storage_used">Scaricato: %s</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_light">Chiaro</string>

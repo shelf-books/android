@@ -143,6 +143,8 @@
     <string name="smaller_text">Text mai mic</string>
     <string name="source_code">Cod sursă</string>
     <string name="start">Deschide fișierul meu</string>
+    <string name="open_from">Deschide din %s</string>
+    <string name="book_button">Butonul cărților fără fișier</string>
     <string name="storage_used">Descărcat: %s</string>
     <string name="theme_dark">Întunecată</string>
     <string name="theme_light">Luminoasă</string>

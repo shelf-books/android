@@ -142,6 +142,8 @@
     <string name="smaller_text">缩小文字</string>
     <string name="source_code">源代码</string>
     <string name="start">打开我的文件</string>
+    <string name="open_from">从 %s 打开</string>
+    <string name="book_button">没有文件的图书的按钮</string>
     <string name="storage_used">已下载:%s</string>
     <string name="theme_dark">深色</string>
     <string name="theme_light">浅色</string>

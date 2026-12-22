@@ -143,6 +143,8 @@
     <string name="smaller_text">Kleinere tekst</string>
     <string name="source_code">Broncode</string>
     <string name="start">Mijn bestand openen</string>
+    <string name="open_from">Openen vanuit %s</string>
+    <string name="book_button">Knop bij boeken zonder bestand</string>
     <string name="storage_used">Gedownload: %s</string>
     <string name="theme_dark">Donker</string>
     <string name="theme_light">Licht</string>

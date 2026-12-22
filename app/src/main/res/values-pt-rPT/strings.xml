@@ -29,6 +29,8 @@
     <string name="search_book_hint">Escreva pelo menos duas letras para pesquisar em todos os capítulos.</string>
     <string name="settings">Definições</string>
     <string name="start">Abrir o meu ficheiro</string>
+    <string name="open_from">Abrir de %s</string>
+    <string name="book_button">Botão dos livros sem ficheiro</string>
     <string name="storage_used">Transferido: %s</string>
     <string name="unsupported_file">Ficheiro não suportado. Tente EPUB, MOBI, AZW3, PDF, FB2, CBZ, DOCX, ODT, RTF, TXT ou HTML.</string>
     <string name="update_wait_note">Publicada %s. O Shelf oferece atualizações um dia após o lançamento, para que uma versão comprometida possa ser detetada e retirada antes.</string>

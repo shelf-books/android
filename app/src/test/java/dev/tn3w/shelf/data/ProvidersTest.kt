@@ -165,6 +165,16 @@ class ProvidersTest {
     }
 
     @Test
+    fun ownSourcesAreRecipesAndServersOfTheLanguage() {
+        val server = Catalog("Attic", "http://attic.example/opds", id = "attic")
+        val audio = server.copy(id = "audio", server = Server.Audiobookshelf)
+        val french = server.copy(id = "french", languages = setOf("fr"))
+        val catalogs = BUNDLED_CATALOGS + listOf(server, audio, french)
+        val found = ownSources(listOf(htmlRecipe()), catalogs, "en")
+        assertEquals(listOf("local", "attic"), found.map { it.id })
+    }
+
+    @Test
     fun bundledSourcesAreValidRecipes() {
         val files = SOURCES.listFiles().orEmpty()
         assertTrue(files.isNotEmpty())

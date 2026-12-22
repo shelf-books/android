@@ -157,6 +157,19 @@ fun recipesText(recipes: List<Recipe>) =
 fun Settings.enabledProviders(recipes: List<Recipe>) =
     recipes.filter { it.id in providers }.map(::Provider)
 
+data class OwnSource(
+    val id: String,
+    val name: String,
+    val provider: Provider? = null,
+    val catalog: Catalog? = null,
+)
+
+fun ownSources(recipes: List<Recipe>, catalogs: List<Catalog>, language: String) =
+    recipes.map(::Provider).filter { it.serves(language) }
+        .map { OwnSource(it.id, it.name, provider = it) } +
+        catalogs.filter { !it.isBundled && !it.isAudiobookshelf && it.serves(language) }
+            .map { OwnSource(it.id, it.name, catalog = it) }
+
 data class Provider(val recipe: Recipe, private val log: (String) -> Unit = {}) {
     val id
         get() = recipe.id

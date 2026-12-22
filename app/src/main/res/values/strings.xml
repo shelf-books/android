@@ -143,6 +143,8 @@
     <string name="smaller_text">Smaller text</string>
     <string name="source_code">Source code</string>
     <string name="start">Open my file</string>
+    <string name="open_from">Open from %s</string>
+    <string name="book_button">Button for books without a file</string>
     <string name="storage_used">Downloaded: %s</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>

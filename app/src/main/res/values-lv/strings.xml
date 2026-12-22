@@ -143,6 +143,8 @@
     <string name="smaller_text">Mazāks teksts</string>
     <string name="source_code">Pirmkods</string>
     <string name="start">Atvērt manu failu</string>
+    <string name="open_from">Atvērt no %s</string>
+    <string name="book_button">Poga grāmatām bez faila</string>
     <string name="storage_used">Lejupielādēts: %s</string>
     <string name="theme_dark">Tumšs</string>
     <string name="theme_light">Gaišs</string>

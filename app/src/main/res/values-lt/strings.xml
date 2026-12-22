@@ -143,6 +143,8 @@
     <string name="smaller_text">Mažesnis tekstas</string>
     <string name="source_code">Pirminis kodas</string>
     <string name="start">Atidaryti mano failą</string>
+    <string name="open_from">Atidaryti iš %s</string>
+    <string name="book_button">Knygų be failo mygtukas</string>
     <string name="storage_used">Atsisiųsta: %s</string>
     <string name="theme_dark">Tamsi</string>
     <string name="theme_light">Šviesi</string>

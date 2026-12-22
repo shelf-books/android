@@ -143,6 +143,8 @@
     <string name="smaller_text">טקסט קטן יותר</string>
     <string name="source_code">קוד מקור</string>
     <string name="start">פתיחת הקובץ שלי</string>
+    <string name="open_from">פתיחה מ-%s</string>
+    <string name="book_button">הכפתור בספרים ללא קובץ</string>
     <string name="storage_used">הורדו: %s</string>
     <string name="theme_dark">כהה</string>
     <string name="theme_light">בהיר</string>

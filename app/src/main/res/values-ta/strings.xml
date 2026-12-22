@@ -142,6 +142,8 @@
     <string name="smaller_text">சிறிய எழுத்து</string>
     <string name="source_code">மூலக் குறியீடு</string>
     <string name="start">என் கோப்பைத் திற</string>
+    <string name="open_from">%s இலிருந்து திற</string>
+    <string name="book_button">கோப்பு இல்லாத புத்தகங்களுக்கான பொத்தான்</string>
     <string name="storage_used">பதிவிறக்கியவை: %s</string>
     <string name="theme_dark">இருள்</string>
     <string name="theme_light">ஒளி</string>

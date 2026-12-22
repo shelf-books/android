@@ -143,6 +143,8 @@
     <string name="smaller_text">Manji tekst</string>
     <string name="source_code">Izvorni kod</string>
     <string name="start">Otvori moju datoteku</string>
+    <string name="open_from">Otvori iz %s</string>
+    <string name="book_button">Gumb za knjige bez datoteke</string>
     <string name="storage_used">Preuzeto: %s</string>
     <string name="theme_dark">Tamna</string>
     <string name="theme_light">Svijetla</string>

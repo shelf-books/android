@@ -135,6 +135,8 @@
     <string name="smaller_text">Väiksem tekst</string>
     <string name="source_code">Lähtekood</string>
     <string name="start">Ava minu fail</string>
+    <string name="open_from">Ava allikast %s</string>
+    <string name="book_button">Nupp failita raamatutel</string>
     <string name="storage_used">Alla laaditud: %s</string>
     <string name="theme_dark">Tume</string>
     <string name="theme_light">Hele</string>

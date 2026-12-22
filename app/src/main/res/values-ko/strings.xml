@@ -135,6 +135,8 @@
     <string name="smaller_text">글자 작게</string>
     <string name="source_code">소스 코드</string>
     <string name="start">내 파일 열기</string>
+    <string name="open_from">%s에서 열기</string>
+    <string name="book_button">파일이 없는 책의 버튼</string>
     <string name="storage_used">다운로드됨: %s</string>
     <string name="theme_dark">어둡게</string>
     <string name="theme_light">밝게</string>

@@ -135,6 +135,8 @@
     <string name="smaller_text">Mindre text</string>
     <string name="source_code">Källkod</string>
     <string name="start">Öppna min fil</string>
+    <string name="open_from">Öppna från %s</string>
+    <string name="book_button">Knapp för böcker utan fil</string>
     <string name="storage_used">Nedladdat: %s</string>
     <string name="theme_dark">Mörkt</string>
     <string name="theme_light">Ljust</string>

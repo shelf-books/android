@@ -135,6 +135,8 @@
     <string name="smaller_text">Pienempi teksti</string>
     <string name="source_code">Lähdekoodi</string>
     <string name="start">Avaa oma tiedosto</string>
+    <string name="open_from">Avaa lähteestä %s</string>
+    <string name="book_button">Painike kirjoille, joilla ei ole tiedostoa</string>
     <string name="storage_used">Ladattu: %s</string>
     <string name="theme_dark">Tumma</string>
     <string name="theme_light">Vaalea</string>

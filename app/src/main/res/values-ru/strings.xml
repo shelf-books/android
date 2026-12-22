@@ -135,6 +135,8 @@
     <string name="smaller_text">Мельче текст</string>
     <string name="source_code">Исходный код</string>
     <string name="start">Открыть мой файл</string>
+    <string name="open_from">Открыть из %s</string>
+    <string name="book_button">Кнопка для книг без файла</string>
     <string name="storage_used">Скачано: %s</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_light">Светлая</string>

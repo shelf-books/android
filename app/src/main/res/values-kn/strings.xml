@@ -142,6 +142,8 @@
     <string name="smaller_text">ಸಣ್ಣ ಅಕ್ಷರ</string>
     <string name="source_code">ಮೂಲ ಕೋಡ್</string>
     <string name="start">ನನ್ನ ಫೈಲ್ ತೆರೆಯಿರಿ</string>
+    <string name="open_from">%s ನಿಂದ ತೆರೆಯಿರಿ</string>
+    <string name="book_button">ಫೈಲ್ ಇಲ್ಲದ ಪುಸ್ತಕಗಳ ಬಟನ್</string>
     <string name="storage_used">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ್ದು: %s</string>
     <string name="theme_dark">ಗಾಢ</string>
     <string name="theme_light">ತಿಳಿ</string>

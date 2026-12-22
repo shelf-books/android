@@ -143,6 +143,8 @@
     <string name="smaller_text">Mindre tekst</string>
     <string name="source_code">Kildekode</string>
     <string name="start">Åbn min fil</string>
+    <string name="open_from">Åbn fra %s</string>
+    <string name="book_button">Knap for bøger uden fil</string>
     <string name="storage_used">Downloadet: %s</string>
     <string name="theme_dark">Mørkt</string>
     <string name="theme_light">Lyst</string>

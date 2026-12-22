@@ -142,6 +142,8 @@
     <string name="smaller_text">छोटा टेक्स्ट</string>
     <string name="source_code">सोर्स कोड</string>
     <string name="start">मेरी फ़ाइल खोलें</string>
+    <string name="open_from">%s से खोलें</string>
+    <string name="book_button">बिना फ़ाइल वाली किताबों का बटन</string>
     <string name="storage_used">डाउनलोड किया गया: %s</string>
     <string name="theme_dark">गहरा</string>
     <string name="theme_light">हल्का</string>

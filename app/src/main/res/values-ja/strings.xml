@@ -142,6 +142,8 @@
     <string name="smaller_text">文字を小さく</string>
     <string name="source_code">ソースコード</string>
     <string name="start">自分のファイルを開く</string>
+    <string name="open_from">%sから開く</string>
+    <string name="book_button">ファイルのない本のボタン</string>
     <string name="storage_used">ダウンロード済み: %s</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_light">ライト</string>

@@ -142,6 +142,8 @@
     <string name="smaller_text">نص أصغر</string>
     <string name="source_code">الشيفرة المصدرية</string>
     <string name="start">فتح ملفي</string>
+    <string name="open_from">فتح من %s</string>
+    <string name="book_button">زر الكتب التي ليس لها ملف</string>
     <string name="storage_used">المُنزَّل: %s</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_light">فاتح</string>

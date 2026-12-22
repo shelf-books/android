@@ -143,6 +143,8 @@
     <string name="smaller_text">Μικρότερο κείμενο</string>
     <string name="source_code">Πηγαίος κώδικας</string>
     <string name="start">Άνοιγμα του αρχείου μου</string>
+    <string name="open_from">Άνοιγμα από %s</string>
+    <string name="book_button">Κουμπί για βιβλία χωρίς αρχείο</string>
     <string name="storage_used">Λήψεις: %s</string>
     <string name="theme_dark">Σκούρο</string>
     <string name="theme_light">Ανοιχτό</string>

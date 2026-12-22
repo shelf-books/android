@@ -143,6 +143,8 @@
     <string name="smaller_text">Text més petit</string>
     <string name="source_code">Codi font</string>
     <string name="start">Obre el meu fitxer</string>
+    <string name="open_from">Obre des de %s</string>
+    <string name="book_button">Botó dels llibres sense fitxer</string>
     <string name="storage_used">Baixat: %s</string>
     <string name="theme_dark">Fosc</string>
     <string name="theme_light">Clar</string>

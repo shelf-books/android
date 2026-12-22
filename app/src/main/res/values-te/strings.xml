@@ -142,6 +142,8 @@
     <string name="smaller_text">చిన్న అక్షరాలు</string>
     <string name="source_code">సోర్స్ కోడ్</string>
     <string name="start">నా ఫైల్ తెరవండి</string>
+    <string name="open_from">%s నుండి తెరవండి</string>
+    <string name="book_button">ఫైల్ లేని పుస్తకాల బటన్</string>
     <string name="storage_used">డౌన్‌లోడ్ చేసినవి: %s</string>
     <string name="theme_dark">ముదురు</string>
     <string name="theme_light">లేత</string>

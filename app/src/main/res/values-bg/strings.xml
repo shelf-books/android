@@ -143,6 +143,8 @@
     <string name="smaller_text">По-малък текст</string>
     <string name="source_code">Изходен код</string>
     <string name="start">Отвори моя файл</string>
+    <string name="open_from">Отвори от %s</string>
+    <string name="book_button">Бутон за книги без файл</string>
     <string name="storage_used">Изтеглени: %s</string>
     <string name="theme_dark">Тъмна</string>
     <string name="theme_light">Светла</string>

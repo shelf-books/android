@@ -332,6 +332,7 @@ data class Settings(
     val availableUpdate: Release? = null,
     val catalogueSource: String = "",
     val providers: Set<String> = emptySet(),
+    val defaultSource: String = "",
     val librarySort: LibrarySort = LibrarySort.Added,
     val libraryList: Boolean = false,
     val backupFolder: String = "",

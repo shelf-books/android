@@ -135,6 +135,8 @@
     <string name="smaller_text">Menší text</string>
     <string name="source_code">Zdrojový kód</string>
     <string name="start">Otevřít můj soubor</string>
+    <string name="open_from">Otevřít z %s</string>
+    <string name="book_button">Tlačítko u knih bez souboru</string>
     <string name="storage_used">Staženo: %s</string>
     <string name="theme_dark">Tmavý</string>
     <string name="theme_light">Světlý</string>

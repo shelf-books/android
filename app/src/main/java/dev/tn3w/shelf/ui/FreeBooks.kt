@@ -47,7 +47,57 @@ fun FreeBookSettings(navigator: Navigator) {
         }
         AddSourceRow()
     }
+    DefaultSource(settings, update)
     SettingsGroup { AdvancedSourcesRow(settings, update, enabled = !offline) }
+}
+
+@Composable
+private fun DefaultSource(settings: Settings, update: SettingsUpdate) {
+    val sources = rememberOwnSources(shelfViewModel().bookLanguage(settings))
+    if (sources.isEmpty()) return
+    val options = listOf(stringResource(R.string.start) to "") +
+        sources.map { stringResource(R.string.open_from, it.name) to it.id }
+    val current = settings.defaultSource.takeIf { id -> sources.any { it.id == id } }
+    Column(Modifier.padding(horizontal = ScreenPadding).padding(top = 22.dp)) {
+        ChoiceGroup(stringResource(R.string.book_button), options, current.orEmpty()) {
+            update { settings -> settings.copy(defaultSource = it) }
+        }
+    }
+}
+
+@Composable
+fun rememberOwnSources(language: String): List<OwnSource> {
+    val viewModel = shelfViewModel()
+    val recipes by viewModel.sources.own.collectAsStateWithLifecycle()
+    val catalogs by viewModel.catalogs.all.collectAsStateWithLifecycle()
+    return remember(recipes, catalogs, language) {
+        ownSources(recipes, catalogs, language)
+    }
+}
+
+@Composable
+fun OwnSourceSheet(
+    book: Book,
+    source: OwnSource,
+    viewModel: BookViewModel,
+    onDismiss: () -> Unit,
+) {
+    val settings = loadedSettings() ?: return
+    val offers by viewModel.offers.collectAsStateWithLifecycle()
+    val isbns = bookIsbns(book, source.provider?.usesIsbn == true)
+    val language = viewModel.bookLanguage(settings)
+    val query = Query(book.title, book.author, language, isbns.orEmpty())
+    val covers = settings.onlineCovers
+    val failures = remember { mutableStateMapOf<String, Boolean>() }
+    val locked = offers.values.any { it is Download.Running }
+    val title = stringResource(R.string.open_from, source.name)
+    Sheet(onDismiss, title, book.title, locked = locked, padded = false) {
+        if (isbns == null) return@Sheet LoadingBar()
+        val providers = listOfNotNull(source.provider)
+        Offers(book, query, providers, covers, viewModel, failures, openOnly = true)
+        val catalogs = listOfNotNull(source.catalog)
+        CatalogOffers(book, query, catalogs, covers, viewModel, failures, openOnly = true)
+    }
 }
 
 @Composable
@@ -160,6 +210,7 @@ private fun Offers(
     covers: Boolean,
     viewModel: BookViewModel,
     failures: MutableMap<String, Boolean>,
+    openOnly: Boolean = false,
 ) {
     val downloads by viewModel.offers.collectAsStateWithLifecycle()
     val results = remember { mutableStateMapOf<Provider, Result<List<Offer>>>() }
@@ -167,7 +218,10 @@ private fun Offers(
     providers.forEach { provider ->
         key(provider) {
             LaunchedEffect(attempts[provider]) {
-                results[provider] = runSuspendCatching { provider.search(query) }
+                val found = runSuspendCatching { provider.search(query) }
+                results[provider] = found
+                val only = found.getOrNull()?.singleOrNull()
+                if (openOnly && only != null) viewModel.download(book, only)
             }
         }
     }
@@ -209,6 +263,7 @@ private fun CatalogOffers(
     covers: Boolean,
     viewModel: BookViewModel,
     failures: MutableMap<String, Boolean>,
+    openOnly: Boolean = false,
 ) {
     val downloads by viewModel.offers.collectAsStateWithLifecycle()
     val results = remember { mutableStateMapOf<String, Result<List<Entry>>>() }
@@ -216,7 +271,10 @@ private fun CatalogOffers(
     catalogs.forEach { catalog ->
         val client = viewModel.catalogs.client(catalog)
         LaunchedEffect(catalog.id, attempts[catalog.id]) {
-            results[catalog.id] = runSuspendCatching { client.find(query) }
+            val found = runSuspendCatching { client.find(query) }
+            results[catalog.id] = found
+            val only = found.getOrNull()?.singleOrNull()?.files?.first()
+            if (openOnly && only != null) viewModel.download(book, catalog, only)
         }
         val result = results[catalog.id]
         val entries = result?.getOrNull()
