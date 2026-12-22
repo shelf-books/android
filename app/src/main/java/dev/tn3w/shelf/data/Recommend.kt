@@ -383,7 +383,7 @@ class Recommender(
             .mapNotNull { catalogue.book(it.work) ?: resolve(it.work) }
         val sources = books.mapNotNull { sourceOf(it, 1.0) }
         val liked = entries.filter { it.rating == 0 || it.rating > DISLIKED_STARS }
-            .mapNotNull { catalogue.firstAuthorNumber(it.work) }
+            .mapNotNull { catalogue.firstAuthor(it.work)?.number }
             .toSet()
         val authors = books.mapNotNull { it.authors.firstOrNull()?.number }
             .filter { it !in liked }
@@ -427,7 +427,7 @@ class Recommender(
     }
 
     private fun worksOf(author: Author) = catalogue.authorWorks(author).filter {
-        catalogue.firstAuthorNumber(it) == author.number
+        catalogue.firstAuthor(it)?.number == author.number
     }
 
     private fun enriched(sources: List<Source>): List<Source> {
@@ -546,7 +546,7 @@ class Recommender(
         val affinity = if (taste.authors.isEmpty()) {
             0.0
         } else {
-            taste.authors[catalogue.firstAuthorNumber(work)] ?: 0.0
+            taste.authors[catalogue.firstAuthor(work)?.number] ?: 0.0
         }
         val penalty =
             1.0 + YOUNGER_PENALTY * max(0.0, -gap) + OLDER_PENALTY * max(0.0, gap)
@@ -648,7 +648,7 @@ class Recommender(
         val tags =
             if (dislikes.vector.isEmpty()) 0.0 else overlap(vector, dislikes.vector)
         val author = dislikes.authors.isNotEmpty() &&
-            catalogue.firstAuthorNumber(work) in dislikes.authors
+            catalogue.firstAuthor(work)?.number in dislikes.authors
         return 1 -
             (1 - DISLIKE_WEIGHT * tags) * (if (author) 1 - DISLIKED_AUTHOR else 1.0)
     }

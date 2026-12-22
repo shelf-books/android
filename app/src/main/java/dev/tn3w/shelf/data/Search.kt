@@ -9,6 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 private const val AUTHOR_LIMIT = 150
+private const val POPULAR_AUTHOR_WORKS = 5000
 private const val RERANK_DEPTH = 250
 private const val PREFIX_EXPANSIONS = 12
 private const val FUZZY_CANDIDATES = 60
@@ -126,9 +127,9 @@ private fun foldCharacter(character: Char): Char? {
     return FOLD[character]
 }
 
-private fun hasInitials(name: String, initials: List<String>): Boolean {
+private fun List<String>.startWordsOf(name: String): Boolean {
     val words = tokenize(name)
-    return initials.all { initial -> words.any { it.startsWith(initial) } }
+    return all { start -> words.any { it.startsWith(start) } }
 }
 
 fun tokenize(text: String): List<String> {
@@ -226,6 +227,11 @@ private fun trigrams(term: String) = "$$term$".windowed(3)
 class Searcher(private val catalogue: Catalogue) {
     private val segments = catalogue.segments
     private val total = catalogue.ranks?.works ?: catalogue.workCount
+    private val popularAuthors by lazy {
+        catalogue.popularWorks(POPULAR_AUTHOR_WORKS)
+            .mapNotNull(catalogue::firstAuthor)
+            .distinctBy { it.number }
+    }
 
     private fun fuzzyTerms(token: String): List<Pair<String, Int>> {
         val limit = allowedTypos(token)
@@ -256,7 +262,7 @@ class Searcher(private val catalogue: Catalogue) {
         }
     }
 
-    fun frequency(text: String) = catalogue.ranks?.frequency(text)
+    fun frequency(text: String) = catalogue.ranks?.frequency(text)?.takeIf { it > 0 }
         ?: segments.sumOf { it.term(text)?.frequency ?: 0 }
 
     private fun completions(prefix: String) = segments
@@ -572,6 +578,15 @@ class Searcher(private val catalogue: Catalogue) {
 
     fun authors(lookup: Lookup, limit: Int = 3, job: Job? = null): List<Author> {
         if (lookup.tokens.isEmpty()) return emptyList()
+        val hasInitials = lookup.tokens.any { it.length == 1 }
+        val popular = popularAuthors.takeIf { hasInitials }.orEmpty()
+            .filter { lookup.tokens.startWordsOf(it.name) }
+        return (popular + authorsByWords(lookup, limit, job))
+            .distinctBy { it.number }
+            .take(limit)
+    }
+
+    private fun authorsByWords(lookup: Lookup, limit: Int, job: Job?): List<Author> {
         val (initials, words) = lookup.tokens.indices.partition {
             lookup.tokens[it].length == 1 &&
                 lookup.tokens.any { token -> token.length > 1 }
@@ -594,7 +609,7 @@ class Searcher(private val catalogue: Catalogue) {
         return common
             .mapNotNull { perToken.first()[it] }
             .filter { (author) ->
-                hasInitials(author.name, initials.map(lookup.tokens::get))
+                initials.map(lookup.tokens::get).startWordsOf(author.name)
             }
             .sortedByDescending { it.second }
             .take(limit)

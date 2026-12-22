@@ -63,6 +63,33 @@ class SearchTest {
     }
 
     @Test
+    fun wordsMissingFromTheRanksAreCountedInTheSegments() {
+        val books = listOf(
+            Fixture(1, "Quiet Harbour", "Kim Lane"),
+            Fixture(2, "Lamps", "Bo Ek"),
+        )
+        val ranks = Ranks(ranksBuffer(books.take(1)))
+        val sparse = Searcher(Catalogue("en", listOf(segment(books)), ranks))
+        assertEquals(1, sparse.frequency("lamps"))
+        assertEquals(0, sparse.frequency("absent"))
+    }
+
+    @Test
+    fun initialsAndTheStartOfASurnameFindTheAuthor() {
+        val common = (1..13).flatMap { index ->
+            val word = "Ro${'a' + index}en"
+            listOf(Fixture(index, word, "Kim Lane"), Fixture(100 + index, "$word Two"))
+        }
+        val authors = Searcher(
+            catalogue(common + Fixture(50, "Lamps", "Jane K. Rowdon", score = 5)),
+        )
+        for (query in listOf("J. K.", "J.K. R", "J. K. Ro", "J. K. Row")) {
+            val found = authors.authors(authors.lookup(query)).map { it.name }
+            assertTrue("$query: $found", "Jane K. Rowdon" in found)
+        }
+    }
+
+    @Test
     fun exactTitleBeatsPrefixAndTypo() {
         assertEquals(listOf(1, 2, 3), works("dune").filter { it != 4 })
     }
