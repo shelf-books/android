@@ -1,0 +1,15 @@
+Shelf és una aplicació de llibres privada i fora de línia. Tot el catàleg és al teu telèfon, creat a partir d’Open Library, la British Library i biblioteques nacionals. Sense compte, sense anuncis, sense rastreig.
+
+* Cerca tolerant a errors per títol, autor, sèrie i ISBN, amb filtres de gènere i any
+* Escaneja la coberta o el codi de barres d’un llibre per trobar-lo
+* Prestatges Vull llegir, Llegint i Acabats, objectius diari i anual, ratxes i un recordatori
+* Explora gèneres, sèries i autors, amb recomanacions fetes al teu telèfon
+* Llegeix EPUB, Kindle, PDF, còmics, fitxers de Word i més, pàgina a pàgina o amb desplaçament continu
+* Escolta audiollibres o fes que et llegeixin qualsevol llibre amb veus que funcionen al teu telèfon
+* Subratllats, notes, valoracions, ressenyes i llistes pròpies
+* Deixa llibres i recorda qui els té
+* Estadístiques de lectura, un mapa de calor dels teus dies de lectura i un resum de l’any per compartir
+* Importa des de Goodreads i StoryGraph
+* Catàlegs en 33 llengües, l’aplicació en 37
+
+Un sol interruptor desactiva tota la xarxa. La teva biblioteca no surt mai del teu telèfon.

@@ -1,0 +1,15 @@
+Shelf là ứng dụng sách riêng tư, hoạt động ngoại tuyến. Toàn bộ danh mục nằm trên điện thoại của bạn, được xây dựng từ Open Library, Thư viện Anh và các thư viện quốc gia. Không tài khoản, không quảng cáo, không theo dõi.
+
+* Tìm tên sách, tác giả, bộ sách và ISBN ngay cả khi gõ sai, kèm bộ lọc thể loại và năm
+* Quét bìa hoặc mã vạch để tìm sách
+* Các kệ Muốn đọc, Đang đọc và Đã đọc xong, mục tiêu hằng ngày và mục tiêu năm, chuỗi ngày đọc và nhắc nhở
+* Khám phá thể loại, bộ sách và tác giả, với đề xuất được tạo ngay trên điện thoại
+* Đọc EPUB, Kindle, PDF, truyện tranh, tệp Word và nhiều định dạng khác, theo từng trang hoặc cuộn liên tục
+* Nghe sách nói, hoặc nghe đọc bất kỳ cuốn sách nào bằng giọng đọc chạy trên điện thoại
+* Đoạn tô sáng, ghi chú, đánh giá, nhận xét và danh sách của riêng bạn
+* Cho mượn sách và nhớ ai đang giữ
+* Thống kê đọc sách, bản đồ nhiệt các ngày đọc và bản tổng kết năm để chia sẻ
+* Nhập từ Goodreads và StoryGraph
+* Danh mục bằng 33 ngôn ngữ, ứng dụng bằng 37 ngôn ngữ
+
+Một công tắc tắt toàn bộ kết nối mạng. Thư viện của bạn không bao giờ rời khỏi điện thoại.

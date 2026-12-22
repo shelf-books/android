@@ -1,0 +1,15 @@
+Shelf er en privat bogapp, der virker offline. Hele kataloget ligger på din telefon, bygget af data fra Open Library, British Library og nationalbiblioteker. Ingen konto, ingen reklamer, ingen sporing.
+
+* Fejltolerant søgning på titler, forfattere, serier og ISBN, med filtre for genre og år
+* Scan et omslag eller en stregkode for at finde bogen
+* Hylderne Vil læse, Læser og Læst, dagligt og årligt mål, læsestimer og en påmindelse
+* Gå på opdagelse i genrer, serier og forfattere, med anbefalinger lavet på din telefon
+* Læs EPUB, Kindle, PDF, tegneserier, Word-filer og mere, side for side eller med løbende rulning
+* Lyt til lydbøger, eller få en hvilken som helst bog læst højt med stemmer, der kører på din telefon
+* Markeringer, noter, bedømmelser, anmeldelser og egne lister
+* Lån bøger ud, og hold styr på, hvem der har dem
+* Læsestatistik, et varmekort over dine læsedage og et årsoverblik at dele
+* Importér fra Goodreads og StoryGraph
+* Kataloger på 33 sprog, selve appen på 37
+
+Én kontakt slår al netværkstrafik fra. Dit bibliotek forlader aldrig din telefon.

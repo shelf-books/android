@@ -1,0 +1,15 @@
+A Shelf egy privát, offline könyvalkalmazás. A teljes katalógus a telefonodon van, az Open Library, a British Library és nemzeti könyvtárak adataiból. Nincs fiók, nincs hirdetés, nincs követés.
+
+* Elírásokat is megbocsátó keresés cím, szerző, sorozat és ISBN szerint, műfaj- és évszűrővel
+* Olvasd be egy könyv borítóját vagy vonalkódját, és már meg is van
+* El akarom olvasni, Olvasom és Befejezve polcok, napi és éves cél, olvasási sorozatok és emlékeztető
+* Fedezz fel műfajokat, sorozatokat és szerzőket, a telefonodon készülő ajánlásokkal
+* Olvass EPUB-, Kindle-, PDF-, képregény-, Word- és más fájlokat, oldalanként vagy folyamatos görgetéssel
+* Hallgass hangoskönyveket, vagy olvastass fel bármilyen könyvet a telefonodon futó hangokkal
+* Kiemelések, jegyzetek, csillagok, értékelések és saját listák
+* Adj kölcsön könyveket, és tartsd számon, kinél vannak
+* Olvasási statisztika, hőtérkép az olvasási napjaidról és megosztható éves összegzés
+* Importálás a Goodreadsből és a StoryGraphból
+* Katalógusok 33 nyelven, maga az alkalmazás 37 nyelven
+
+Egyetlen kapcsoló minden hálózatot kikapcsol. A könyvtárad soha nem hagyja el a telefonodat.

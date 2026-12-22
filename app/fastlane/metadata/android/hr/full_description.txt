@@ -1,0 +1,15 @@
+Shelf je privatna izvanmrežna aplikacija za knjige. Cijeli katalog nalazi se na tvom telefonu, izgrađen od podataka Open Libraryja, Britanske knjižnice i nacionalnih knjižnica. Bez računa, bez oglasa, bez praćenja.
+
+* Pretraga koja prašta pogreške u naslovima, autorima, serijalima i ISBN-ovima, s filtrima za žanr i godinu
+* Skeniraj naslovnicu ili crtični kod i pronađi knjigu
+* Police Želim pročitati, Čitam i Pročitano, dnevni i godišnji cilj, nizovi čitanja i podsjetnik
+* Istraži žanrove, serijale i autore, uz preporuke izrađene na tvom telefonu
+* Čitaj EPUB, Kindle, PDF, stripove, Word datoteke i drugo, stranicu po stranicu ili neprekidnim pomicanjem
+* Slušaj zvučne knjige ili neka ti bilo koju knjigu pročitaju glasovi koji rade na tvom telefonu
+* Istaknuti dijelovi, bilješke, ocjene, recenzije i vlastiti popisi
+* Posudi knjige i prati tko ih ima
+* Statistika čitanja, toplinska karta dana čitanja i godišnji pregled za dijeljenje
+* Uvoz iz Goodreadsa i StoryGrapha
+* Katalozi na 33 jezika, sama aplikacija na 37
+
+Jedan prekidač isključuje svu mrežu. Tvoja knjižnica nikad ne napušta telefon.
