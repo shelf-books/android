@@ -1,6 +1,7 @@
 package dev.tn3w.shelf.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
@@ -36,9 +37,13 @@ private val PLURAL_FORMS = mapOf(
     listOf("other") to listOf("ko", "ja", "zh", "vi"),
 ).flatMap { (forms, languages) -> languages.map { it to forms.toSet() } }.toMap()
 
+private val ANDROID_CODES = mapOf("he" to "iw", "id" to "in", "yi" to "ji")
+
+private fun folder(language: String) = "values-${ANDROID_CODES[language] ?: language}"
+
 private fun plurals(language: String): Map<String, Map<String, String>> {
     val root = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-        .parse(RESOURCES.resolve("values-$language/strings.xml")).documentElement
+        .parse(RESOURCES.resolve("${folder(language)}/strings.xml")).documentElement
     val plurals = root.getElementsByTagName("plurals")
     return (0 until plurals.length).associate { index ->
         val plural = plurals.item(index) as Element
@@ -51,6 +56,13 @@ private fun plurals(language: String): Map<String, Map<String, String>> {
 }
 
 class TranslationsTest {
+    @Test
+    fun foldersUseTheOldCodesAndroidLooksFor() {
+        for (language in ANDROID_CODES.keys) {
+            assertFalse(language, RESOURCES.resolve("values-$language").exists())
+        }
+    }
+
     @Test
     fun pluralsHaveEveryFormAndDifferWhereThereAreSeveral() {
         for (language in APP_LANGUAGES - "en") {
@@ -83,7 +95,7 @@ class TranslationsTest {
     fun everyAppLanguageIsFullyTranslated() {
         val english = translatable("values")
         for (language in APP_LANGUAGES - "en") {
-            assertEquals(language, english, translatable("values-$language"))
+            assertEquals(language, english, translatable(folder(language)))
         }
     }
 }

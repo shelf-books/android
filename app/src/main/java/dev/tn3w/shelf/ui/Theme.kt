@@ -25,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.*
@@ -175,6 +176,7 @@ private val NightPage = BlackColors.copy(
 
 val LocalColors = staticCompositionLocalOf { LightColors }
 private val LocalType = staticCompositionLocalOf { type() }
+private val JOINED_SCRIPTS = setOf("ar", "hi", "kn", "ml", "ta", "te")
 private val EInkTouchTarget = 56.dp
 
 @OptIn(ExperimentalTextApi::class)
@@ -200,15 +202,15 @@ private fun style(
     letterSpacing = tracking.em,
 )
 
-private fun type() = ShelfType(
-    display = style(FontFamily.Serif, 36, 42, FontWeight.Medium, -0.02),
-    title = style(FontFamily.Serif, 27, 33, FontWeight.Medium, -0.015),
-    heading = style(FontFamily.Serif, 21, 27, FontWeight.Medium, -0.01),
-    subhead = style(Inter, 16, 22, FontWeight.SemiBold, -0.01),
-    body = style(Inter, 16, 24, FontWeight.Normal, -0.005),
+private fun type(tracking: Double = 1.0) = ShelfType(
+    display = style(FontFamily.Serif, 36, 42, FontWeight.Medium, -0.02 * tracking),
+    title = style(FontFamily.Serif, 27, 33, FontWeight.Medium, -0.015 * tracking),
+    heading = style(FontFamily.Serif, 21, 27, FontWeight.Medium, -0.01 * tracking),
+    subhead = style(Inter, 16, 22, FontWeight.SemiBold, -0.01 * tracking),
+    body = style(Inter, 16, 24, FontWeight.Normal, -0.005 * tracking),
     note = style(Inter, 13, 18, FontWeight.Normal),
     label = style(Inter, 14, 18, FontWeight.SemiBold),
-    eyebrow = style(Inter, 11, 14, FontWeight.SemiBold, 0.12),
+    eyebrow = style(Inter, 11, 14, FontWeight.SemiBold, 0.12 * tracking),
 )
 
 @Composable
@@ -353,7 +355,8 @@ fun ShelfTheme(settings: Settings, content: @Composable () -> Unit) {
     }
     val dynamic = wallpaperColorsSupported && settings.wallpaperColors && !settings.eInk
     val colors = if (dynamic) base.withWallpaperAccent() else base
-    val type = remember { type() }
+    val language = LocalConfiguration.current.locales[0].language
+    val type = remember(language) { type(if (language in JOINED_SCRIPTS) 0.0 else 1.0) }
     val touchTarget = if (settings.eInk) EInkTouchTarget else 44.dp
     MaterialTheme(colorScheme = colors.material()) {
         CompositionLocalProvider(
