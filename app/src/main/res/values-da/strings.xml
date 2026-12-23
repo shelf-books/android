@@ -272,6 +272,10 @@
     <string name="volume_keys_hint">Sideknapper på e-bogslæsere virker altid.</string>
     <string name="scroll_pages">Rul sider</string>
     <string name="scroll_pages_hint">Rul op og ned i bogen i stedet for at vende sider.</string>
+    <string name="auto_scroll">Rul automatisk</string>
+    <string name="auto_scroll_stops">Stop automatisk rulning ved kapitlets slutning</string>
+    <string name="scroll_slower">Rul langsommere</string>
+    <string name="scroll_faster">Rul hurtigere</string>
     <string name="rtl_pages">Siderækkefølge fra højre mod venstre</string>
     <string name="rtl_pages_hint">Vend sider fra højre mod venstre som i manga og arabiske eller hebraiske bøger.</string>
     <string name="brightness_swipe">Stryg for lysstyrke</string>

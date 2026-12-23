@@ -521,6 +521,10 @@ private fun ReadingSettings() {
             R.string.scroll_pages, R.string.scroll_pages_hint, settings.scrollPages,
         ) { on -> update { it.copy(scrollPages = on) } }
         SwitchRow(
+            R.string.auto_scroll_stops, null, settings.autoScrollStops,
+            enabled = settings.scrollPages,
+        ) { on -> update { it.copy(autoScrollStops = on) } }
+        SwitchRow(
             R.string.rtl_pages, R.string.rtl_pages_hint, settings.rightToLeft,
         ) { on -> update { it.copy(rightToLeft = on) } }
         SwitchRow(

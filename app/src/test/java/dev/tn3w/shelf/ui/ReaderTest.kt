@@ -62,6 +62,19 @@ class ReaderTest {
     }
 
     @Test
+    fun autoScrollDistanceGrowsWithSpeedAndTime() {
+        assertEquals(0.6f, scrolledDistance(speed = 4, 50_000_000).value, 0.001f)
+        assertEquals(1.2f, scrolledDistance(speed = 8, 50_000_000).value, 0.001f)
+    }
+
+    @Test
+    fun autoScrollDoesNotLeapAfterALongFrame() {
+        val afterBreak = scrolledDistance(speed = 4, 60_000_000_000)
+
+        assertEquals(1.2f, afterBreak.value, 0.001f)
+    }
+
+    @Test
     fun readShareCountsCharactersAcrossSections() {
         val sections = listOf(
             listOf(Block("One."), Block("Two.")),

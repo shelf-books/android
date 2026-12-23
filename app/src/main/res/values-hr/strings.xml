@@ -282,6 +282,10 @@
     <string name="volume_keys_hint">Tipke za stranice na e-čitačima uvijek rade.</string>
     <string name="scroll_pages">Pomicanje stranica</string>
     <string name="scroll_pages_hint">Pomiči knjigu gore i dolje umjesto okretanja stranica.</string>
+    <string name="auto_scroll">Automatsko pomicanje</string>
+    <string name="auto_scroll_stops">Zaustavi automatsko pomicanje na kraju poglavlja</string>
+    <string name="scroll_slower">Sporije pomicanje</string>
+    <string name="scroll_faster">Brže pomicanje</string>
     <string name="rtl_pages">Redoslijed stranica zdesna nalijevo</string>
     <string name="rtl_pages_hint">Okreći stranice zdesna nalijevo, kao u mangi i arapskim ili hebrejskim knjigama.</string>
     <string name="brightness_swipe">Povlačenje za svjetlinu</string>

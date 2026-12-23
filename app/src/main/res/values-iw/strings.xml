@@ -282,6 +282,10 @@
     <string name="volume_keys_hint">לחצני הדפדוף בקוראים אלקטרוניים תמיד עובדים.</string>
     <string name="scroll_pages">גלילת עמודים</string>
     <string name="scroll_pages_hint">גלילה של הספר למעלה ולמטה במקום דפדוף.</string>
+    <string name="auto_scroll">גלילה אוטומטית</string>
+    <string name="auto_scroll_stops">עצירת הגלילה האוטומטית בסוף הפרק</string>
+    <string name="scroll_slower">גלילה איטית יותר</string>
+    <string name="scroll_faster">גלילה מהירה יותר</string>
     <string name="rtl_pages">סדר עמודים מימין לשמאל</string>
     <string name="rtl_pages_hint">דפדוף מימין לשמאל, כמו במנגה ובספרים בערבית או בעברית.</string>
     <string name="brightness_swipe">החלקה לבהירות</string>

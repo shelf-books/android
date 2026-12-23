@@ -272,6 +272,10 @@
     <string name="volume_keys_hint">Бутоните за страници на електронните четци винаги работят.</string>
     <string name="scroll_pages">Превъртане на страниците</string>
     <string name="scroll_pages_hint">Превъртай книгата нагоре и надолу, вместо да прелистваш.</string>
+    <string name="auto_scroll">Автоматично превъртане</string>
+    <string name="auto_scroll_stops">Спиране на автоматичното превъртане в края на главата</string>
+    <string name="scroll_slower">По-бавно превъртане</string>
+    <string name="scroll_faster">По-бързо превъртане</string>
     <string name="rtl_pages">Ред на страниците отдясно наляво</string>
     <string name="rtl_pages_hint">Прелистване отдясно наляво, както в мангата и в арабските или еврейските книги.</string>
     <string name="brightness_swipe">Плъзгане за яркост</string>

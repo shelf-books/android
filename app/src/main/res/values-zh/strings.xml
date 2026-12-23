@@ -261,6 +261,10 @@
     <string name="volume_keys_hint">电子阅读器上的翻页键始终可用。</string>
     <string name="scroll_pages">滚动翻页</string>
     <string name="scroll_pages_hint">上下滚动阅读，而不是翻页。</string>
+    <string name="auto_scroll">自动滚动</string>
+    <string name="auto_scroll_stops">在章节末尾停止自动滚动</string>
+    <string name="scroll_slower">滚动更慢</string>
+    <string name="scroll_faster">滚动更快</string>
     <string name="rtl_pages">从右到左翻页</string>
     <string name="rtl_pages_hint">像漫画或阿拉伯语、希伯来语书籍一样从右向左翻页。</string>
     <string name="brightness_swipe">滑动调节亮度</string>

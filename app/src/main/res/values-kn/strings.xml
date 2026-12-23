@@ -271,6 +271,10 @@
     <string name="volume_keys_hint">ಇ-ರೀಡರ್‌ಗಳಲ್ಲಿ ಪುಟ ಕೀಗಳು ಯಾವಾಗಲೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ.</string>
     <string name="scroll_pages">ಪುಟಗಳನ್ನು ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</string>
     <string name="scroll_pages_hint">ಪುಟ ತಿರುಗಿಸುವ ಬದಲು ಪುಸ್ತಕವನ್ನು ಮೇಲೆ ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ.</string>
+    <string name="auto_scroll">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</string>
+    <string name="auto_scroll_stops">ಅಧ್ಯಾಯದ ಕೊನೆಯಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತ ಸ್ಕ್ರಾಲ್ ನಿಲ್ಲಿಸಿ</string>
+    <string name="scroll_slower">ನಿಧಾನವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</string>
+    <string name="scroll_faster">ವೇಗವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</string>
     <string name="rtl_pages">ಬಲದಿಂದ ಎಡಕ್ಕೆ ಪುಟ ಕ್ರಮ</string>
     <string name="rtl_pages_hint">ಮಾಂಗಾ ಅಥವಾ ಅರೇಬಿಕ್ ಮತ್ತು ಹೀಬ್ರೂ ಪುಸ್ತಕಗಳಂತೆ ಪುಟಗಳನ್ನು ಬಲದಿಂದ ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ.</string>
     <string name="brightness_swipe">ಪ್ರಕಾಶಕ್ಕಾಗಿ ಸ್ವೈಪ್ ಮಾಡಿ</string>

@@ -277,6 +277,10 @@
     <string name="volume_keys_hint">Tlačítka stránek na čtečkách fungují vždy.</string>
     <string name="scroll_pages">Posouvat stránky</string>
     <string name="scroll_pages_hint">Posouvejte knihu nahoru a dolů místo otáčení stránek.</string>
+    <string name="auto_scroll">Posouvat automaticky</string>
+    <string name="auto_scroll_stops">Zastavit automatické posouvání na konci kapitoly</string>
+    <string name="scroll_slower">Posouvat pomaleji</string>
+    <string name="scroll_faster">Posouvat rychleji</string>
     <string name="rtl_pages">Pořadí stránek zprava doleva</string>
     <string name="rtl_pages_hint">Otáčet stránky zprava doleva jako u mangy nebo arabských a hebrejských knih.</string>
     <string name="brightness_swipe">Jas přejetím</string>

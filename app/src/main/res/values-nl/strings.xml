@@ -272,6 +272,10 @@
     <string name="volume_keys_hint">Bladerknoppen op e-readers werken altijd.</string>
     <string name="scroll_pages">Pagina\'s scrollen</string>
     <string name="scroll_pages_hint">Scrol het boek op en neer in plaats van pagina\'s om te slaan.</string>
+    <string name="auto_scroll">Automatisch scrollen</string>
+    <string name="auto_scroll_stops">Automatisch scrollen stoppen aan het einde van het hoofdstuk</string>
+    <string name="scroll_slower">Langzamer scrollen</string>
+    <string name="scroll_faster">Sneller scrollen</string>
     <string name="rtl_pages">Pagina\'s van rechts naar links</string>
     <string name="rtl_pages_hint">Sla pagina\'s om van rechts naar links, zoals in manga of Arabische en Hebreeuwse boeken.</string>
     <string name="brightness_swipe">Vegen voor helderheid</string>

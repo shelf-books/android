@@ -292,6 +292,10 @@
     <string name="volume_keys_hint">Кнопки гортання на електронних книгах працюють завжди.</string>
     <string name="scroll_pages">Прокручування сторінок</string>
     <string name="scroll_pages_hint">Прокручуйте книгу вгору й униз замість гортання сторінок.</string>
+    <string name="auto_scroll">Автоматичне прокручування</string>
+    <string name="auto_scroll_stops">Зупиняти автоматичне прокручування в кінці розділу</string>
+    <string name="scroll_slower">Прокручувати повільніше</string>
+    <string name="scroll_faster">Прокручувати швидше</string>
     <string name="rtl_pages">Порядок сторінок справа наліво</string>
     <string name="rtl_pages_hint">Гортати справа наліво, як у манзі та арабських чи єврейських книгах.</string>
     <string name="brightness_swipe">Яскравість жестом</string>

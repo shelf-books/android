@@ -277,6 +277,10 @@
     <string name="volume_keys_hint">Клавиши страниц на электронных книгах работают всегда.</string>
     <string name="scroll_pages">Прокрутка страниц</string>
     <string name="scroll_pages_hint">Прокручивайте книгу вверх и вниз вместо перелистывания.</string>
+    <string name="auto_scroll">Автоматическая прокрутка</string>
+    <string name="auto_scroll_stops">Останавливать автопрокрутку в конце главы</string>
+    <string name="scroll_slower">Прокручивать медленнее</string>
+    <string name="scroll_faster">Прокручивать быстрее</string>
     <string name="rtl_pages">Страницы справа налево</string>
     <string name="rtl_pages_hint">Листать страницы справа налево, как в манге или книгах на арабском и иврите.</string>
     <string name="brightness_swipe">Яркость свайпом</string>

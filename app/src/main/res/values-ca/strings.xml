@@ -282,6 +282,10 @@
     <string name="volume_keys_hint">Les tecles de pàgina dels lectors electrònics sempre funcionen.</string>
     <string name="scroll_pages">Desplaça les pàgines</string>
     <string name="scroll_pages_hint">Desplaça el llibre amunt i avall en lloc de passar pàgines.</string>
+    <string name="auto_scroll">Desplaça automàticament</string>
+    <string name="auto_scroll_stops">Atura el desplaçament automàtic al final del capítol</string>
+    <string name="scroll_slower">Desplaça més lentament</string>
+    <string name="scroll_faster">Desplaça més ràpid</string>
     <string name="rtl_pages">Ordre de pàgines de dreta a esquerra</string>
     <string name="rtl_pages_hint">Passa les pàgines de dreta a esquerra, com en el manga i els llibres en àrab o hebreu.</string>
     <string name="brightness_swipe">Llisca per a la brillantor</string>

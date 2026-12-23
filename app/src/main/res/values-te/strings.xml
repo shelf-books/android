@@ -271,6 +271,10 @@
     <string name="volume_keys_hint">ఈ-రీడర్లలో పేజీ కీలు ఎల్లప్పుడూ పనిచేస్తాయి.</string>
     <string name="scroll_pages">పేజీలను స్క్రోల్ చేయండి</string>
     <string name="scroll_pages_hint">పేజీలు తిప్పడానికి బదులు పుస్తకాన్ని పైకి కిందికి స్క్రోల్ చేయండి.</string>
+    <string name="auto_scroll">ఆటోమేటిక్‌గా స్క్రోల్ చేయండి</string>
+    <string name="auto_scroll_stops">అధ్యాయం ముగింపులో ఆటోమేటిక్ స్క్రోల్ ఆపండి</string>
+    <string name="scroll_slower">నెమ్మదిగా స్క్రోల్ చేయండి</string>
+    <string name="scroll_faster">వేగంగా స్క్రోల్ చేయండి</string>
     <string name="rtl_pages">కుడి నుండి ఎడమకు పేజీ క్రమం</string>
     <string name="rtl_pages_hint">మాంగా లేదా అరబిక్, హీబ్రూ పుస్తకాల్లాగా పేజీలను కుడి నుండి ఎడమకు తిప్పండి.</string>
     <string name="brightness_swipe">ప్రకాశం కోసం స్వైప్ చేయండి</string>

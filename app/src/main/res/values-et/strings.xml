@@ -259,6 +259,10 @@
     <string name="volume_keys_hint">E-lugerite lehekeeramisnupud töötavad alati.</string>
     <string name="scroll_pages">Kerimine</string>
     <string name="scroll_pages_hint">Keri raamatut üles ja alla lehekeeramise asemel.</string>
+    <string name="auto_scroll">Keri automaatselt</string>
+    <string name="auto_scroll_stops">Peata automaatne kerimine peatüki lõpus</string>
+    <string name="scroll_slower">Keri aeglasemalt</string>
+    <string name="scroll_faster">Keri kiiremini</string>
     <string name="rtl_pages">Lehed paremalt vasakule</string>
     <string name="rtl_pages_hint">Pööra lehti paremalt vasakule nagu mangas või araabia- ja heebreakeelsetes raamatutes.</string>
     <string name="brightness_swipe">Heledus pühkimisega</string>

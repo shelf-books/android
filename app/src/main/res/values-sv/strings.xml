@@ -259,6 +259,10 @@
     <string name="volume_keys_hint">Bläddringsknappar på läsplattor fungerar alltid.</string>
     <string name="scroll_pages">Rulla sidor</string>
     <string name="scroll_pages_hint">Rulla boken upp och ner i stället för att bläddra.</string>
+    <string name="auto_scroll">Rulla automatiskt</string>
+    <string name="auto_scroll_stops">Stoppa automatisk rullning vid kapitlets slut</string>
+    <string name="scroll_slower">Rulla långsammare</string>
+    <string name="scroll_faster">Rulla snabbare</string>
     <string name="rtl_pages">Sidor från höger till vänster</string>
     <string name="rtl_pages_hint">Bläddra från höger till vänster som i manga eller arabiska och hebreiska böcker.</string>
     <string name="brightness_swipe">Svep för ljusstyrka</string>

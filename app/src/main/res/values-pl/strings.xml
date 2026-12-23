@@ -277,6 +277,10 @@
     <string name="volume_keys_hint">Przyciski stron w czytnikach działają zawsze.</string>
     <string name="scroll_pages">Przewijanie stron</string>
     <string name="scroll_pages_hint">Przewijaj książkę w górę i w dół zamiast przewracać strony.</string>
+    <string name="auto_scroll">Przewijaj automatycznie</string>
+    <string name="auto_scroll_stops">Zatrzymaj automatyczne przewijanie na końcu rozdziału</string>
+    <string name="scroll_slower">Przewijaj wolniej</string>
+    <string name="scroll_faster">Przewijaj szybciej</string>
     <string name="rtl_pages">Strony od prawej do lewej</string>
     <string name="rtl_pages_hint">Przewracaj strony od prawej do lewej, jak w mandze lub książkach po arabsku i hebrajsku.</string>
     <string name="brightness_swipe">Jasność przesunięciem</string>

@@ -292,6 +292,10 @@
     <string name="volume_keys_hint">E. skaityklių puslapių mygtukai veikia visada.</string>
     <string name="scroll_pages">Slinkti puslapius</string>
     <string name="scroll_pages_hint">Slinkite knygą aukštyn ir žemyn, užuot vertę puslapius.</string>
+    <string name="auto_scroll">Slinkti automatiškai</string>
+    <string name="auto_scroll_stops">Sustabdyti automatinį slinkimą skyriaus pabaigoje</string>
+    <string name="scroll_slower">Slinkti lėčiau</string>
+    <string name="scroll_faster">Slinkti greičiau</string>
     <string name="rtl_pages">Puslapiai iš dešinės į kairę</string>
     <string name="rtl_pages_hint">Verskite puslapius iš dešinės į kairę, kaip mangoje ir arabų ar hebrajų knygose.</string>
     <string name="brightness_swipe">Ryškumas braukiant</string>

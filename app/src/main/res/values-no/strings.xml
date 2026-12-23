@@ -272,6 +272,10 @@
     <string name="volume_keys_hint">Sideknapper på lesebrett fungerer alltid.</string>
     <string name="scroll_pages">Rull sider</string>
     <string name="scroll_pages_hint">Rull opp og ned i boken i stedet for å bla.</string>
+    <string name="auto_scroll">Rull automatisk</string>
+    <string name="auto_scroll_stops">Stopp automatisk rulling ved slutten av kapittelet</string>
+    <string name="scroll_slower">Rull saktere</string>
+    <string name="scroll_faster">Rull raskere</string>
     <string name="rtl_pages">Siderekkefølge fra høyre mot venstre</string>
     <string name="rtl_pages_hint">Bla fra høyre mot venstre, som i manga og arabiske eller hebraiske bøker.</string>
     <string name="brightness_swipe">Sveip for lysstyrke</string>

@@ -271,6 +271,10 @@
     <string name="volume_keys_hint">மின்வாசிப்பான்களில் பக்க விசைகள் எப்போதும் செயல்படும்.</string>
     <string name="scroll_pages">பக்கங்களை உருட்டு</string>
     <string name="scroll_pages_hint">பக்கம் திருப்புவதற்குப் பதிலாக புத்தகத்தை மேலும் கீழும் உருட்டவும்.</string>
+    <string name="auto_scroll">தானாக உருட்டு</string>
+    <string name="auto_scroll_stops">அத்தியாய முடிவில் தானாக உருட்டுவதை நிறுத்து</string>
+    <string name="scroll_slower">மெதுவாக உருட்டு</string>
+    <string name="scroll_faster">வேகமாக உருட்டு</string>
     <string name="rtl_pages">வலமிருந்து இடமாக பக்க வரிசை</string>
     <string name="rtl_pages_hint">மாங்கா அல்லது அரபு, ஹீப்ரு புத்தகங்களைப் போல பக்கங்களை வலமிருந்து இடமாகப் புரட்டுங்கள்.</string>
     <string name="brightness_swipe">ஒளிர்வுக்கு ஸ்வைப் செய்</string>

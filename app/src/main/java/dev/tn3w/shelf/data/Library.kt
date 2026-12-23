@@ -312,6 +312,8 @@ data class Settings(
     val keepScreenOn: Boolean = true,
     val volumeKeys: Boolean = false,
     val scrollPages: Boolean = false,
+    val autoScrollSpeed: Int = 4,
+    val autoScrollStops: Boolean = false,
     val rightToLeft: Boolean = false,
     val brightnessSwipe: Boolean = true,
     val speechRate: Float = 1f,

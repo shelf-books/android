@@ -26,6 +26,7 @@ import androidx.compose.animation.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -406,6 +407,13 @@ internal fun newPagesRead(previous: Int, settled: Int, furthest: Int) =
 internal fun handPagesRead(previous: Int, settled: Int, furthest: Int, spoken: Int?) =
     if (settled == spoken) null else newPagesRead(previous, settled, furthest)
 
+internal val SCROLL_SPEEDS = 1..20
+private val SCROLL_SPEED_STEP = 3.dp
+private const val LONGEST_FRAME = 100_000_000L
+
+internal fun scrolledDistance(speed: Int, nanos: Long) =
+    SCROLL_SPEED_STEP * (speed * minOf(nanos, LONGEST_FRAME) / 1e9f)
+
 private const val MIN_PAGE_SECONDS = 10L
 private const val MAX_PAGE_SECONDS = 600L
 private const val PACE_PAGES = 5
@@ -469,11 +477,6 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
     val author = entry?.author.orEmpty()
     val opened by viewModel.opened.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.sync() }
-    val view = LocalView.current
-    DisposableEffect(settings.keepScreenOn) {
-        view.keepScreenOn = settings.keepScreenOn
-        onDispose { view.keepScreenOn = false }
-    }
 
     val book = remember(entry) { entry?.toBook() }
     val volumeKeys = settings.volumeKeys
@@ -484,7 +487,11 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
     }
     val page = Look.colors.page(settings.pageColor)
     Palette(page) {
-        Box(Modifier.fillMaxSize().background(page.paper)) {
+        Box(
+            Modifier.fillMaxSize()
+                .background(page.paper)
+                .screenOn(settings.keepScreenOn),
+        ) {
             BrightnessSwipe(
                 settings.brightnessSwipe,
                 swipe = !settings.scrollPages,
@@ -508,6 +515,8 @@ private fun OpenedReader(state: ReaderState, opened: Opened.Ready, settings: Set
         is PagedDocument -> PagedReader(state, document, opened.progress, settings)
     }
 }
+
+private fun Modifier.screenOn(on: Boolean) = if (on) keepScreenOn() else this
 
 private fun Window.setBrightness(brightness: Float?) {
     attributes = attributes.apply {
@@ -1891,16 +1900,33 @@ private sealed interface PageState {
     val currentPage: Int
     val settledPage: Int
     val pageCount: Int
+    val scrollable: ScrollableState
 
     suspend fun scrollToPage(page: Int)
 
     suspend fun animateScrollToPage(page: Int)
+
+    suspend fun autoScroll(distance: (Long) -> Float, stopsAt: (Int) -> Boolean) {
+        while (scrollable.canScrollForward) {
+            val page = currentPage
+            var last = withFrameNanos { it }
+            scrollable.scroll {
+                while (currentPage == page && scrollable.canScrollForward) {
+                    val now = withFrameNanos { it }
+                    scrollBy(distance(now - last))
+                    last = now
+                }
+            }
+            if (stopsAt(currentPage)) return
+        }
+    }
 }
 
 private class SnappedPages(val pager: PagerState) : PageState {
     override val currentPage get() = pager.currentPage
     override val settledPage get() = pager.settledPage
     override val pageCount get() = pager.pageCount
+    override val scrollable get() = pager
 
     override suspend fun scrollToPage(page: Int) = pager.scrollToPage(page)
 
@@ -1912,6 +1938,7 @@ private class ScrolledPages(val list: LazyListState, private val count: () -> In
     override val currentPage by derivedStateOf { existing(list.firstVisibleItemIndex) }
     override var settledPage by mutableIntStateOf(list.firstVisibleItemIndex)
     override val pageCount get() = count()
+    override val scrollable get() = list
 
     private fun existing(page: Int) = page.coerceIn(0, maxOf(0, count() - 1))
 
@@ -1952,6 +1979,72 @@ private class ScrolledPages(val list: LazyListState, private val count: () -> In
     }
 }
 
+private enum class AutoScroll { Off, Paused, Moving }
+
+@Composable
+private fun rememberAutoScroll(
+    pager: PageState,
+    chapters: List<Pair<String, Int>>,
+): MutableState<AutoScroll> {
+    val state = remember(pager) { mutableStateOf(AutoScroll.Off) }
+    val settings by rememberUpdatedState(loadedSettings() ?: Settings())
+    val density = LocalDensity.current
+    LaunchedEffect(state.value) {
+        if (state.value != AutoScroll.Moving) return@LaunchedEffect
+        try {
+            pager.autoScroll(
+                {
+                    with(density) {
+                        scrolledDistance(settings.autoScrollSpeed, it).toPx()
+                    }
+                },
+                { page ->
+                    settings.autoScrollStops && chapters.any { it.second == page }
+                },
+            )
+        } finally {
+            if (state.value == AutoScroll.Moving) state.value = AutoScroll.Paused
+        }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        if (state.value == AutoScroll.Moving) state.value = AutoScroll.Paused
+    }
+    return state
+}
+
+@Composable
+private fun AutoScrollBar(moving: Boolean, onToggle: () -> Unit, onClose: () -> Unit) {
+    val (settings, update) = rememberSettings() ?: return
+    val speed = settings.autoScrollSpeed
+    fun change(step: Int) = update {
+        it.copy(autoScrollSpeed = (it.autoScrollSpeed + step).coerceIn(SCROLL_SPEEDS))
+    }
+    Row(
+        Modifier.padding(8.dp).floating(CircleShape).padding(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconAction(
+            if (moving) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+            stringResource(if (moving) R.string.pause else R.string.play),
+            onClick = onToggle,
+        )
+        IconAction(
+            Icons.Rounded.Remove,
+            stringResource(R.string.scroll_slower),
+            enabled = speed > SCROLL_SPEEDS.first,
+        ) { change(-1) }
+        Hint("$speed", Modifier.widthIn(min = 24.dp), textAlign = TextAlign.Center)
+        IconAction(
+            Icons.Rounded.Add,
+            stringResource(R.string.scroll_faster),
+            enabled = speed < SCROLL_SPEEDS.last,
+        ) { change(1) }
+        IconAction(
+            Icons.Rounded.Close, stringResource(R.string.close), onClick = onClose,
+        )
+    }
+}
+
 @Composable
 private fun Pages(
     pager: PageState,
@@ -1984,6 +2077,11 @@ private fun Pages(
     var chrome by viewModel::chrome
     var showChapters by viewModel::showChapters
     var showText by rememberSaveable { mutableStateOf(false) }
+    var autoScroll by rememberAutoScroll(pager, chapters)
+    val moving = autoScroll == AutoScroll.Moving
+    fun toggleAutoScroll() {
+        autoScroll = if (moving) AutoScroll.Paused else AutoScroll.Moving
+    }
     val ribbon = Look.colors.tinted(learnedCoverTone(state.book)).accent
     var furthest by rememberSaveable { mutableIntStateOf(pager.currentPage) }
     var previous by remember { mutableIntStateOf(pager.currentPage) }
@@ -2014,6 +2112,7 @@ private fun Pages(
             return
         }
         if (tapped(index, offset)) return
+        if (autoScroll != AutoScroll.Off) return toggleAutoScroll()
         if (state.scroll) {
             chrome = !chrome
             return
@@ -2036,7 +2135,13 @@ private fun Pages(
 
     BackHandler(listening && viewModel.listenOpen) { viewModel.listenOpen = false }
 
-    LaunchedEffect(chrome) { if (chrome) viewModel.listenOpen = false }
+    BackHandler(autoScroll != AutoScroll.Off) { autoScroll = AutoScroll.Off }
+
+    LaunchedEffect(chrome) {
+        if (!chrome) return@LaunchedEffect
+        viewModel.listenOpen = false
+        autoScroll = AutoScroll.Off
+    }
 
     LaunchedEffect(pager.currentPage) { zoom.value = Zoom() }
 
@@ -2111,6 +2216,7 @@ private fun Pages(
 
     Box(
         Modifier.fillMaxSize()
+            .screenOn(moving)
             .semantics {
                 contentDescription = pageLabel
                 liveRegion = LiveRegionMode.Polite
@@ -2167,7 +2273,15 @@ private fun Pages(
                     onDirection = onDirection,
                 )
             }
-            Column(Modifier.align(Alignment.BottomCenter).imePadding()) {
+            Column(
+                Modifier.align(Alignment.BottomCenter).imePadding(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                SlidingBar(autoScroll != AutoScroll.Off) {
+                    AutoScrollBar(moving, ::toggleAutoScroll) {
+                        autoScroll = AutoScroll.Off
+                    }
+                }
                 SlidingBar(chrome) {
                     val page = pager.currentPage
                     ReaderBottomBar(
@@ -2175,6 +2289,10 @@ private fun Pages(
                         chapter?.first,
                         timeLeft(viewModel.pace, chapters, page, pager.pageCount),
                         state.onFontScale?.let { { showText = true } },
+                        onAutoScroll = {
+                            chrome = false
+                            autoScroll = AutoScroll.Moving
+                        }.takeIf { state.scroll && !listening },
                         pageDirection,
                         jump?.from?.takeIf { it != page },
                         percentAt,
@@ -2395,6 +2513,7 @@ private fun ReaderBottomBar(
     chapter: String?,
     timeLeft: String?,
     onText: (() -> Unit)?,
+    onAutoScroll: (() -> Unit)?,
     pageDirection: LayoutDirection,
     returnTo: Int?,
     percentAt: (Int) -> Int,
@@ -2426,6 +2545,14 @@ private fun ReaderBottomBar(
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val shown = dragging?.roundToInt() ?: pager.currentPage
             Hint(stringResource(R.string.percent_read, percentAt(shown)))
+            onAutoScroll?.let {
+                Box(Modifier.align(Alignment.CenterStart)) {
+                    val description = stringResource(R.string.auto_scroll)
+                    IconAction(
+                        Icons.Rounded.KeyboardDoubleArrowDown, description, onClick = it,
+                    )
+                }
+            }
             onText?.let {
                 val description = stringResource(R.string.text_size)
                 val described = Modifier.align(Alignment.CenterEnd)

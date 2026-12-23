@@ -338,6 +338,10 @@
     <string name="volume_keys_hint">As teclas de página dos leitores de e-books funcionam sempre.</string>
     <string name="scroll_pages">Deslocar páginas</string>
     <string name="scroll_pages_hint">Desloque o livro para cima e para baixo em vez de mudar de página.</string>
+    <string name="auto_scroll">Deslocar automaticamente</string>
+    <string name="auto_scroll_stops">Parar o deslocamento automático no fim do capítulo</string>
+    <string name="scroll_slower">Deslocar mais devagar</string>
+    <string name="scroll_faster">Deslocar mais depressa</string>
     <string name="rtl_pages">Páginas da direita para a esquerda</string>
     <string name="rtl_pages_hint">Vire as páginas da direita para a esquerda, como em manga ou livros em árabe e hebraico.</string>
     <string name="brightness_swipe">Deslizar para ajustar o brilho</string>

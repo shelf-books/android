@@ -272,6 +272,10 @@
     <string name="volume_keys_hint">Page keys on e-readers always work.</string>
     <string name="scroll_pages">Scroll pages</string>
     <string name="scroll_pages_hint">Scroll the book up and down instead of turning pages.</string>
+    <string name="auto_scroll">Scroll automatically</string>
+    <string name="auto_scroll_stops">Stop automatic scrolling at chapter ends</string>
+    <string name="scroll_slower">Scroll slower</string>
+    <string name="scroll_faster">Scroll faster</string>
     <string name="rtl_pages">Right-to-left page order</string>
     <string name="rtl_pages_hint">Turn pages from right to left, as in manga and Arabic or Hebrew books.</string>
     <string name="brightness_swipe">Swipe for brightness</string>
