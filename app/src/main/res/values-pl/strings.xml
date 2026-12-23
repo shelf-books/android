@@ -26,6 +26,8 @@
     <string name="watch_folder">Obserwowany folder</string>
     <string name="watch_folder_hint">Książki dodane do tego folderu trafiają do biblioteki po otwarciu Shelf.</string>
     <string name="watch_folder_row">Folder importu</string>
+    <string name="koreader_sync">Synchronizacja z KOReaderem</string>
+    <string name="koreader_sync_hint">Czytaj ten sam plik od miejsca, w którym przerwano w KOReaderze, i odwrotnie. Działa z EPUB, PDF i komiksami. Na wybrany serwer trafia tylko suma kontrolna pliku i pozycja. Zaloguj się jak w KOReaderze.</string>
     <string name="scan_folder_now">Przeszukaj folder teraz</string>
     <string name="watch_imported">Nowe książki z obserwowanego folderu są w bibliotece</string>
     <string name="born">Ur. %d</string>

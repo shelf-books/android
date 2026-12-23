@@ -65,6 +65,7 @@ class ShelfApp :
     val messages = _messages.receiveAsFlow()
     private val backup = Mutex()
     private val folderImport = Mutex()
+    private val koreaderSync = Mutex()
 
     override fun onCreate() {
         super.onCreate()
@@ -174,6 +175,13 @@ class ShelfApp :
 
     fun syncFromFolder() = scope.launch(Dispatchers.IO) {
         backup.withLock { library.syncFromFolder() }
+    }
+
+    fun syncWithKoreader(opened: Int? = null) = scope.launch {
+        koreaderSync.withLock {
+            runSuspendCatching { library.syncWithKoreader(opened) }
+                .onFailure { Log.w("ShelfApp", "KOReader sync failed", it) }
+        }
     }
 
     fun importFromFolder() = scope.launch(Dispatchers.IO) {

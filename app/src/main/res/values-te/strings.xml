@@ -27,6 +27,8 @@
     <string name="watch_folder">గమనించే ఫోల్డర్</string>
     <string name="watch_folder_hint">ఈ ఫోల్డర్‌కు జోడించిన పుస్తకాలు Shelf తెరిచినప్పుడు మీ లైబ్రరీలో చేరుతాయి.</string>
     <string name="watch_folder_row">దిగుమతి ఫోల్డర్</string>
+    <string name="koreader_sync">KOReader సమకాలీకరణ</string>
+    <string name="koreader_sync_hint">KOReaderలో ఆపిన చోటు నుంచే అదే పుస్తక ఫైల్‌ను కొనసాగించండి, అలాగే ఇక్కడి నుంచి అక్కడ కూడా. EPUB, PDF, కామిక్స్‌తో పనిచేస్తుంది. మీరు ఎంచుకున్న సర్వర్‌కు ఫైల్ చెక్‌సమ్, మీ స్థానం మాత్రమే పంపబడతాయి. KOReaderలో లాగే సైన్ ఇన్ చేయండి.</string>
     <string name="scan_folder_now">ఫోల్డర్‌ను ఇప్పుడు స్కాన్ చేయండి</string>
     <string name="watch_imported">మీ గమనించే ఫోల్డర్ నుండి కొత్త పుస్తకాలు మీ లైబ్రరీలో ఉన్నాయి</string>
     <string name="born">జననం %d</string>

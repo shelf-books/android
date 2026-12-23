@@ -26,6 +26,8 @@
     <string name="watch_folder">Bevakad mapp</string>
     <string name="watch_folder_hint">Böcker som läggs i den här mappen hamnar i ditt bibliotek när du öppnar Shelf.</string>
     <string name="watch_folder_row">Importmapp</string>
+    <string name="koreader_sync">Synkning med KOReader</string>
+    <string name="koreader_sync_hint">Fortsätt samma bokfil där du slutade i KOReader, och tvärtom. Fungerar med EPUB, PDF och serier. Skickar bara en kontrollsumma för filen och din position, till servern du väljer. Logga in som i KOReader.</string>
     <string name="scan_folder_now">Sök igenom mappen nu</string>
     <string name="watch_imported">Nya böcker från din bevakade mapp finns i biblioteket</string>
     <string name="born">Född %d</string>

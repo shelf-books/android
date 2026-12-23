@@ -27,6 +27,8 @@
     <string name="watch_folder">निगरानी वाला फ़ोल्डर</string>
     <string name="watch_folder_hint">इस फ़ोल्डर में जोड़ी गई किताबें Shelf खोलने पर आपकी लाइब्रेरी में आ जाती हैं।</string>
     <string name="watch_folder_row">आयात फ़ोल्डर</string>
+    <string name="koreader_sync">KOReader सिंक</string>
+    <string name="koreader_sync_hint">उसी किताब की फ़ाइल को वहीं से आगे पढ़ें जहाँ आपने KOReader में छोड़ा था, और इसका उल्टा भी। EPUB, PDF और कॉमिक्स के साथ काम करता है। आपके चुने सर्वर पर सिर्फ़ फ़ाइल का चेकसम और आपकी जगह भेजी जाती है। KOReader वाले खाते से साइन इन करें।</string>
     <string name="scan_folder_now">फ़ोल्डर अभी स्कैन करें</string>
     <string name="watch_imported">आपके निगरानी वाले फ़ोल्डर की नई किताबें आपकी लाइब्रेरी में हैं</string>
     <string name="born">जन्म %d</string>

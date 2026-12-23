@@ -26,6 +26,8 @@
     <string name="watch_folder">Carpeta vigilada</string>
     <string name="watch_folder_hint">Los libros que añadas a esta carpeta se suman a tu biblioteca al abrir Shelf.</string>
     <string name="watch_folder_row">Carpeta de importación</string>
+    <string name="koreader_sync">Sincronización con KOReader</string>
+    <string name="koreader_sync_hint">Continúa el mismo archivo donde lo dejaste en KOReader, y al revés. Para EPUB, PDF y cómics. Solo se envían una suma de verificación del archivo y tu posición, al servidor que elijas. Inicia sesión como en KOReader.</string>
     <string name="scan_folder_now">Buscar en la carpeta ahora</string>
     <string name="watch_imported">Los libros nuevos de tu carpeta vigilada ya están en tu biblioteca</string>
     <string name="born">Nació en %d</string>

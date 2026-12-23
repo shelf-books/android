@@ -27,6 +27,8 @@
     <string name="watch_folder">监视文件夹</string>
     <string name="watch_folder_hint">添加到此文件夹的书会在打开 Shelf 时加入书库。</string>
     <string name="watch_folder_row">导入文件夹</string>
+    <string name="koreader_sync">KOReader 同步</string>
+    <string name="koreader_sync_hint">从 KOReader 中停下的位置继续阅读同一个图书文件，反之亦然。支持 EPUB、PDF 和漫画。只会向你选择的服务器发送文件校验和与阅读位置。请使用与 KOReader 相同的账号登录。</string>
     <string name="scan_folder_now">立即扫描文件夹</string>
     <string name="watch_imported">监视文件夹中的新书已加入书库</string>
     <string name="born">生于 %d 年</string>

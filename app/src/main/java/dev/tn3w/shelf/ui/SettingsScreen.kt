@@ -116,6 +116,7 @@ enum class SettingsAction {
     NotesExport,
     ReadwiseExport,
     WordsExport,
+    KoreaderSignIn,
 }
 
 data class ActionStatus(val busy: Boolean = false, @StringRes val message: Int? = null)
@@ -273,6 +274,25 @@ class SettingsViewModel(app: ShelfApp) : ShelfViewModel(app) {
         library.updateSettings { it.copy(watchFolder = folder?.toString().orEmpty()) }
         app.importFromFolder()
     }
+
+    fun connectKoreader(server: String, username: String, password: String) =
+        runAction(SettingsAction.KoreaderSignIn) {
+            val account = koreaderAccount(server, username, password)
+            runSuspendCatching { Koreader(account).signIn() }.fold(
+                onSuccess = {
+                    library.updateSettings { it.copy(koreader = account) }
+                    null
+                },
+                onFailure = { error ->
+                    when ((error as? HttpException)?.code) {
+                        401, 403 -> R.string.sign_in_failed
+                        else -> R.string.free_books_unreachable
+                    }
+                },
+            )
+        }
+
+    fun disconnectKoreader() = updateSettings { it.copy(koreader = null) }
 
     fun scanWatchFolder() = app.importFromFolder()
 

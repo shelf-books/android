@@ -28,6 +28,8 @@
     <string name="watch_folder">Відстежувана тека</string>
     <string name="watch_folder_hint">Книги, додані до цієї теки, потрапляють у вашу бібліотеку, коли ви відкриваєте Shelf.</string>
     <string name="watch_folder_row">Тека для імпорту</string>
+    <string name="koreader_sync">Синхронізація з KOReader</string>
+    <string name="koreader_sync_hint">Продовжуйте той самий файл книги з місця, де зупинилися в KOReader, і навпаки. Працює з EPUB, PDF і коміксами. На вибраний вами сервер надсилаються лише контрольна сума файлу та ваша позиція. Увійдіть так само, як у KOReader.</string>
     <string name="scan_folder_now">Перевірити теку зараз</string>
     <string name="watch_imported">Нові книги з відстежуваної теки вже у вашій бібліотеці</string>
     <string name="born">Народження: %d</string>

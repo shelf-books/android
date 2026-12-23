@@ -28,6 +28,8 @@
     <string name="watch_folder">İzlenen klasör</string>
     <string name="watch_folder_hint">Bu klasöre eklenen kitaplar, Shelf’i açtığında kitaplığına katılır.</string>
     <string name="watch_folder_row">İçe aktarma klasörü</string>
+    <string name="koreader_sync">KOReader eşitlemesi</string>
+    <string name="koreader_sync_hint">Aynı kitap dosyasına KOReader\'da kaldığın yerden devam et, tersi de geçerli. EPUB, PDF ve çizgi romanlarla çalışır. Seçtiğin sunucuya yalnızca dosyanın sağlama toplamı ve konumun gönderilir. KOReader\'daki gibi oturum aç.</string>
     <string name="scan_folder_now">Klasörü şimdi tara</string>
     <string name="watch_imported">İzlenen klasördeki yeni kitaplar kitaplığında</string>
     <string name="born">Doğum %d</string>

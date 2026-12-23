@@ -13,6 +13,11 @@ data class Match(
     val after: String,
 )
 
+internal fun TextDocument.blockPlaces(): Map<Block, Pair<Int, Int>> =
+    sections.flatMapIndexed { section, blocks ->
+        blocks.zip(blockStarts(blocks)) { block, start -> block to (section to start) }
+    }.toMap()
+
 internal fun blockStarts(blocks: List<Block>): List<Int> {
     var run = 0
     var chars = 0

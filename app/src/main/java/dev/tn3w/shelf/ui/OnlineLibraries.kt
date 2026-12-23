@@ -51,7 +51,7 @@ private val FREE_PRESETS = listOf(
     "Open Library" to "https://openlibrary.org/opds/",
     "unglue.it" to "https://unglue.it/api/opds/",
 )
-private val WEB_ADDRESS = Regex("""https?://[^\s/]+.*""")
+val WEB_ADDRESS = Regex("""https?://[^\s/]+.*""")
 
 class LibrariesViewModel(app: ShelfApp) : ShelfViewModel(app) {
     fun save(catalog: Catalog) = detached { catalogs.save(catalog) }
@@ -302,7 +302,7 @@ fun CatalogDialog(
 }
 
 @Composable
-private fun Input(
+fun Input(
     @StringRes label: Int,
     value: String,
     type: KeyboardType = KeyboardType.Text,

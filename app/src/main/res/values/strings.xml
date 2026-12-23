@@ -28,6 +28,8 @@
     <string name="watch_folder">Watched folder</string>
     <string name="watch_folder_hint">Books added to this folder join your library when you open Shelf.</string>
     <string name="watch_folder_row">Import folder</string>
+    <string name="koreader_sync">KOReader sync</string>
+    <string name="koreader_sync_hint">Continue the same book file where you stopped in KOReader, and the other way round. Works with EPUB, PDF and comics. Sends only a checksum of the file and your position, to the server you choose. Sign in as in KOReader.</string>
     <string name="scan_folder_now">Scan folder now</string>
     <string name="watch_imported">New books from your watched folder are in your library</string>
     <string name="born">Born %d</string>

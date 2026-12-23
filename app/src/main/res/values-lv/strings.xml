@@ -28,6 +28,8 @@
     <string name="watch_folder">Uzraudzītā mape</string>
     <string name="watch_folder_hint">Šajā mapē pievienotās grāmatas nonāk jūsu bibliotēkā, atverot Shelf.</string>
     <string name="watch_folder_row">Importa mape</string>
+    <string name="koreader_sync">KOReader sinhronizācija</string>
+    <string name="koreader_sync_hint">Turpini to pašu grāmatas failu tur, kur beidzi KOReader, un otrādi. Darbojas ar EPUB, PDF un komiksiem. Tavam izvēlētajam serverim nosūta tikai faila kontrolsummu un tavu vietu. Pieraksties tāpat kā KOReader.</string>
     <string name="scan_folder_now">Skenēt mapi tagad</string>
     <string name="watch_imported">Jaunās grāmatas no uzraudzītās mapes ir jūsu bibliotēkā</string>
     <string name="born">Dzimis %d</string>

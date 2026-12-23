@@ -28,6 +28,8 @@
     <string name="watch_folder">Overvåget mappe</string>
     <string name="watch_folder_hint">Bøger, der lægges i denne mappe, kommer med i dit bibliotek, når du åbner Shelf.</string>
     <string name="watch_folder_row">Importmappe</string>
+    <string name="koreader_sync">Synkronisering med KOReader</string>
+    <string name="koreader_sync_hint">Fortsæt den samme bogfil, hvor du slap i KOReader, og omvendt. Virker med EPUB, PDF og tegneserier. Sender kun en kontrolsum af filen og din position til den server, du vælger. Log ind som i KOReader.</string>
     <string name="scan_folder_now">Gennemsøg mappen nu</string>
     <string name="watch_imported">Nye bøger fra din overvågede mappe er i dit bibliotek</string>
     <string name="born">Født %d</string>

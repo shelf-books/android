@@ -28,6 +28,8 @@
     <string name="watch_folder">Stebimas aplankas</string>
     <string name="watch_folder_hint">Į šį aplanką įdėtos knygos patenka į jūsų biblioteką, kai atidarote Shelf.</string>
     <string name="watch_folder_row">Importo aplankas</string>
+    <string name="koreader_sync">KOReader sinchronizavimas</string>
+    <string name="koreader_sync_hint">Tęskite tą patį knygos failą nuo ten, kur baigėte KOReader, ir atvirkščiai. Veikia su EPUB, PDF ir komiksais. Į jūsų pasirinktą serverį siunčiama tik failo kontrolinė suma ir jūsų vieta. Prisijunkite kaip KOReader.</string>
     <string name="scan_folder_now">Nuskaityti aplanką dabar</string>
     <string name="watch_imported">Naujos knygos iš stebimo aplanko jau jūsų bibliotekoje</string>
     <string name="born">Gimė %d</string>

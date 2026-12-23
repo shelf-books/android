@@ -28,6 +28,8 @@
     <string name="watch_folder">Thư mục theo dõi</string>
     <string name="watch_folder_hint">Sách thêm vào thư mục này sẽ vào thư viện khi bạn mở Shelf.</string>
     <string name="watch_folder_row">Thư mục nhập sách</string>
+    <string name="koreader_sync">Đồng bộ với KOReader</string>
+    <string name="koreader_sync_hint">Đọc tiếp cùng một tệp sách từ chỗ bạn dừng trong KOReader và ngược lại. Dùng được với EPUB, PDF và truyện tranh. Chỉ gửi mã kiểm tra của tệp và vị trí của bạn đến máy chủ bạn chọn. Đăng nhập như trong KOReader.</string>
     <string name="scan_folder_now">Quét thư mục ngay</string>
     <string name="watch_imported">Sách mới từ thư mục theo dõi đã có trong thư viện của bạn</string>
     <string name="born">Sinh năm %d</string>

@@ -27,6 +27,8 @@
     <string name="watch_folder">مجلد مُراقَب</string>
     <string name="watch_folder_hint">تنضم الكتب المضافة إلى هذا المجلد إلى مكتبتك عند فتح Shelf.</string>
     <string name="watch_folder_row">مجلد الاستيراد</string>
+    <string name="koreader_sync">المزامنة مع KOReader</string>
+    <string name="koreader_sync_hint">تابع ملف الكتاب نفسه من حيث توقفت في KOReader، والعكس. يعمل مع EPUB وPDF والقصص المصورة. لا يُرسل إلى الخادم الذي تختاره سوى المجموع الاختباري للملف وموضع قراءتك. سجّل الدخول كما في KOReader.</string>
     <string name="scan_folder_now">فحص المجلد الآن</string>
     <string name="watch_imported">الكتب الجديدة من المجلد المُراقَب أصبحت في مكتبتك</string>
     <string name="born">مواليد %d</string>

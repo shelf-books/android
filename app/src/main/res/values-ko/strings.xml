@@ -26,6 +26,8 @@
     <string name="watch_folder">감시 폴더</string>
     <string name="watch_folder_hint">이 폴더에 추가한 책은 Shelf를 열 때 서재에 추가됩니다.</string>
     <string name="watch_folder_row">가져오기 폴더</string>
+    <string name="koreader_sync">KOReader 동기화</string>
+    <string name="koreader_sync_hint">같은 책 파일을 KOReader에서 멈춘 곳부터 이어 읽고, 반대로도 이어 읽을 수 있습니다. EPUB, PDF, 만화를 지원합니다. 선택한 서버로 파일 체크섬과 읽은 위치만 보냅니다. KOReader와 같은 계정으로 로그인하세요.</string>
     <string name="scan_folder_now">지금 폴더 검색</string>
     <string name="watch_imported">감시 폴더의 새 책이 서재에 추가되었습니다</string>
     <string name="born">%d년 출생</string>

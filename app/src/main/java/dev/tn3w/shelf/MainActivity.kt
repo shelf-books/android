@@ -321,12 +321,16 @@ class MainActivity : ComponentActivity() {
         with(application as ShelfApp) {
             importFromFolder()
             syncFromFolder()
+            syncWithKoreader()
         }
     }
 
     override fun onStop() {
         super.onStop()
-        (application as ShelfApp).backUp()
+        with(application as ShelfApp) {
+            backUp()
+            syncWithKoreader()
+        }
     }
 
     private fun showMessages() = lifecycleScope.launch {

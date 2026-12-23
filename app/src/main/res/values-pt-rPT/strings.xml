@@ -122,6 +122,7 @@
     <string name="watch_folder">Pasta vigiada</string>
     <string name="watch_folder_hint">Os livros adicionados a esta pasta entram na sua biblioteca quando abre o Shelf.</string>
     <string name="watch_folder_row">Pasta de importação</string>
+    <string name="koreader_sync_hint">Continue o mesmo ficheiro onde parou no KOReader, e vice-versa. Funciona com EPUB, PDF e banda desenhada. Só são enviadas uma soma de verificação do ficheiro e a sua posição, ao servidor que escolher. Inicie sessão como no KOReader.</string>
     <string name="scan_folder_now">Analisar pasta agora</string>
     <string name="watch_imported">Os livros novos da pasta vigiada estão na sua biblioteca</string>
     <string name="born">Nascimento: %d</string>

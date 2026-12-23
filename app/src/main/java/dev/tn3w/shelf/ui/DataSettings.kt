@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.*
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,9 +49,62 @@ fun DataSettings() {
         val scan = stringResource(R.string.scan_folder_now)
         SettingRow(scan, onClick = viewModel::scanWatchFolder)
     }
+    SettingsGroup(
+        stringResource(R.string.koreader_sync),
+        stringResource(R.string.koreader_sync_hint),
+    ) { KoreaderRow() }
     SettingsGroup(stringResource(R.string.import_export)) {
         CsvImportRow()
         ExportRow()
+    }
+}
+
+@Composable
+private fun KoreaderRow() {
+    val viewModel = settingsViewModel()
+    val settings = loadedSettings() ?: return
+    val account = settings.koreader
+    var open by rememberSaveable { mutableStateOf(false) }
+    fun toggle(on: Boolean) {
+        open = on
+        if (!on) viewModel.disconnectKoreader()
+    }
+    val summary = account?.let { "${it.username} · ${it.server.substringAfter("://")}" }
+        ?: stringResource(R.string.off)
+    SettingRow("KOReader", summary, onClick = { toggle(account == null) }) {
+        Toggle(account != null, ::toggle, modifier = RowToggle)
+    }
+    if (open && account == null) KoreaderSheet { open = false }
+}
+
+@Composable
+private fun KoreaderSheet(onDismiss: () -> Unit) {
+    val viewModel = settingsViewModel()
+    val (busy, error) = actionStatus(SettingsAction.KoreaderSignIn)
+    var server by rememberSaveable { mutableStateOf(KOREADER_SERVER) }
+    var username by rememberSaveable { mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
+    val validServer = WEB_ADDRESS.matches(server.trim())
+    val invalid = R.string.online_library_url_invalid.takeIf { !validServer }
+    Sheet(onDismiss, stringResource(R.string.sign_in_to, "KOReader")) {
+        Input(R.string.online_library_server_url, server, KeyboardType.Uri, invalid) {
+            server = it
+        }
+        Input(R.string.online_library_username, username) { username = it }
+        Input(R.string.online_library_password, password, KeyboardType.Password) {
+            password = it
+        }
+        if (server.trim().startsWith("http://")) {
+            val warning = stringResource(R.string.online_library_cleartext)
+            Hint(warning, color = Look.colors.danger)
+        }
+        error?.let { Hint(it, color = Look.colors.danger) }
+        ConfirmButtons(
+            stringResource(R.string.sign_in),
+            onDismiss,
+            enabled =
+            !busy && validServer && username.isNotBlank() && password.isNotEmpty(),
+        ) { viewModel.connectKoreader(server, username, password) }
     }
 }
 

@@ -28,6 +28,8 @@
     <string name="watch_folder">Figyelt mappa</string>
     <string name="watch_folder_hint">Az ebbe a mappába tett könyvek a Shelf megnyitásakor bekerülnek a könyvtáradba.</string>
     <string name="watch_folder_row">Importálási mappa</string>
+    <string name="koreader_sync">KOReader-szinkronizálás</string>
+    <string name="koreader_sync_hint">Folytasd ugyanazt a könyvfájlt ott, ahol a KOReaderben abbahagytad, és fordítva. EPUB, PDF és képregény esetén működik. Csak a fájl ellenőrzőösszegét és a pozíciódat küldi el az általad választott szerverre. Jelentkezz be úgy, mint a KOReaderben.</string>
     <string name="scan_folder_now">Mappa átvizsgálása most</string>
     <string name="watch_imported">A figyelt mappád új könyvei bekerültek a könyvtáradba</string>
     <string name="born">Született: %d</string>

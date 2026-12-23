@@ -181,6 +181,13 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     val stored = library.progress.map { it[work] }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    val synced = library.synced.map { it?.takeIf { (synced) -> synced == work }?.second }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun sync() = app.syncWithKoreader(work)
+
+    fun consumeSynced() = library.consumeSynced()
+
     fun toggleBookmark(onPage: List<Bookmark>, create: () -> Bookmark) = detached {
         library.changeBookmarks(work) { marks ->
             if (onPage.isEmpty()) marks + create() else marks - onPage.toSet()
@@ -310,6 +317,7 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     }
 
     override fun onCleared() {
+        app.syncWithKoreader()
         app.scope.launch(Dispatchers.IO) {
             (opening.await() as? Opened.Ready)?.document?.close()
         }
@@ -460,6 +468,7 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
     val title = entry?.title.orEmpty()
     val author = entry?.author.orEmpty()
     val opened by viewModel.opened.collectAsStateWithLifecycle()
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.sync() }
     val view = LocalView.current
     DisposableEffect(settings.keepScreenOn) {
         view.keepScreenOn = settings.keepScreenOn
@@ -1073,7 +1082,7 @@ private fun TextReader(
                 ::spaceAbove,
             ),
             save = { index -> pageProgress(index).also { position = it } },
-            reached = { viewModel.stored.value?.let { pageOf(it) } },
+            pageOf = ::pageOf,
             notes = { onSelect -> NotesTab(state, current, export, onSelect) },
             onTap = { index, offset ->
                 annotator.tap(
@@ -1708,7 +1717,7 @@ private fun PagedReader(
             emptyList(),
             marks,
             save = ::progressAt,
-            reached = { stored.value?.let { shown(it.page) } },
+            pageOf = { shown(it.page) },
             onListen = {
                 state.viewModel.listen(state.title) {
                     val pdf = document as? PdfDocument
@@ -1951,7 +1960,7 @@ private fun Pages(
     marks: PageMarks,
     zoom: MutableState<Zoom>,
     save: (Int) -> Progress,
-    reached: () -> Int?,
+    pageOf: (Progress) -> Int,
     notes: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
     search: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
     onTap: (Int, Offset) -> Boolean = { _, _ -> false },
@@ -2040,10 +2049,16 @@ private fun Pages(
     val pageDirection = if (rightToLeft) LayoutDirection.Rtl else direction
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
-        val page = reached()
+        val page = viewModel.stored.value?.let(pageOf)
         if (page == null || page == pager.currentPage) return@LifecycleEventEffect
         previous = page
         scope.launch { pager.scrollToPage(page) }
+    }
+
+    val synced by viewModel.synced.collectAsStateWithLifecycle()
+    LaunchedEffect(synced) {
+        synced?.let { jumpTo(pageOf(it)) } ?: return@LaunchedEffect
+        viewModel.consumeSynced()
     }
 
     LaunchedEffect(pager.settledPage) {

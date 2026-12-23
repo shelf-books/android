@@ -2,7 +2,6 @@ package dev.tn3w.shelf.data
 
 import org.jsoup.nodes.Element
 import java.io.File
-import java.util.IdentityHashMap
 
 private val UNSEEN = setOf(
     "pagebreak", "footnote", "footnotes", "endnote", "endnotes", "rearnote", "rearnotes",
@@ -26,20 +25,12 @@ class Overlay(
     val clips: List<Clip>,
     private val extents: Map<String, List<Extent>>,
 ) {
-    private val places = IdentityHashMap<Block, Pair<Int, Int>>()
+    private val places = document.blockPlaces()
     private val length = document.sections.sumOf { blocks ->
         blocks.sumOf { it.text.length }
     }
     private val before = document.sections.runningFold(0) { sum, blocks ->
         sum + blocks.sumOf { it.text.length }
-    }
-
-    init {
-        document.sections.forEachIndexed { section, blocks ->
-            for ((block, start) in blocks.zip(blockStarts(blocks))) {
-                places[block] = section to start
-            }
-        }
     }
 
     fun copyAudio(path: String, target: File) = ZipBook(book).use { zip ->

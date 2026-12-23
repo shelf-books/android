@@ -28,6 +28,8 @@
     <string name="watch_folder">Carpeta vigilada</string>
     <string name="watch_folder_hint">Els llibres que afegeixis a aquesta carpeta s’incorporen a la teva biblioteca quan obres Shelf.</string>
     <string name="watch_folder_row">Carpeta d’importació</string>
+    <string name="koreader_sync">Sincronització amb KOReader</string>
+    <string name="koreader_sync_hint">Continua el mateix fitxer on el vas deixar al KOReader, i a l\'inrevés. Funciona amb EPUB, PDF i còmics. Només s\'envien una suma de verificació del fitxer i la teva posició, al servidor que triïs. Inicia la sessió com al KOReader.</string>
     <string name="scan_folder_now">Revisa la carpeta ara</string>
     <string name="watch_imported">Els llibres nous de la carpeta vigilada ja són a la teva biblioteca</string>
     <string name="born">Naixement: %d</string>

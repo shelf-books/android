@@ -28,6 +28,8 @@
     <string name="watch_folder">Наблюдавана папка</string>
     <string name="watch_folder_hint">Книгите, добавени в тази папка, влизат в библиотеката ти, когато отвориш Shelf.</string>
     <string name="watch_folder_row">Папка за импортиране</string>
+    <string name="koreader_sync">Синхронизиране с KOReader</string>
+    <string name="koreader_sync_hint">Продължете същия файл на книгата оттам, където сте спрели в KOReader, и обратно. Работи с EPUB, PDF и комикси. Към избрания от вас сървър се изпращат само контролна сума на файла и позицията ви. Влезте както в KOReader.</string>
     <string name="scan_folder_now">Сканиране на папката сега</string>
     <string name="watch_imported">Новите книги от наблюдаваната папка са в библиотеката ти</string>
     <string name="born">Роден(а) %d</string>

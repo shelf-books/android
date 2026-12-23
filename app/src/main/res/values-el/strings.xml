@@ -28,6 +28,8 @@
     <string name="watch_folder">Παρακολουθούμενος φάκελος</string>
     <string name="watch_folder_hint">Τα βιβλία που προστίθενται σε αυτόν τον φάκελο μπαίνουν στη βιβλιοθήκη σου όταν ανοίγεις το Shelf.</string>
     <string name="watch_folder_row">Φάκελος εισαγωγής</string>
+    <string name="koreader_sync">Συγχρονισμός με KOReader</string>
+    <string name="koreader_sync_hint">Συνέχισε το ίδιο αρχείο βιβλίου από εκεί που σταμάτησες στο KOReader, και αντίστροφα. Λειτουργεί με EPUB, PDF και κόμικς. Στον διακομιστή που επιλέγεις στέλνονται μόνο ένα άθροισμα ελέγχου του αρχείου και η θέση σου. Συνδέσου όπως στο KOReader.</string>
     <string name="scan_folder_now">Σάρωση φακέλου τώρα</string>
     <string name="watch_imported">Νέα βιβλία από τον παρακολουθούμενο φάκελο είναι στη βιβλιοθήκη σου</string>
     <string name="born">Γεννήθηκε το %d</string>

@@ -26,6 +26,8 @@
     <string name="watch_folder">Jälgitav kaust</string>
     <string name="watch_folder_hint">Sellesse kausta lisatud raamatud lisanduvad Shelfi avamisel sinu raamatukokku.</string>
     <string name="watch_folder_row">Impordikaust</string>
+    <string name="koreader_sync">KOReaderi sünkroonimine</string>
+    <string name="koreader_sync_hint">Jätka sama raamatufaili sealt, kus KOReaderis pooleli jäid, ja vastupidi. Toimib EPUB-i, PDF-i ja koomiksitega. Sinu valitud serverisse saadetakse ainult faili kontrollsumma ja sinu asukoht. Logi sisse nagu KOReaderis.</string>
     <string name="scan_folder_now">Otsi kaustast kohe</string>
     <string name="watch_imported">Uued raamatud jälgitavast kaustast on sinu raamatukogus</string>
     <string name="born">Sündinud %d</string>

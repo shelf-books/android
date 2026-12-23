@@ -26,6 +26,8 @@
     <string name="watch_folder">Überwachter Ordner</string>
     <string name="watch_folder_hint">Bücher in diesem Ordner landen beim Öffnen von Shelf in deiner Bibliothek.</string>
     <string name="watch_folder_row">Importordner</string>
+    <string name="koreader_sync">KOReader-Abgleich</string>
+    <string name="koreader_sync_hint">Lies dieselbe Buchdatei dort weiter, wo du in KOReader aufgehört hast, und umgekehrt. Für EPUB, PDF und Comics. Gesendet werden nur eine Prüfsumme der Datei und deine Position, an den Server deiner Wahl. Melde dich an wie in KOReader.</string>
     <string name="scan_folder_now">Ordner jetzt durchsuchen</string>
     <string name="watch_imported">Neue Bücher aus deinem überwachten Ordner sind in deiner Bibliothek</string>
     <string name="born">Geboren %d</string>

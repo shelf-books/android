@@ -28,6 +28,8 @@
     <string name="watch_folder">Cartella osservata</string>
     <string name="watch_folder_hint">I libri aggiunti a questa cartella entrano nella tua libreria quando apri Shelf.</string>
     <string name="watch_folder_row">Cartella di importazione</string>
+    <string name="koreader_sync">Sincronizzazione con KOReader</string>
+    <string name="koreader_sync_hint">Riprendi lo stesso file da dove ti sei fermato in KOReader, e viceversa. Funziona con EPUB, PDF e fumetti. Al server che scegli arrivano solo un checksum del file e la tua posizione. Accedi come in KOReader.</string>
     <string name="scan_folder_now">Analizza cartella ora</string>
     <string name="watch_imported">I nuovi libri della cartella osservata sono nella tua libreria</string>
     <string name="born">Nascita: %d</string>

@@ -26,6 +26,8 @@
     <string name="watch_folder">Dossier surveillé</string>
     <string name="watch_folder_hint">Les livres ajoutés à ce dossier rejoignent votre bibliothèque à l’ouverture de Shelf.</string>
     <string name="watch_folder_row">Dossier d\'import</string>
+    <string name="koreader_sync">Synchronisation KOReader</string>
+    <string name="koreader_sync_hint">Reprenez le même fichier là où vous vous êtes arrêté dans KOReader, et inversement. Pour EPUB, PDF et BD. Seules une empreinte du fichier et votre position sont envoyées, au serveur de votre choix. Connectez-vous comme dans KOReader.</string>
     <string name="scan_folder_now">Analyser le dossier maintenant</string>
     <string name="watch_imported">Les nouveaux livres de votre dossier surveillé sont dans votre bibliothèque</string>
     <string name="born">Naissance : %d</string>

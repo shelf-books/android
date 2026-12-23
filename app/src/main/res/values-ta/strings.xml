@@ -27,6 +27,8 @@
     <string name="watch_folder">கண்காணிக்கும் கோப்புறை</string>
     <string name="watch_folder_hint">இந்தக் கோப்புறையில் சேர்க்கும் புத்தகங்கள் Shelf ஐத் திறக்கும்போது உங்கள் நூலகத்தில் சேரும்.</string>
     <string name="watch_folder_row">இறக்குமதி கோப்புறை</string>
+    <string name="koreader_sync">KOReader ஒத்திசைவு</string>
+    <string name="koreader_sync_hint">KOReader-இல் நிறுத்திய இடத்திலிருந்து அதே புத்தகக் கோப்பைத் தொடருங்கள், இங்கிருந்து அங்கும் தொடரலாம். EPUB, PDF, காமிக்ஸ் உடன் செயல்படும். நீங்கள் தேர்ந்தெடுக்கும் சேவையகத்துக்குக் கோப்பின் சரிபார்ப்புத் தொகையும் உங்கள் இடமும் மட்டுமே அனுப்பப்படும். KOReader-இல் உள்ளது போல உள்நுழையவும்.</string>
     <string name="scan_folder_now">கோப்புறையை இப்போது ஸ்கேன் செய்</string>
     <string name="watch_imported">கண்காணிக்கும் கோப்புறையிலிருந்து புதிய புத்தகங்கள் உங்கள் நூலகத்தில் உள்ளன</string>
     <string name="born">பிறப்பு %d</string>

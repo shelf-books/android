@@ -27,6 +27,8 @@
     <string name="watch_folder">監視フォルダー</string>
     <string name="watch_folder_hint">このフォルダーに追加した本は、Shelf を開くとライブラリーに加わります。</string>
     <string name="watch_folder_row">インポートフォルダー</string>
+    <string name="koreader_sync">KOReader同期</string>
+    <string name="koreader_sync_hint">同じ本のファイルをKOReaderで読み終えた位置から続けられ、その逆もできます。EPUB、PDF、コミックに対応。選んだサーバーに送るのは、ファイルのチェックサムと読書位置だけです。KOReaderと同じアカウントでサインインしてください。</string>
     <string name="scan_folder_now">今すぐフォルダをスキャン</string>
     <string name="watch_imported">監視フォルダーの新しい本がライブラリーに追加されました</string>
     <string name="born">%d年生まれ</string>

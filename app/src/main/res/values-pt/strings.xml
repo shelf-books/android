@@ -28,6 +28,8 @@
     <string name="watch_folder">Pasta monitorada</string>
     <string name="watch_folder_hint">Livros adicionados a esta pasta entram na sua biblioteca quando você abre o Shelf.</string>
     <string name="watch_folder_row">Pasta de importação</string>
+    <string name="koreader_sync">Sincronização com o KOReader</string>
+    <string name="koreader_sync_hint">Continue o mesmo arquivo de onde parou no KOReader, e vice-versa. Funciona com EPUB, PDF e quadrinhos. Só são enviadas uma soma de verificação do arquivo e a sua posição, ao servidor que você escolher. Entre como no KOReader.</string>
     <string name="scan_folder_now">Verificar pasta agora</string>
     <string name="watch_imported">Os livros novos da pasta monitorada estão na sua biblioteca</string>
     <string name="born">Nascimento: %d</string>

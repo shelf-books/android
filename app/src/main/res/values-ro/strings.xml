@@ -28,6 +28,8 @@
     <string name="watch_folder">Dosar urmărit</string>
     <string name="watch_folder_hint">Cărțile adăugate în acest dosar intră în biblioteca ta când deschizi Shelf.</string>
     <string name="watch_folder_row">Dosar de import</string>
+    <string name="koreader_sync">Sincronizare cu KOReader</string>
+    <string name="koreader_sync_hint">Continuă același fișier de unde ai rămas în KOReader și invers. Funcționează cu EPUB, PDF și benzi desenate. Trimite doar o sumă de control a fișierului și poziția ta, la serverul ales de tine. Conectează-te ca în KOReader.</string>
     <string name="scan_folder_now">Scanează dosarul acum</string>
     <string name="watch_imported">Cărțile noi din dosarul urmărit sunt în biblioteca ta</string>
     <string name="born">Născut în %d</string>

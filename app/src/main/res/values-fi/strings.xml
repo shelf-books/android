@@ -26,6 +26,8 @@
     <string name="watch_folder">Seurattu kansio</string>
     <string name="watch_folder_hint">Tähän kansioon lisätyt kirjat tulevat kirjastoosi, kun avaat Shelfin.</string>
     <string name="watch_folder_row">Tuontikansio</string>
+    <string name="koreader_sync">KOReader-synkronointi</string>
+    <string name="koreader_sync_hint">Jatka samaa kirjatiedostoa siitä, mihin jäit KOReaderissa, ja päinvastoin. Toimii EPUB- ja PDF-tiedostoilla sekä sarjakuvilla. Valitsemallesi palvelimelle lähetetään vain tiedoston tarkistussumma ja sijaintisi. Kirjaudu kuten KOReaderissa.</string>
     <string name="scan_folder_now">Tarkista kansio nyt</string>
     <string name="watch_imported">Seuratun kansion uudet kirjat ovat kirjastossasi</string>
     <string name="born">Syntynyt %d</string>

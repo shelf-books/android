@@ -27,6 +27,8 @@
     <string name="watch_folder">ವೀಕ್ಷಿಸುವ ಫೋಲ್ಡರ್</string>
     <string name="watch_folder_hint">ಈ ಫೋಲ್ಡರ್‌ಗೆ ಸೇರಿಸಿದ ಪುಸ್ತಕಗಳು Shelf ತೆರೆದಾಗ ನಿಮ್ಮ ಲೈಬ್ರರಿಗೆ ಸೇರುತ್ತವೆ.</string>
     <string name="watch_folder_row">ಆಮದು ಫೋಲ್ಡರ್</string>
+    <string name="koreader_sync">KOReader ಸಿಂಕ್</string>
+    <string name="koreader_sync_hint">KOReader ನಲ್ಲಿ ನಿಲ್ಲಿಸಿದ ಸ್ಥಳದಿಂದಲೇ ಅದೇ ಪುಸ್ತಕದ ಫೈಲ್ ಅನ್ನು ಮುಂದುವರಿಸಿ, ಇಲ್ಲಿಂದ ಅಲ್ಲಿಗೂ ಸಾಧ್ಯ. EPUB, PDF ಮತ್ತು ಕಾಮಿಕ್ಸ್‌ಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನೀವು ಆರಿಸಿದ ಸರ್ವರ್‌ಗೆ ಫೈಲ್‌ನ ಚೆಕ್‌ಸಮ್ ಮತ್ತು ನಿಮ್ಮ ಸ್ಥಾನ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. KOReader ನಲ್ಲಿರುವಂತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
     <string name="scan_folder_now">ಈಗ ಫೋಲ್ಡರ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="watch_imported">ವೀಕ್ಷಿಸುವ ಫೋಲ್ಡರ್‌ನ ಹೊಸ ಪುಸ್ತಕಗಳು ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲಿವೆ</string>
     <string name="born">ಜನನ %d</string>

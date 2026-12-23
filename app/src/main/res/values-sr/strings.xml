@@ -28,6 +28,8 @@
     <string name="watch_folder">Праћена фасцикла</string>
     <string name="watch_folder_hint">Књиге додате у ову фасциклу улазе у твоју библиотеку када отвориш Shelf.</string>
     <string name="watch_folder_row">Фасцикла за увоз</string>
+    <string name="koreader_sync">Синхронизација са KOReader-ом</string>
+    <string name="koreader_sync_hint">Настави исту датотеку књиге тамо где си стао у KOReader-у, и обрнуто. Ради са EPUB, PDF и стриповима. На сервер који изабереш шаљу се само контролни збир датотеке и твој положај. Пријави се као у KOReader-у.</string>
     <string name="scan_folder_now">Прегледај фасциклу сада</string>
     <string name="watch_imported">Нове књиге из праћене фасцикле су у твојој библиотеци</string>
     <string name="born">Рођен(а) %d</string>

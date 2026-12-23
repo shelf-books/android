@@ -338,6 +338,7 @@ data class Settings(
     val libraryList: Boolean = false,
     val backupFolder: String = "",
     val watchFolder: String = "",
+    val koreader: KoreaderAccount? = null,
 )
 
 fun storedLanguage(chosen: String, system: String) = if (chosen == system) "" else chosen
@@ -519,6 +520,7 @@ data class ReadingState(
     val listening: Set<Int> = emptySet(),
     val edited: Map<Int, Long> = emptyMap(),
     val words: List<SavedWord> = emptyList(),
+    val synced: Map<Int, Progress> = emptyMap(),
 )
 
 private fun ReadingState.touched(work: Int) =
@@ -657,6 +659,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     val habit = combine(activity, settings, dates()) { activity, settings, today ->
         habitOf(activity, settings.dailyGoal, today)
     }.shared()
+
+    private val _synced = MutableStateFlow<Pair<Int, Progress>?>(null)
+    val synced = _synced.asStateFlow()
 
     private val started = System.currentTimeMillis()
 
@@ -1382,6 +1387,41 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         shareCovers(tree)
     }
 
+    suspend fun syncWithKoreader(opened: Int?) = withContext(Dispatchers.IO) {
+        val account = settings.first().koreader ?: return@withContext
+        val works = setOfNotNull(opened) + reading.first().unsynced(account.since)
+        works.forEach { syncWithKoreader(it, Koreader(account)) }
+    }
+
+    private suspend fun syncWithKoreader(work: Int, server: Koreader) {
+        val state = reading.first()
+        val progress = state.progress[work] ?: return
+        val book = bookFile(progress.file)
+        if (!book.exists()) return
+        val document = koreaderDigest(book)
+        val remote = server.pull(document)
+        if (remote != null && state.follows(work, remote)) {
+            return progress.movedTo(remote, book)?.let { follow(work, progress, it) }
+                ?: Unit
+        }
+        if (!state.isUnsynced(work)) return
+        val pointer = progress.koreaderPointer(book) ?: return
+        server.push(document, pointer, progress.fraction ?: 0f)
+        readingStore.change { it.copy(synced = it.synced + (work to progress)) }
+    }
+
+    private suspend fun follow(work: Int, from: Progress, to: Progress) {
+        readingStore.change {
+            if (it.progress[work]?.place != from.place) return@change it
+            it.withProgress(work, to, 0).copy(synced = it.synced + (work to to))
+        }
+        if (from.place != to.place && progressOf(work) == to) _synced.value = work to to
+    }
+
+    fun consumeSynced() {
+        _synced.value = null
+    }
+
     private fun writeArchive(output: OutputStream, backup: Backup) =
         ZipOutputStream(output).use { archive ->
             archive.putNextEntry(ZipEntry(BACKUP_ENTRY))
@@ -1547,7 +1587,7 @@ internal fun backupOf(library: LibraryState, reading: ReadingState) = Backup(
     reading.progress,
     reading.activity,
     library.dismissed,
-    library.settings.copy(coverProxyKey = ""),
+    library.settings.copy(coverProxyKey = "", koreader = null),
     reading.bookmarks,
     reading.highlights,
     reading.edited,
@@ -1618,6 +1658,7 @@ private fun restoredSettings(imported: Settings, current: Settings) = imported.c
     providers = current.providers,
     backupFolder = current.backupFolder,
     watchFolder = current.watchFolder,
+    koreader = current.koreader,
 )
 
 internal fun LibraryState.synced(peer: Backup): LibraryState {
@@ -1684,6 +1725,7 @@ internal fun ReadingState.redirect(alias: (Int) -> Int?) = copy(
     listening = listening.mapTo(HashSet()) { it.moved(alias) },
     edited = edited.mapKeys { it.key.moved(alias) },
     words = words.map { it.copy(work = it.work.moved(alias)) },
+    synced = synced.mapKeys { it.key.moved(alias) },
 )
 
 internal fun catalogueMatches(entries: List<Saved>, find: BookFinder) = entries

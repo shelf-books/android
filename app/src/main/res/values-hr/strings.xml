@@ -28,6 +28,8 @@
     <string name="watch_folder">Praćena mapa</string>
     <string name="watch_folder_hint">Knjige dodane u ovu mapu ulaze u tvoju knjižnicu kad otvoriš Shelf.</string>
     <string name="watch_folder_row">Mapa za uvoz</string>
+    <string name="koreader_sync">Sinkronizacija s KOReaderom</string>
+    <string name="koreader_sync_hint">Nastavi istu datoteku knjige ondje gdje si stao u KOReaderu, i obrnuto. Radi s EPUB-om, PDF-om i stripovima. Na poslužitelj koji odabereš šalju se samo kontrolni zbroj datoteke i tvoj položaj. Prijavi se kao u KOReaderu.</string>
     <string name="scan_folder_now">Pregledaj mapu sada</string>
     <string name="watch_imported">Nove knjige iz praćene mape nalaze se u tvojoj knjižnici</string>
     <string name="born">Rođen(a) %d</string>

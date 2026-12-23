@@ -28,6 +28,8 @@
     <string name="watch_folder">תיקייה במעקב</string>
     <string name="watch_folder_hint">ספרים שנוספים לתיקייה הזו מצטרפים לספרייה שלך כשפותחים את Shelf.</string>
     <string name="watch_folder_row">תיקיית ייבוא</string>
+    <string name="koreader_sync">סנכרון עם KOReader</string>
+    <string name="koreader_sync_hint">המשיכו באותו קובץ ספר מהמקום שבו עצרתם ב-KOReader, ולהפך. עובד עם EPUB, ‏PDF וקומיקס. לשרת שבחרתם נשלחים רק סיכום ביקורת של הקובץ והמיקום שלכם. התחברו כמו ב-KOReader.</string>
     <string name="scan_folder_now">סריקת התיקייה עכשיו</string>
     <string name="watch_imported">ספרים חדשים מהתיקייה שבמעקב נמצאים בספרייה שלך</string>
     <string name="born">נולד/ה ב־%d</string>

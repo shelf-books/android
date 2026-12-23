@@ -28,6 +28,8 @@
     <string name="watch_folder">Gevolgde map</string>
     <string name="watch_folder_hint">Boeken in deze map komen in je bibliotheek zodra je Shelf opent.</string>
     <string name="watch_folder_row">Importmap</string>
+    <string name="koreader_sync">KOReader-synchronisatie</string>
+    <string name="koreader_sync_hint">Lees hetzelfde boekbestand verder waar je in KOReader stopte, en andersom. Werkt met EPUB, PDF en strips. Alleen een controlegetal van het bestand en je positie gaan naar de server die je kiest. Log in zoals in KOReader.</string>
     <string name="scan_folder_now">Map nu scannen</string>
     <string name="watch_imported">Nieuwe boeken uit je gevolgde map staan in je bibliotheek</string>
     <string name="born">Geboren %d</string>

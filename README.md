@@ -128,6 +128,15 @@ and move your library to a new phone.
 </details>
 
 <details>
+<summary><b>Does it sync with KOReader?</b></summary>
+
+Yes. Sign in under Settings › Your data with the progress sync account you use in
+KOReader, on its public server or your own. The same EPUB, PDF or comic file then opens at
+the same place in both. Shelf sends only a checksum of the file and your position. In
+KOReader, keep matching documents by their content.
+</details>
+
+<details>
 <summary><b>Does it work on tablets?</b></summary>
 
 Yes. Wide screens show the book next to the list, and the reader keeps lines

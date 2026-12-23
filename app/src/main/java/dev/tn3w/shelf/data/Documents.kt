@@ -18,6 +18,8 @@ import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
 import org.jsoup.parser.Parser
+import org.jsoup.parser.Tag
+import org.jsoup.parser.TagSet
 import java.io.File
 import java.io.FilterOutputStream
 import java.io.IOException
@@ -637,6 +639,7 @@ private class HtmlReader(
     private val text = StringBuilder()
     private val spans = mutableListOf<Span>()
     private val notes = mutableListOf<Note>()
+    private val textRanges = mutableListOf<Triple<TextNode, Place, Place>>()
 
     fun read(block: Element, bold: Boolean = false, italic: Boolean = false) {
         block.childNodes().forEach { visit(it, block, bold, italic) }
@@ -656,6 +659,11 @@ private class HtmlReader(
         get() = ranges.mapValues { (_, range) -> extentsOf(range.first, range.second) } +
             ("" to extentsOf(Place(0, 0), Place(blocks.size, 0)))
 
+    val texts
+        get() = textRanges.flatMap { (node, start, end) ->
+            extentsOf(start, end).map { node to it }
+        }
+
     private fun extentsOf(start: Place, end: Place) =
         (start.block..minOf(end.block, blocks.lastIndex)).map { index ->
             val length = blocks[index].text.length
@@ -665,7 +673,7 @@ private class HtmlReader(
         }.filter { it.start < it.end }
 
     private fun visit(node: Node, block: Element, bold: Boolean, italic: Boolean) {
-        if (node is TextNode) return append(node.wholeText, bold, italic)
+        if (node is TextNode) return addText(node, bold, italic)
         if (node !is Element) return
         val known = node.id().isNotEmpty() && node.id() in voiced
         if (!known) return visitElement(node, block, bold, italic)
@@ -707,6 +715,12 @@ private class HtmlReader(
                 note?.let { notes += Note(start, text.length, it) }
             }
         }
+    }
+
+    private fun addText(node: TextNode, bold: Boolean, italic: Boolean) {
+        val start = here
+        append(node.wholeText, bold, italic)
+        textRanges += Triple(node, start, here)
     }
 
     private fun append(words: String, bold: Boolean, italic: Boolean) {
@@ -848,11 +862,30 @@ private fun noteOf(link: Element, path: String, page: (String) -> Element?): Str
     return note.text().trim().ifEmpty { null }
 }
 
+private fun parseXhtml(input: InputStream) = Parser.htmlParser()
+    .tagSet(TagSet.Html().onNewTag { it.set(Tag.SelfClose) })
+    .let { Jsoup.parse(input, null, "", it) }
+
+private fun textPaths(parent: Element, path: String): Map<TextNode, String> = buildMap {
+    val counts = mutableMapOf<String, Int>()
+    for (node in parent.childNodes()) {
+        val isText = node is TextNode
+        if (!isText && node !is Element) continue
+        if (isText && counts.isEmpty() && parent.isBlock && node.isBlank) continue
+        val name = if (isText) "text()" else node.nodeName()
+        val index = counts.merge(name, 1, Int::plus)
+        val step = "$path/$name[$index]"
+        if (node is Element) putAll(textPaths(node, step))
+        if (node is TextNode) put(node, step)
+    }
+}
+
 internal fun readEpub(
     epub: ZipBook,
     opfPath: String,
     voiced: Set<String> = emptySet(),
     extents: MutableMap<String, List<Extent>> = mutableMapOf(),
+    texts: MutableList<Pair<String, Extent>>? = null,
 ): TextDocument {
     val opf = epub.xml(opfPath) ?: return assemble(emptyList(), epub)
     val manifest = opf.select("manifest > item").associateBy { it.attr("id") }
@@ -860,19 +893,18 @@ internal fun readEpub(
     val contents = epub.tableOfContents(manifest.values.toList(), opfPath)
         .map { (target, label) -> target to chapterLabel(label, bookTitle) }
     val noteFiles = mutableMapOf<String, Element?>()
-    fun page(path: String) =
-        epub.bytes(path)?.let { Jsoup.parse(it.inputStream(), null, "").body() }
-    val parts = opf.select("spine > itemref").flatMap { reference ->
-        val item = manifest[reference.attr("idref")] ?: return@flatMap emptyList()
+    fun page(path: String) = epub.bytes(path)?.let { parseXhtml(it.inputStream()).body() }
+    val spine = opf.select("spine > itemref").mapNotNull { manifest[it.attr("idref")] }
+    val parts = spine.flatMapIndexed { index, item ->
         val path = resolvePath(opfPath, item.attr("href"))
-        val body = page(path) ?: return@flatMap emptyList()
+        val body = page(path) ?: return@flatMapIndexed emptyList()
         val entries = contents.filter { it.first.substringBefore('#') == path }
             .map { it.first.substringAfter('#', "") to it.second }
         val title = entries.firstOrNull()?.second.orEmpty()
         val hints = "$title ${path.substringAfterLast('/')}".lowercase()
         val isFrontMatter =
             FRONT_MATTER.containsMatchIn(hints) && body.text().length < 3000
-        if (isFrontMatter) return@flatMap emptyList()
+        if (isFrontMatter) return@flatMapIndexed emptyList()
         val prefix = "$path#"
         val ids = voiced.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
         anchoredParts(
@@ -882,6 +914,12 @@ internal fun readEpub(
             { found ->
                 val whole = body.id() to found.getValue("")
                 (found + whole).forEach { (id, extent) -> extents[prefix + id] = extent }
+            },
+            onTexts = texts?.let { all ->
+                { found ->
+                    val paths = textPaths(body, "/body/DocFragment[${index + 1}]/body")
+                    all += found.map { (node, extent) -> paths.getValue(node) to extent }
+                }
             },
             imagePath = { resolvePath(path, it).takeIf(epub::has) },
             noteOf = { link ->
@@ -910,12 +948,14 @@ private fun anchoredParts(
     entries: List<Pair<String, String>>,
     voiced: Set<String>,
     onExtents: (Map<String, List<Extent>>) -> Unit,
+    onTexts: ((List<Pair<TextNode, Extent>>) -> Unit)?,
     imagePath: (String) -> String?,
     noteOf: (Element) -> String?,
 ): List<Pair<String?, List<Block>>> {
     val anchors = entries.map { it.first }.filter { it.isNotEmpty() }.toSet()
     val reader = HtmlReader(imagePath, anchors, voiced, noteOf).apply { read(body) }
     if (voiced.isNotEmpty()) onExtents(reader.extents)
+    onTexts?.invoke(reader.texts)
     val starts = entries
         .map { (anchor, title) -> (reader.marks[anchor] ?: 0) to title }
         .plus(0 to null)
