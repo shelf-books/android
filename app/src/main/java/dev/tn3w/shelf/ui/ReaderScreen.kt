@@ -50,6 +50,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
@@ -116,6 +117,7 @@ private val HeadingLines =
 private const val SEARCH_DELAY = 250L
 private const val TURN_DELAY = 600L
 private const val TRANSLATOR_THREADS = 4
+private const val UNTRANSLATED_ALPHA = 0.35f
 private const val SPOKEN_ALPHA = 0.22f
 private const val NOTE = "note"
 private val SEARCH_MATCH = Color(0x669575CD)
@@ -246,6 +248,8 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     var removed by mutableStateOf<Highlight?>(null)
     var defining by mutableStateOf<Lookup?>(null)
     var translating by mutableStateOf<String?>(null)
+    var translatesPages by mutableStateOf(false)
+    private val translatedPages = mutableMapOf<Pair<String, List<Model>>, String>()
     private val translation = Dispatchers.Default.limitedParallelism(1)
     private var translator: Pair<List<Model>, Translator>? = null
     val words = library.words.asState()
@@ -260,6 +264,16 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     fun translate(text: String, route: List<Model>) = flow {
         emitAll(translatorOf(route).translate(text))
     }.flowOn(translation)
+
+    fun translatePage(text: String, route: List<Model>) = flow {
+        translatedPages[text to route]?.let { return@flow emit(it) }
+        var translated = ""
+        translate(text, route).collect {
+            translated = it
+            emit(it)
+        }
+        translatedPages[text to route] = translated
+    }
 
     private fun translatorOf(route: List<Model>): Translator {
         translator?.let { (opened, translator) ->
@@ -1716,17 +1730,73 @@ private fun TranslationSheet(state: ReaderState) {
     val viewModel = state.viewModel
     val text = viewModel.translating ?: return
     val route = rememberTranslationRoute(state).ifEmpty { return }
-    val settings = loadedSettings() ?: return
+    val missing = missingModels(route)
+    Sheet({ viewModel.translating = null }, routeName(route), padded = false) {
+        if (missing.isNotEmpty()) return@Sheet TranslatorDownloads(missing)
+        Translation(viewModel, text, route)
+    }
+}
+
+private fun routeName(route: List<Model>) =
+    translatorName(route.first().copy(target = route.last().target))
+
+@Composable
+private fun missingModels(route: List<Model>): List<Model> {
     val installed by settingsViewModel().models.installed.collectAsStateWithLifecycle()
-    val missing = route.filter { stateOf(it, installed) == PackState.Available }
-    val title = translatorName(route.first().copy(target = route.last().target))
-    Sheet(onDismiss = { viewModel.translating = null }, title, padded = false) {
-        if (missing.isEmpty()) return@Sheet Translation(viewModel, text, route)
-        val side = Modifier.padding(horizontal = ScreenPadding)
-        Hint(stringResource(R.string.translation_hint), side)
-        val offline = settings.isOffline(LocalContext.current)
-        missing.forEach { ModelRow(translatorName(it), listOf(it), offline) }
-        Credits(missing)
+    return route.filter { stateOf(it, installed) == PackState.Available }
+}
+
+@Composable
+private fun TranslatorDownloads(missing: List<Model>) {
+    val settings = loadedSettings() ?: return
+    val side = Modifier.padding(horizontal = ScreenPadding)
+    Hint(stringResource(R.string.translation_hint), side)
+    val offline = settings.isOffline(LocalContext.current)
+    missing.forEach { ModelRow(translatorName(it), listOf(it), offline) }
+    Credits(missing)
+}
+
+@Composable
+private fun TranslatedPage(
+    state: ReaderState,
+    text: String,
+    route: List<Model>,
+    flowing: Boolean,
+    original: @Composable () -> Unit,
+) {
+    val viewModel = state.viewModel
+    val settings = loadedSettings() ?: return
+    val failed = stringResource(R.string.translation_failed)
+    val translated by produceState("", text, route) {
+        val parts = viewModel.translatePage(text, route).catch { emit(failed) }
+        if (flowing) value = parts.last() else parts.collect { value = it }
+    }
+    if (translated.isEmpty()) {
+        return Box(Modifier.alpha(UNTRANSLATED_ALPHA)) { original() }
+    }
+
+    val family = readerFontFamily(settings.font)
+    val style = readerStyle(settings, Look.colors.ink, family, route.last().target)
+    val gap = with(LocalDensity.current) {
+        (style.fontSize * settings.paragraphSpacing).toDp()
+    }
+    val paragraphs = remember(translated) {
+        val indented = ParagraphStyle(textIndent = TextIndent(PARAGRAPH_INDENT))
+        buildAnnotatedString {
+            translated.split("\n\n").forEach { withStyle(indented) { append(it) } }
+        }
+    }
+    val margin = settings.margin.dp
+    val docked = if (viewModel.listening()) READER_BAR else 0.dp
+    val scroll = rememberScrollState()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val side = sideMargin(maxWidth, margin)
+        val framed =
+            Modifier.fillMaxHeight()
+                .verticalScroll(scroll, enabled = scroll.maxValue > 0)
+                .padding(top = maxOf(margin, READER_BAR), bottom = maxOf(margin, docked))
+        val frame = if (flowing) Modifier else framed
+        ParagraphText(paragraphs, style, gap, frame.padding(horizontal = side))
     }
 }
 
@@ -2554,7 +2624,10 @@ private fun Pages(
     var showText by rememberSaveable { mutableStateOf(false) }
     var autoScroll by rememberAutoScroll(pager, chapters)
     val moving = autoScroll == AutoScroll.Moving
-    val translates = rememberTranslationRoute(state).isNotEmpty()
+    val route = rememberTranslationRoute(state)
+    val missing = missingModels(route)
+    val translated =
+        viewModel.translatesPages && route.isNotEmpty() && missing.isEmpty()
     fun toggleAutoScroll() {
         autoScroll = if (moving) AutoScroll.Paused else AutoScroll.Moving
     }
@@ -2619,7 +2692,7 @@ private fun Pages(
         autoScroll = AutoScroll.Off
     }
 
-    LaunchedEffect(pager.currentPage) { zoom.value = Zoom() }
+    LaunchedEffect(pager.currentPage, translated) { zoom.value = Zoom() }
 
     val pageSizes = remember { mutableMapOf<Int, Size>() }
     val transform = rememberTransformableState { centroid, factor, pan, _ ->
@@ -2675,15 +2748,16 @@ private fun Pages(
         )
     }
 
-    fun Modifier.pageTaps(pages: IntRange) = pointerInput(pages, rightToLeft, zoom) {
-        val toggleZoom = { at: Offset ->
-            zoom.value = zoom.value.toggled(at, size.toSize())
+    fun Modifier.pageTaps(pages: IntRange) =
+        pointerInput(pages, rightToLeft, zoom, translated) {
+            val toggleZoom = { at: Offset ->
+                zoom.value = zoom.value.toggled(at, size.toSize())
+            }
+            detectTapGestures(
+                onDoubleTap = toggleZoom.takeIf { doubleTapZoom && !translated },
+                onLongPress = {},
+            ) { currentTap(pages, it, size.width) }
         }
-        detectTapGestures(
-            onDoubleTap = toggleZoom.takeIf { doubleTapZoom },
-            onLongPress = {},
-        ) { currentTap(pages, it, size.width) }
-    }
 
     fun openPlayer(start: () -> Unit) {
         if (!listening) return askNotifications(start)
@@ -2717,10 +2791,21 @@ private fun Pages(
                     Modifier.fillMaxSize()
                         .onSizeChanged { pageSizes[pages.first] = it.toSize() }
                         .pageActions()
-                        .transformable(transform, canPan = { zoom.value.zoomed })
+                        .transformable(
+                            transform,
+                            canPan = { zoom.value.zoomed },
+                            enabled = !translated,
+                        )
                         .pageTaps(pages),
                 ) {
-                    page(pages)
+                    val text = if (translated) textOf?.invoke(pages) else null
+                    if (text.isNullOrBlank()) {
+                        page(pages)
+                    } else {
+                        TranslatedPage(state, text, route, pager is ScrolledPages) {
+                            page(pages)
+                        }
+                    }
                     if (!chrome && marks.on(pages).isNotEmpty()) BookmarkRibbon(ribbon)
                 }
             }
@@ -2773,9 +2858,11 @@ private fun Pages(
                             chrome = false
                             autoScroll = AutoScroll.Moving
                         }.takeIf { state.scroll && !listening },
-                        onTranslate = textOf?.takeIf { translates }?.let { textOf ->
-                            { viewModel.translating = textOf(pager.shown) }
-                        },
+                        onTranslate = {
+                            viewModel.translatesPages = !translated
+                            chrome = false
+                        }.takeIf { textOf != null && route.isNotEmpty() },
+                        translated,
                         pageDirection,
                         jump?.from?.takeIf { it != page },
                         percentAt,
@@ -2822,6 +2909,12 @@ private fun Pages(
             }
         }
         if (viewModel.showSearch) search?.invoke(::jumpTo)
+        if (viewModel.translatesPages && missing.isNotEmpty()) {
+            val dismiss = { viewModel.translatesPages = false }
+            Sheet(dismiss, routeName(route), padded = false) {
+                TranslatorDownloads(missing)
+            }
+        }
     }
 }
 
@@ -3001,6 +3094,7 @@ private fun ReaderBottomBar(
     onText: (() -> Unit)?,
     onAutoScroll: (() -> Unit)?,
     onTranslate: (() -> Unit)?,
+    translated: Boolean,
     pageDirection: LayoutDirection,
     returnTo: Int?,
     percentAt: (Int) -> Int,
@@ -3046,8 +3140,16 @@ private fun ReaderBottomBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 onTranslate?.let {
-                    val description = stringResource(R.string.translate_page)
-                    IconAction(Icons.Rounded.Translate, description, onClick = it)
+                    val label =
+                        if (translated) {
+                            R.string.covers_original
+                        } else {
+                            R.string.translate_page
+                        }
+                    val colors = Look.colors
+                    val tint = if (translated) colors.accent else colors.ink
+                    val icon = Icons.Rounded.Translate
+                    IconAction(icon, stringResource(label), tint, onClick = it)
                 }
                 onText?.let {
                     val description = stringResource(R.string.text_size)
