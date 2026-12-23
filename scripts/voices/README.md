@@ -63,6 +63,17 @@ faces, in that order.
 uv run --with gguf --with numpy -- python -I convert_pocket.py OUT [CONFIG ...]
 ```
 
+## Whisper to GGUF
+
+The `"kind": "listener"` entry is Whisper tiny (MIT, OpenAI). The app uses it to match an
+audiobook with the text of its book on the phone (`app/src/main/cpp/whisper.c`).
+`convert_whisper.py` turns the pinned Hugging Face revision into one GGUF (Q8_0/F16
+weights, vocabulary, alignment heads and licence embedded) with a `.sha256`.
+
+`ListenerTest` matches a real recording when `SHELF_LISTENER_MODEL`, `SHELF_AUDIOBOOK`
+(mono 16 kHz 16 bit PCM) and `SHELF_BOOK` are set and `libshelf.so`, built for the
+computer, is on `java.library.path`.
+
 ## Native speaker benchmark
 
 `bench.c` times prompt, greedy and constrained generation of

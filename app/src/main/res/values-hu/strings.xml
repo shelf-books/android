@@ -530,6 +530,11 @@
     <string name="voice_settings">Hangbeállítások</string>
     <string name="add_audiobook">Hangoskönyv hozzáadása</string>
     <string name="remove_audiobook">Hangoskönyv eltávolítása</string>
+    <string name="read_along">Olvasás hallgatás közben</string>
+    <string name="read_along_running">Hang és szöveg összehangolása</string>
+    <string name="read_along_export">Mentés hangos EPUB-ként</string>
+    <string name="read_along_saved">A hangos EPUB elmentve</string>
+    <string name="read_along_failed">A hangoskönyvet nem sikerült összehangolni a szöveggel</string>
     <string name="rewind">10 másodperccel vissza</string>
     <string name="fast_forward">10 másodperccel előre</string>
     <string name="no_audio">Nincs lejátszható hang.</string>

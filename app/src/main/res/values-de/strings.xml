@@ -530,6 +530,11 @@
     <string name="voice_settings">Stimmeinstellungen</string>
     <string name="add_audiobook">Hörbuch hinzufügen</string>
     <string name="remove_audiobook">Hörbuch entfernen</string>
+    <string name="read_along">Mitlesen</string>
+    <string name="read_along_running">Ton und Text werden abgeglichen</string>
+    <string name="read_along_export">Als EPUB mit Ton speichern</string>
+    <string name="read_along_saved">EPUB mit Ton gespeichert</string>
+    <string name="read_along_failed">Das Hörbuch konnte nicht mit dem Text abgeglichen werden</string>
     <string name="rewind">10 Sekunden zurück</string>
     <string name="fast_forward">10 Sekunden vor</string>
     <string name="no_audio">Keine abspielbare Audiodatei gefunden.</string>

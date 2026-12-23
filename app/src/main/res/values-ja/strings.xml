@@ -514,6 +514,11 @@
     <string name="voice_settings">音声設定</string>
     <string name="add_audiobook">オーディオブックを追加</string>
     <string name="remove_audiobook">オーディオブックを削除</string>
+    <string name="read_along">聴きながら読む</string>
+    <string name="read_along_running">音声と本文を照合しています</string>
+    <string name="read_along_export">音声付きEPUBとして保存</string>
+    <string name="read_along_saved">音声付きEPUBを保存しました</string>
+    <string name="read_along_failed">オーディオブックと本文を照合できませんでした</string>
     <string name="rewind">10 秒戻る</string>
     <string name="fast_forward">10 秒進む</string>
     <string name="no_audio">再生できる音声が見つかりません。</string>

@@ -545,6 +545,11 @@
     <string name="voice_settings">Postavke glasa</string>
     <string name="add_audiobook">Dodaj zvučnu knjigu</string>
     <string name="remove_audiobook">Ukloni zvučnu knjigu</string>
+    <string name="read_along">Čitaj uz slušanje</string>
+    <string name="read_along_running">Usklađivanje zvuka i teksta</string>
+    <string name="read_along_export">Spremi kao EPUB sa zvukom</string>
+    <string name="read_along_saved">EPUB sa zvukom spremljen</string>
+    <string name="read_along_failed">Audioknjigu nije bilo moguće uskladiti s tekstom</string>
     <string name="rewind">10 sekundi natrag</string>
     <string name="fast_forward">10 sekundi naprijed</string>
     <string name="no_audio">Nije pronađen zvuk za reprodukciju.</string>

@@ -69,11 +69,12 @@ class Tokenizer(tokens: List<String>, types: List<Int>, merges: List<String>) {
     private val ids = tokens.withIndex().associate { (id, token) -> token to id }
     private val tokens = tokens
     private val ranks = merges.withIndex().associate { (rank, merge) -> merge to rank }
-    private val specials = tokens.indices
+    private val specials: Set<String> = tokens.indices
         .filter { types.getOrNull(it) == CONTROL || types.getOrNull(it) == USER_DEFINED }
         .map { tokens[it] }
         .filter(String::isNotEmpty)
         .sortedByDescending(String::length)
+        .toSet()
 
     fun encode(text: String): IntArray {
         val result = mutableListOf<Int>()
@@ -90,17 +91,14 @@ class Tokenizer(tokens: List<String>, types: List<Int>, merges: List<String>) {
 
     fun id(token: String) = ids[token]
 
-    fun decode(ids: IntArray): String {
-        val bytes = ids.flatMap { id ->
-            val token = tokens[id]
-            if (token in specials) {
-                token.encodeToByteArray().toList()
-            } else {
-                token.map(CHARACTER_BYTES::getValue)
-            }
-        }
-        return bytes.toByteArray().decodeToString()
+    fun bytes(id: Int): ByteArray {
+        val token = tokens[id]
+        if (token in specials) return token.encodeToByteArray()
+        return token.map(CHARACTER_BYTES::getValue).toByteArray()
     }
+
+    fun decode(ids: IntArray) =
+        ids.flatMap { bytes(it).asList() }.toByteArray().decodeToString()
 
     private fun nextSpecial(text: String, from: Int): Pair<Int, String?> {
         var best = text.length to null as String?
@@ -155,7 +153,7 @@ class Tokenizer(tokens: List<String>, types: List<Int>, merges: List<String>) {
         fun from(metadata: Map<String, Any?>) = Tokenizer(
             metadata["tokenizer.ggml.tokens"] as List<String>,
             metadata["tokenizer.ggml.token_type"] as List<Int>,
-            metadata["tokenizer.ggml.merges"] as List<String>,
+            (metadata["tokenizer.ggml.merges"] as List<String>?).orEmpty(),
         )
     }
 }

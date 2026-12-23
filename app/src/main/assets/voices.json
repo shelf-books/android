@@ -51,6 +51,23 @@
    ]
   },
   {
+   "id": "listener",
+   "kind": "listener",
+   "version": "2026-12",
+   "licence": "MIT",
+   "attribution": "Whisper tiny by OpenAI, copyright 2022 OpenAI, MIT licence; converted to GGUF by Shelf",
+   "source": "https://huggingface.co/openai/whisper-tiny/tree/169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+   "ram": 192153408,
+   "files": [
+    {
+     "name": "shelf-listener-whisper-tiny-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-listener-whisper-tiny-q8_0.gguf",
+     "size": 42153408,
+     "sha256": "bf04897ebee756e6bb487acb5a94cc91bd2b1f79ccd0910913365667186ed7a9"
+    }
+   ]
+  },
+  {
    "id": "tts-de",
    "kind": "tts",
    "version": "2026-11",

@@ -530,6 +530,11 @@
     <string name="voice_settings">Stemmeinnstillinger</string>
     <string name="add_audiobook">Legg til lydbok</string>
     <string name="remove_audiobook">Fjern lydbok</string>
+    <string name="read_along">Les med</string>
+    <string name="read_along_running">Samkjører lyd og tekst</string>
+    <string name="read_along_export">Lagre som EPUB med lyd</string>
+    <string name="read_along_saved">EPUB med lyd er lagret</string>
+    <string name="read_along_failed">Lydboken kunne ikke samkjøres med teksten</string>
     <string name="rewind">10 sekunder tilbake</string>
     <string name="fast_forward">10 sekunder frem</string>
     <string name="no_audio">Fant ingen lyd som kan spilles av.</string>

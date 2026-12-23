@@ -545,6 +545,11 @@
     <string name="voice_settings">Ajustes de voz</string>
     <string name="add_audiobook">Añadir audiolibro</string>
     <string name="remove_audiobook">Quitar audiolibro</string>
+    <string name="read_along">Leer mientras escuchas</string>
+    <string name="read_along_running">Sincronizando audio y texto</string>
+    <string name="read_along_export">Guardar como EPUB con audio</string>
+    <string name="read_along_saved">EPUB con audio guardado</string>
+    <string name="read_along_failed">No se pudo sincronizar el audiolibro con el texto</string>
     <string name="rewind">Retroceder 10 segundos</string>
     <string name="fast_forward">Avanzar 10 segundos</string>
     <string name="no_audio">No se encontró audio reproducible.</string>

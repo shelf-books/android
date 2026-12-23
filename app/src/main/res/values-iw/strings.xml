@@ -545,6 +545,11 @@
     <string name="voice_settings">הגדרות קול</string>
     <string name="add_audiobook">הוספת ספר שמע</string>
     <string name="remove_audiobook">הסרת ספר השמע</string>
+    <string name="read_along">קריאה תוך כדי האזנה</string>
+    <string name="read_along_running">מתבצעת התאמה בין השמע לטקסט</string>
+    <string name="read_along_export">שמירה כ‑EPUB עם שמע</string>
+    <string name="read_along_saved">קובץ EPUB עם שמע נשמר</string>
+    <string name="read_along_failed">לא ניתן היה להתאים את ספר השמע לטקסט</string>
     <string name="rewind">10 שניות אחורה</string>
     <string name="fast_forward">10 שניות קדימה</string>
     <string name="no_audio">לא נמצא שמע שאפשר להפעיל.</string>

@@ -529,6 +529,11 @@
     <string name="voice_settings">ശബ്ദ ക്രമീകരണങ്ങൾ</string>
     <string name="add_audiobook">ഓഡിയോബുക്ക് ചേർക്കുക</string>
     <string name="remove_audiobook">ഓഡിയോബുക്ക് നീക്കുക</string>
+    <string name="read_along">കേട്ടുകൊണ്ട് വായിക്കുക</string>
+    <string name="read_along_running">ഓഡിയോയും വാചകവും ഒത്തുനോക്കുന്നു</string>
+    <string name="read_along_export">ഓഡിയോയുള്ള EPUB ആയി സംരക്ഷിക്കുക</string>
+    <string name="read_along_saved">ഓഡിയോയുള്ള EPUB സംരക്ഷിച്ചു</string>
+    <string name="read_along_failed">ഓഡിയോബുക്ക് വാചകവുമായി ഒത്തുനോക്കാനായില്ല</string>
     <string name="rewind">10 സെക്കൻഡ് പിന്നോട്ട്</string>
     <string name="fast_forward">10 സെക്കൻഡ് മുന്നോട്ട്</string>
     <string name="no_audio">പ്ലേ ചെയ്യാവുന്ന ഓഡിയോ കണ്ടെത്തിയില്ല.</string>

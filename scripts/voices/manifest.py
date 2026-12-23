@@ -81,6 +81,14 @@ TTS = [
     ("tts-en", "en", "english_2026-10", "standard"),
     ("tts-en-24l", "en", "english_2026-09_24l", "high"),
 ]
+WHISPER = "openai/whisper-tiny"
+WHISPER_REVISION = "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"
+WHISPER_FILE = "shelf-listener-whisper-tiny-q8_0.gguf"
+WHISPER_ATTRIBUTION = (
+    "Whisper tiny by OpenAI, copyright 2022 OpenAI, MIT licence; converted to GGUF by Shelf"
+)
+LISTENER_VERSION = "2026-12"
+LISTENER_DOWNLOAD = f"https://dl.shlf.bid/voices-{LISTENER_VERSION}"
 RUNTIME_RAM = 150_000_000
 FONT = "antijingoist/opendyslexic"
 FONT_COMMIT = "1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7"
@@ -190,6 +198,23 @@ def tts(folder, model_id, language, config, quality):
     }
 
 
+def listener(folder):
+    path = Path(folder) / WHISPER_FILE
+    size = path.stat().st_size
+    checksum = Path(f"{path}.sha256").read_text().split()[0]
+    file = {"name": path.name, "url": f"{LISTENER_DOWNLOAD}/{path.name}", "size": size}
+    return {
+        "id": "listener",
+        "kind": "listener",
+        "version": LISTENER_VERSION,
+        "licence": "MIT",
+        "attribution": WHISPER_ATTRIBUTION,
+        "source": f"https://huggingface.co/{WHISPER}/tree/{WHISPER_REVISION}",
+        "ram": size + RUNTIME_RAM,
+        "files": [file | {"sha256": checksum}],
+    }
+
+
 def check(model):
     licences = [model["licence"], *(v["licence"] for v in model.get("voices", []))]
     closed = [licence for licence in licences if licence not in OPEN]
@@ -199,7 +224,8 @@ def check(model):
 
 
 def main():
-    models = [speaker(), *(tts(sys.argv[2], *spec) for spec in TTS), font()]
+    voices = [tts(sys.argv[2], *spec) for spec in TTS]
+    models = [speaker(), listener(sys.argv[2]), *voices, font()]
     manifest = {"format": FORMAT, "models": [check(model) for model in models]}
     with open(sys.argv[1], "w") as output:
         json.dump(manifest, output, indent=1)

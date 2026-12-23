@@ -560,6 +560,11 @@
     <string name="voice_settings">Balso nustatymai</string>
     <string name="add_audiobook">Pridėti garsinę knygą</string>
     <string name="remove_audiobook">Pašalinti garsinę knygą</string>
+    <string name="read_along">Skaityti klausantis</string>
+    <string name="read_along_running">Derinamas garsas ir tekstas</string>
+    <string name="read_along_export">Išsaugoti kaip EPUB su garsu</string>
+    <string name="read_along_saved">EPUB su garsu išsaugotas</string>
+    <string name="read_along_failed">Nepavyko suderinti audioknygos su tekstu</string>
     <string name="rewind">Atgal 10 sekundžių</string>
     <string name="fast_forward">Pirmyn 10 sekundžių</string>
     <string name="no_audio">Grojamo garso nerasta.</string>

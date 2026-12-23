@@ -530,6 +530,11 @@
     <string name="voice_settings">Настройки на гласа</string>
     <string name="add_audiobook">Добавяне на аудиокнига</string>
     <string name="remove_audiobook">Премахване на аудиокнигата</string>
+    <string name="read_along">Четене със слушане</string>
+    <string name="read_along_running">Съпоставяне на звука с текста</string>
+    <string name="read_along_export">Запазване като EPUB със звук</string>
+    <string name="read_along_saved">EPUB файлът със звук е запазен</string>
+    <string name="read_along_failed">Аудиокнигата не можа да се съпостави с текста</string>
     <string name="rewind">10 секунди назад</string>
     <string name="fast_forward">10 секунди напред</string>
     <string name="no_audio">Не е намерено аудио за възпроизвеждане.</string>

@@ -29,8 +29,8 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 
 - 📚 **Your books, offline**: the whole catalogue lives on your phone. No account, no ads,
   nothing sent on first launch.
-- 🎧 **Listen**: play your own audiobooks with chapters, or let your phone read any ebook
-  aloud, also in Android Auto.
+- 🎧 **Listen**: play your own audiobooks with chapters and the spoken sentence highlighted
+  in your ebook, or let your phone read any ebook aloud, also in Android Auto.
 - 📖 **Read your files**: EPUB, Kindle, PDF, comics, Word and more, with highlights, notes
   and night pages.
 - 🔎 **Find any book**: search forgives typos and finds titles, authors, series and ISBNs

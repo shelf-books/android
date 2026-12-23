@@ -529,6 +529,11 @@
     <string name="voice_settings">స్వర సెట్టింగ్‌లు</string>
     <string name="add_audiobook">ఆడియోబుక్ జోడించండి</string>
     <string name="remove_audiobook">ఆడియోబుక్ తీసివేయండి</string>
+    <string name="read_along">వింటూ చదవండి</string>
+    <string name="read_along_running">ఆడియో, వచనం సరిపోల్చబడుతున్నాయి</string>
+    <string name="read_along_export">ఆడియోతో EPUBగా సేవ్ చేయండి</string>
+    <string name="read_along_saved">ఆడియోతో EPUB సేవ్ అయింది</string>
+    <string name="read_along_failed">ఆడియోబుక్‌ను వచనంతో సరిపోల్చడం సాధ్యపడలేదు</string>
     <string name="rewind">10 సెకన్లు వెనుకకు</string>
     <string name="fast_forward">10 సెకన్లు ముందుకు</string>
     <string name="no_audio">ప్లే చేయగల ఆడియో కనుగొనబడలేదు.</string>

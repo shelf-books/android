@@ -529,6 +529,11 @@
     <string name="voice_settings">आवाज़ सेटिंग्स</string>
     <string name="add_audiobook">ऑडियोबुक जोड़ें</string>
     <string name="remove_audiobook">ऑडियोबुक हटाएं</string>
+    <string name="read_along">सुनते हुए पढ़ें</string>
+    <string name="read_along_running">ऑडियो और टेक्स्ट का मिलान हो रहा है</string>
+    <string name="read_along_export">ऑडियो वाले EPUB के रूप में सहेजें</string>
+    <string name="read_along_saved">ऑडियो वाला EPUB सहेजा गया</string>
+    <string name="read_along_failed">ऑडियोबुक का टेक्स्ट से मिलान नहीं हो सका</string>
     <string name="rewind">10 सेकंड पीछे</string>
     <string name="fast_forward">10 सेकंड आगे</string>
     <string name="no_audio">चलाने योग्य ऑडियो नहीं मिला।</string>

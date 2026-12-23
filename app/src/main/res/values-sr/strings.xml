@@ -545,6 +545,11 @@
     <string name="voice_settings">Подешавања гласа</string>
     <string name="add_audiobook">Додај аудио-књигу</string>
     <string name="remove_audiobook">Уклони аудио-књигу</string>
+    <string name="read_along">Читај уз слушање</string>
+    <string name="read_along_running">Усклађивање звука и текста</string>
+    <string name="read_along_export">Сачувај као EPUB са звуком</string>
+    <string name="read_along_saved">EPUB са звуком је сачуван</string>
+    <string name="read_along_failed">Аудио-књига није могла да се усклади са текстом</string>
     <string name="rewind">10 секунди уназад</string>
     <string name="fast_forward">10 секунди унапред</string>
     <string name="no_audio">Није пронађен звук за репродукцију.</string>

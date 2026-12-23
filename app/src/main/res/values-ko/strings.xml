@@ -515,6 +515,11 @@
     <string name="voice_settings">음성 설정</string>
     <string name="add_audiobook">오디오북 추가</string>
     <string name="remove_audiobook">오디오북 제거</string>
+    <string name="read_along">들으며 읽기</string>
+    <string name="read_along_running">오디오와 본문을 맞추는 중</string>
+    <string name="read_along_export">오디오 포함 EPUB로 저장</string>
+    <string name="read_along_saved">오디오 포함 EPUB를 저장했습니다</string>
+    <string name="read_along_failed">오디오북을 본문과 맞추지 못했습니다</string>
     <string name="rewind">10초 뒤로</string>
     <string name="fast_forward">10초 앞으로</string>
     <string name="no_audio">재생할 수 있는 오디오가 없습니다.</string>

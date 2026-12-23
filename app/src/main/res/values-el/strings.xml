@@ -530,6 +530,11 @@
     <string name="voice_settings">Ρυθμίσεις φωνής</string>
     <string name="add_audiobook">Προσθήκη ηχοβιβλίου</string>
     <string name="remove_audiobook">Αφαίρεση ηχοβιβλίου</string>
+    <string name="read_along">Ανάγνωση με ακρόαση</string>
+    <string name="read_along_running">Αντιστοίχιση ήχου και κειμένου</string>
+    <string name="read_along_export">Αποθήκευση ως EPUB με ήχο</string>
+    <string name="read_along_saved">Το EPUB με ήχο αποθηκεύτηκε</string>
+    <string name="read_along_failed">Δεν ήταν δυνατή η αντιστοίχιση του ηχητικού βιβλίου με το κείμενο</string>
     <string name="rewind">Πίσω 10 δευτερόλεπτα</string>
     <string name="fast_forward">Μπροστά 10 δευτερόλεπτα</string>
     <string name="no_audio">Δεν βρέθηκε ήχος για αναπαραγωγή.</string>

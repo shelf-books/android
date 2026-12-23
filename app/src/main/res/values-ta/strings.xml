@@ -529,6 +529,11 @@
     <string name="voice_settings">குரல் அமைப்புகள்</string>
     <string name="add_audiobook">ஒலிநூலைச் சேர்</string>
     <string name="remove_audiobook">ஒலிநூலை அகற்று</string>
+    <string name="read_along">கேட்டுக்கொண்டே படிக்கவும்</string>
+    <string name="read_along_running">ஒலியும் உரையும் பொருத்தப்படுகின்றன</string>
+    <string name="read_along_export">ஒலியுடன் EPUB ஆகச் சேமி</string>
+    <string name="read_along_saved">ஒலியுடன் EPUB சேமிக்கப்பட்டது</string>
+    <string name="read_along_failed">ஒலிநூலை உரையுடன் பொருத்த முடியவில்லை</string>
     <string name="rewind">10 வினாடிகள் பின்</string>
     <string name="fast_forward">10 வினாடிகள் முன்</string>
     <string name="no_audio">இயக்கக்கூடிய ஒலி கிடைக்கவில்லை.</string>

@@ -560,6 +560,11 @@
     <string name="voice_settings">Ustawienia głosu</string>
     <string name="add_audiobook">Dodaj audiobook</string>
     <string name="remove_audiobook">Usuń audiobook</string>
+    <string name="read_along">Czytaj, słuchając</string>
+    <string name="read_along_running">Dopasowywanie dźwięku do tekstu</string>
+    <string name="read_along_export">Zapisz jako EPUB z dźwiękiem</string>
+    <string name="read_along_saved">Zapisano EPUB z dźwiękiem</string>
+    <string name="read_along_failed">Nie udało się dopasować audiobooka do tekstu</string>
     <string name="rewind">Cofnij o 10 sekund</string>
     <string name="fast_forward">Do przodu o 10 sekund</string>
     <string name="no_audio">Nie znaleziono odtwarzalnego dźwięku.</string>

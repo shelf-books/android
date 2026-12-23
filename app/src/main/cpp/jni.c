@@ -4,6 +4,7 @@
 
 #include "pocket.h"
 #include "speaker.h"
+#include "whisper.h"
 
 #define FUNCTION(name) Java_dev_tn3w_shelf_data_SpeakerModel_##name
 
@@ -111,4 +112,45 @@ JNIEXPORT jint JNICALL POCKET(next)(JNIEnv *env, jclass type, jlong handle, jflo
     int count = pocket_next(pocket_of(handle), samples);
     if (count > 0) (*env)->SetFloatArrayRegion(env, out, 0, count, samples);
     return count;
+}
+
+#define LISTENER(name) Java_dev_tn3w_shelf_data_Listener_##name
+
+static Whisper *whisper_of(jlong handle) {
+    return (Whisper *)(intptr_t)handle;
+}
+
+JNIEXPORT jlong JNICALL LISTENER(load)(JNIEnv *env, jclass type, jstring path, jint threads) {
+    (void)type;
+    const char *chars = (*env)->GetStringUTFChars(env, path, NULL);
+    if (!chars) return 0;
+    Whisper *whisper = whisper_open(chars, threads);
+    (*env)->ReleaseStringUTFChars(env, path, chars);
+    return (jlong)(intptr_t)whisper;
+}
+
+JNIEXPORT void JNICALL LISTENER(release)(JNIEnv *env, jclass type, jlong handle) {
+    (void)env;
+    (void)type;
+    whisper_close(whisper_of(handle));
+}
+
+JNIEXPORT jint JNICALL LISTENER(transcribe)(JNIEnv *env, jclass type, jlong handle,
+                                            jfloatArray samples, jint count, jintArray prompt,
+                                            jintArray tokens, jintArray millis) {
+    (void)type;
+    jfloat *audio = (*env)->GetFloatArrayElements(env, samples, NULL);
+    jint *start = (*env)->GetIntArrayElements(env, prompt, NULL);
+    jint found[WHISPER_TOKENS], times[WHISPER_TOKENS];
+    int length = 0;
+    if (audio && start) {
+        length = whisper_transcribe(whisper_of(handle), audio, count, (const int32_t *)start,
+                                    (*env)->GetArrayLength(env, prompt), (int32_t *)found,
+                                    (int32_t *)times);
+        (*env)->SetIntArrayRegion(env, tokens, 0, length, found);
+        (*env)->SetIntArrayRegion(env, millis, 0, length, times);
+    }
+    if (start) (*env)->ReleaseIntArrayElements(env, prompt, start, JNI_ABORT);
+    if (audio) (*env)->ReleaseFloatArrayElements(env, samples, audio, JNI_ABORT);
+    return length;
 }

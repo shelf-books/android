@@ -252,10 +252,26 @@ fun speechOf(document: TextDocument) = passagesOf(spokenPieces(piecesOf(document
 
 fun speechOf(pages: List<String>) = passagesOf(spokenPieces(pagePieces(pages)))
 
+fun allPassages(document: TextDocument) = passagesOf(piecesOf(document))
+
+fun textOf(document: Document): TextDocument? = when (document) {
+    is TextDocument -> document
+    is PdfDocument -> document.texts()?.let(::textOf)
+    else -> null
+}
+
+fun textOf(pages: List<String>) = TextDocument(
+    pageParagraphs(pages).map { page -> page.map { Block(it) } },
+    emptyList(),
+)
+
 internal val ABBREVIATION = Regex(
     "(\\b(Mr|Mrs|Ms|Dr|St|Prof|Jr|Sr|vs|Mme|Mlle|Hr|Fr|Nr|No|etc|pp?)|\\b\\p{Lu})\\.$",
 )
-private val SENTENCE_BREAK = Regex("(?<=[.!?…][”\"’»)]{0,2})\\s+(?=[\\p{Lu}“\"‘»(¿¡])")
+private val SENTENCE_BREAK = Regex(
+    "(?<=[.!?…।؟۔][”\"’»)]{0,2})\\s+(?=[\\p{Lu}\\p{Lo}“\"‘»«„(¿¡])|" +
+        "(?<=[。！？][」』”’）]{0,2})(?=[^」』”’）。！？])",
+)
 
 internal fun sentences(text: String): List<String> {
     val merged = mutableListOf<String>()
@@ -270,11 +286,17 @@ internal fun sentences(text: String): List<String> {
     return merged.flatMap { it.chunked(MAX_SPEECH_CHARACTERS) }
 }
 
-private fun passagesOf(pieces: List<Piece>) = pieces.flatMapIndexed { index, piece ->
+internal fun sentenceStarts(text: String): List<Pair<Int, String>> {
     var searchFrom = 0
-    sentences(piece.text).map { sentence ->
-        val at = piece.text.indexOf(sentence, searchFrom).coerceAtLeast(searchFrom)
+    return sentences(text).map { sentence ->
+        val at = text.indexOf(sentence, searchFrom).coerceAtLeast(searchFrom)
         searchFrom = at + sentence.length
+        at to sentence
+    }
+}
+
+private fun passagesOf(pieces: List<Piece>) = pieces.flatMapIndexed { index, piece ->
+    sentenceStarts(piece.text).map { (at, sentence) ->
         Passage(sentence, piece.section, piece.offset + at, index)
     }
 }
@@ -295,16 +317,18 @@ fun paragraphsOf(passages: List<Passage>): List<String> {
     return paragraphs.map(StringBuilder::toString)
 }
 
-private fun pagePieces(pages: List<String>): List<Piece> {
+private fun pagePieces(pages: List<String>) =
+    pageParagraphs(pages).flatMapIndexed { index, page ->
+        page.mapIndexed { line, text -> Piece(text, section = index, opens = line == 0) }
+    }
+
+private fun pageParagraphs(pages: List<String>): List<List<String>> {
     val linesPerPage = pages.map { page ->
         page.lines().map(String::trim).filter(String::isNotEmpty)
     }
     val running = runningLines(linesPerPage)
-    return linesPerPage.flatMapIndexed { index, lines ->
-        val kept = lines.filter { it.lowercase().replace(DIGITS, "#") !in running }
-        paragraphs(kept).mapIndexed { line, text ->
-            Piece(text, section = index, opens = line == 0)
-        }
+    return linesPerPage.map { lines ->
+        paragraphs(lines.filter { it.lowercase().replace(DIGITS, "#") !in running })
     }
 }
 

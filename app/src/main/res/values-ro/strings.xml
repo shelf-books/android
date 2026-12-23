@@ -545,6 +545,11 @@
     <string name="voice_settings">Setări de voce</string>
     <string name="add_audiobook">Adaugă carte audio</string>
     <string name="remove_audiobook">Elimină cartea audio</string>
+    <string name="read_along">Citește ascultând</string>
+    <string name="read_along_running">Se sincronizează sunetul cu textul</string>
+    <string name="read_along_export">Salvează ca EPUB cu sunet</string>
+    <string name="read_along_saved">EPUB cu sunet salvat</string>
+    <string name="read_along_failed">Cartea audio nu a putut fi sincronizată cu textul</string>
     <string name="rewind">Înapoi 10 secunde</string>
     <string name="fast_forward">Înainte 10 secunde</string>
     <string name="no_audio">Nu s-a găsit niciun fișier audio redabil.</string>

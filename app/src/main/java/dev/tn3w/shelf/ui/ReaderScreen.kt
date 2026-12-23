@@ -154,6 +154,9 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     private var resumeAudio = listen
     val narrator = app.narrator
     val audiobooks = app.audiobooks
+    val narration = combine(narrator.state, audiobooks.state) { speech, audio ->
+        audio.takeIf { it.work == work && it.text.isNotEmpty() } ?: speech
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, narrator.state.value)
     val hasAudio = library.audiobooks.map { work in it }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
     var query by mutableStateOf("")
@@ -249,6 +252,7 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     }
 
     private suspend fun start(title: String, build: suspend () -> Source?) {
+        library.useOverlay(work)
         if (audiobooks.open(work, title)) return audiobooks.play()
         val current = narrator.state.value
         if (current.work == work && current.busy) return
@@ -985,7 +989,7 @@ private fun TextReader(
             },
         )
         LaunchedEffect(pager.currentPage) { annotator.keepOn(pager.currentPage) }
-        val narration by viewModel.narrator.state.collectAsStateWithLifecycle()
+        val narration by viewModel.narration.collectAsStateWithLifecycle()
         val narrated = narration.active && narration.work == viewModel.work
         fun spaceAbove(index: Int) = when {
             index == 0 || current[index].continued -> 0.dp
@@ -1409,7 +1413,7 @@ private fun AnnotatedPage(
     val haptic = LocalHapticFeedback.current
     val selectionColor = LocalTextSelectionColors.current.backgroundColor
     val selected = page.part(annotator.selection)
-    val narration by viewModel.narrator.state.collectAsStateWithLifecycle()
+    val narration by viewModel.narration.collectAsStateWithLifecycle()
     val stored by viewModel.stored.collectAsStateWithLifecycle()
     val spoken = if (narration.active && narration.work == viewModel.work) {
         page.spokenRange(narration.section, narration.offset, narration.text.length)
@@ -1673,7 +1677,7 @@ private fun PagedReader(
     val marks = remember(bookmarks, count) {
         PageMarks(bookmarks.map { it to shown(it.page) }) { Bookmark(page = it) }
     }
-    val narration by state.viewModel.narrator.state.collectAsStateWithLifecycle()
+    val narration by state.viewModel.narration.collectAsStateWithLifecycle()
     val spoken = narration.section.takeIf {
         narration.playing && narration.work == state.viewModel.work
     }

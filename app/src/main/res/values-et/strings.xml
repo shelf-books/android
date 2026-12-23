@@ -530,6 +530,11 @@
     <string name="voice_settings">Hääleseaded</string>
     <string name="add_audiobook">Lisa audioraamat</string>
     <string name="remove_audiobook">Eemalda audioraamat</string>
+    <string name="read_along">Loe kaasa</string>
+    <string name="read_along_running">Heli ja teksti sobitamine</string>
+    <string name="read_along_export">Salvesta heliga EPUB-ina</string>
+    <string name="read_along_saved">Heliga EPUB on salvestatud</string>
+    <string name="read_along_failed">Audioraamatut ei õnnestunud tekstiga sobitada</string>
     <string name="rewind">10 sekundit tagasi</string>
     <string name="fast_forward">10 sekundit edasi</string>
     <string name="no_audio">Esitatavat heli ei leitud.</string>

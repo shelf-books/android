@@ -58,11 +58,17 @@ data class Audiobook(
 
     fun chapterAt(second: Int) = chapters.indexOfLast { it.first <= second }
 
-    fun secondAt(track: Int, millis: Long) =
-        ((tracks.take(track).sumOf { it.millis } + millis) / 1000).toInt()
+    fun millisAt(track: Int, millis: Long) =
+        tracks.take(track).sumOf { it.millis } + millis
 
-    fun at(second: Int): Audiobook {
-        var left = second.coerceAtLeast(0) * 1000L
+    val position get() = millisAt(track, millis)
+
+    fun secondAt(track: Int, millis: Long) = (millisAt(track, millis) / 1000).toInt()
+
+    fun at(second: Int) = atMillis(second * 1000L)
+
+    fun atMillis(position: Long): Audiobook {
+        var left = position.coerceAtLeast(0)
         for ((index, track) in tracks.withIndex()) {
             if (left < track.millis || index == tracks.lastIndex) {
                 return copy(track = index, millis = left.coerceAtMost(track.millis))

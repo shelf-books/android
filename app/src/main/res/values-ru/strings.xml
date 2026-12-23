@@ -560,6 +560,11 @@
     <string name="voice_settings">Настройки голоса</string>
     <string name="add_audiobook">Добавить аудиокнигу</string>
     <string name="remove_audiobook">Удалить аудиокнигу</string>
+    <string name="read_along">Читать и слушать</string>
+    <string name="read_along_running">Сопоставление звука с текстом</string>
+    <string name="read_along_export">Сохранить как EPUB со звуком</string>
+    <string name="read_along_saved">EPUB со звуком сохранён</string>
+    <string name="read_along_failed">Не удалось сопоставить аудиокнигу с текстом</string>
     <string name="rewind">Назад на 10 секунд</string>
     <string name="fast_forward">Вперёд на 10 секунд</string>
     <string name="no_audio">Воспроизводимый звук не найден.</string>

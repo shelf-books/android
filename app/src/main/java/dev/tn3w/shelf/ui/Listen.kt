@@ -2,6 +2,7 @@ package dev.tn3w.shelf.ui
 
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
@@ -19,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
@@ -57,9 +59,11 @@ import dev.tn3w.shelf.SpeechVoice
 import dev.tn3w.shelf.data.AudioBookmark
 import dev.tn3w.shelf.data.Audiobook
 import dev.tn3w.shelf.data.Book
+import dev.tn3w.shelf.data.EPUB_TYPE
 import dev.tn3w.shelf.data.SLEEP_MINUTES
 import dev.tn3w.shelf.data.SPEECH_RATES
 import dev.tn3w.shelf.data.Sleep
+import dev.tn3w.shelf.data.Timeline
 import dev.tn3w.shelf.data.toBook
 import kotlin.math.roundToInt
 
@@ -311,6 +315,7 @@ private fun DockDetails(
         }
         if (showSpoken) SpokenText(state)
         if (heard.playback is Narrator) VoiceStatus(state)
+        readAlongStatus(work)?.let { Hint(it, Modifier.padding(horizontal = 12.dp)) }
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ChapterStep(previous = true, heard.playback)
@@ -446,6 +451,7 @@ private fun ListenMenu(
             OptionRow(import, Icons.Rounded.FileOpen) { choose(it) }
         }
         if (isAudio) {
+            ReadAlongRow(work, title) { choose(it) }
             val remove = stringResource(R.string.remove_audiobook)
             OptionRow(remove, Icons.Rounded.LinkOff) {
                 choose {
@@ -460,6 +466,45 @@ private fun ListenMenu(
             }
         }
     }
+}
+
+@Composable
+private fun ReadAlongRow(work: Int, title: String, choose: (() -> Unit) -> Unit) {
+    val app = LocalContext.current.applicationContext as ShelfApp
+    val hasText by produceState(false, work) { value = app.library.hasText(work) }
+    val timeline by produceState<Timeline?>(null, work) {
+        app.library.watchTimeline(work).collect { value = it }
+    }
+    val exporter = rememberLauncherForActivityResult(CreateDocument(EPUB_TYPE)) { uri ->
+        uri?.let { app.aligner.export(work, it) }
+        choose {}
+    }
+    val model = app.aligner.model
+    if (!hasText || model == null) return
+    val running = readAlongStatus(work)
+    if (running != null) {
+        val stop = "${stringResource(R.string.stop)} · $running"
+        return OptionRow(stop, Icons.Rounded.Close) { choose(app.aligner::stop) }
+    }
+    if (timeline?.isComplete == true) {
+        val export = stringResource(R.string.read_along_export)
+        return OptionRow(export, Icons.Rounded.SaveAlt) { exporter.launch("$title.epub") }
+    }
+    val installed by app.models.installed.collectAsStateWithLifecycle()
+    val size = bytes(model.size).takeIf { model.folder !in installed }
+    val start = listOfNotNull(stringResource(R.string.read_along), size)
+    OptionRow(start.joinToString(" · "), Icons.AutoMirrored.Rounded.MenuBook) {
+        choose { app.aligner.start(work) }
+    }
+}
+
+@Composable
+private fun readAlongStatus(work: Int): String? {
+    val app = LocalContext.current.applicationContext as ShelfApp
+    val state by app.aligner.state.collectAsStateWithLifecycle()
+    val aligning = state?.takeIf { it.work == work } ?: return null
+    val percent = aligning.share?.let { " ${(it * 100).toInt()} %" }.orEmpty()
+    return stringResource(R.string.read_along_running) + percent
 }
 
 @Composable

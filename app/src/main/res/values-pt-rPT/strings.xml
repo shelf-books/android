@@ -548,6 +548,11 @@
     <string name="found_in_catalogue">Encontrado no catálogo</string>
     <string name="add_audiobook">Adicionar audiolivro</string>
     <string name="remove_audiobook">Remover audiolivro</string>
+    <string name="read_along">Ler a ouvir</string>
+    <string name="read_along_running">A sincronizar o áudio com o texto</string>
+    <string name="read_along_export">Guardar como EPUB com áudio</string>
+    <string name="read_along_saved">EPUB com áudio guardado</string>
+    <string name="read_along_failed">Não foi possível sincronizar o audiolivro com o texto</string>
     <string name="rewind">Recuar 10 segundos</string>
     <string name="fast_forward">Avançar 10 segundos</string>
     <string name="no_audio">Nenhum áudio reproduzível encontrado.</string>

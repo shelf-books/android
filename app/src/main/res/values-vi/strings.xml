@@ -515,6 +515,11 @@
     <string name="voice_settings">Cài đặt giọng đọc</string>
     <string name="add_audiobook">Thêm sách nói</string>
     <string name="remove_audiobook">Xóa sách nói</string>
+    <string name="read_along">Vừa nghe vừa đọc</string>
+    <string name="read_along_running">Đang khớp âm thanh với văn bản</string>
+    <string name="read_along_export">Lưu thành EPUB kèm âm thanh</string>
+    <string name="read_along_saved">Đã lưu EPUB kèm âm thanh</string>
+    <string name="read_along_failed">Không thể khớp sách nói với văn bản</string>
     <string name="rewind">Lùi 10 giây</string>
     <string name="fast_forward">Tiến 10 giây</string>
     <string name="no_audio">Không tìm thấy âm thanh phát được.</string>

@@ -39,6 +39,7 @@ class ShelfApp :
     val library by lazy { Library(this, scope) }
     val narrator by lazy { Narrator(this) }
     val audiobooks by lazy { AudiobookPlayer(this) }
+    val aligner by lazy { Aligner(this) }
     val playback: Playback
         get() = audiobooks.takeIf { it.state.value.busy } ?: narrator
     val packs by lazy { Packs(this) }

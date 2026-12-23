@@ -1,5 +1,6 @@
 #include "pocket.h"
 #include "speaker.h"
+#include "whisper.h"
 
 #define DECLARE(prefix)                                                                   \
     Speaker *prefix##speaker_open(const char *path, int context, int threads);            \
@@ -14,7 +15,12 @@
     int prefix##pocket_start(Pocket *pocket, const char *voice, const int32_t *tokens,     \
                              int count, int frames_after_eos, float temperature,          \
                              uint64_t seed);                                              \
-    int prefix##pocket_next(Pocket *pocket, float *samples);
+    int prefix##pocket_next(Pocket *pocket, float *samples);                               \
+    Whisper *prefix##whisper_open(const char *path, int threads);                          \
+    void prefix##whisper_close(Whisper *whisper);                                         \
+    int prefix##whisper_transcribe(Whisper *whisper, const float *samples, int count,     \
+                                   const int32_t *prompt, int prompt_count,               \
+                                   int32_t *tokens, int32_t *millis);
 
 DECLARE(base_)
 
@@ -68,4 +74,19 @@ int pocket_start(Pocket *pocket, const char *voice, const int32_t *tokens, int c
 
 int pocket_next(Pocket *pocket, float *samples) {
     return PICK(pocket_next)(pocket, samples);
+}
+
+Whisper *whisper_open(const char *path, int threads) {
+    return PICK(whisper_open)(path, threads);
+}
+
+void whisper_close(Whisper *whisper) {
+    PICK(whisper_close)(whisper);
+}
+
+int whisper_transcribe(Whisper *whisper, const float *samples, int count,
+                       const int32_t *prompt, int prompt_count, int32_t *tokens,
+                       int32_t *millis) {
+    return PICK(whisper_transcribe)(whisper, samples, count, prompt, prompt_count, tokens,
+                                    millis);
 }

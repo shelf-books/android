@@ -262,7 +262,8 @@ data class Progress(
         .coerceIn(0, (count - 1).coerceAtLeast(0))
 }
 
-fun Audiobook.readTo(progress: Progress): Audiobook {
+fun Audiobook.readTo(progress: Progress, timeline: Timeline? = null): Audiobook {
+    timeline?.lineOf(progress)?.let { return atMillis(it.millis) }
     if (progress.pages <= 0) return this
     return at((progress.page.toLong() * seconds / progress.pages).toInt())
 }
@@ -657,17 +658,23 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         habitOf(activity, settings.dailyGoal, today)
     }.shared()
 
+    private val started = System.currentTimeMillis()
+
     private val booksDir
         get() = context.filesDir.resolve("books")
+
+    val timelines = Timelines(context.filesDir.resolve("timelines"))
 
     fun bookFile(name: String) = booksDir.resolve(name)
 
     suspend fun deleteTemporaryFiles() = withContext(Dispatchers.IO) {
-        listOf(booksDir, audioDir)
+        val unfinished = listOf(booksDir, audioDir)
             .flatMap { it.listFiles(File::isTemporary).orEmpty().toList() }
-            .forEach(File::deleteRecursively)
-        context.cacheDir.listFiles { file -> file.name.startsWith(EXTRACTED_PREFIX) }
-            .orEmpty()
+        val extracted = context.cacheDir.listFiles { file ->
+            file.name.startsWith(EXTRACTED_PREFIX)
+        }
+        (unfinished + extracted.orEmpty())
+            .filter { it.lastModified() < started }
             .forEach(File::deleteRecursively)
     }
 
@@ -676,6 +683,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun hasFile(progress: Progress?) = withContext(Dispatchers.IO) {
         progress != null && bookFile(progress.file).exists()
     }
+
+    suspend fun hasText(work: Int) = progressOf(work)?.let {
+        extensionOf(it.file) !in COMIC_FORMATS && hasFile(it)
+    } == true
 
     suspend fun importBook(book: Book, uri: Uri): Boolean {
         val fileName = withContext(Dispatchers.IO) { context.displayName(uri) }
@@ -751,6 +762,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         if (previous == null) forgetMarks(book.work)
         saveProgress(book.work, previous ?: Progress(name))
         place(book, Shelf.Reading)
+        useOverlay(book.work, imported = true)
         return true
     }
 
@@ -813,6 +825,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         if (!book.isLocal) useEmbeddedCover(book.work, bookFile(name))
         val language = metadata?.language.orEmpty()
         if (language.isNotEmpty()) edit(book.work) { it.copy(language = language) }
+        useOverlay(book.work, imported = true)
         return book.work
     }
 
@@ -887,25 +900,76 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         readingStore.change { it.copy(audiobooks = it.audiobooks + (work to audiobook)) }
     }
 
+    suspend fun useOverlay(work: Int, imported: Boolean = false) =
+        withContext(Dispatchers.IO) {
+            if (imported && timelineOf(work) == null) timelines.remove(work)
+            val known = timelines.of(work) != null || work in audiobooks.first()
+            if (known) return@withContext
+            val file = progressOf(work)?.let { bookFile(it.file) }
+            val overlay = file?.let(::overlayOf) ?: return@withContext
+            runSuspendCatching { storeOverlay(work, overlay) }
+                .onFailure { Log.w("Library", "cannot use the overlay", it) }
+        }
+
+    private suspend fun storeOverlay(work: Int, overlay: Overlay) {
+        val inside = overlay.audio.mapIndexed { index, path ->
+            AudioFile(path, path.substringAfterLast('/'), track = index + 1)
+        }
+        val lengths = mutableListOf<Long>()
+        val copies = savedAudio(inside) { file, target ->
+            overlay.copyAudio(file.uri, target)
+            val audio = context.audioFile(Uri.fromFile(target))
+            lengths += checkNotNull(audio) { "no audio" }.millis
+        }
+        val book = saved.first().firstOrNull { it.work == work }?.title.orEmpty()
+        val files = copies.mapIndexed { index, copy ->
+            val chapters = overlay.chaptersIn(overlay.audio[index])
+            val title = chapters.firstOrNull()?.title ?: book
+            copy.copy(title = title, millis = lengths[index], chapters = chapters)
+        }
+        timelines.keep(work, overlay.timeline(files))
+        storeAudio(work, files)
+    }
+
     suspend fun detachAudio(work: Int) {
         release(audiobooks.first()[work]?.tracks.orEmpty().map { it.uri })
+        withContext(Dispatchers.IO) { timelines.decline(work) }
         readingStore.change { it.copy(audiobooks = it.audiobooks - work) }
     }
 
-    suspend fun saveAudioPosition(work: Int, track: Int, millis: Long) =
+    suspend fun fits(work: Int, timeline: Timeline) = withContext(Dispatchers.IO) {
+        val audiobook = audiobooks.first()[work]
+        val file = progressOf(work)?.let { bookFile(it.file) }
+        audiobook != null && file != null && timeline.fits(file.length(), audiobook)
+    }
+
+    suspend fun timelineOf(work: Int) = withContext(Dispatchers.IO) {
+        timelines.of(work)?.takeIf { fits(work, it) }
+    }
+
+    fun watchTimeline(work: Int): Flow<Timeline?> {
+        val tracks = audiobooks.map { it[work]?.tracks }.distinctUntilChanged()
+        return combine(timelines.watch(work), tracks) { _, _ -> timelineOf(work) }
+    }
+
+    suspend fun saveAudioPosition(work: Int, track: Int, millis: Long) {
+        val timeline = timelineOf(work)
         readingStore.change { state ->
             val book = state.audiobooks[work] ?: return@change state
             val heard = book.copy(track = track, millis = millis)
-            val read = state.progress[work]?.listenedTo(heard)
+            val read = state.progress[work]?.listenedTo(heard, timeline)
             val progress = read?.let { state.progress + (work to it) } ?: state.progress
             state.copy(
                 audiobooks = state.audiobooks + (work to heard),
                 progress = progress,
             )
         }
+    }
 
-    suspend fun syncAudioTo(work: Int, progress: Progress) =
-        changeAudiobook(work) { it.readTo(progress) }
+    suspend fun syncAudioTo(work: Int, progress: Progress) {
+        val timeline = timelineOf(work)
+        changeAudiobook(work) { it.readTo(progress, timeline) }
+    }
 
     suspend fun changeAudiobook(work: Int, change: (Audiobook) -> Audiobook) =
         readingStore.change { state ->
@@ -1046,6 +1110,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             progress.first()[work]?.let { bookFile(it.file).delete() }
             detachAudio(work)
             voiceCache(work).delete()
+            timelines.remove(work)
             readingStore.change {
                 it.touched(work).copy(
                     progress = it.progress - work,
@@ -1201,9 +1266,14 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val works =
             saved.first().map { it.work } + progress.first().keys + dismissed.first()
         if (works.none { alias(it) != null }) return
-        withContext(Dispatchers.IO) { moveBookFiles(booksDir, alias) }
+        withContext(Dispatchers.IO) { moveFiles(alias) }
         libraryStore.change { it.redirect(alias = alias) }
         readingStore.change { it.redirect(alias) }
+    }
+
+    private fun moveFiles(alias: (Int) -> Int?) {
+        moveBookFiles(booksDir, alias)
+        timelines.move(alias)
     }
 
     suspend fun linkToCatalogue(find: BookFinder) {
@@ -1214,7 +1284,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         }
         if (matches.isEmpty()) return
         val alias = { work: Int -> matches[work]?.work }
-        withContext(Dispatchers.IO) { moveBookFiles(booksDir, alias) }
+        withContext(Dispatchers.IO) { moveFiles(alias) }
         libraryStore.change { it.linked(matches, System.currentTimeMillis()) }
         readingStore.change { it.redirect(alias) }
     }

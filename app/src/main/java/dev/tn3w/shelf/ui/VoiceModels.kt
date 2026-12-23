@@ -17,6 +17,8 @@ import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.*
 import kotlin.math.roundToInt
 
+private val HELPERS = setOf("speaker", "listener")
+
 @Composable
 fun usableModels(): List<Model> {
     val models by settingsViewModel().models.available.collectAsStateWithLifecycle()
@@ -84,7 +86,12 @@ fun VoiceModelRows(
         val title = stringResource(R.string.model_speaker)
         ModelRow(title, listOf(speaker), offline, picked, onPick)
     }
-    Credits(voices.values.flatten() + usable.filter { it.kind == "speaker" })
+    usable.firstOrNull { it.kind == "listener" }?.let { listener ->
+        val title = stringResource(R.string.read_along)
+        ModelRow(title, listOf(listener), offline, picked, onPick)
+    }
+    val helpers = usable.filter { it.kind in HELPERS }
+    Credits(voices.values.flatten() + helpers)
     if (!showOthers || others.isEmpty()) return
     val icon = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore
     SettingRow(

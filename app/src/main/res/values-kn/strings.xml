@@ -529,6 +529,11 @@
     <string name="voice_settings">ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="add_audiobook">ಆಡಿಯೋಬುಕ್ ಸೇರಿಸಿ</string>
     <string name="remove_audiobook">ಆಡಿಯೋಬುಕ್ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="read_along">ಕೇಳುತ್ತಾ ಓದಿ</string>
+    <string name="read_along_running">ಆಡಿಯೋ ಮತ್ತು ಪಠ್ಯವನ್ನು ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="read_along_export">ಆಡಿಯೋ ಸಹಿತ EPUB ಆಗಿ ಉಳಿಸಿ</string>
+    <string name="read_along_saved">ಆಡಿಯೋ ಸಹಿತ EPUB ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="read_along_failed">ಆಡಿಯೋಬುಕ್ ಅನ್ನು ಪಠ್ಯದೊಂದಿಗೆ ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ</string>
     <string name="rewind">10 ಸೆಕೆಂಡು ಹಿಂದೆ</string>
     <string name="fast_forward">10 ಸೆಕೆಂಡು ಮುಂದೆ</string>
     <string name="no_audio">ಪ್ಲೇ ಮಾಡಬಹುದಾದ ಆಡಿಯೋ ಕಂಡುಬಂದಿಲ್ಲ.</string>

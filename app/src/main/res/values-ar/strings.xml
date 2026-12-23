@@ -589,6 +589,11 @@
     <string name="voice_settings">إعدادات الصوت</string>
     <string name="add_audiobook">إضافة كتاب صوتي</string>
     <string name="remove_audiobook">إزالة الكتاب الصوتي</string>
+    <string name="read_along">القراءة مع الاستماع</string>
+    <string name="read_along_running">جارٍ مطابقة الصوت مع النص</string>
+    <string name="read_along_export">حفظ كملف EPUB مع الصوت</string>
+    <string name="read_along_saved">تم حفظ ملف EPUB مع الصوت</string>
+    <string name="read_along_failed">تعذّرت مطابقة الكتاب الصوتي مع النص</string>
     <string name="rewind">رجوع 10 ثوانٍ</string>
     <string name="fast_forward">تقديم 10 ثوانٍ</string>
     <string name="no_audio">لم يُعثر على صوت قابل للتشغيل.</string>

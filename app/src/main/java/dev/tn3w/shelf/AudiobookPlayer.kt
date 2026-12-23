@@ -6,6 +6,7 @@ import android.net.Uri
 import dev.tn3w.shelf.data.Audiobook
 import dev.tn3w.shelf.data.Sleep
 import dev.tn3w.shelf.data.StreamCache
+import dev.tn3w.shelf.data.Timeline
 import dev.tn3w.shelf.data.heardSeconds
 import dev.tn3w.shelf.data.httpChunks
 import dev.tn3w.shelf.data.pagesHeard
@@ -24,7 +25,7 @@ private const val SKIP_SECONDS = 10
 private const val RESTART_SECONDS = 3
 private const val SAVE_EVERY_SECONDS = 15
 private const val POSITION_MILLIS = 1000L
-private const val SILENCE_CHECK_MILLIS = 100L
+private const val SOUND_CHECK_MILLIS = 100L
 private const val BOOST_MILLIBELS = 800
 private const val SCAN_LEAD_MILLIS = 2 * 60 * 1000L
 private const val SCAN_WAIT_MILLIS = 1000L
@@ -41,6 +42,8 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
     private var silences = mutableListOf<LongRange>()
     private var scanning: Job? = null
     private var source: AudioSource? = null
+    private var timeline: Timeline? = null
+    private var reading: Job? = null
     private val streamFile get() = app.cacheDir.resolve(STREAM_CACHE)
 
     suspend fun open(work: Int, title: String): Boolean {
@@ -61,9 +64,27 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
                 skipSilence = settings.skipSilence,
                 boost = settings.volumeBoost,
             )
+            reading = app.scope.launch(Dispatchers.Main) { watchTimeline(work) }
             load(book.track, book.millis)
         }
         return true
+    }
+
+    private suspend fun watchTimeline(work: Int) =
+        app.library.watchTimeline(work).collect {
+            timeline = it
+            showLine()
+        }
+
+    private fun showLine() {
+        val line = timeline?.lineAt(book.millisAt(book.track, position()))
+        current.update {
+            it.copy(
+                text = line?.text.orEmpty(),
+                section = line?.section ?: 0,
+                offset = line?.offset ?: 0,
+            )
+        }
     }
 
     fun attach(work: Int, title: String, uris: List<Uri>) =
@@ -146,18 +167,28 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
         media.playbackParams = media.playbackParams.setSpeed(current.value.rate)
         ticker?.cancel()
         ticker = app.scope.launch(Dispatchers.Main) {
-            launch { skipSilences() }
+            launch { followSound() }
             tick()
         }
     }
 
-    private suspend fun skipSilences() {
+    private suspend fun followSound() {
         while (true) {
-            delay(SILENCE_CHECK_MILLIS)
+            delay(SOUND_CHECK_MILLIS)
+            showLine()
             val position = position()
-            val silence = silences.firstOrNull { position in it } ?: continue
-            player?.seekTo(silence.last, MediaPlayer.SEEK_CLOSEST)
+            val end = silences.firstOrNull { position in it }?.last
+                ?: skippedUntil(position)
+                ?: continue
+            player?.seekTo(end, MediaPlayer.SEEK_CLOSEST)
         }
+    }
+
+    private fun skippedUntil(position: Long): Long? {
+        val start = book.millisAt(book.track, 0)
+        return timeline?.skipped
+            ?.firstOrNull { start + position in it.from until it.until }
+            ?.let { minOf(it.until - start, book.tracks[book.track].millis) }
     }
 
     private fun scanSilences() {
@@ -258,6 +289,7 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
                 secondsLeft = ((book.seconds - second) / rate).toLong(),
             )
         }
+        showLine()
     }
 
     override fun play() {
@@ -338,6 +370,8 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
             save()
         }
         releasePlayer()
+        reading?.cancel()
+        timeline = null
         book = Audiobook(emptyList())
         release()
     }

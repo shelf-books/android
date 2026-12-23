@@ -530,6 +530,11 @@
     <string name="voice_settings">Steminstellingen</string>
     <string name="add_audiobook">Luisterboek toevoegen</string>
     <string name="remove_audiobook">Luisterboek verwijderen</string>
+    <string name="read_along">Meelezen</string>
+    <string name="read_along_running">Audio en tekst worden gekoppeld</string>
+    <string name="read_along_export">Opslaan als EPUB met audio</string>
+    <string name="read_along_saved">EPUB met audio opgeslagen</string>
+    <string name="read_along_failed">Het luisterboek kon niet aan de tekst worden gekoppeld</string>
     <string name="rewind">10 seconden terug</string>
     <string name="fast_forward">10 seconden vooruit</string>
     <string name="no_audio">Geen afspeelbare audio gevonden.</string>

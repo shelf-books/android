@@ -530,6 +530,11 @@
     <string name="voice_settings">Puheäänen asetukset</string>
     <string name="add_audiobook">Lisää äänikirja</string>
     <string name="remove_audiobook">Poista äänikirja</string>
+    <string name="read_along">Lue mukana</string>
+    <string name="read_along_running">Kohdistetaan ääntä ja tekstiä</string>
+    <string name="read_along_export">Tallenna äänellisenä EPUBina</string>
+    <string name="read_along_saved">Äänellinen EPUB tallennettu</string>
+    <string name="read_along_failed">Äänikirjaa ei voitu kohdistaa tekstiin</string>
     <string name="rewind">10 sekuntia taaksepäin</string>
     <string name="fast_forward">10 sekuntia eteenpäin</string>
     <string name="no_audio">Toistettavaa ääntä ei löytynyt.</string>

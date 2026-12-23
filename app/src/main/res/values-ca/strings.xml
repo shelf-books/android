@@ -545,6 +545,11 @@
     <string name="voice_settings">Configuració de veu</string>
     <string name="add_audiobook">Afegeix un audiollibre</string>
     <string name="remove_audiobook">Elimina l’audiollibre</string>
+    <string name="read_along">Llegeix mentre escoltes</string>
+    <string name="read_along_running">S\'està sincronitzant l\'àudio amb el text</string>
+    <string name="read_along_export">Desa com a EPUB amb àudio</string>
+    <string name="read_along_saved">S\'ha desat l\'EPUB amb àudio</string>
+    <string name="read_along_failed">No s\'ha pogut sincronitzar l\'audiollibre amb el text</string>
     <string name="rewind">Enrere 10 segons</string>
     <string name="fast_forward">Endavant 10 segons</string>
     <string name="no_audio">No s’ha trobat cap àudio reproduïble.</string>

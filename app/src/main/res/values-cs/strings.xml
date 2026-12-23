@@ -560,6 +560,11 @@
     <string name="voice_settings">Nastavení hlasu</string>
     <string name="add_audiobook">Přidat audioknihu</string>
     <string name="remove_audiobook">Odebrat audioknihu</string>
+    <string name="read_along">Číst při poslechu</string>
+    <string name="read_along_running">Párování zvuku s textem</string>
+    <string name="read_along_export">Uložit jako EPUB se zvukem</string>
+    <string name="read_along_saved">EPUB se zvukem uložen</string>
+    <string name="read_along_failed">Audioknihu se nepodařilo spárovat s textem</string>
     <string name="rewind">Zpět o 10 sekund</string>
     <string name="fast_forward">Vpřed o 10 sekund</string>
     <string name="no_audio">Nenalezen žádný přehratelný zvuk.</string>

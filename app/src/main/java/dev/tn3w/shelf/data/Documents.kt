@@ -67,7 +67,7 @@ private val PARAGRAPH_TAGS = setOf("text:p", "text:h")
 private val SWITCHED_OFF = setOf("0", "false", "none")
 private val DOCX_HEADING = Regex("heading\\s*(\\d)")
 private val WINDOWS_1252 = Charset.forName("windows-1252")
-private val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
+internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
 private val PAGED_FORMATS = setOf("pdf", "7z", "tar")
 private val COVER_IMAGES = setOf("jpg", "jpeg", "png", "gif", "webp")
 private const val COVER_WIDTH = 600
@@ -397,7 +397,7 @@ internal fun signatureOf(file: File): String? {
     }?.value
 }
 
-private fun formatOf(file: File) = signatureOf(file) ?: file.extension.lowercase()
+internal fun formatOf(file: File) = signatureOf(file) ?: file.extension.lowercase()
 
 internal fun isFormat(file: File, format: String): Boolean {
     val container = CONTAINERS.entries.firstOrNull { format in it.value } ?: return true
@@ -623,13 +623,17 @@ private fun collapseSpaces(text: String): String {
     return result.toString()
 }
 
+class Extent(val block: Block, val start: Int, val end: Int)
+
 private class HtmlReader(
     private val imagePath: (String) -> String?,
     private val anchors: Set<String> = emptySet(),
+    private val voiced: Set<String> = emptySet(),
     private val noteOf: (Element) -> String? = { null },
 ) {
     val blocks = mutableListOf<Block>()
     val marks = mutableMapOf<String, Int>()
+    private val ranges = mutableMapOf<String, Pair<Place, Place>>()
     private val text = StringBuilder()
     private val spans = mutableListOf<Span>()
     private val notes = mutableListOf<Note>()
@@ -644,9 +648,39 @@ private class HtmlReader(
         return take()
     }
 
+    private class Place(val block: Int, val offset: Int)
+
+    private val here get() = Place(blocks.size, text.length)
+
+    val extents
+        get() = ranges.mapValues { (_, range) -> extentsOf(range.first, range.second) } +
+            ("" to extentsOf(Place(0, 0), Place(blocks.size, 0)))
+
+    private fun extentsOf(start: Place, end: Place) =
+        (start.block..minOf(end.block, blocks.lastIndex)).map { index ->
+            val length = blocks[index].text.length
+            val from = if (index == start.block) start.offset else 0
+            val until = if (index == end.block) end.offset else length
+            Extent(blocks[index], from, minOf(until, length))
+        }.filter { it.start < it.end }
+
     private fun visit(node: Node, block: Element, bold: Boolean, italic: Boolean) {
         if (node is TextNode) return append(node.wholeText, bold, italic)
         if (node !is Element) return
+        val known = node.id().isNotEmpty() && node.id() in voiced
+        if (!known) return visitElement(node, block, bold, italic)
+        if (node.isBlock) flush(block)
+        val start = here
+        visitElement(node, block, bold, italic)
+        ranges.putIfAbsent(node.id(), start to here)
+    }
+
+    private fun visitElement(
+        node: Element,
+        block: Element,
+        bold: Boolean,
+        italic: Boolean,
+    ) {
         if (node.id() in anchors) marks.putIfAbsent(node.id(), blocks.size)
         val tag = node.tagName().lowercase()
         when {
@@ -740,7 +774,7 @@ internal fun resolvePath(base: String, href: String): String {
     return path.removePrefix("/")
 }
 
-private class ZipBook(file: File) : Resources {
+internal class ZipBook(file: File) : Resources {
     private val zip = ZipFile(file)
     val names = zip.entries().toList().filterNot { it.isDirectory }.map { it.name }
 
@@ -755,6 +789,9 @@ private class ZipBook(file: File) : Resources {
     override fun bytes(path: String) = zip.getEntry(path)?.let(zip::bytes)
 
     fun stream(path: String) = bytes(path)?.inputStream()
+
+    fun copy(path: String, output: OutputStream) =
+        zip.getInputStream(zip.getEntry(path)).use { it.copyTo(output) }
 
     fun xml(path: String) =
         stream(path)?.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
@@ -785,7 +822,7 @@ private class ZipBook(file: File) : Resources {
     override fun close() = zip.close()
 }
 
-private fun target(base: String, href: String): String {
+internal fun target(base: String, href: String): String {
     val fragment = href.substringAfter('#', "")
     return resolvePath(base, href) + if (fragment.isEmpty()) "" else "#$fragment"
 }
@@ -811,7 +848,12 @@ private fun noteOf(link: Element, path: String, page: (String) -> Element?): Str
     return note.text().trim().ifEmpty { null }
 }
 
-private fun readEpub(epub: ZipBook, opfPath: String): TextDocument {
+internal fun readEpub(
+    epub: ZipBook,
+    opfPath: String,
+    voiced: Set<String> = emptySet(),
+    extents: MutableMap<String, List<Extent>> = mutableMapOf(),
+): TextDocument {
     val opf = epub.xml(opfPath) ?: return assemble(emptyList(), epub)
     val manifest = opf.select("manifest > item").associateBy { it.attr("id") }
     val bookTitle = opf.selectFirst("dc|title")?.text().orEmpty()
@@ -831,9 +873,16 @@ private fun readEpub(epub: ZipBook, opfPath: String): TextDocument {
         val isFrontMatter =
             FRONT_MATTER.containsMatchIn(hints) && body.text().length < 3000
         if (isFrontMatter) return@flatMap emptyList()
+        val prefix = "$path#"
+        val ids = voiced.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
         anchoredParts(
             body,
             entries,
+            ids.toSet(),
+            { found ->
+                val whole = body.id() to found.getValue("")
+                (found + whole).forEach { (id, extent) -> extents[prefix + id] = extent }
+            },
             imagePath = { resolvePath(path, it).takeIf(epub::has) },
             noteOf = { link ->
                 noteOf(link, path) { file ->
@@ -859,11 +908,14 @@ internal fun chapterLabel(label: String, bookTitle: String): String {
 private fun anchoredParts(
     body: Element,
     entries: List<Pair<String, String>>,
+    voiced: Set<String>,
+    onExtents: (Map<String, List<Extent>>) -> Unit,
     imagePath: (String) -> String?,
     noteOf: (Element) -> String?,
 ): List<Pair<String?, List<Block>>> {
     val anchors = entries.map { it.first }.filter { it.isNotEmpty() }.toSet()
-    val reader = HtmlReader(imagePath, anchors, noteOf).apply { read(body) }
+    val reader = HtmlReader(imagePath, anchors, voiced, noteOf).apply { read(body) }
+    if (voiced.isNotEmpty()) onExtents(reader.extents)
     val starts = entries
         .map { (anchor, title) -> (reader.marks[anchor] ?: 0) to title }
         .plus(0 to null)

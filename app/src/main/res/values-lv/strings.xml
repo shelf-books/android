@@ -545,6 +545,11 @@
     <string name="voice_settings">Balss iestatījumi</string>
     <string name="add_audiobook">Pievienot audiogrāmatu</string>
     <string name="remove_audiobook">Noņemt audiogrāmatu</string>
+    <string name="read_along">Lasīt līdzi</string>
+    <string name="read_along_running">Saskaņo audio ar tekstu</string>
+    <string name="read_along_export">Saglabāt kā EPUB ar audio</string>
+    <string name="read_along_saved">EPUB ar audio saglabāts</string>
+    <string name="read_along_failed">Audiogrāmatu neizdevās saskaņot ar tekstu</string>
     <string name="rewind">Atpakaļ 10 sekundes</string>
     <string name="fast_forward">Uz priekšu 10 sekundes</string>
     <string name="no_audio">Netika atrasts atskaņojams audio.</string>

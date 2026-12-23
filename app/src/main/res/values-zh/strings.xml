@@ -514,6 +514,11 @@
     <string name="voice_settings">语音设置</string>
     <string name="add_audiobook">添加有声书</string>
     <string name="remove_audiobook">移除有声书</string>
+    <string name="read_along">边听边读</string>
+    <string name="read_along_running">正在匹配音频与文本</string>
+    <string name="read_along_export">另存为带音频的 EPUB</string>
+    <string name="read_along_saved">已保存带音频的 EPUB</string>
+    <string name="read_along_failed">无法将有声书与文本匹配</string>
     <string name="rewind">后退 10 秒</string>
     <string name="fast_forward">前进 10 秒</string>
     <string name="no_audio">未找到可播放的音频。</string>

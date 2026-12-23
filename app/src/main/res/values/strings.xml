@@ -533,6 +533,11 @@
     <string name="voice_settings">Voice settings</string>
     <string name="add_audiobook">Add audiobook</string>
     <string name="remove_audiobook">Remove audiobook</string>
+    <string name="read_along">Read along</string>
+    <string name="read_along_running">Matching audio and text</string>
+    <string name="read_along_export">Save as EPUB with audio</string>
+    <string name="read_along_saved">EPUB with audio saved</string>
+    <string name="read_along_failed">The audiobook could not be matched with the text</string>
     <string name="rewind">Back 10 seconds</string>
     <string name="fast_forward">Forward 10 seconds</string>
     <string name="no_audio">No playable audio found.</string>

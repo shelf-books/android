@@ -530,6 +530,11 @@
     <string name="voice_settings">Ses ayarları</string>
     <string name="add_audiobook">Sesli kitap ekle</string>
     <string name="remove_audiobook">Sesli kitabı kaldır</string>
+    <string name="read_along">Dinlerken oku</string>
+    <string name="read_along_running">Ses ve metin eşleştiriliyor</string>
+    <string name="read_along_export">Sesli EPUB olarak kaydet</string>
+    <string name="read_along_saved">Sesli EPUB kaydedildi</string>
+    <string name="read_along_failed">Sesli kitap metinle eşleştirilemedi</string>
     <string name="rewind">10 saniye geri</string>
     <string name="fast_forward">10 saniye ileri</string>
     <string name="no_audio">Oynatılabilir ses bulunamadı.</string>

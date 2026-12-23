@@ -530,6 +530,11 @@
     <string name="voice_settings">Röstinställningar</string>
     <string name="add_audiobook">Lägg till ljudbok</string>
     <string name="remove_audiobook">Ta bort ljudbok</string>
+    <string name="read_along">Läs med</string>
+    <string name="read_along_running">Matchar ljud och text</string>
+    <string name="read_along_export">Spara som EPUB med ljud</string>
+    <string name="read_along_saved">EPUB med ljud sparad</string>
+    <string name="read_along_failed">Ljudboken kunde inte matchas med texten</string>
     <string name="rewind">10 sekunder bakåt</string>
     <string name="fast_forward">10 sekunder framåt</string>
     <string name="no_audio">Inget spelbart ljud hittades.</string>
