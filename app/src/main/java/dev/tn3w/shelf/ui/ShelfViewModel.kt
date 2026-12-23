@@ -18,7 +18,6 @@ open class ShelfViewModel(protected val app: ShelfApp) : ViewModel() {
     val sources = app.sources
     val catalogs = app.catalogs
     val downloads = app.downloads
-    val session = app.session
     val recognizer
         get() = app.recognizer
     val saved by lazy { library.saved.asState() }

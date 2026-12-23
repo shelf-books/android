@@ -3,6 +3,7 @@ package dev.tn3w.shelf.data
 import androidx.collection.LruCache
 import androidx.collection.MutableIntList
 import dev.tn3w.shelf.BuildConfig
+import kotlinx.serialization.Serializable
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.IntBuffer
@@ -419,6 +420,7 @@ class Segment(buffer: ByteBuffer) {
     }
 }
 
+@Serializable
 data class Popularity(
     val score: Double,
     val readers: Int,

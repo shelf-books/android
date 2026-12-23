@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.random.Random
 
 private const val MONTH_MILLIS = 30L * 24 * 60 * 60 * 1000
 private const val AUTOMATIC_UPDATE_BYTES = 5L * 1024 * 1024
@@ -35,8 +34,8 @@ class ShelfApp :
         Log.e("ShelfApp", "Background task failed", error)
     }
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + logErrors)
-    val session = Random.nextLong()
     val library by lazy { Library(this, scope) }
+    val homeCache by lazy { HomeCache(cacheDir.resolve("home.json")) }
     val narrator by lazy { Narrator(this) }
     val audiobooks by lazy { AudiobookPlayer(this) }
     val aligner by lazy { Aligner(this) }

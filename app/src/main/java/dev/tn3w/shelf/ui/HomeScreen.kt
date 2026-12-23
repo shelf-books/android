@@ -27,27 +27,40 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import dev.tn3w.shelf.Navigator
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.ShelfApp
 import dev.tn3w.shelf.SimilarKind
 import dev.tn3w.shelf.SimilarRoute
 import dev.tn3w.shelf.data.*
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
 import java.time.LocalDate
 import java.time.format.TextStyle
+import kotlin.random.Random
 
 private val Flame = Color(0xFFF08A1C)
 private val HeroHeight = 196.dp
 private val PairedWidth = 840.dp
+private const val CACHE_DELAY_MILLIS = 2_000L
 
 class HomeViewModel(app: ShelfApp) : ShelfViewModel(app) {
+    val cached = flow { emit(app.homeCache.read()) }
+        .flowOn(Dispatchers.IO)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
     val rows = combine(loaded.filterNotNull(), library.saved, library.dismissed, ::Triple)
-        .map { (current, saved, dismissed) ->
-            current.recommender.rows(saved, session, dismissed)
+        .transformLatest { (current, saved, dismissed) ->
+            val seed = cached.filterNotNull().first().seed
+            emit(current.recommender.rows(saved, seed, dismissed))
+            if (current.catalogue.workCount == 0) return@transformLatest
+
+            delay(CACHE_DELAY_MILLIS)
+            val next = Random.nextLong()
+            val upcoming = current.recommender.rows(saved, next, dismissed)
+            app.homeCache.write(HomeRows(next, upcoming))
         }
         .asState()
     val missing = catalogueState { catalogue.workCount == 0 }
@@ -74,7 +87,9 @@ fun HomeScreen(navigator: Navigator) {
     val habit by viewModel.habit.collectAsStateWithLifecycle()
     val settings = loadedSettings() ?: Settings()
     val scope = rememberCoroutineScope()
-    val rows by viewModel.rows.collectAsStateWithLifecycle()
+    val computed by viewModel.rows.collectAsStateWithLifecycle()
+    val cached by viewModel.cached.collectAsStateWithLifecycle()
+    val rows = computed ?: cached?.rows
     val missing by viewModel.missing.collectAsStateWithLifecycle()
     val wrapped by viewModel.wrapped.collectAsStateWithLifecycle()
     val reading = saved.orEmpty().filter { it.shelf == Shelf.Reading }
@@ -122,8 +137,9 @@ fun HomeScreen(navigator: Navigator) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }
             return@LazyColumn
         }
-        if (rows == null) return@LazyColumn item { LoadingBar() }
-        items(rows.orEmpty(), key = { it.key }) { row ->
+        if (rows == null) return@LazyColumn
+        if (rows.isEmpty()) return@LazyColumn item { LoadingBar() }
+        items(rows, key = { it.key }) { row ->
             val more = rowMore(row, navigator)
             BookSection(rowTitle(row), row.books, row.key, navigator::book, onMore = more)
         }

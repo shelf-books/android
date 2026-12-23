@@ -22,6 +22,7 @@ const val BOOKBITES = 4
 private const val QUALITY_STEPS = 255.0
 private const val GALLOP = 8
 
+@Serializable
 data class Author(val number: Int, val name: String) {
     fun photoUrl(size: String) =
         "$COVERS/a/olid/OL${number}A-$size.jpg?default=false".takeIf {
@@ -48,6 +49,7 @@ fun mayBePublicDomain(year: Int, authorBorn: Int, today: Int = LocalDate.now().y
     year in 1..today - PUBLIC_DOMAIN_YEARS ||
         authorBorn in 1..today - PUBLIC_DOMAIN_BIRTH_YEARS
 
+@Serializable
 data class Book(
     val work: Int,
     val title: String,
@@ -131,6 +133,7 @@ fun isbnKey(isbn: String) =
 
 fun isbnOf(key: Int) = (ISBN_BASE + key).toString().let { it + checkDigit(it) }
 
+@Serializable
 data class Tag(val id: Int, val slug: String, val label: String, val category: String)
 
 const val THEME = "theme"

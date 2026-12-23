@@ -1,6 +1,7 @@
 package dev.tn3w.shelf.data
 
 import androidx.collection.MutableIntList
+import kotlinx.serialization.Serializable
 import java.util.PriorityQueue
 import kotlin.math.abs
 import kotlin.math.exp
@@ -195,6 +196,7 @@ enum class RowKind {
     Genre,
 }
 
+@Serializable
 class HomeRow(
     val kind: RowKind,
     val books: List<Book>,
@@ -202,13 +204,14 @@ class HomeRow(
     val author: Author? = null,
     val tag: Tag? = null,
 ) {
-    val key = listOf(
-        kind.name,
-        "${tag?.id}",
-        "${books.firstOrNull()?.work}",
-        sources.joinToString("-") { "${it.work}" },
-        "${author?.number}",
-    ).joinToString("-")
+    val key
+        get() = listOf(
+            kind.name,
+            "${tag?.id}",
+            "${books.firstOrNull()?.work}",
+            sources.joinToString("-") { "${it.work}" },
+            "${author?.number}",
+        ).joinToString("-")
 }
 
 private fun titleKey(book: Book): TitleKey {
