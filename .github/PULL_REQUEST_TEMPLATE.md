@@ -4,7 +4,7 @@
 
 ## How it was tested
 
-<!-- Device, emulator, `cargo test`, manual steps. -->
+<!-- Device, emulator, unit tests, manual steps. -->
 
 ## Checklist
 

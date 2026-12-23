@@ -8,9 +8,21 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 </p>
 
 <p align="center">
+<a href="https://github.com/shelf-books/android/releases/latest"><img src="https://img.shields.io/github/v/release/shelf-books/android?label=version&color=2e7d32" alt="Latest version"></a>
+<img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-2e7d32" alt="Android 8.0 or newer, API 26">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2e7d32" alt="MIT license"></a>
+<a href="https://github.com/shelf-books/android/actions/workflows/ci.yml"><img src="https://github.com/shelf-books/android/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+</p>
+
+<p align="center">
 <a href="https://dl.shlf.bid/latest/shelf.apk"><img src="https://dl.shlf.bid/badges/v2/get-it-on-github.png" height="60" alt="Get it on GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%257B%2522id%2522%253A%2522dev.tn3w.shelf%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fshelf-books%252Fandroid%2522%252C%2522author%2522%253A%2522shelf-books%2522%252C%2522name%2522%253A%2522Shelf%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255Eshelf%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D"><img src="https://dl.shlf.bid/badges/v2/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
 <a href="https://f-droid.org/packages/dev.tn3w.shelf/"><img src="https://dl.shlf.bid/badges/v2/get-it-on.png" height="60" alt="Get it on F-Droid"></a>
+</p>
+
+<p align="center">
+<a href="#why-shelf">Features</a> · <a href="#questions">Questions</a> ·
+<a href="#for-developers">For developers</a> · <a href="#support-shelf">Support</a>
 </p>
 
 <p align="center">
@@ -27,20 +39,13 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 
 ## Why Shelf?
 
-- 📚 **Your books, offline**: the whole catalogue lives on your phone. No account, no ads,
-  nothing sent on first launch.
-- 🎧 **Listen**: play your own audiobooks with chapters and the spoken sentence highlighted
-  in your ebook, or let your phone read any ebook aloud, also in Android Auto.
-- 📖 **Read your files**: EPUB, Kindle, PDF, comics, Word and more, with highlights, notes
-  and night pages. PDFs lose their empty margins and can be read as flowing text.
-- 🔎 **Find any book**: search forgives typos and finds titles, authors, series and ISBNs
-  in airplane mode.
-- 🔥 **Your reading year**: daily and yearly goals, streaks, monthly stats and a yearly
-  recap to share.
-- ↪️ **Switch from Goodreads**: import your shelves, ratings and read dates from a CSV.
-- ✨ **Discover**: recommendations, genres, series and authors, all worked out on your phone.
-- 📷 **Scan a cover**: point your camera at a book. Shelf recognizes it on your phone.
-  Barcodes work too.
+- 📚 **Offline**: the whole catalogue lives on your phone
+- 📖 **Read**: ebooks, PDFs and comics, with highlights and notes
+- 🎧 **Listen**: audiobooks, or any ebook read aloud
+- 🔎 **Find**: search that forgives typos, or scan a cover
+- ✨ **Discover**: recommendations worked out on your phone
+- 🔥 **Keep going**: goals, streaks and a yearly recap
+- ↪️ **Switch**: import your Goodreads library
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/details/dark/series.webp"><img src=".github/assets/details/light/series.webp" width="49%" alt="Find whole series"></picture>
@@ -105,8 +110,9 @@ license.
 <details>
 <summary><b>Do I need internet?</b></summary>
 
-No. English comes built in. Other languages download once, then everything works
-offline. Covers load online only if you allow it.
+Only to download the catalogue in your language once, then everything works offline. The
+GitHub download already contains English, German, Spanish, Portuguese and Chinese. Covers
+load online only if you allow it.
 </details>
 
 <details>
@@ -143,6 +149,46 @@ Yes. Wide screens show the book next to the list, and the reader shows two pages
 side like an open book, also for comics and on phones held sideways.
 </details>
 
+## For developers
+
+Shelf is a single-module Kotlin app with Jetpack Compose and a little C for the voice
+models. It has no backend of its own to run: search, recommendations and cover scanning
+all happen on the device.
+
+| | |
+|---|---|
+| **Android** | 8.0 or newer (`minSdk` 26), `targetSdk` 37 |
+| **Toolchain** | JDK 25, Android SDK 37.1, NDK 30, CMake 3.31.6 |
+| **Version** | [`app/build.gradle.kts`](app/build.gradle.kts) |
+
+```sh
+git clone https://github.com/shelf-books/android.git shelf && cd shelf
+./gradlew installGithubDebug          # build and install on a connected device
+./gradlew testGithubDebugUnitTest     # run the unit tests
+```
+
+```mermaid
+flowchart LR
+    ui["ui/<br>screens and view models"] --> app["ShelfApp<br>holds shared state"]
+    widget["widget/<br>home screen"] --> app
+    app --> library["Library<br>your books, progress, settings"]
+    app --> catalogue["Catalogue<br>search, recommendations"]
+    app --> playback["Playback<br>audiobooks, read aloud"]
+    packs["Packs<br>downloaded catalogue files"] --> catalogue
+    playback --> native["cpp/<br>voice models"]
+```
+
+| Start here | For |
+|---|---|
+| [`ShelfApp.kt`](app/src/main/java/dev/tn3w/shelf/ShelfApp.kt) | What exists and how it is wired |
+| [`MainActivity.kt`](app/src/main/java/dev/tn3w/shelf/MainActivity.kt) | Every screen and its route |
+| [`ui/`](app/src/main/java/dev/tn3w/shelf/ui) | Screens, each with its view model |
+| [`data/`](app/src/main/java/dev/tn3w/shelf/data) | Library, catalogue, file formats, network |
+| [`cover/`](app/src/main/java/dev/tn3w/shelf/cover) | Covers drawn on the device |
+
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) has the full code map, the build flavors, the
+checks and how to send a change.
+
 ## Support Shelf
 
 - ⭐ **Star this repo**: it helps others find Shelf
@@ -153,9 +199,6 @@ side like an open book, also for comics and on phones held sideways.
 
 The books come from the [Shelf catalogue](https://shlf.bid), which also has a
 [free book API](https://shlf.bid/api).
-
-Developers: how to build, test and send a change is in
-[CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Contributors
 
