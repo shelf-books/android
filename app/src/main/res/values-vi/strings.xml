@@ -266,6 +266,7 @@
     <string name="auto_scroll_stops">Dừng tự động cuộn khi hết chương</string>
     <string name="scroll_slower">Cuộn chậm hơn</string>
     <string name="scroll_faster">Cuộn nhanh hơn</string>
+    <string name="two_pages">Hai trang trên màn hình rộng</string>
     <string name="rtl_pages">Thứ tự trang từ phải sang trái</string>
     <string name="rtl_pages_hint">Lật trang từ phải sang trái, như trong manga và sách tiếng Ả Rập hoặc tiếng Do Thái.</string>
     <string name="brightness_swipe">Vuốt để chỉnh độ sáng</string>

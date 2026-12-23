@@ -275,6 +275,7 @@
     <string name="auto_scroll_stops">அத்தியாய முடிவில் தானாக உருட்டுவதை நிறுத்து</string>
     <string name="scroll_slower">மெதுவாக உருட்டு</string>
     <string name="scroll_faster">வேகமாக உருட்டு</string>
+    <string name="two_pages">அகலமான திரைகளில் இரண்டு பக்கங்கள்</string>
     <string name="rtl_pages">வலமிருந்து இடமாக பக்க வரிசை</string>
     <string name="rtl_pages_hint">மாங்கா அல்லது அரபு, ஹீப்ரு புத்தகங்களைப் போல பக்கங்களை வலமிருந்து இடமாகப் புரட்டுங்கள்.</string>
     <string name="brightness_swipe">ஒளிர்வுக்கு ஸ்வைப் செய்</string>

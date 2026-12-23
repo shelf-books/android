@@ -101,6 +101,7 @@ import dev.tn3w.shelf.sourceOf
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import android.provider.Settings.System as SystemSettings
@@ -300,9 +301,11 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
         }
     }
 
-    fun settle(forward: Boolean) {
+    fun settle(pagesTurned: Int) {
         val now = SystemClock.elapsedRealtime()
-        if (forward && settledAt > 0) pace = pace.turned((now - settledAt) / 1000)
+        if (pagesTurned > 0 && settledAt > 0) {
+            pace = pace.turned((now - settledAt) / 1000, pagesTurned)
+        }
         settledAt = now
     }
 
@@ -390,6 +393,33 @@ private val MAX_LINE_WIDTH = 640.dp
 internal fun sideMargin(width: Dp, margin: Dp) =
     maxOf(margin, (width - MAX_LINE_WIDTH) / 2)
 
+private val TWO_PAGES_WIDTH = 600.dp
+private const val TWO_PAGES_RATIO = 0.8f
+
+internal fun fitsTwoPages(width: Dp, height: Dp) =
+    width >= TWO_PAGES_WIDTH && width >= height * TWO_PAGES_RATIO
+
+private fun Settings.showsTwoPages(width: Dp, height: Dp) =
+    twoPages && !scrollPages && fitsTwoPages(width, height)
+
+internal fun spreadsOf(
+    count: Int,
+    twoPages: Boolean,
+    alone: Set<Int> = emptySet(),
+): List<IntRange> = buildList {
+    var first = 0
+    while (first < count) {
+        val next = first + 1
+        val paired = twoPages && next < count && first !in alone && next !in alone
+        val last = if (paired) next else first
+        add(first..last)
+        first = last + 1
+    }
+}
+
+internal fun List<IntRange>.indexOfPage(page: Int) =
+    indexOfFirst { page <= it.last }.takeIf { it >= 0 } ?: maxOf(0, lastIndex)
+
 private const val MIN_BRIGHTNESS = 0.05f
 private const val MAX_LEVEL = 255
 private var openReaders = 0
@@ -419,10 +449,9 @@ private const val MAX_PAGE_SECONDS = 600L
 private const val PACE_PAGES = 5
 
 data class Pace(val seconds: Long = 0, val pages: Int = 0) {
-    fun turned(elapsed: Long) = if (elapsed in MIN_PAGE_SECONDS..MAX_PAGE_SECONDS) {
-        Pace(seconds + elapsed, pages + 1)
-    } else {
-        this
+    fun turned(elapsed: Long, count: Int = 1): Pace {
+        if (elapsed / count !in MIN_PAGE_SECONDS..MAX_PAGE_SECONDS) return this
+        return Pace(seconds + elapsed, pages + count)
     }
 
     fun secondsFor(pagesLeft: Int) =
@@ -903,7 +932,7 @@ private class PageMarks(
     val placed: List<Pair<Bookmark, Int>>,
     val create: (Int) -> Bookmark,
 ) {
-    fun on(page: Int) = placed.filter { it.second == page }.map { it.first }
+    fun on(pages: IntRange) = placed.filter { it.second in pages }.map { it.first }
 }
 
 private fun textMarks(bookmarks: List<Bookmark>, pages: List<TextPage>) = PageMarks(
@@ -937,12 +966,15 @@ private fun TextReader(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars),
     ) {
         val density = LocalDensity.current
-        val side = sideMargin(maxWidth, margin)
+        val twoPages = settings.showsTwoPages(maxWidth, maxHeight)
+        val pagePixels = constraints.maxWidth / if (twoPages) 2 else 1
+        val pageWidth = with(density) { pagePixels.toDp() }
+        val side = sideMargin(pageWidth, margin)
         val top = maxOf(margin, READER_BAR)
         val (horizontal, vertical, topPixels) = with(density) {
             Triple(side.roundToPx(), bottom.roundToPx(), top.roundToPx())
         }
-        val width = constraints.maxWidth - 2 * horizontal
+        val width = pagePixels - 2 * horizontal
         val height = constraints.maxHeight - vertical - topPixels
         val scroll = state.scroll
         val framed = PaddingValues(side, top, side, bottom)
@@ -962,13 +994,18 @@ private fun TextReader(
             if (value == null && opened.isNotEmpty()) value = Pagination(opened, false)
             value = Pagination(paginate(document, layout, section to opened), true)
         }
+        val rightToLeft = pagesRightToLeft(settings.rightToLeft, document.rightToLeft)
         val pagination = pages ?: return@BoxWithConstraints Loading()
         val current = pagination.pages
         if (current.isEmpty()) return@BoxWithConstraints OpenFailed(state)
         if (!pagination.complete) {
             if (position.listened) return@BoxWithConstraints Loading()
             val page = current[current.indexAt(position.section, position.offset)]
-            OpeningPage(document, page, highlights, style, gap, framed)
+            val start =
+                if (rightToLeft) AbsoluteAlignment.TopRight else AbsoluteAlignment.TopLeft
+            Box(Modifier.width(pageWidth).align(start)) {
+                OpeningPage(document, page, highlights, style, gap, framed)
+            }
             return@BoxWithConstraints
         }
         fun pageOf(progress: Progress) = if (progress.listened) {
@@ -985,10 +1022,13 @@ private fun TextReader(
         val marks = remember(bookmarks, current) { textMarks(bookmarks, current) }
         val origin = Offset(horizontal.toFloat(), if (scroll) 0f else topPixels.toFloat())
         val scrolled = rememberScrolledPages(initial, current.size)
-        val paged = rememberStoredPager(initial, current.size)
+        val spreads = remember(current.size, twoPages) {
+            spreadsOf(current.size, twoPages)
+        }
+        val paged = rememberStoredPager(initial, spreads)
         val pager = if (scroll) scrolled else paged
         LaunchedEffect(pager, initial) {
-            if (pager.currentPage != initial) pager.scrollToPage(initial)
+            if (initial !in pager.shown) pager.scrollToPage(initial)
         }
         val scope = rememberCoroutineScope()
         val haptic = LocalHapticFeedback.current
@@ -1006,7 +1046,7 @@ private fun TextReader(
                 annotator.frame = it.area()
             },
         )
-        LaunchedEffect(pager.currentPage) { annotator.keepOn(pager.currentPage) }
+        LaunchedEffect(pager.currentPage) { annotator.keepOn(pager.shown) }
         val narration by viewModel.narration.collectAsStateWithLifecycle()
         val narrated = narration.active && narration.work == viewModel.work
         fun spaceAbove(index: Int) = when {
@@ -1039,18 +1079,18 @@ private fun TextReader(
         LaunchedEffect(zoom.value.zoomed) { if (zoom.value.zoomed) annotator.clear() }
         fun pageProgress(index: Int): Progress {
             val page = current[index]
+            val following = current.getOrNull(pager.pagesWith(index).last + 1)
             val start = Progress(
                 progress.file,
                 page.section,
                 page.start,
                 index,
                 current.size,
-                read = shareRead(before, current.getOrNull(index + 1)),
+                read = shareRead(before, following),
             )
             val top = if (restored) topOffset(index) else null
             if (top != null) return start.copy(offset = page.start + top)
-            val next = current.getOrNull(index + 1)
-                ?.let { Progress(progress.file, it.section, it.start) }
+            val next = following?.let { Progress(progress.file, it.section, it.start) }
             return keptPosition(viewModel.stored.value, start, next)
         }
         LaunchedEffect(current, scroll) {
@@ -1081,10 +1121,7 @@ private fun TextReader(
                     onSelect = onSelect,
                 )
             },
-            rightToLeft = pagesRightToLeft(
-                settings.rightToLeft,
-                document.rightToLeft,
-            ),
+            rightToLeft = rightToLeft,
             spoken = spokenPage,
             scrollPage = ScrollPage(
                 PaddingValues(top = top, bottom = pageHeight + bottom - SCROLL_END),
@@ -1093,10 +1130,13 @@ private fun TextReader(
             save = { index -> pageProgress(index).also { position = it } },
             pageOf = ::pageOf,
             notes = { onSelect -> NotesTab(state, current, export, onSelect) },
-            onTap = { index, offset ->
+            onTap = { first, offset ->
+                val point = zoom.value.content(offset)
+                val onRight = twoPages && point.x >= pagePixels
+                val left = if (onRight) pagePixels.toFloat() else 0f
                 annotator.tap(
-                    index,
-                    zoom.value.content(offset),
+                    if (twoPages && onRight != rightToLeft) first + 1 else first,
+                    point - Offset(left, 0f),
                     highlights,
                     onNote = { viewModel.footnote = it },
                 ) { viewModel.editing = Editing(it.created) }
@@ -1111,19 +1151,23 @@ private fun TextReader(
             percentAt = { index ->
                 (shareRead(before, current.getOrNull(index + 1)) * 100).toInt()
             },
-        ) { index ->
-            val page = current[index]
-            val shown = if (index == pager.currentPage) zoom.value else Zoom()
+        ) { spread ->
+            val shown = if (spread.first == pager.currentPage) zoom.value else Zoom()
             val clip = if (shown.zoomed) Modifier.clipToBounds() else Modifier
-            Box(Modifier.fillMaxSize().then(clip).zoomed(shown)) {
-                if (page.image == null) {
-                    AnnotatedPage(
-                        state, index, page, annotator, style, gap, padding, !shown.zoomed,
-                    )
-                } else {
-                    val fixed = Modifier.fillMaxWidth().height(pageHeight)
-                    val size = if (scroll) fixed else Modifier.fillMaxSize()
-                    PageImage(document, page.image, size)
+            Row(Modifier.fillMaxSize().then(clip).zoomed(shown)) {
+                spread.forEach { index ->
+                    val page = current[index]
+                    Box(Modifier.width(pageWidth)) {
+                        if (page.image != null) {
+                            val fixed = Modifier.fillMaxWidth().height(pageHeight)
+                            val size = if (scroll) fixed else Modifier.fillMaxSize()
+                            return@Box PageImage(document, page.image, size)
+                        }
+                        AnnotatedPage(
+                            state, index, page, annotator, style, gap, padding,
+                            selectable = !shown.zoomed,
+                        )
+                    }
                 }
             }
         }
@@ -1262,8 +1306,8 @@ private class Annotator(
         selection = null
     }
 
-    fun keepOn(index: Int) {
-        if (pages[index].part(selection) == null) clear()
+    fun keepOn(shown: IntRange) {
+        if (shown.all { pages[it].part(selection) == null }) clear()
     }
 
     fun settle() {
@@ -1368,8 +1412,9 @@ private class Annotator(
     }
 
     private fun drag(point: Offset, reach: Float, grown: (TextRange) -> TextRange) {
-        val shown = shown().associateWith { areaOf(it)!! }
-        if (shown.isEmpty()) return
+        val areas = shown().associateWith { areaOf(it)!! }
+        val nearest = areas.values.minOfOrNull { abs(it.center.x - point.x) } ?: return
+        val shown = areas.filterValues { abs(it.center.x - point.x) == nearest }
         val under = shown.entries.firstOrNull { point.y in it.value.top..it.value.bottom }
         val top = maxOf(0f, shown.values.minOf { it.top })
         val bottom = minOf(frame.height - reach, shown.values.maxOf { it.bottom })
@@ -1690,7 +1735,6 @@ private fun PagedReader(
     val count = document.pageCount
     fun shown(page: Int) = page.coerceIn(0, maxOf(0, count - 1))
     val stored = state.viewModel.stored
-    val pager = rememberStoredPager(shown((stored.value ?: progress).page), count)
     val bookmarks by state.viewModel.bookmarks.collectAsStateWithLifecycle()
     val marks = remember(bookmarks, count) {
         PageMarks(bookmarks.map { it to shown(it.page) }) { Bookmark(page = it) }
@@ -1701,7 +1745,6 @@ private fun PagedReader(
     }
     val hasAudio by state.viewModel.hasAudio.collectAsStateWithLifecycle()
     val listening = state.viewModel.listening()
-    FollowSpoken(pager, spoken)
     val zoom = remember { mutableStateOf(Zoom()) }
     var rightToLeft by rememberSaveable {
         mutableStateOf(
@@ -1709,12 +1752,25 @@ private fun PagedReader(
                 ?: pagesRightToLeft(settings.rightToLeft, document.rightToLeft),
         )
     }
-    fun progressAt(page: Int) =
-        progress.copy(page = page, pages = count, rightToLeft = rightToLeft)
 
     BoxWithConstraints(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars),
     ) {
+        val twoPages = settings.showsTwoPages(maxWidth, maxHeight)
+        val initial = shown((stored.value ?: progress).page)
+        val wide = widePages(document, twoPages, initial)
+            ?: return@BoxWithConstraints Loading()
+        val spreads = remember(count, twoPages, wide) {
+            spreadsOf(count, twoPages, alone = wide + COVER)
+        }
+        val pager = rememberStoredPager(initial, spreads)
+        FollowSpoken(pager, spoken)
+        fun progressAt(page: Int) = progress.copy(
+            page = page,
+            pages = count,
+            rightToLeft = rightToLeft,
+            read = ((pager.pagesWith(page).last + 1f) / count).takeIf { count > 0 },
+        )
         val width = constraints.maxWidth
         val height = constraints.maxHeight
         val docked = if (listening) READER_BAR else 0.dp
@@ -1741,16 +1797,70 @@ private fun PagedReader(
             },
             spoken = spoken,
         ) {
-            val pageZoom = if (it == pager.currentPage) zoom.value else Zoom()
+            val pageZoom = if (it.first == pager.currentPage) zoom.value else Zoom()
             Box(Modifier.padding(bottom = docked)) {
-                DocumentPage(document, it, pageSize, pageZoom)
+                DocumentSpread(document, it, rightToLeft, pageSize, pageZoom)
             }
         }
     }
 }
 
+private const val COVER = 0
+
 @Composable
-private fun DocumentPage(document: PagedDocument, index: Int, size: IntSize, zoom: Zoom) {
+private fun widePages(document: PagedDocument, twoPages: Boolean, shown: Int): Set<Int>? {
+    if (!twoPages) return emptySet()
+    val wide by produceState<Set<Int>?>(null, document) {
+        withContext(Dispatchers.IO) {
+            fun wideIn(pages: List<Int>) = pages.filter {
+                ensureActive()
+                runCatching { document.isWide(it) }.getOrDefault(false)
+            }.toSet()
+
+            val pages = List(document.pageCount) { it }
+            val opened = wideIn(pages.take(shown + 2))
+            value = opened
+            value = opened + wideIn(pages.drop(shown + 2))
+        }
+    }
+    return wide
+}
+
+internal fun spineSide(index: Int, spread: IntRange, rightToLeft: Boolean) = when {
+    spread.first == spread.last -> 0f
+    (index == spread.first) != rightToLeft -> 1f
+    else -> -1f
+}
+
+@Composable
+private fun DocumentSpread(
+    document: PagedDocument,
+    spread: IntRange,
+    rightToLeft: Boolean,
+    size: IntSize,
+    zoom: Zoom,
+) = Box(Modifier.fillMaxSize().clipToBounds()) {
+    val pageSize = IntSize(size.width / spread.count(), size.height)
+    Row(Modifier.fillMaxSize().zoomed(zoom)) {
+        spread.forEach {
+            val spine = spineSide(it, spread, rightToLeft)
+            DocumentPage(document, it, pageSize, spine, Modifier.weight(1f))
+        }
+    }
+    if (document !is PdfDocument || !zoom.zoomed) return@Box
+    spread.forEach {
+        SharpPdfPage(document, it, size, spineSide(it, spread, rightToLeft), zoom)
+    }
+}
+
+@Composable
+private fun DocumentPage(
+    document: PagedDocument,
+    index: Int,
+    size: IntSize,
+    spine: Float,
+    modifier: Modifier,
+) {
     val page by produceState<Result<Any>?>(null, index, size) {
         value = withContext(Dispatchers.IO) {
             runSuspendCatching { document.page(index, size.width, size.height) }
@@ -1758,7 +1868,7 @@ private fun DocumentPage(document: PagedDocument, index: Int, size: IntSize, zoo
     }
     var failed by remember(page) { mutableStateOf(false) }
     val context = LocalPlatformContext.current
-    Box(Modifier.fillMaxSize().clipToBounds(), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxHeight(), contentAlignment = Alignment.Center) {
         val image = page?.getOrNull()
         if (page == null) return@Box Ring(null, size = 32.dp)
         if (image == null || failed) {
@@ -1775,24 +1885,30 @@ private fun DocumentPage(document: PagedDocument, index: Int, size: IntSize, zoo
         AsyncImage(
             request,
             contentDescription = description,
+            alignment = BiasAbsoluteAlignment(spine, 0f),
             contentScale = ContentScale.Fit,
             onError = { failed = true },
-            modifier = Modifier.fillMaxSize().zoomed(zoom),
+            modifier = Modifier.fillMaxSize(),
         )
-        if (document is PdfDocument && zoom.zoomed) {
-            SharpPdfPage(document, index, size, zoom)
-        }
     }
 }
 
 @Composable
-private fun SharpPdfPage(pdf: PdfDocument, index: Int, size: IntSize, zoom: Zoom) {
-    val sharp by produceState<Pair<Zoom, ImageBitmap>?>(null, zoom) {
+private fun SharpPdfPage(
+    pdf: PdfDocument,
+    index: Int,
+    size: IntSize,
+    spine: Float,
+    zoom: Zoom,
+) {
+    val sharp by produceState<Pair<Zoom, ImageBitmap>?>(null, zoom, spine) {
         delay(SHARPEN_DELAY)
         val rendered = withContext(Dispatchers.IO) {
             runSuspendCatching {
                 val (left, top) = zoom.offset
-                pdf.zoomedPage(index, size.width, size.height, zoom.scale, left, top)
+                pdf.zoomedPage(
+                    index, size.width, size.height, spine, zoom.scale, left, top,
+                )
             }.getOrNull()
         }
         value = rendered?.let { zoom to it.asImageBitmap() }
@@ -1874,10 +1990,10 @@ private fun chapterAt(chapters: List<Pair<String, Int>>, page: Int) =
     chapters.lastOrNull { it.second in 0..page }
 
 @Composable
-private fun rememberStoredPager(initial: Int, count: Int): PageState {
-    val pageCount by rememberUpdatedState(count)
-    return remember { SnappedPages(PagerState(initial) { pageCount }) }
-}
+private fun rememberStoredPager(initial: Int, spreads: List<IntRange>): PageState =
+    remember(spreads) {
+        SnappedPages(PagerState(spreads.indexOfPage(initial)) { spreads.size }, spreads)
+    }
 
 @Composable
 private fun rememberScrolledPages(initial: Int, count: Int): ScrolledPages {
@@ -1892,7 +2008,7 @@ private fun rememberScrolledPages(initial: Int, count: Int): ScrolledPages {
 
 @Composable
 private fun FollowSpoken(pager: PageState, spoken: Int?) = LaunchedEffect(spoken) {
-    if (spoken != null && spoken != pager.currentPage) pager.animateScrollToPage(spoken)
+    if (spoken != null && spoken !in pager.shown) pager.animateScrollToPage(spoken)
 }
 
 @Stable
@@ -1901,6 +2017,9 @@ private sealed interface PageState {
     val settledPage: Int
     val pageCount: Int
     val scrollable: ScrollableState
+    val shown get() = pagesWith(currentPage)
+
+    fun pagesWith(page: Int) = page..page
 
     suspend fun scrollToPage(page: Int)
 
@@ -1922,15 +2041,23 @@ private sealed interface PageState {
     }
 }
 
-private class SnappedPages(val pager: PagerState) : PageState {
-    override val currentPage get() = pager.currentPage
-    override val settledPage get() = pager.settledPage
-    override val pageCount get() = pager.pageCount
+private class SnappedPages(val pager: PagerState, val spreads: List<IntRange>) :
+    PageState {
+    override val currentPage get() = firstPage(pager.currentPage)
+    override val settledPage get() = firstPage(pager.settledPage)
+    override val pageCount = spreads.sumOf { it.count() }
     override val scrollable get() = pager
 
-    override suspend fun scrollToPage(page: Int) = pager.scrollToPage(page)
+    private fun firstPage(spread: Int) = spreads.getOrNull(spread)?.first ?: 0
 
-    override suspend fun animateScrollToPage(page: Int) = pager.animateScrollToPage(page)
+    override fun pagesWith(page: Int) =
+        spreads.getOrElse(spreads.indexOfPage(page)) { page..page }
+
+    override suspend fun scrollToPage(page: Int) =
+        pager.scrollToPage(spreads.indexOfPage(page))
+
+    override suspend fun animateScrollToPage(page: Int) =
+        pager.animateScrollToPage(spreads.indexOfPage(page))
 }
 
 private class ScrolledPages(val list: LazyListState, private val count: () -> Int) :
@@ -2065,7 +2192,7 @@ private fun Pages(
     spoken: Int? = null,
     scrollPage: ScrollPage = ScrollPage(),
     percentAt: (Int) -> Int = { (it + 1) * 100 / maxOf(1, pager.pageCount) },
-    page: @Composable (Int) -> Unit,
+    page: @Composable (IntRange) -> Unit,
 ) {
     val viewModel = state.viewModel
     val spokenPage by rememberUpdatedState(spoken)
@@ -2085,41 +2212,41 @@ private fun Pages(
     val ribbon = Look.colors.tinted(learnedCoverTone(state.book)).accent
     var furthest by rememberSaveable { mutableIntStateOf(pager.currentPage) }
     var previous by remember { mutableIntStateOf(pager.currentPage) }
-    val chapter = chapterAt(chapters, pager.currentPage)
+    val chapter = chapterAt(chapters, pager.shown.last)
     val focus = remember { FocusRequester() }
     val reduced = LocalReducedMotion.current
     fun turn(page: Int) = scope.launch {
         if (reduced) pager.scrollToPage(page) else pager.animateScrollToPage(page)
     }
 
-    fun step(pages: Int) = scope.launch {
-        if (pager is ScrolledPages) return@launch pager.turn(pages, reduced)
-        turn(pager.currentPage + pages)
+    fun step(direction: Int) = scope.launch {
+        if (pager is ScrolledPages) return@launch pager.turn(direction, reduced)
+        turn(if (direction > 0) pager.shown.last + 1 else pager.shown.first - 1)
     }
 
     var jump by remember(pager.pageCount) { mutableStateOf<Jump?>(null) }
     fun jumpTo(page: Int) {
-        jump = jump.then(pager.currentPage, page)
+        jump = jump.then(pager.currentPage, pager.pagesWith(page).first)
         showChapters = false
         viewModel.showSearch = false
         chrome = false
         scope.launch { pager.scrollToPage(page) }
     }
 
-    fun tap(index: Int, offset: Offset, width: Int) {
+    fun tap(pages: IntRange, offset: Offset, width: Int) {
         if (listening && viewModel.listenOpen) {
             viewModel.listenOpen = false
             return
         }
-        if (tapped(index, offset)) return
+        if (tapped(pages.first, offset)) return
         if (autoScroll != AutoScroll.Off) return toggleAutoScroll()
         if (state.scroll) {
             chrome = !chrome
             return
         }
         when (tapAction(offset.x, width, chrome, rightToLeft)) {
-            TapAction.Previous -> turn(index - 1)
-            TapAction.Next -> turn(index + 1)
+            TapAction.Previous -> turn(pages.first - 1)
+            TapAction.Next -> turn(pages.last + 1)
             TapAction.Menu -> chrome = !chrome
         }
     }
@@ -2150,13 +2277,12 @@ private fun Pages(
         val size = pageSizes[pager.currentPage] ?: Size.Zero
         zoom.value = zoom.value.by(centroid, factor, pan, size)
     }
-    val direction = LocalLayoutDirection.current
-    val pageDirection = if (rightToLeft) LayoutDirection.Rtl else direction
+    val pageDirection = if (rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         val page = viewModel.stored.value?.let(pageOf)
-        if (page == null || page == pager.currentPage) return@LifecycleEventEffect
-        previous = page
+        if (page == null || page in pager.shown) return@LifecycleEventEffect
+        previous = pager.pagesWith(page).first
         scope.launch { pager.scrollToPage(page) }
     }
 
@@ -2168,10 +2294,12 @@ private fun Pages(
 
     LaunchedEffect(pager.settledPage) {
         val settled = pager.settledPage
-        handPagesRead(previous, settled, furthest, spokenPage)?.let { read ->
+        val spokenFirst = spokenPage?.let { pager.pagesWith(it).first }
+        handPagesRead(previous, settled, furthest, spokenFirst)?.let { read ->
             viewModel.save(save(settled), read)
         }
-        viewModel.settle(forward = settled - previous == 1)
+        val left = pager.pagesWith(previous)
+        viewModel.settle(if (settled == left.last + 1) left.count() else 0)
         if (settled == jump?.from) jump = null
         furthest = maxOf(furthest, settled)
         previous = settled
@@ -2187,7 +2315,7 @@ private fun Pages(
         true
     }
 
-    fun Modifier.pageActions(index: Int) = semantics {
+    fun Modifier.pageActions() = semantics {
         onClick(controls) {
             chrome = !chrome
             true
@@ -2198,14 +2326,14 @@ private fun Pages(
         )
     }
 
-    fun Modifier.pageTaps(index: Int) = pointerInput(rightToLeft, zoom) {
+    fun Modifier.pageTaps(pages: IntRange) = pointerInput(pages, rightToLeft, zoom) {
         val toggleZoom = { at: Offset ->
             zoom.value = zoom.value.toggled(at, size.toSize())
         }
         detectTapGestures(
             onDoubleTap = toggleZoom.takeIf { doubleTapZoom },
             onLongPress = {},
-        ) { currentTap(index, it, size.width) }
+        ) { currentTap(pages, it, size.width) }
     }
 
     fun openPlayer(start: () -> Unit) {
@@ -2235,22 +2363,22 @@ private fun Pages(
                 state.scroll,
                 scrollPage,
                 userScrollEnabled = !zoom.value.zoomed,
-            ) { index ->
+            ) { pages ->
                 Box(
                     Modifier.fillMaxSize()
-                        .onSizeChanged { pageSizes[index] = it.toSize() }
-                        .pageActions(index)
+                        .onSizeChanged { pageSizes[pages.first] = it.toSize() }
+                        .pageActions()
                         .transformable(transform, canPan = { zoom.value.zoomed })
-                        .pageTaps(index),
+                        .pageTaps(pages),
                 ) {
-                    page(index)
-                    if (!chrome && marks.on(index).isNotEmpty()) BookmarkRibbon(ribbon)
+                    page(pages)
+                    if (!chrome && marks.on(pages).isNotEmpty()) BookmarkRibbon(ribbon)
                 }
             }
         }
         CoverTheme(learnedCoverTone(state.book)) {
             SlidingBar(chrome, Modifier.align(Alignment.TopCenter), { -it / 2 }) {
-                val onPage = marks.on(pager.currentPage)
+                val onPage = marks.on(pager.shown)
                 val contents =
                     if (chapters.isEmpty()) SheetTab.Saved else SheetTab.Contents
                 ReaderTopBar(
@@ -2287,7 +2415,9 @@ private fun Pages(
                     ReaderBottomBar(
                         pager,
                         chapter?.first,
-                        timeLeft(viewModel.pace, chapters, page, pager.pageCount),
+                        timeLeft(
+                            viewModel.pace, chapters, pager.shown.last, pager.pageCount,
+                        ),
                         state.onFontScale?.let { { showText = true } },
                         onAutoScroll = {
                             chrome = false
@@ -2301,7 +2431,7 @@ private fun Pages(
                             jump = null
                         },
                     ) { target ->
-                        jump = jump.then(page, target)
+                        jump = jump.then(page, pager.pagesWith(target).first)
                         scope.launch { pager.scrollToPage(target) }
                     }
                 }
@@ -2355,7 +2485,7 @@ private fun ReaderPager(
     scroll: Boolean,
     scrollPage: ScrollPage,
     userScrollEnabled: Boolean,
-    page: @Composable (Int) -> Unit,
+    page: @Composable (IntRange) -> Unit,
 ) = when (pager) {
     is ScrolledPages -> LazyColumn(
         Modifier.fillMaxSize(),
@@ -2364,7 +2494,9 @@ private fun ReaderPager(
         userScrollEnabled = userScrollEnabled,
     ) {
         items(pager.pageCount) { index ->
-            Box(Modifier.padding(top = scrollPage.spaceAbove(index))) { page(index) }
+            Box(Modifier.padding(top = scrollPage.spaceAbove(index))) {
+                page(index..index)
+            }
         }
     }
 
@@ -2374,14 +2506,14 @@ private fun ReaderPager(
         beyondViewportPageCount = 1,
         userScrollEnabled = userScrollEnabled,
         flingBehavior = freeFling(),
-    ) { page(it) }
+    ) { page(pager.spreads[it]) }
 
     is SnappedPages -> HorizontalPager(
         pager.pager,
         Modifier.fillMaxSize(),
         beyondViewportPageCount = 1,
         userScrollEnabled = userScrollEnabled,
-    ) { page(it) }
+    ) { page(pager.spreads[it]) }
 }
 
 @Composable
@@ -2544,7 +2676,8 @@ private fun ReaderBottomBar(
         }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val shown = dragging?.roundToInt() ?: pager.currentPage
-            Hint(stringResource(R.string.percent_read, percentAt(shown)))
+            val percent = percentAt(pager.pagesWith(shown).last)
+            Hint(stringResource(R.string.percent_read, percent))
             onAutoScroll?.let {
                 Box(Modifier.align(Alignment.CenterStart)) {
                     val description = stringResource(R.string.auto_scroll)

@@ -286,6 +286,7 @@
     <string name="auto_scroll_stops">Zaustavi automatsko pomicanje na kraju poglavlja</string>
     <string name="scroll_slower">Sporije pomicanje</string>
     <string name="scroll_faster">Brže pomicanje</string>
+    <string name="two_pages">Dvije stranice na širokim zaslonima</string>
     <string name="rtl_pages">Redoslijed stranica zdesna nalijevo</string>
     <string name="rtl_pages_hint">Okreći stranice zdesna nalijevo, kao u mangi i arapskim ili hebrejskim knjigama.</string>
     <string name="brightness_swipe">Povlačenje za svjetlinu</string>

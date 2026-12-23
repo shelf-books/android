@@ -286,6 +286,7 @@
     <string name="auto_scroll_stops">Parar a rolagem automática no fim do capítulo</string>
     <string name="scroll_slower">Rolar mais devagar</string>
     <string name="scroll_faster">Rolar mais rápido</string>
+    <string name="two_pages">Duas páginas em telas largas</string>
     <string name="rtl_pages">Páginas da direita para a esquerda</string>
     <string name="rtl_pages_hint">Vire as páginas da direita para a esquerda, como em mangás ou livros em árabe e hebraico.</string>
     <string name="brightness_swipe">Deslizar para o brilho</string>

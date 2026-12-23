@@ -281,6 +281,7 @@
     <string name="auto_scroll_stops">Останавливать автопрокрутку в конце главы</string>
     <string name="scroll_slower">Прокручивать медленнее</string>
     <string name="scroll_faster">Прокручивать быстрее</string>
+    <string name="two_pages">Две страницы на широких экранах</string>
     <string name="rtl_pages">Страницы справа налево</string>
     <string name="rtl_pages_hint">Листать страницы справа налево, как в манге или книгах на арабском и иврите.</string>
     <string name="brightness_swipe">Яркость свайпом</string>

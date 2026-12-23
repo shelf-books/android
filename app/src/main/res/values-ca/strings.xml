@@ -286,6 +286,7 @@
     <string name="auto_scroll_stops">Atura el desplaçament automàtic al final del capítol</string>
     <string name="scroll_slower">Desplaça més lentament</string>
     <string name="scroll_faster">Desplaça més ràpid</string>
+    <string name="two_pages">Dues pàgines en pantalles amples</string>
     <string name="rtl_pages">Ordre de pàgines de dreta a esquerra</string>
     <string name="rtl_pages_hint">Passa les pàgines de dreta a esquerra, com en el manga i els llibres en àrab o hebreu.</string>
     <string name="brightness_swipe">Llisca per a la brillantor</string>

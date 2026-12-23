@@ -69,7 +69,7 @@ fun sourceOf(document: Document, progress: Progress): Source? = when (document) 
         val start = progress.copy(section = progress.page)
         val passages = speechOf(document.texts().orEmpty())
         Source(passages, emptyList(), start) { index ->
-            progress.copy(page = passages[index].section)
+            progress.copy(page = passages[index].section, read = null)
         }
     }
 

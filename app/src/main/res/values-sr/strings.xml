@@ -286,6 +286,7 @@
     <string name="auto_scroll_stops">Заустави аутоматско скроловање на крају поглавља</string>
     <string name="scroll_slower">Спорије скроловање</string>
     <string name="scroll_faster">Брже скроловање</string>
+    <string name="two_pages">Две странице на широким екранима</string>
     <string name="rtl_pages">Редослед страница здесна налево</string>
     <string name="rtl_pages_hint">Окрећи странице здесна налево, као у манги и арапским или хебрејским књигама.</string>
     <string name="brightness_swipe">Превлачење за осветљеност</string>

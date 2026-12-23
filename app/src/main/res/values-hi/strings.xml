@@ -275,6 +275,7 @@
     <string name="auto_scroll_stops">अध्याय के अंत में अपने आप स्क्रॉल होना रोकें</string>
     <string name="scroll_slower">धीमे स्क्रॉल करें</string>
     <string name="scroll_faster">तेज़ स्क्रॉल करें</string>
+    <string name="two_pages">चौड़ी स्क्रीन पर दो पेज</string>
     <string name="rtl_pages">दाएँ से बाएँ पृष्ठ क्रम</string>
     <string name="rtl_pages_hint">मांगा या अरबी और हिब्रू किताबों की तरह पन्ने दाएँ से बाएँ पलटें।</string>
     <string name="brightness_swipe">चमक के लिए स्वाइप करें</string>

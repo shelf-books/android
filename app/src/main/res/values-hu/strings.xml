@@ -276,6 +276,7 @@
     <string name="auto_scroll_stops">Automatikus görgetés leállítása a fejezet végén</string>
     <string name="scroll_slower">Lassabb görgetés</string>
     <string name="scroll_faster">Gyorsabb görgetés</string>
+    <string name="two_pages">Két oldal széles képernyőn</string>
     <string name="rtl_pages">Jobbról balra lapozás</string>
     <string name="rtl_pages_hint">Lapozás jobbról balra, mint a mangákban és az arab vagy héber könyvekben.</string>
     <string name="brightness_swipe">Fényerő húzással</string>

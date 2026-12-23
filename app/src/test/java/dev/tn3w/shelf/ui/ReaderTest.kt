@@ -183,6 +183,52 @@ class ReaderTest {
     }
 
     @Test
+    fun twoPagesTurnedTogetherCountTwice() {
+        assertEquals(Pace(seconds = 80, pages = 2), Pace().turned(80, count = 2))
+        assertEquals(Pace(), Pace().turned(12, count = 2))
+    }
+
+    @Test
+    fun twoPagesNeedAWideScreen() {
+        assertTrue(fitsTwoPages(width = 850.dp, height = 390.dp))
+        assertTrue(fitsTwoPages(width = 690.dp, height = 780.dp))
+        assertFalse(fitsTwoPages(width = 800.dp, height = 1230.dp))
+        assertFalse(fitsTwoPages(width = 390.dp, height = 850.dp))
+    }
+
+    @Test
+    fun textPagesPairFromTheStart() {
+        assertEquals(listOf(0..1, 2..3, 4..4), spreadsOf(5, twoPages = true))
+        assertEquals(listOf(0..0, 1..1), spreadsOf(2, twoPages = false))
+        assertEquals(emptyList<IntRange>(), spreadsOf(0, twoPages = true))
+    }
+
+    @Test
+    fun coversAndDoublePagesStandAlone() {
+        val spreads = spreadsOf(8, twoPages = true, alone = setOf(0, 4))
+
+        assertEquals(listOf(0..0, 1..2, 3..3, 4..4, 5..6, 7..7), spreads)
+    }
+
+    @Test
+    fun findsTheSpreadOfAPage() {
+        val spreads = listOf(0..0, 1..2, 3..4)
+
+        val found = listOf(-1, 0, 1, 2, 4, 5).map(spreads::indexOfPage)
+
+        assertEquals(listOf(0, 0, 1, 1, 2, 2), found)
+    }
+
+    @Test
+    fun pagesMeetAtTheSpineInReadingOrder() {
+        fun sides(rightToLeft: Boolean) = (1..2).map { spineSide(it, 1..2, rightToLeft) }
+
+        assertEquals(listOf(1f, -1f), sides(rightToLeft = false))
+        assertEquals(listOf(-1f, 1f), sides(rightToLeft = true))
+        assertEquals(0f, spineSide(0, 0..0, rightToLeft = true))
+    }
+
+    @Test
     fun chapterEndsAtNextChapterOrBookEnd() {
         assertEquals(20, chapterEnd(listOf(0, 20, 40), page = 5, count = 60))
         assertEquals(60, chapterEnd(listOf(0, 20, 40), page = 45, count = 60))

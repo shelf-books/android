@@ -286,6 +286,7 @@
     <string name="auto_scroll_stops">עצירת הגלילה האוטומטית בסוף הפרק</string>
     <string name="scroll_slower">גלילה איטית יותר</string>
     <string name="scroll_faster">גלילה מהירה יותר</string>
+    <string name="two_pages">שני עמודים במסכים רחבים</string>
     <string name="rtl_pages">סדר עמודים מימין לשמאל</string>
     <string name="rtl_pages_hint">דפדוף מימין לשמאל, כמו במנגה ובספרים בערבית או בעברית.</string>
     <string name="brightness_swipe">החלקה לבהירות</string>

@@ -263,6 +263,7 @@
     <string name="auto_scroll_stops">Pysäytä automaattinen vieritys luvun lopussa</string>
     <string name="scroll_slower">Vieritä hitaammin</string>
     <string name="scroll_faster">Vieritä nopeammin</string>
+    <string name="two_pages">Kaksi sivua leveillä näytöillä</string>
     <string name="rtl_pages">Sivut oikealta vasemmalle</string>
     <string name="rtl_pages_hint">Käännä sivuja oikealta vasemmalle kuten mangassa tai arabian- ja hepreankielisissä kirjoissa.</string>
     <string name="brightness_swipe">Kirkkaus pyyhkäisemällä</string>

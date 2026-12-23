@@ -276,6 +276,7 @@
     <string name="auto_scroll_stops">Stopp automatisk rulling ved slutten av kapittelet</string>
     <string name="scroll_slower">Rull saktere</string>
     <string name="scroll_faster">Rull raskere</string>
+    <string name="two_pages">To sider på brede skjermer</string>
     <string name="rtl_pages">Siderekkefølge fra høyre mot venstre</string>
     <string name="rtl_pages_hint">Bla fra høyre mot venstre, som i manga og arabiske eller hebraiske bøker.</string>
     <string name="brightness_swipe">Sveip for lysstyrke</string>

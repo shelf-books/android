@@ -275,6 +275,7 @@
     <string name="auto_scroll_stops">അധ്യായത്തിന്റെ അവസാനം സ്വയം സ്ക്രോൾ ചെയ്യുന്നത് നിർത്തുക</string>
     <string name="scroll_slower">പതുക്കെ സ്ക്രോൾ ചെയ്യുക</string>
     <string name="scroll_faster">വേഗത്തിൽ സ്ക്രോൾ ചെയ്യുക</string>
+    <string name="two_pages">വീതിയുള്ള സ്ക്രീനുകളിൽ രണ്ട് പേജുകൾ</string>
     <string name="rtl_pages">വലത്തുനിന്ന് ഇടത്തോട്ട് പേജ് ക്രമം</string>
     <string name="rtl_pages_hint">മാംഗയിലോ അറബി, ഹീബ്രു പുസ്തകങ്ങളിലോ പോലെ പേജുകൾ വലത്തുനിന്ന് ഇടത്തോട്ട് മറിക്കുക.</string>
     <string name="brightness_swipe">തെളിച്ചത്തിനായി സ്വൈപ്പ് ചെയ്യുക</string>

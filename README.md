@@ -139,8 +139,8 @@ KOReader, keep matching documents by their content.
 <details>
 <summary><b>Does it work on tablets?</b></summary>
 
-Yes. Wide screens show the book next to the list, and the reader keeps lines
-comfortable to read.
+Yes. Wide screens show the book next to the list, and the reader shows two pages side by
+side like an open book, also for comics and on phones held sideways.
 </details>
 
 ## Support Shelf

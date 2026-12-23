@@ -314,6 +314,7 @@ data class Settings(
     val scrollPages: Boolean = false,
     val autoScrollSpeed: Int = 4,
     val autoScrollStops: Boolean = false,
+    val twoPages: Boolean = true,
     val rightToLeft: Boolean = false,
     val brightnessSwipe: Boolean = true,
     val speechRate: Float = 1f,

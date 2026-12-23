@@ -1,6 +1,7 @@
 package dev.tn3w.shelf.data
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
@@ -139,6 +140,8 @@ fun interface Resources : AutoCloseable {
 
     fun image(path: String): Any? = bytes(path)
 
+    fun open(path: String): InputStream? = bytes(path)?.inputStream()
+
     override fun close() {}
 }
 
@@ -159,6 +162,8 @@ interface PagedDocument : Document {
         get() = false
 
     fun page(index: Int, width: Int, height: Int): Any
+
+    fun isWide(index: Int): Boolean
 }
 
 class PdfDocument(file: File) : PagedDocument {
@@ -180,20 +185,27 @@ class PdfDocument(file: File) : PagedDocument {
             }
         }
 
+    override fun isWide(index: Int) = synchronized(renderer) {
+        renderer.openPage(index).use { it.width > it.height }
+    }
+
     fun zoomedPage(
         index: Int,
         width: Int,
         height: Int,
+        spine: Float,
         scale: Float,
         left: Float,
         top: Float,
     ) = synchronized(renderer) {
         renderer.openPage(index).use { page ->
-            val (fitWidth, fitHeight) = fit(page.width, page.height, width, height)
+            val slot = if (spine == 0f) width else width / 2
+            val (fitWidth, fitHeight) = fit(page.width, page.height, slot, height)
+            val x = (width - fitWidth - spine * fitWidth) / 2
             val area = RectF(0f, 0f, page.width.toFloat(), page.height.toFloat())
             val matrix = Matrix().apply {
                 setScale(fitWidth / area.width(), fitHeight / area.height())
-                postTranslate((width - fitWidth) / 2f, (height - fitHeight) / 2f)
+                postTranslate(x, (height - fitHeight) / 2f)
                 postScale(scale, scale)
                 postTranslate(left, top)
                 mapRect(area)
@@ -278,6 +290,12 @@ class ComicDocument(names: List<String>, private val resources: Resources) :
     override fun page(index: Int, width: Int, height: Int) =
         checkNotNull(resources.image(pages[index])) { "missing page" }
 
+    override fun isWide(index: Int): Boolean {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resources.open(pages[index])?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        return bounds.outWidth > bounds.outHeight
+    }
+
     override fun close() = resources.close()
 }
 
@@ -294,6 +312,8 @@ private class ExtractedPages<T>(
 
     override fun bytes(path: String) =
         image(path)?.takeIf { it.length() <= MAX_ENTRY_BYTES }?.readBytes()
+
+    override fun open(path: String) = image(path)?.inputStream()
 
     @Synchronized
     override fun image(path: String): File? {
@@ -801,6 +821,8 @@ internal class ZipBook(file: File) : Resources {
         names.firstOrNull { File(it).extension.lowercase() in extensions }
 
     override fun bytes(path: String) = zip.getEntry(path)?.let(zip::bytes)
+
+    override fun open(path: String) = zip.getEntry(path)?.let(zip::getInputStream)
 
     fun stream(path: String) = bytes(path)?.inputStream()
 

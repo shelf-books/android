@@ -315,6 +315,7 @@
     <string name="auto_scroll_stops">إيقاف التمرير التلقائي عند نهاية الفصل</string>
     <string name="scroll_slower">تمرير أبطأ</string>
     <string name="scroll_faster">تمرير أسرع</string>
+    <string name="two_pages">صفحتان على الشاشات العريضة</string>
     <string name="rtl_pages">ترتيب الصفحات من اليمين إلى اليسار</string>
     <string name="rtl_pages_hint">تقليب الصفحات من اليمين إلى اليسار، كما في المانغا والكتب العربية أو العبرية.</string>
     <string name="brightness_swipe">السحب لضبط السطوع</string>
