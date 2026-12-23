@@ -1,8 +1,9 @@
+• Kitapları kendi sunucundan aç
+• Ücretsiz LibriVox sesli kitapları, çevrimdışı da
+• Baktığın sözcükleri kaydet ve tekrar et
+• Arama: seriler, tür ve yıl, J. K. gibi baş harfler
 • Okuyucuda kesintisiz kaydırma, paragraf aralığı, sayfa sonunda tam satırlar
 • Okuyucuda dinle: başlamak için bir cümleye dokun, kaldığın yerden devam et
 • Yıllık hedef, günlük hatırlatıcı, okuma günlerinin ısı haritası
 • Kitaplarını ödünç ver, kimde olduklarını gör
-• Arama: tür ve yıl menüleri, J. K. gibi baş harfler, sırasıyla seriler
 • 33 dilde katalog, 37 dilde uygulama
-• Daha küçük konu paketleri, parça parça indirilen sesler
-• Yerinde büyüyen kapaklar, kendini açıklayan çevrimdışı mod

@@ -1,8 +1,9 @@
+• Avaa kirjoja omalta palvelimeltasi
+• Vapaat LibriVox-äänikirjat, myös offline
+• Tallenna haetut sanat ja kertaa ne
+• Haku: sarjat, lajityyppi ja vuosi, nimikirjaimet kuten J. K.
 • Jatkuva vieritys lukunäkymässä, kappaleväli, kokonaiset rivit sivun lopussa
 • Kuuntele lukiessa: napauta virkettä, jatka siitä mihin jäit
 • Vuositavoite, päivittäinen muistutus, lukupäivien lämpökartta
 • Lainaa kirjoja ja näe, kenellä ne ovat
-• Haku: lajityyppi- ja vuosivalikot, nimikirjaimet kuten J. K., sarjat järjestyksessä
 • Luettelot 33 kielellä, sovellus 37 kielellä
-• Pienemmät aihepaketit, äänet latautuvat osissa
-• Kannet suurenevat paikallaan, offline-tila kertoo itse, mitä se tekee

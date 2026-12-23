@@ -586,6 +586,41 @@ class Searcher(private val catalogue: Catalogue) {
             .map { (head + it).joinToString(" ") }
     }
 
+    private fun Lookup.mayName(series: String): Boolean {
+        val words = tokenize(series)
+        return tokens.zip(matches).all { (token, options) ->
+            val misspelled = options.none { it.text == token }
+            words.any { word ->
+                word.startsWith(token) ||
+                    (misspelled && options.any { it.text == word })
+            }
+        }
+    }
+
+    fun series(lookup: Lookup, books: List<Book>, limit: Int = 2): List<SeriesBooks> {
+        val query = lookup.tokens.joinToString(" ")
+        if (query.length < 2 || ARTICLES.containsAll(lookup.tokens)) return emptyList()
+        fun isExact(name: String) =
+            withoutArticle(tokenize(name).joinToString(" ")) == withoutArticle(query)
+
+        val similar = books.mapNotNull { catalogue.series(it.work) }
+            .distinct()
+            .filter { lookup.mayName(it.name) }
+        val named = similar.filter { lookup.tokens.startWordsOf(it.name) }
+        val found = named.ifEmpty { similar }
+            .map { SeriesBooks(it.name, catalogue.books(it.members)) }
+            .filter { it.books.size > 1 }
+            .distinct()
+        val separate = found.sortedByDescending { it.books.size }
+            .fold(emptyList<SeriesBooks>()) { kept, next ->
+                if (kept.any { it.sharesBooksWith(next) }) kept else kept + next
+            }
+        return found.filter(separate::contains).sortedBy { !isExact(it.name) }.take(limit)
+    }
+
+    private fun SeriesBooks.sharesBooksWith(other: SeriesBooks) =
+        books.any { book -> other.books.any { it.work == book.work } }
+
     private fun bestPopularity(segment: Segment, author: AuthorRecord) = catalogue
         .visibleWorks(segment, author.works)
         .maxOfOrNull(catalogue::popularity) ?: 0.0

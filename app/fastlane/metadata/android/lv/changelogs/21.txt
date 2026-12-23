@@ -1,8 +1,9 @@
+• Atveriet grāmatas no sava servera
+• Bezmaksas LibriVox audiogrāmatas, arī bezsaistē
+• Saglabājiet meklētos vārdus un atkārtojiet tos
+• Meklēšana: sērijas, žanrs un gads, iniciāļi kā J. K.
 • Nepārtraukta ritināšana lasītājā, atstarpe starp rindkopām, veselas rindas lapas beigās
 • Klausieties lasītājā: pieskarieties teikumam, turpiniet, kur beidzāt
 • Gada mērķis, ikdienas atgādinājums, lasīšanas dienu siltumkarte
 • Aizdodiet grāmatas un redziet, pie kā tās ir
-• Meklēšana: žanra un gada izvēlnes, iniciāļi kā J. K., sērijas pēc kārtas
 • Katalogi 33 valodās, lietotne 37
-• Mazākas tēmu pakas, balsis lejupielādē pa daļām
-• Vāki palielinās uz vietas, bezsaistes režīms sevi paskaidro

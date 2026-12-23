@@ -1,8 +1,9 @@
+• Öppna böcker från din egen server
+• Fria ljudböcker från LibriVox, även offline
+• Spara ord du slår upp och repetera dem
+• Sök: serier, genre och år, initialer som J. K.
 • Löpande rullning i läsaren, styckeavstånd, hela rader i slutet av sidan
 • Lyssna i läsaren: tryck på en mening för att börja, fortsätt där du slutade
 • Årsmål, daglig påminnelse, värmekarta över dina läsdagar
 • Låna ut böcker och se vem som har dem
-• Sök: menyer för genre och år, initialer som J. K., serier i ordning
 • Kataloger på 33 språk, appen på 37
-• Mindre ämnespaket, röster laddas ner i delar
-• Omslag växer på plats, offlineläget förklarar sig självt

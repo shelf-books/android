@@ -1,8 +1,9 @@
+• Otevírejte knihy z vlastního serveru
+• Volné audioknihy z LibriVoxu, i offline
+• Ukládejte vyhledaná slova a opakujte si je
+• Hledání: série, žánr a rok, iniciály jako J. K.
 • Plynulé posouvání ve čtečce, mezery mezi odstavci, celé řádky na konci stránky
 • Poslech přímo ve čtečce: začněte klepnutím na větu, pokračujte, kde jste skončili
 • Roční cíl, denní připomenutí, teplotní mapa dnů čtení
 • Půjčujte knihy a sledujte, kdo je má
-• Hledání: nabídky žánru a roku, iniciály jako J. K., série v pořadí
 • Katalogy ve 33 jazycích, aplikace ve 37
-• Menší tematické balíčky, hlasy se stahují po částech
-• Obálky se zvětšují na místě, režim offline se sám vysvětlí

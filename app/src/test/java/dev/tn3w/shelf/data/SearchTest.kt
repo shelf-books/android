@@ -53,6 +53,44 @@ private fun isCompanion(title: String) = Book(1, title).isCompanion
 
 class SearchTest {
     @Test
+    fun findsSeriesByNameWithTheirBooks() {
+        val books = listOf(
+            Fixture(10, "Lamp Road One", series = "Lamp Road"),
+            Fixture(20, "Lamp Road Two", series = "Lamp Road"),
+            Fixture(30, "Lamp Roadside", series = "Lamp Roadside Tales"),
+            Fixture(40, "Lamp Roadside Again", series = "Lamp Roadside Tales"),
+            Fixture(50, "Lamp Alone", series = "Lamp Alone"),
+            Fixture(60, "Camp One", series = "Camp Road"),
+            Fixture(70, "Camp Two", series = "Camp Road"),
+        )
+        val searcher = Searcher(Catalogue("en", listOf(segment(books)), null))
+        fun found(query: String): List<Pair<String, List<Int>>> {
+            val lookup = searcher.lookup(query)
+            return searcher.series(lookup, searcher.search(lookup, 50))
+                .map { (name, members) -> name to members.map { it.work } }
+        }
+        val road = "Lamp Road" to listOf(10, 20)
+        val tales = "Lamp Roadside Tales" to listOf(30, 40)
+        assertEquals(listOf(road, tales), found("lamp road"))
+        assertEquals(listOf(tales), found("lamp roadsi"))
+        assertEquals(listOf(tales), found("lamp roadsied"))
+        assertEquals(emptyList<Any>(), found("lamp alone"))
+        assertEquals(emptyList<Any>(), found("the"))
+        assertEquals(emptyList<Any>(), found("ann author"))
+    }
+
+    @Test
+    fun seriesOfTwoPacksAppearOnce() {
+        fun part(vararg works: Int) =
+            segment(works.map { Fixture(it, "Lamp Road $it", series = "Lamp Road") })
+        val parts = listOf(part(10, 20), part(20, 30, 40))
+        val searcher = Searcher(Catalogue("en", parts, null))
+        val lookup = searcher.lookup("lamp road")
+        val series = searcher.series(lookup, searcher.search(lookup, 50))
+        assertEquals(listOf(20, 30, 40), series.single().books.map { it.work })
+    }
+
+    @Test
     fun initialsFindAuthorsWithFullFirstNames() {
         val names = { query: String ->
             searcher.authors(searcher.lookup(query)).map { it.name }

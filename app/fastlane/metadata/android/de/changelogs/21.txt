@@ -1,8 +1,9 @@
+• Bücher vom eigenen Server öffnen
+• Freie Hörbücher von LibriVox, auch offline
+• Nachgeschlagene Wörter speichern und wiederholen
+• Suche: Reihen, Genre und Jahr, Initialen wie J. K.
 • Durchgehendes Scrollen im Reader, Absatzabstand, ganze Zeilen am Seitenende
 • Im Reader anhören: Satz antippen und starten, später dort weitermachen
 • Jahresziel, tägliche Erinnerung, Heatmap deiner Lesetage
 • Bücher verleihen und sehen, wer sie hat
-• Suche: Menüs für Genre und Jahr, Initialen wie J. K., Reihen in Reihenfolge
 • Kataloge in 33 Sprachen, die App in 37
-• Kleinere Themenpakete, Stimmen laden in Teilen
-• Cover wachsen an Ort und Stelle, der Offline-Modus erklärt sich selbst

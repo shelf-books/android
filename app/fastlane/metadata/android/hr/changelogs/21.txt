@@ -1,8 +1,9 @@
+• Otvaraj knjige s vlastitog poslužitelja
+• Besplatne zvučne knjige s LibriVoxa, i izvan mreže
+• Spremi potražene riječi i ponavljaj ih
+• Pretraga: serijali, žanr i godina, inicijali poput J. K.
 • Neprekidno pomicanje u čitaču, razmak između odlomaka, cijeli redci na kraju stranice
 • Slušaj u čitaču: dodirni rečenicu, nastavi gdje je stalo
 • Godišnji cilj, dnevni podsjetnik, toplinska karta dana čitanja
 • Posudi knjige i vidi tko ih ima
-• Pretraga: izbornici žanra i godine, inicijali poput J. K., serijali po redu
 • Katalozi na 33 jezika, aplikacija na 37
-• Manji tematski paketi, glasovi se preuzimaju u dijelovima
-• Naslovnice rastu na mjestu, izvanmrežni način sam se objašnjava

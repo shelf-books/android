@@ -155,6 +155,19 @@ private val volumePrefix = Regex(
 
 fun withoutVolumePrefix(text: String) = text.replace(volumePrefix, "")
 
+private val nameBreak = Regex("""^\s+[-–—]\s+(?=\p{L})""")
+private val volumeWord = Regex(
+    """\b(bd|band|book|buch|vol|volume|tome|tomo|teil|part|novel|folge)\b""",
+    RegexOption.IGNORE_CASE,
+)
+
+fun withoutSeriesName(title: String, series: String): String {
+    if (!title.startsWith(series, ignoreCase = true)) return title
+    val rest = title.drop(series.length)
+    if (!nameBreak.containsMatchIn(rest) || volumeWord.containsMatchIn(rest)) return title
+    return rest.replace(nameBreak, "")
+}
+
 fun yearSpan(books: List<Book>): String {
     val years = books.map { it.year }.filter { it > 0 }
     val first = years.minOrNull() ?: return ""
@@ -301,9 +314,10 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
         val authors =
             facts.authors.map { segment.author(it) }.map { Author(it.number, it.name) }
         val work = segment.work(local)
+        val series = facts.series.takeIf { it >= 0 }?.let(segment::series)
         return Book(
             work,
-            heads.title,
+            series?.let { withoutSeriesName(heads.title, it.name) } ?: heads.title,
             heads.subtitle,
             heads.alternate,
             authors,

@@ -371,6 +371,19 @@ class PackForTest {
     }
 
     @Test
+    fun titlesDropTheNameOfTheirSeries() {
+        assertEquals("Low Tide", withoutSeriesName("Lamp Road - Low Tide", "Lamp Road"))
+        assertEquals("Low Tide", withoutSeriesName("LAMP ROAD – Low Tide", "Lamp Road"))
+        listOf(
+            "Lamp Road", "Lamp Road - Band 2", "Lamp Road - 2", "Lamp Road : A History",
+            "Lamp Roads - Low Tide", "Low Tide - Lamp Road",
+        ).forEach { assertEquals(it, withoutSeriesName(it, "Lamp Road")) }
+        val tide = Fixture(10, "Lamp Road - Low Tide", series = "Lamp Road")
+        val catalogue = Catalogue("en", listOf(segment(listOf(tide))), null)
+        assertEquals("Low Tide", catalogue.book(10)?.title)
+    }
+
+    @Test
     fun searchSuggestsOnlyThemesWithBooks() {
         val howl = Fixture(10, "Moon Howl", themes = listOf("werewolves"))
         val catalogue = Catalogue("en", listOf(segment(listOf(howl))), null)

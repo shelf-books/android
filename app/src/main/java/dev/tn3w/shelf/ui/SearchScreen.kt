@@ -23,6 +23,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,12 +37,14 @@ import dev.tn3w.shelf.data.*
 import kotlinx.coroutines.*
 
 private const val RESULT_LIMIT = 50
+private const val SERIES_DEPTH = 250
 private const val LIBRARY_LIMIT = 3
 private const val KEYWORD_LIMIT = 90
 
 data class Results(
     val completions: List<String>,
     val authors: List<Author>,
+    val series: List<SeriesBooks>,
     val books: List<Book>,
     val facets: List<Tag>,
     val suggested: Wish,
@@ -56,7 +59,8 @@ private fun Loaded.results(
 ): Results {
     if (query.isBlank()) return keywordResults(filter, keywords)
     val lookup = searcher.lookup(query, job)
-    val unfiltered = searcher.search(lookup, RESULT_LIMIT, job).filter(keywords::matches)
+    val ranked = searcher.search(lookup, SERIES_DEPTH, job)
+    val unfiltered = ranked.take(RESULT_LIMIT).filter(keywords::matches)
     val books = if (filter.narrows) {
         searcher.search(lookup, RESULT_LIMIT, job, filter).filter(keywords::matches)
     } else {
@@ -69,6 +73,7 @@ private fun Loaded.results(
     return Results(
         if (refining) emptyList() else searcher.complete(lookup, unfiltered),
         if (refining) emptyList() else searcher.authors(lookup, job = job),
+        if (refining) emptyList() else searcher.series(lookup, ranked),
         listOfNotNull(isbn) + books.filter { it.work != isbn?.work },
         facetTags(unfiltered, filter),
         Wish(
@@ -82,7 +87,8 @@ private fun Loaded.keywordResults(filter: SearchFilter, keywords: Keywords): Res
     val wished = recommender.wished(keywords.wish(catalogue.tags), KEYWORD_LIMIT)
     val none = Wish(emptyList(), emptyList())
     val books = wished.filtered(filter)
-    return Results(emptyList(), emptyList(), books, facetTags(wished, filter), none)
+    val facets = facetTags(wished, filter)
+    return Results(emptyList(), emptyList(), emptyList(), books, facets, none)
 }
 
 private fun Loaded.facetTags(books: List<Book>, filter: SearchFilter) =
@@ -245,9 +251,12 @@ fun SearchScreen(navigator: Navigator) {
                     },
                 ) { AuthorAvatar(author, 36.dp) }
             }
+            val series = current.series.takeUnless { onlyReadable }.orEmpty()
+            series(series, navigator, openBook)
             val ownedBooks = owned.map { it.toBook() }
             books(R.string.in_library, ownedBooks, "owned", selection, openBook)
-            val catalogue = R.string.catalogue.takeIf { owned.isNotEmpty() }
+            val grouped = owned.isNotEmpty() || series.isNotEmpty()
+            val catalogue = R.string.catalogue.takeIf { grouped }
             books(catalogue, found, "search", selection, openBook)
             item(key = "own") {
                 IconSuggestionRow(
@@ -320,6 +329,21 @@ private fun SuggestedKeywords(
                 onPick(keywords.exclude(tag.id))
             }
         }
+    }
+}
+
+private fun LazyListScope.series(
+    series: List<SeriesBooks>,
+    navigator: Navigator,
+    onOpen: (Book, String) -> Unit,
+) = items(series, key = { "series-${it.books.first().work}" }) { (name, books) ->
+    val first = books.first().work
+    val count = pluralStringResource(R.plurals.books_in_series, books.size, books.size)
+    Column(Modifier.animateItem()) {
+        BookSection(
+            name, books, "series-$first", onOpen, count,
+            { navigator.series(first) }, shared = false, curated = false,
+        )
     }
 }
 

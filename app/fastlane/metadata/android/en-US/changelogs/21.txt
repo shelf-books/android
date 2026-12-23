@@ -1,8 +1,9 @@
+• Open books from your own server
+• Free LibriVox audiobooks, offline too
+• Save words you look up and review them later
+• Search: series with their books, genre and year menus, initials like J. K.
 • Continuous scrolling in the reader, paragraph spacing, whole lines at page ends
 • Listen inside the reader: tap a sentence to start, reopen where you stopped
 • Yearly goal, daily reminder, a heatmap of your reading days
 • Lend books and see who has them
-• Search: genre and year menus, initials like J. K., series in order
 • Catalogues in 33 languages, the app in 37
-• Smaller topic packs, voices download in parts
-• Covers grow in place, offline mode explains itself
