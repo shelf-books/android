@@ -237,7 +237,7 @@ Book data:
 <a href="https://www.bnf.fr/fr/les-donnees-de-la-bnf">BnF</a> France (Licence Ouverte) ·
 <a href="https://libris.kb.se/">LIBRIS</a> Sweden (CC0) ·
 <a href="https://data.bn.org.pl/">BN</a> Poland (CC0) ·
-<a href="https://aleph.nkp.cz/data/">NKP</a> Czech Republic (CC0) ·
+<a href="https://aleph.nkp.cz/data/">NKP and the Czech union catalogue</a> (CC0) ·
 <a href="https://lod.nl.go.kr/">NLK</a> Korea (KOGL type 1) ·
 <a href="https://data.nationallibrary.fi/">Fennica</a> Finland (CC0) ·
 <a href="https://bl.iro.bl.uk/server/api/core/items/d194ffaf-4d53-4313-b6f2-25a97f92e99f">BNB</a> UK (CC0) ·
@@ -259,7 +259,6 @@ of Informatics (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0
 <a href="https://data.norge.no/en/datasets/d1da7028-d509-3478-86ad-ea65b2089993">Nasjonalbiblioteket</a>
 Norway via Sikt (<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>) ·
 <a href="https://labs.onb.ac.at/en/dataset/catalogue/">ÖNB Labs / Österreichische Nationalbibliothek</a> (CC0) ·
-<a href="https://data.gov.lt/datasets/2625/">Lietuvos nacionalinė Martyno Mažvydo biblioteka</a> LIBIS (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) ·
 <a href="https://www.bib-bvb.de/web/b3kat/open-data">B3Kat</a> Germany (CC0) ·
 <a href="https://wiki.k10plus.de/display/K10PLUS/Open+Data">K10plus</a> Germany (CC0).
 Voice models list their own open licence and source in the app.

@@ -61,7 +61,7 @@ private val SOURCES = listOf(
     nationalLibrary("LIBRIS (National Library of Sweden)", "https://libris.kb.se/", "sv"),
     nationalLibrary("National Library of Poland (BN)", "https://data.bn.org.pl/", "pl"),
     nationalLibrary(
-        "National Library of the Czech Republic (NKP)",
+        "National Library of the Czech Republic (NKP) and union catalogue",
         "https://aleph.nkp.cz/data/",
         "cs",
     ),
@@ -101,13 +101,6 @@ private val SOURCES = listOf(
         "https://dati.lnb.lv/",
         "lv",
         "ru",
-    ),
-    CatalogueSource(
-        "National Library of Lithuania (LIBIS)",
-        R.string.provides_editions,
-        "CC BY-NC 4.0",
-        "https://data.gov.lt/datasets/2625/",
-        setOf("lt", "ru"),
     ),
     nationalLibrary(
         "National Library of Portugal (BNP)",
