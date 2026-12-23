@@ -1,10 +1,11 @@
 • Czytaj, słuchając audiobooków, także z LibriVox
 • PDF: zaznaczaj, szukaj lub pokaż jako tekst
-• Automatyczne i ciągłe przewijanie, dwie strony na szerokich ekranach
+• Automatyczne i ciągłe przewijanie, dwie strony
 • Synchronizacja pozycji z KOReaderem
 • Opcjonalny katalog online, szczegóły książek i postacie
 • Czytanie na głos bez przerw: stuknij zdanie
+• Tłumaczenie zdania lub strony offline
 • Otwieraj książki z własnego serwera
-• Cel roczny, codzienne przypomnienie, mapa cieplna dni czytania
+• Cel roczny, codzienne przypomnienie, mapa cieplna
 • Pożyczaj książki i sprawdzaj, kto je ma
 • Katalogi w 33 językach, aplikacja w 37

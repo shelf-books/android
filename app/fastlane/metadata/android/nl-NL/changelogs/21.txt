@@ -1,10 +1,11 @@
 • Lees mee met luisterboeken, ook gratis van LibriVox
 • PDF: markeer, zoek of toon als tekst
-• Automatisch en doorlopend scrollen, twee pagina's op brede schermen
+• Automatisch en doorlopend scrollen, twee pagina's
 • Synchroniseer je leespositie met KOReader
 • Optionele online catalogus, boekdetails en personages
 • Voorlezen zonder pauzes: tik op een zin om te starten
+• Vertaal een zin of pagina offline
 • Open boeken vanaf je eigen server
-• Jaardoel, dagelijkse herinnering, heatmap van je leesdagen
+• Jaardoel, dagelijkse herinnering, leesheatmap
 • Leen boeken uit en zie wie ze heeft
 • Catalogi in 33 talen, de app in 37

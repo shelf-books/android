@@ -1,10 +1,11 @@
 • Vừa nghe vừa đọc sách nói, cả sách miễn phí của LibriVox
 • PDF: tô sáng, tìm kiếm hoặc hiển thị dạng văn bản
-• Cuộn tự động và liên tục, hai trang trên màn hình rộng
+• Cuộn tự động và liên tục, xem hai trang
 • Đồng bộ vị trí đọc với KOReader
 • Danh mục trực tuyến tùy chọn, chi tiết sách và nhân vật
 • Đọc to không ngắt quãng: nhấn vào một câu để bắt đầu
+• Dịch câu hoặc trang khi ngoại tuyến
 • Mở sách từ máy chủ của bạn
-• Mục tiêu năm, nhắc nhở hằng ngày, bản đồ nhiệt các ngày đọc
+• Mục tiêu năm, nhắc nhở hằng ngày, bản đồ nhiệt
 • Cho mượn sách và xem ai đang giữ
 • Danh mục bằng 33 ngôn ngữ, ứng dụng bằng 37

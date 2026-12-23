@@ -1,10 +1,11 @@
 • Leia a ouvir audiolivros, também gratuitos do LibriVox
 • PDF: destaque, pesquise ou mostre como texto
-• Deslocamento automático e contínuo, duas páginas em ecrãs largos
+• Deslocamento automático e contínuo, página dupla
 • Sincronize a posição com o KOReader
 • Catálogo online opcional, detalhes e personagens
 • Leitura em voz alta sem pausas: toque numa frase
+• Traduza uma frase ou página offline
 • Abra livros do seu próprio servidor
-• Objetivo anual, lembrete diário, mapa de calor dos dias de leitura
+• Objetivo anual, lembrete diário, mapa de calor
 • Empreste livros e veja quem os tem
 • Catálogos em 33 línguas, a app em 37

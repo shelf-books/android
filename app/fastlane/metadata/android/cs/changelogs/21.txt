@@ -1,10 +1,11 @@
 • Čtení při poslechu audioknih, i volných z LibriVoxu
 • PDF: zvýrazňování, hledání, zobrazení jako text
-• Automatické i plynulé posouvání, dvě stránky na širokých obrazovkách
+• Automatické i plynulé posouvání, dvoustrany
 • Synchronizace pozice s KOReaderem
 • Volitelný online katalog, údaje o knihách a postavy
 • Předčítání bez mezer: začněte klepnutím na větu
+• Překlad věty nebo stránky offline
 • Otevírejte knihy z vlastního serveru
-• Roční cíl, denní připomenutí, teplotní mapa dnů čtení
+• Roční cíl, denní připomenutí, teplotní mapa čtení
 • Půjčujte knihy a sledujte, kdo je má
 • Katalogy ve 33 jazycích, aplikace ve 37

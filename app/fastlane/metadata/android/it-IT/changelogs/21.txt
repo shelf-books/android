@@ -1,10 +1,11 @@
 • Leggi ascoltando gli audiolibri, anche gratuiti di LibriVox
 • PDF: evidenzia, cerca o mostra come testo
-• Scorrimento automatico e continuo, due pagine sugli schermi larghi
+• Scorrimento automatico e continuo, doppia pagina
 • Sincronizza la posizione con KOReader
 • Catalogo online facoltativo, dettagli e personaggi
 • Lettura ad alta voce senza pause: tocca una frase
-• Apri i libri dal tuo server
-• Obiettivo annuale, promemoria giornaliero, mappa di calore delle letture
+• Traduci una frase o pagina offline
+• Apri libri dal tuo server
+• Obiettivo annuale, promemoria giornaliero, mappa di calore
 • Presta i libri e vedi chi li ha
 • Cataloghi in 33 lingue, l’app in 37

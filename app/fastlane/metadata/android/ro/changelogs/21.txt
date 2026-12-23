@@ -1,10 +1,11 @@
 • Citește ascultând cărți audio, și gratuite de la LibriVox
 • PDF: evidențiază, caută sau afișează ca text
-• Derulare automată și continuă, două pagini pe ecrane late
+• Derulare automată și continuă, pagini duble
 • Sincronizează poziția cu KOReader
 • Catalog online opțional, detalii și personaje
 • Citire cu voce tare fără pauze: atinge o propoziție
+• Tradu o propoziție sau o pagină offline
 • Deschide cărți de pe serverul tău
-• Obiectiv anual, memento zilnic, hartă termică a zilelor de lectură
+• Obiectiv anual, memento zilnic, hartă termică
 • Împrumută cărți și vezi la cine sunt
 • Cataloage în 33 de limbi, aplicația în 37

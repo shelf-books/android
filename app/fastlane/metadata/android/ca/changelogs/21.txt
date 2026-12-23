@@ -1,10 +1,11 @@
 • Llegeix i escolta audiollibres, també gratuïts de LibriVox
 • PDF: ressalta, cerca o mostra com a text
-• Desplaçament automàtic i continu, dues pàgines en pantalles amples
+• Desplaçament automàtic i continu, doble pàgina
 • Sincronitza la posició amb KOReader
 • Catàleg en línia opcional, detalls i personatges
 • Lectura en veu alta sense talls: toca una frase
+• Tradueix una frase o pàgina sense connexió
 • Obre llibres des del teu servidor
-• Objectiu anual, recordatori diari, mapa de calor dels dies de lectura
+• Objectiu anual, recordatori diari, mapa de calor
 • Deixa llibres i mira qui els té
-• Catàlegs en 33 llengües, l’aplicació en 37
+• Catàlegs en 33 llengües, l’app en 37

@@ -1,10 +1,11 @@
 • Lue mukana äänikirjoissa, myös LibriVoxin vapaissa
 • PDF: korosta, hae tai näytä tekstinä
-• Automaattinen ja jatkuva vieritys, kaksi sivua leveillä näytöillä
+• Automaattinen ja jatkuva vieritys, kaksi sivua
 • Synkronoi lukukohta KOReaderin kanssa
 • Valinnainen verkkoluettelo, kirjan tiedot ja henkilöt
 • Ääneen luku ilman katkoja: napauta virkettä
+• Käännä virke tai sivu ilman verkkoa
 • Avaa kirjoja omalta palvelimeltasi
-• Vuositavoite, päivittäinen muistutus, lukupäivien lämpökartta
+• Vuositavoite, päivittäinen muistutus, lämpökartta
 • Lainaa kirjoja ja näe, kenellä ne ovat
 • Luettelot 33 kielellä, sovellus 37 kielellä

@@ -1,10 +1,11 @@
 • Skaitykite klausydamiesi, ir nemokamų LibriVox knygų
 • PDF: žymėjimas, paieška, teksto rodinys
-• Automatinis ir ištisinis slinkimas, du puslapiai plačiame ekrane
+• Automatinis ir ištisinis slinkimas, du puslapiai
 • Sinchronizavimas su KOReader
-• Pasirenkamas internetinis katalogas, knygų duomenys, veikėjai
+• Pasirenkamas internetinis katalogas, duomenys, veikėjai
 • Skaitymas balsu be pauzių: bakstelėkite sakinį
-• Atverkite knygas iš savo serverio
-• Metų tikslas, dienos priminimas, skaitymo dienų šilumos žemėlapis
+• Sakinio ar puslapio vertimas neprisijungus
+• Knygos iš savo serverio
+• Metų tikslas, dienos priminimas, šilumos žemėlapis
 • Skolinkite knygas ir matykite, kas jas turi
 • Katalogai 33 kalbomis, programėlė – 37

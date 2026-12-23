@@ -1,9 +1,10 @@
 • Læs med i lydbøger, også gratis fra LibriVox
 • PDF: fremhæv, søg eller vis som tekst
-• Automatisk og løbende rulning, to sider på brede skærme
+• Automatisk og løbende rulning, to sider ad gangen
 • Synkroniser din position med KOReader
 • Valgfrit onlinekatalog, bogdetaljer og personer
 • Oplæsning uden pauser: tryk på en sætning for at starte
+• Oversæt en sætning eller side offline
 • Åbn bøger fra din egen server
 • Årligt mål, daglig påmindelse, varmekort over dine læsedage
 • Lån bøger ud, og se, hvem der har dem

@@ -1,10 +1,11 @@
 • Olvasás hangoskönyv hallgatása közben, LibriVoxszal is
 • PDF: kiemelés, keresés, szövegnézet
-• Automatikus és folyamatos görgetés, két oldal széles képernyőn
+• Automatikus és folyamatos görgetés, kétoldalas nézet
 • Szinkronizálás a KOReaderrel
 • Választható online katalógus, könyvadatok, szereplők
 • Szünetmentes felolvasás: koppints egy mondatra
+• Mondat vagy oldal fordítása offline
 • Könyvek megnyitása saját szerverről
-• Éves cél, napi emlékeztető, hőtérkép az olvasási napjaidról
+• Éves cél, napi emlékeztető, olvasási hőtérkép
 • Adj kölcsön könyveket, és lásd, kinél vannak
-• Katalógusok 33 nyelven, az alkalmazás 37 nyelven
+• Katalógusok 33 nyelven, az app 37 nyelven

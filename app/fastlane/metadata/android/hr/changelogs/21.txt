@@ -1,10 +1,11 @@
 • Čitaj uz slušanje zvučnih knjiga, i besplatnih s LibriVoxa
 • PDF: isticanje, pretraga, prikaz kao tekst
-• Automatsko i neprekidno pomicanje, dvije stranice na širokim zaslonima
+• Automatsko i neprekidno pomicanje, dvije stranice
 • Sinkronizacija mjesta s KOReaderom
-• Neobavezan mrežni katalog, podaci o knjizi i likovi
+• Neobavezan mrežni katalog, podaci i likovi
 • Čitanje naglas bez prekida: dodirni rečenicu
+• Offline prijevod rečenice ili stranice
 • Otvaraj knjige s vlastitog poslužitelja
-• Godišnji cilj, dnevni podsjetnik, toplinska karta dana čitanja
+• Godišnji cilj, dnevni podsjetnik, toplinska karta
 • Posudi knjige i vidi tko ih ima
 • Katalozi na 33 jezika, aplikacija na 37

@@ -1,10 +1,11 @@
-• Lisez en écoutant un livre audio, même de LibriVox
+• Lisez en écoutant un livre audio, même LibriVox
 • PDF : surlignez, cherchez ou affichez en texte
-• Défilement automatique et continu, deux pages sur écran large
+• Défilement automatique et continu, double page
 • Synchronisation avec KOReader
 • Catalogue en ligne facultatif, détails et personnages
 • Lecture vocale sans coupure : touchez une phrase
-• Ouvrez des livres depuis votre serveur
-• Objectif annuel, rappel quotidien, carte thermique de vos lectures
+• Traduction hors ligne : phrase ou page
+• Ouvrez les livres de votre serveur
+• Objectif annuel, rappel quotidien, carte thermique
 • Prêtez vos livres et voyez qui les a
 • Catalogues en 33 langues, l’appli en 37

@@ -1,9 +1,10 @@
 • Läs med i ljudböcker, även fria från LibriVox
 • PDF: markera, sök eller visa som text
-• Automatisk och löpande rullning, två sidor på breda skärmar
+• Automatisk och löpande rullning, två sidor
 • Synka läspositionen med KOReader
 • Valfri onlinekatalog, bokdetaljer och karaktärer
 • Uppläsning utan avbrott: tryck på en mening för att börja
+• Översätt en mening eller sida offline
 • Öppna böcker från din egen server
 • Årsmål, daglig påminnelse, värmekarta över dina läsdagar
 • Låna ut böcker och se vem som har dem

@@ -1,10 +1,11 @@
 • Lasiet līdzi audiogrāmatām, arī bezmaksas no LibriVox
 • PDF: izceliet, meklējiet, rādiet kā tekstu
-• Automātiska un nepārtraukta ritināšana, divas lappuses platos ekrānos
+• Automātiska un nepārtraukta ritināšana, divas lappuses
 • Vietas sinhronizācija ar KOReader
 • Izvēles tiešsaistes katalogs, grāmatu dati, varoņi
 • Lasīšana balsī bez pauzēm: pieskarieties teikumam
-• Atveriet grāmatas no sava servera
-• Gada mērķis, ikdienas atgādinājums, lasīšanas dienu siltumkarte
-• Aizdodiet grāmatas un redziet, pie kā tās ir
+• Teikuma vai lappuses tulkošana bezsaistē
+• Grāmatas no sava servera
+• Gada mērķis, ikdienas atgādinājums, siltumkarte
+• Aizdodiet grāmatas un redziet, kam tās ir
 • Katalogi 33 valodās, lietotne 37
