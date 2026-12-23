@@ -8,21 +8,13 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 </p>
 
 <p align="center">
-<a href="https://github.com/shelf-books/android/releases/latest"><img src="https://img.shields.io/github/v/release/shelf-books/android?label=version&color=2e7d32" alt="Latest version"></a>
-<img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-2e7d32" alt="Android 8.0 or newer, API 26">
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2e7d32" alt="MIT license"></a>
-<a href="https://github.com/shelf-books/android/actions/workflows/ci.yml"><img src="https://github.com/shelf-books/android/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
-</p>
-
-<p align="center">
 <a href="https://dl.shlf.bid/latest/shelf.apk"><img src="https://dl.shlf.bid/badges/v2/get-it-on-github.png" height="60" alt="Get it on GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%257B%2522id%2522%253A%2522dev.tn3w.shelf%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252Fshelf-books%252Fandroid%2522%252C%2522author%2522%253A%2522shelf-books%2522%252C%2522name%2522%253A%2522Shelf%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255Eshelf%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D"><img src="https://dl.shlf.bid/badges/v2/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
 <a href="https://f-droid.org/packages/dev.tn3w.shelf/"><img src="https://dl.shlf.bid/badges/v2/get-it-on.png" height="60" alt="Get it on F-Droid"></a>
 </p>
 
 <p align="center">
-<a href="#why-shelf">Features</a> · <a href="#questions">Questions</a> ·
-<a href="#for-developers">For developers</a> · <a href="#support-shelf">Support</a>
+<a href="https://github.com/shelf-books/android/releases/latest"><img src="https://img.shields.io/github/v/release/shelf-books/android?style=flat-square&label=Android%208%2B%20(API%2026)&labelColor=2b2b2b&color=E4572E" alt="Latest version, for Android 8 (API 26) or newer"></a>
 </p>
 
 <p align="center">
