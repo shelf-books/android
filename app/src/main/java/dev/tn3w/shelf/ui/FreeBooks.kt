@@ -40,27 +40,43 @@ fun FreeBookSettings(navigator: Navigator) {
     val side = Modifier.padding(horizontal = ScreenPadding)
     Hint(hint, side.padding(top = 12.dp))
     if (offline) OfflineNote(side.padding(top = 8.dp))
+    val catalogs by shelfViewModel().catalogs.all.collectAsStateWithLifecycle()
+    val (bundled, own) = catalogs.partition { it.isBundled }
     SettingsGroup {
-        CatalogRows(navigator, settings, update, enabled = !offline)
+        CatalogRows(bundled, navigator, settings, update, enabled = !offline)
         shelfViewModel().sources.bundled.forEach {
             ProviderSwitch(Provider(it), settings, update, enabled = !offline)
         }
+        CatalogRows(own, navigator, settings, update, enabled = !offline)
+        OwnSourceRows(settings, update, enabled = !offline)
         AddSourceRow()
+        ExportSourcesRow()
     }
     DefaultSource(settings, update)
-    SettingsGroup { AdvancedSourcesRow(settings, update, enabled = !offline) }
 }
 
 @Composable
 private fun DefaultSource(settings: Settings, update: SettingsUpdate) {
     val sources = rememberOwnSources(shelfViewModel().bookLanguage(settings))
     if (sources.isEmpty()) return
-    val options = listOf(stringResource(R.string.start) to "") +
-        sources.map { stringResource(R.string.open_from, it.name) to it.id }
-    val current = settings.defaultSource.takeIf { id -> sources.any { it.id == id } }
-    Column(Modifier.padding(horizontal = ScreenPadding).padding(top = 22.dp)) {
-        ChoiceGroup(stringResource(R.string.book_button), options, current.orEmpty()) {
-            update { settings -> settings.copy(defaultSource = it) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(R.string.book_button)
+    val options = mapOf("" to stringResource(R.string.start)) +
+        sources.associate { it.id to stringResource(R.string.open_from, it.name) }
+    val current = settings.defaultSource.takeIf { it in options }.orEmpty()
+    SettingsGroup {
+        LinkRow(title, options[current]) { choosing = true }
+    }
+    if (!choosing) return
+
+    Sheet({ choosing = false }, title, padded = false) {
+        Column {
+            options.forEach { (id, label) ->
+                SettingRow(label, onClick = {
+                    choosing = false
+                    update { it.copy(defaultSource = id) }
+                }) { Check(id == current) }
+            }
         }
     }
 }

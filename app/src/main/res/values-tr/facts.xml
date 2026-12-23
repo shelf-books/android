@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>yazar</item>
+        <item>roman yazarı</item>
+        <item>senarist</item>
+        <item>çocuk romanı yazarı</item>
+        <item>gazeteci</item>
+        <item>şair</item>
+        <item>bilimkurgu yazarı</item>
+        <item>oyun yazarı</item>
+        <item>filozof</item>
+        <item>deneme yazarı</item>
+        <item>akademisyen</item>
+        <item>yazar</item>
+        <item>öykü yazarı</item>
+        <item>nesir yazarı</item>
+        <item>öğretmen</item>
+        <item>çevirmen</item>
+        <item>otobiyografi yazarı</item>
+        <item>gençlik edebiyatı yazarı</item>
+        <item>film yapımcısı</item>
+        <item>illüstratör</item>
+        <item>edebiyat eleştirmeni</item>
+        <item>kurgu olmayan eser yazarı</item>
+        <item>ressam</item>
+        <item>blogger</item>
+        <item>avukat</item>
+        <item>libretto yazarı</item>
+        <item>psikolog</item>
+        <item>oyuncu</item>
+        <item>siyasetçi</item>
+        <item>bilgisayar bilimci</item>
+        <item>fotoğrafçı</item>
+        <item>girişimci</item>
+        <item>biyograf</item>
+        <item>doktor</item>
+        <item>pedagog</item>
+        <item>ekonomist</item>
+        <item>çizgi roman yazarı</item>
+        <item>iş insanı</item>
+        <item>günce yazarı</item>
+        <item>senarist</item>
+        <item>film yönetmeni</item>
+        <item>politika yazarı</item>
+        <item>mühendis</item>
+        <item>motivasyon konuşmacısı</item>
+        <item>profesör</item>
+        <item>Savaş muhabiri</item>
+        <item>öğretim görevlisi</item>
+        <item>besteci</item>
+        <item>matematikçi</item>
+        <item>Yürütücü yapımcı</item>
+        <item>müzisyen</item>
+        <item>hukukçu</item>
+        <item>psikoterapist</item>
+        <item>tarihçi</item>
+        <item>yayımcı</item>
+        <item>podcast yayıncısı</item>
+        <item>karikatürist</item>
+        <item>dilci</item>
+        <item>söz yazarı</item>
+        <item>televizyon yapımcısı</item>
+        <item>köşe yazarı</item>
+        <item>dramaturg</item>
+        <item>asker</item>
+        <item>bilim yazarı</item>
+        <item>hiciv yazarı</item>
+        <item>yaşam koçu</item>
+        <item>sosyolog</item>
+        <item>bilimi halka sevdiren</item>
+        <item>akademisyen</item>
+        <item>fizikçi</item>
+        <item>subay</item>
+        <item>müşavir</item>
+        <item>televizyon yazarı</item>
+        <item>seyahat yazarı</item>
+        <item>editör</item>
+        <item>ilahiyatçı</item>
+        <item>siyaset kuramcısı</item>
+        <item>diplomat</item>
+        <item>Psikiyatr</item>
+        <item>Nörolog</item>
+        <item>kozmolog</item>
+        <item>hayvan bilimci</item>
+        <item>bilim insanı</item>
+        <item>yatırımcı</item>
+        <item>yönetmen</item>
+        <item>sanatçı</item>
+        <item>insan hakları savunucusu</item>
+        <item>karikatürist</item>
+        <item>mucit</item>
+        <item>kâşif</item>
+        <item>Danışman</item>
+        <item>seslendirmen</item>
+        <item>Avusturya-Macaristan İmparatorluğu</item>
+        <item>Çin Halk Cumhuriyeti</item>
+        <item>Rusya Sovyet Federatif Sosyalist Cumhuriyeti</item>
+        <item>Nazi Almanyası</item>
+        <item>Britanya İmparatorluğu</item>
+        <item>Qing Hanedanı</item>
+        <item>Antik Yunanistan</item>
+        <item>Bizans İmparatorluğu</item>
+        <item>Kutsal Roma Cermen İmparatorluğu</item>
+        <item>Osmanlı İmparatorluğu</item>
+        <item>Prusya Krallığı</item>
+        <item>Hollanda Krallığı</item>
+        <item>Rus İmparatorluğu</item>
+        <item>Yugoslavya</item>
+        <item>Weimar Cumhuriyeti</item>
+        <item>Alman İmparatorluğu</item>
+        <item>Fransa Krallığı</item>
+        <item>Britanya Hindistanı</item>
+        <item>Avusturya İmparatorluğu</item>
+        <item>Floransa Cumhuriyeti</item>
+        <item>Büyük Britanya Krallığı</item>
+        <item>Birleşik Hollanda Cumhuriyeti</item>
+        <item>Macaristan Krallığı</item>
+        <item>İtalya Krallığı</item>
+        <item>Büyük Britanya ve İrlanda Birleşik Krallığı</item>
+        <item>İngiltere Krallığı</item>
+        <item>Japon İmparatorluğu</item>
+        <item>Birleşik Krallık Filistin Mandası</item>
+        <item>İkinci Polonya Cumhuriyeti</item>
+        <item>Çin Cumhuriyeti</item>
+        <item>Antik Roma</item>
+        <item>Fildişi Sahili</item>
+        <item>Filistin</item>
+        <item>Türkiye</item>
+        <item>Çekya</item>
+        <item>Bosna Hersek</item>
+        <item>Myanmar</item>
+        <item>Kongo Demokratik Cumhuriyeti</item>
+        <item>Hong Kong</item>
+        <item>Sovyet Sosyalist Cumhuriyetler Birliği</item>
+        <item>Çekoslovakya</item>
+        <item>haymatlos</item>
+        <item>Doğu Almanya</item>
+        <item>Amerikan İngilizcesi</item>
+        <item>İngiliz İngilizcesi</item>
+        <item>Eski Fransızca</item>
+        <item>Grekçe</item>
+        <item>Orta İngilizce</item>
+        <item>Klasik Çince</item>
+        <item>Eski İngilizce</item>
+        <item>Avustralya İngilizcesi</item>
+        <item>Avusturya Almancası</item>
+        <item>İsviçre Almancası</item>
+        <item>Standart Çince</item>
+        <item>Brezilya Portekizcesi</item>
+        <item>İngiltere</item>
+        <item>İskoçya</item>
+        <item>Galler</item>
+        <item>Kuzey İrlanda</item>
+    </string-array>
+</resources>

@@ -39,21 +39,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 
-data class Details(
-    val book: Book,
-    val description: Description,
-    val tags: List<Pair<Int, String>>,
-    val mayBeFree: Boolean,
-    val website: String,
-)
-
 private class Fetch(val label: String, val action: () -> Unit)
-
-data class Related(
-    val series: SeriesBooks?,
-    val byAuthor: List<Book>,
-    val similar: List<Book>,
-)
 
 class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
     private val _offers = MutableStateFlow<Map<Any, Download>>(emptyMap())
@@ -61,24 +47,11 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
     private var transferring: Job? = null
     var findFree by mutableStateOf(false)
     var openFrom by mutableStateOf<String?>(null)
-    val details = catalogueState {
-        val source = catalogueOf(work) ?: return@catalogueState null
-        val book = source.book(work) ?: return@catalogueState null
-        val tags = shownTags(book.tags.mapNotNull(source.tags::getOrNull))
-            .map { it.id to it.label }
-        val born = book.authors.firstOrNull()?.let(source::authorBorn) ?: 0
-        val free = mayBePublicDomain(book.year, born)
-        val website = bookWebsite(work, source.language)
-        Details(book, source.description(work), tags, free, website)
+    val page = bookState { page(work) }
+    val details = moreDetails(page, BookPage::details) {
+        app.bookApi.work(work, it.book.language)
     }
-    val related = catalogueState {
-        val found = book(work) ?: return@catalogueState null
-        Related(
-            recommender.series(found),
-            recommender.byAuthor(found),
-            recommender.recommended(RecommendSeed.Work(seedBook(work) ?: found)),
-        )
-    }
+    val related = bookState(page.filterNotNull()) { related(it) }
 
     fun changeCover(book: Book, shelf: Shelf?, image: Uri) {
         detached {
@@ -93,7 +66,7 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
 
     suspend fun coverVariants(book: Book): List<String> {
         val language = book.language.ifEmpty {
-            loaded.value?.catalogueOf(book.work)?.language.orEmpty()
+            books.value?.languageOf(book.work).orEmpty()
         }
         val editions = editionCovers(book.work, language)
         return coverVariants(book, isbnsOf(book, catalogue = true), editions)
@@ -166,13 +139,15 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
 fun BookScreen(work: Int, origin: String, navigator: Navigator) {
     val viewModel = shelfViewModel { BookViewModel(it, work) }
     val saved by viewModel.library.saved.collectAsStateWithLifecycle(emptyList())
+    val page by viewModel.page.collectAsStateWithLifecycle()
     val details by viewModel.details.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val related by viewModel.related.collectAsStateWithLifecycle()
     val progress by viewModel.library.progress.collectAsStateWithLifecycle(emptyMap())
     val highlights by viewModel.library.highlights.collectAsStateWithLifecycle(emptyMap())
     val entry = saved.firstOrNull { it.work == work }
     val opened = remember(work) { openedBook?.takeIf { it.work == work } }
-    val book = details?.book ?: entry?.toBook() ?: opened
+    val book = page?.book ?: entry?.toBook() ?: opened
     val position = progress[work]
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val dismissed by viewModel.library.dismissed.collectAsStateWithLifecycle(emptySet())
@@ -191,7 +166,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
     val hasAudio = work in audiobooks
     val canGet = online && !(hasFile && hasAudio) && book?.isLocal == false
     val canFetch = canGet && !hasFile
-    val mayBeFree = details?.mayBeFree == true
+    val mayBeFree = page?.mayBeFree == true
     val getFree = { viewModel.findFree = true }
     val language = settings?.let(viewModel::bookLanguage).orEmpty()
     val sources = rememberOwnSources(language).takeIf { canFetch }.orEmpty()
@@ -228,13 +203,17 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                     viewModel, import, fetch,
                 )
             }
-            val tags = details?.tags.orEmpty()
+            val tags = page?.tags.orEmpty()
             if (tags.isNotEmpty()) item { TagFlow(tags, navigator) }
-            val description = details?.description?.takeIf { it.text.isNotBlank() }
+            if (page == null && unreachable) {
+                item { Unreachable(viewModel::retry) }
+            }
+            val description = page?.description?.takeIf { it.text.isNotBlank() }
             if (description != null) {
                 item { SectionHeader(stringResource(R.string.about_book)) }
                 item { DescriptionText(description) }
             }
+            details?.let { item { BookDetails(it) } }
             if (entry != null) {
                 item { SectionHeader(stringResource(R.string.your_book)) }
                 item {
@@ -270,7 +249,8 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
         StatusScrim()
         if (book == null) return@ScreenTheme
         if (menu) {
-            val website = details?.website
+            val website = page?.book?.let { bookWebsite(work, it.language) }
+            val edit = page?.book?.let { editWebsite("book/$work", it.language) }
             val removable = book.isLocal || entry != null || position != null
             BookMenu(
                 book, hidden.takeIf { entry == null }, removable, viewModel,
@@ -280,6 +260,7 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                 onGetAudio = getFree.takeIf { canGet && hasFile && mayBeFree },
                 onShare = website?.let { { context.shareText("${book.title} $it") } },
                 onWebsite = website?.let { { uriHandler.openUri(it) } },
+                onEdit = edit?.let { { uriHandler.openUri(it) } },
                 onDismiss = { menu = false },
                 onRemove = { confirmDelete = true },
             )
@@ -360,6 +341,7 @@ private fun BookMenu(
     onGetAudio: (() -> Unit)?,
     onShare: (() -> Unit)?,
     onWebsite: (() -> Unit)?,
+    onEdit: (() -> Unit)?,
     onDismiss: () -> Unit,
     onRemove: () -> Unit,
 ) = Sheet(onDismiss, book.title, book.author, padded = false) {
@@ -382,6 +364,7 @@ private fun BookMenu(
         Option(R.string.free_audiobook, Icons.Rounded.Headphones, onGetAudio)
         Option(R.string.share, Icons.Rounded.Share, onShare)
         Option(R.string.open_website, Icons.AutoMirrored.Rounded.OpenInNew, onWebsite)
+        Option(R.string.edit_book, Icons.Rounded.Edit, onEdit)
         if (hidden != null) {
             val icon = if (hidden) Icons.Rounded.Visibility else Icons.Rounded.Block
             val label = if (hidden) R.string.show_again else R.string.not_for_me
@@ -579,7 +562,7 @@ fun DescriptionText(description: Description) {
 }
 
 @Composable
-fun TagFlow(tags: List<Pair<Int, String>>, navigator: Navigator) = Chips(
+fun TagFlow(tags: List<Tag>, navigator: Navigator) = Chips(
     Modifier.fillMaxWidth().padding(horizontal = ScreenPadding).padding(top = 18.dp),
     centered = true,
-) { tags.forEach { (id, label) -> Tag(label) { navigator.tag(id) } } }
+) { tags.forEach { tag -> Tag(tag.label) { navigator.tag(tag.id) } } }

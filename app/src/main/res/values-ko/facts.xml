@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>작가</item>
+        <item>소설가</item>
+        <item>각본가</item>
+        <item>아동 문학가</item>
+        <item>언론인</item>
+        <item>시인</item>
+        <item>SF 작가</item>
+        <item>극작가</item>
+        <item>철학자</item>
+        <item>수필가</item>
+        <item>대학 교수</item>
+        <item>저자</item>
+        <item>단편 소설가</item>
+        <item>산문가</item>
+        <item>교사</item>
+        <item>역자</item>
+        <item>자서전 작가</item>
+        <item>청소년 문학 작가</item>
+        <item>영화 프로듀서</item>
+        <item>삽화가</item>
+        <item>문학 평론가</item>
+        <item>논픽션 작가</item>
+        <item>화가</item>
+        <item>블로거</item>
+        <item>변호사</item>
+        <item>리브레토 작가</item>
+        <item>심리학자</item>
+        <item>배우</item>
+        <item>정치인</item>
+        <item>컴퓨터 과학자</item>
+        <item>사진가</item>
+        <item>기업가</item>
+        <item>전기 작가</item>
+        <item>의사</item>
+        <item>교육학자</item>
+        <item>경제학자</item>
+        <item>만화 스토리 작가</item>
+        <item>사업가</item>
+        <item>일기 작가</item>
+        <item>영화 각본가</item>
+        <item>영화 감독</item>
+        <item>시사 평론가</item>
+        <item>기술자</item>
+        <item>동기 부여 연설가</item>
+        <item>교수</item>
+        <item>종군 기자</item>
+        <item>강사</item>
+        <item>작곡가</item>
+        <item>수학자</item>
+        <item>총괄 프로듀서</item>
+        <item>음악가</item>
+        <item>법학자</item>
+        <item>심리치료사</item>
+        <item>역사가</item>
+        <item>출판인</item>
+        <item>팟케스터</item>
+        <item>만화가</item>
+        <item>언어학자</item>
+        <item>작사가</item>
+        <item>텔레비전 프로듀서</item>
+        <item>칼럼니스트</item>
+        <item>극작가</item>
+        <item>병사</item>
+        <item>과학 저술가</item>
+        <item>풍자 작가</item>
+        <item>라이프 코치</item>
+        <item>사회학자</item>
+        <item>과학 커뮤니케이터</item>
+        <item>학자</item>
+        <item>물리학자</item>
+        <item>장교</item>
+        <item>고문</item>
+        <item>텔레비전 작가</item>
+        <item>여행작가</item>
+        <item>편집자</item>
+        <item>신학자</item>
+        <item>정치이론가</item>
+        <item>외교관</item>
+        <item>정신과의사</item>
+        <item>신경과 의사</item>
+        <item>우주론자</item>
+        <item>동물학자</item>
+        <item>과학자</item>
+        <item>투자가</item>
+        <item>감독</item>
+        <item>예술가</item>
+        <item>민권 운동가</item>
+        <item>카투니스트</item>
+        <item>발명가</item>
+        <item>탐험가</item>
+        <item>자문가</item>
+        <item>성우</item>
+        <item>오스트리아-헝가리 제국</item>
+        <item>중화인민공화국</item>
+        <item>러시아 소비에트 연방 사회주의 공화국</item>
+        <item>나치 독일</item>
+        <item>대영제국</item>
+        <item>청나라</item>
+        <item>고대 그리스</item>
+        <item>동로마 제국</item>
+        <item>신성 로마 제국</item>
+        <item>오스만 제국</item>
+        <item>프로이센 왕국</item>
+        <item>네덜란드 왕국</item>
+        <item>러시아 제국</item>
+        <item>유고슬라비아</item>
+        <item>바이마르 공화국</item>
+        <item>독일 제국</item>
+        <item>프랑스 왕국</item>
+        <item>영국령 인도 제국</item>
+        <item>오스트리아 제국</item>
+        <item>피렌체 공화국</item>
+        <item>그레이트브리튼 왕국</item>
+        <item>네덜란드 공화국</item>
+        <item>헝가리 왕국</item>
+        <item>이탈리아 왕국</item>
+        <item>그레이트브리튼 아일랜드 연합왕국</item>
+        <item>잉글랜드 왕국</item>
+        <item>일본 제국</item>
+        <item>영국 위임통치령 팔레스타인</item>
+        <item>폴란드 제2공화국</item>
+        <item>중화민국 대륙 시기</item>
+        <item>고대 로마</item>
+        <item>코트디부아르</item>
+        <item>팔레스타인</item>
+        <item>튀르키예</item>
+        <item>체코</item>
+        <item>보스니아 헤르체고비나</item>
+        <item>미얀마</item>
+        <item>콩고 민주 공화국</item>
+        <item>홍콩</item>
+        <item>소련</item>
+        <item>체코슬로바키아</item>
+        <item>무국적</item>
+        <item>동독</item>
+        <item>미국 영어</item>
+        <item>영국 영어</item>
+        <item>고대 프랑스어</item>
+        <item>고대 그리스어</item>
+        <item>중세 영어</item>
+        <item>한문</item>
+        <item>고대 영어</item>
+        <item>오스트레일리아 영어</item>
+        <item>오스트리아 독일어</item>
+        <item>스위스 독일어</item>
+        <item>표준 중국어</item>
+        <item>브라질 포르투갈어</item>
+        <item>잉글랜드</item>
+        <item>스코틀랜드</item>
+        <item>웨일스</item>
+        <item>북아일랜드</item>
+    </string-array>
+</resources>

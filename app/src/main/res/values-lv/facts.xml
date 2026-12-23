@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>rakstnieks</item>
+        <item>romānu rakstnieks</item>
+        <item>scenārists</item>
+        <item>bērnu literatūras rakstnieks</item>
+        <item>žurnālists</item>
+        <item>dzejnieks</item>
+        <item>zinātniskās fantastikas rakstnieks</item>
+        <item>dramaturgs</item>
+        <item>filozofs</item>
+        <item>esejists</item>
+        <item>augstskolas pasniedzējs</item>
+        <item>autors</item>
+        <item>stāstu rakstnieks</item>
+        <item>prozaiķis</item>
+        <item>skolotājs</item>
+        <item>tulkotājs</item>
+        <item>autobiogrāfs</item>
+        <item>jauniešu literatūras rakstnieks</item>
+        <item>kinoproducents</item>
+        <item>ilustrators</item>
+        <item>literatūrkritiķis</item>
+        <item>zinātniskās literatūras rakstnieks</item>
+        <item>gleznotājs</item>
+        <item>blogeris</item>
+        <item>advokāts</item>
+        <item>libretists</item>
+        <item>psihologs</item>
+        <item>aktieris</item>
+        <item>politiķis</item>
+        <item>datorzinātnieks</item>
+        <item>fotogrāfs</item>
+        <item>komersants</item>
+        <item>biogrāfs</item>
+        <item>ārsts</item>
+        <item>pedagogs</item>
+        <item>ekonomists</item>
+        <item>komiksu autors</item>
+        <item>uzņēmējs</item>
+        <item>dienasgrāmatas rakstnieks</item>
+        <item>kinoscenārists</item>
+        <item>kinorežisors</item>
+        <item>publicists</item>
+        <item>inženieris</item>
+        <item>motivējošs runātājs</item>
+        <item>profesors</item>
+        <item>kara korespondents</item>
+        <item>pasniedzējs</item>
+        <item>komponists</item>
+        <item>matemātiķis</item>
+        <item>izpildproducente</item>
+        <item>mūziķis</item>
+        <item>jurists</item>
+        <item>psihoterapeits</item>
+        <item>vēsturnieks</item>
+        <item>izdevējs</item>
+        <item>podkāstu veidotājs</item>
+        <item>komiksu mākslinieks</item>
+        <item>valodnieks</item>
+        <item>liriķis</item>
+        <item>TV producents</item>
+        <item>slejinieks</item>
+        <item>dramaturgs</item>
+        <item>kareivis</item>
+        <item>zinātnes rakstnieks</item>
+        <item>satīriķis</item>
+        <item>personīgās izaugsmes veicinātājs</item>
+        <item>sociologs</item>
+        <item>zinātnes komunikators</item>
+        <item>akadēmiķis</item>
+        <item>fiziķis</item>
+        <item>virsnieks</item>
+        <item>padomdevējs</item>
+        <item>televīzijas scenāristi</item>
+        <item>ceļojumu rakstnieks</item>
+        <item>redaktors</item>
+        <item>teologs</item>
+        <item>politikas teorētiķis</item>
+        <item>diplomāts</item>
+        <item>psihiatrs</item>
+        <item>neirologs</item>
+        <item>kosmologs</item>
+        <item>zoologs</item>
+        <item>zinātnieks</item>
+        <item>investors</item>
+        <item>režisors</item>
+        <item>mākslinieks</item>
+        <item>pilsoņtiesību aizstāvis</item>
+        <item>karikatūrists</item>
+        <item>izgudrotājs</item>
+        <item>ceļotājs-pētnieks</item>
+        <item>konsultants</item>
+        <item>balss aktieris</item>
+        <item>Austroungārija</item>
+        <item>Ķīna</item>
+        <item>Krievijas PFSR</item>
+        <item>Trešais reihs</item>
+        <item>Britu impērija</item>
+        <item>Cjinu dinastija</item>
+        <item>Senā Grieķija</item>
+        <item>Austrumromas impērija</item>
+        <item>Svētā Romas impērija</item>
+        <item>Osmaņu impērija</item>
+        <item>Prūsijas karaliste</item>
+        <item>Nīderlandes Karaliste</item>
+        <item>Krievijas Impērija</item>
+        <item>Dienvidslāvija</item>
+        <item>Veimāras republika</item>
+        <item>Vācijas impērija</item>
+        <item>Francijas Karaliste</item>
+        <item>Britu Indija</item>
+        <item>Austrijas impērija</item>
+        <item>Florences Republika</item>
+        <item>Lielbritānijas Karaliste</item>
+        <item>Nīderlandes Republika</item>
+        <item>Ungārijas Karaliste</item>
+        <item>Itālijas Karaliste</item>
+        <item>Lielbritānijas un Īrijas Apvienotā Karaliste</item>
+        <item>Anglijas Karaliste</item>
+        <item>Japānas Impērija</item>
+        <item>Lielbritānijas mandātteritorija Palestīnā</item>
+        <item>Polijas Otrā republika</item>
+        <item>Ķīnas Republika</item>
+        <item>Senā Roma</item>
+        <item>Kotdivuāra</item>
+        <item>Palestīnas Valsts</item>
+        <item>Turcija</item>
+        <item>Čehija</item>
+        <item>Bosnija un Hercegovina</item>
+        <item>Mjanma</item>
+        <item>Kongo Demokrātiskā Republika</item>
+        <item>Honkonga</item>
+        <item>Padomju Savienība</item>
+        <item>Čehoslovākija</item>
+        <item>bezvalstniecība</item>
+        <item>Vācijas Demokrātiskā Republika</item>
+        <item>amerikāņu angļu valoda</item>
+        <item>britu angļu valoda</item>
+        <item>Senfranču valoda</item>
+        <item>sengrieķu valoda</item>
+        <item>vidusangļu valoda</item>
+        <item>Standarta ķīniešu valoda</item>
+        <item>Senangļu valoda</item>
+        <item>Austrālijas angļu valoda</item>
+        <item>Austrijas vācu valoda</item>
+        <item>Šveices vācu valoda</item>
+        <item>standarta ķīniešu valoda</item>
+        <item>Brazīlijas portugāļu valoda</item>
+        <item>Anglija</item>
+        <item>Skotija</item>
+        <item>Velsa</item>
+        <item>Ziemeļīrija</item>
+    </string-array>
+</resources>

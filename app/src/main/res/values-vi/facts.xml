@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>nhà văn</item>
+        <item>tiểu thuyết gia</item>
+        <item>nhà biên kịch</item>
+        <item>nhà văn thiếu nhi</item>
+        <item>nhà báo</item>
+        <item>nhà thơ</item>
+        <item>nhà văn khoa học viễn tưởng</item>
+        <item>nhà viết kịch</item>
+        <item>nhà triết học</item>
+        <item>nhà văn tiểu luận</item>
+        <item>giảng viên đại học</item>
+        <item>tác giả</item>
+        <item>tác giả truyện ngắn</item>
+        <item>nhà văn xuôi</item>
+        <item>giáo viên</item>
+        <item>dịch giả</item>
+        <item>người viết tự truyện</item>
+        <item>tác giả văn học thiếu niên</item>
+        <item>nhà sản xuất phim</item>
+        <item>họa sĩ minh họa</item>
+        <item>nhà phê bình văn học</item>
+        <item>nhà văn phi hư cấu</item>
+        <item>họa sĩ</item>
+        <item>blogger</item>
+        <item>luật sư</item>
+        <item>nhà soạn nhạc kịch</item>
+        <item>nhà tâm lý học</item>
+        <item>diễn viên</item>
+        <item>chính khách</item>
+        <item>nhà khoa học máy tính</item>
+        <item>nhiếp ảnh gia</item>
+        <item>chủ doanh nghiệp</item>
+        <item>người viết tiểu sử</item>
+        <item>bác sĩ</item>
+        <item>nhà sư phạm</item>
+        <item>nhà kinh tế học</item>
+        <item>tác giả gốc truyện tranh</item>
+        <item>doanh nhân</item>
+        <item>người viết nhật ký</item>
+        <item>nhà biên kịch phim</item>
+        <item>đạo diễn phim</item>
+        <item>phóng viên dư luận</item>
+        <item>kỹ sư</item>
+        <item>Diễn giả truyền cảm hứng</item>
+        <item>giáo sư</item>
+        <item>phóng viên chiến tranh</item>
+        <item>giảng viên</item>
+        <item>nhà soạn nhạc</item>
+        <item>nhà toán học</item>
+        <item>giám đốc sản xuất</item>
+        <item>nhạc sĩ</item>
+        <item>nhà luật học</item>
+        <item>nhà trị liệu tâm lý</item>
+        <item>nhà sử học</item>
+        <item>người xuất bản</item>
+        <item>người làm podcast</item>
+        <item>họa sĩ truyện tranh</item>
+        <item>nhà ngôn ngữ học</item>
+        <item>nhạc sĩ viết lời bài hát</item>
+        <item>nhà sản xuất truyền hình</item>
+        <item>nhà báo chuyên mục</item>
+        <item>nhà cố vấn sân khấu</item>
+        <item>người lính</item>
+        <item>nhà văn khoa học</item>
+        <item>nhà văn trào phúng</item>
+        <item>huấn luyện viên cuộc sống</item>
+        <item>nhà xã hội học</item>
+        <item>nhà truyền thông khoa học</item>
+        <item>học giả</item>
+        <item>nhà vật lý</item>
+        <item>sĩ quan quân đội</item>
+        <item>cố vấn</item>
+        <item>nhà biên kịch truyền hình</item>
+        <item>nhà văn du ký</item>
+        <item>biên tập viên</item>
+        <item>thần học gia</item>
+        <item>nhà lý luận chính trị</item>
+        <item>nhà ngoại giao</item>
+        <item>nhà tâm thần học</item>
+        <item>bác sĩ thần kinh</item>
+        <item>nhà vũ trụ học</item>
+        <item>nhà động vật học</item>
+        <item>nhà khoa học</item>
+        <item>nhà đầu tư</item>
+        <item>đạo diễn</item>
+        <item>nghệ sĩ</item>
+        <item>người ủng hộ quyền công dân</item>
+        <item>họa sĩ hoạt họa</item>
+        <item>người sáng chế</item>
+        <item>nhà thám hiểm</item>
+        <item>chuyên gia tư vấn</item>
+        <item>diễn viên lồng tiếng</item>
+        <item>Đế quốc Áo-Hung</item>
+        <item>Trung Quốc</item>
+        <item>Cộng hòa Xã hội chủ nghĩa Xô viết Liên bang Nga</item>
+        <item>Đức Quốc Xã</item>
+        <item>Đế quốc Anh</item>
+        <item>nhà Thanh</item>
+        <item>Hy Lạp cổ đại</item>
+        <item>Đế quốc Đông La Mã</item>
+        <item>Đế quốc La Mã Thần thánh</item>
+        <item>Đế quốc Ottoman</item>
+        <item>Vương quốc Phổ</item>
+        <item>Vương quốc Hà Lan</item>
+        <item>Đế quốc Nga</item>
+        <item>Nam Tư</item>
+        <item>Cộng hòa Weimar</item>
+        <item>Đế quốc Đức</item>
+        <item>Vương quốc Pháp</item>
+        <item>Ấn Độ thuộc Anh</item>
+        <item>Đế quốc Áo</item>
+        <item>Cộng hòa Florence</item>
+        <item>Vương quốc Đại Anh</item>
+        <item>Cộng hòa Hà Lan</item>
+        <item>Vương quốc Hungary</item>
+        <item>Vương quốc Ý</item>
+        <item>Vương quốc Liên hiệp Anh và Ireland</item>
+        <item>Vương quốc Anh</item>
+        <item>Đế quốc Nhật Bản</item>
+        <item>Lãnh thổ Ủy trị Palestine</item>
+        <item>Đệ nhị Cộng hòa Ba Lan</item>
+        <item>Trung Hoa Dân Quốc</item>
+        <item>La Mã cổ đại</item>
+        <item>Bờ Biển Ngà</item>
+        <item>Nhà nước Palestine</item>
+        <item>Thổ Nhĩ Kỳ</item>
+        <item>Séc</item>
+        <item>Bosna và Hercegovina</item>
+        <item>Myanma</item>
+        <item>Cộng hòa Dân chủ Congo</item>
+        <item>Hồng Kông</item>
+        <item>Liên Xô</item>
+        <item>Tiệp Khắc</item>
+        <item>không quốc tịch</item>
+        <item>Cộng hòa Dân chủ Đức</item>
+        <item>tiếng Anh Mỹ</item>
+        <item>tiếng Anh Anh</item>
+        <item>tiếng Pháp cổ</item>
+        <item>tiếng Hy Lạp cổ đại</item>
+        <item>tiếng Anh trung đại</item>
+        <item>văn ngôn</item>
+        <item>tiếng Anh cổ</item>
+        <item>Tiếng Anh Úc</item>
+        <item>tiếng Đức Áo</item>
+        <item>tiếng Đức Thụy Sĩ</item>
+        <item>tiếng Hoa phổ thông</item>
+        <item>tiếng Bồ Đào Nha Brasil</item>
+        <item>Anh</item>
+        <item>Scotland</item>
+        <item>Wales</item>
+        <item>Bắc Ireland</item>
+    </string-array>
+</resources>

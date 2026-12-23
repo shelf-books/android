@@ -181,7 +181,7 @@ class CatalogueTest {
         val english = Catalogue("en", listOf(segment(listOf(Fixture(1, "Emma")))), null)
         val german =
             Catalogue("de", listOf(segment(listOf(Fixture(2, "Der Process")))), null)
-        val loaded = Loaded(english) { listOf(german) }
+        val loaded = LocalBooks(english) { listOf(german) }
         assertEquals(
             listOf("Emma", "Der Process", null),
             (1..3).map {

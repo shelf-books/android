@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>író</item>
+        <item>regényíró</item>
+        <item>forgatókönyvíró</item>
+        <item>gyermekkönyvíró</item>
+        <item>újságíró</item>
+        <item>költő</item>
+        <item>sci-fi író</item>
+        <item>színműíró</item>
+        <item>filozófus</item>
+        <item>esszéíró</item>
+        <item>egyetemi oktató</item>
+        <item>szerző</item>
+        <item>novellaíró</item>
+        <item>prózaíró</item>
+        <item>tanár</item>
+        <item>fordító</item>
+        <item>önéletrajzíró</item>
+        <item>ifjúsági író</item>
+        <item>filmproducer</item>
+        <item>illusztrátor</item>
+        <item>irodalomkritikus</item>
+        <item>szakíró</item>
+        <item>festőművész</item>
+        <item>blogger</item>
+        <item>ügyvéd</item>
+        <item>librettista</item>
+        <item>pszichológus</item>
+        <item>színész</item>
+        <item>politikus</item>
+        <item>informatikus</item>
+        <item>fotográfus</item>
+        <item>vállalkozó</item>
+        <item>életrajzíró</item>
+        <item>orvos</item>
+        <item>neveléstudós</item>
+        <item>közgazdász</item>
+        <item>képregényíró</item>
+        <item>üzletember</item>
+        <item>naplóíró</item>
+        <item>filmforgatókönyv-író</item>
+        <item>filmrendező</item>
+        <item>publicista</item>
+        <item>mérnök</item>
+        <item>motivációs előadó</item>
+        <item>egyetemi tanár</item>
+        <item>haditudósító</item>
+        <item>egyetemi oktató</item>
+        <item>zeneszerző</item>
+        <item>matematikus</item>
+        <item>vezető producer</item>
+        <item>zenész</item>
+        <item>jogász</item>
+        <item>pszichoterapeuta</item>
+        <item>történész</item>
+        <item>kiadó személy</item>
+        <item>podcaster</item>
+        <item>képregényrajzoló</item>
+        <item>nyelvész</item>
+        <item>dalszövegíró</item>
+        <item>televíziós producer</item>
+        <item>kolumnista</item>
+        <item>dramaturg</item>
+        <item>katona</item>
+        <item>tudományos író</item>
+        <item>szatíraszerző</item>
+        <item>életvezetési tanácsadó</item>
+        <item>szociológus</item>
+        <item>tudományos ismeretterjesztő</item>
+        <item>egyetemi tudós/kutató</item>
+        <item>fizikus</item>
+        <item>katonatiszt</item>
+        <item>tanácsadó</item>
+        <item>televíziós forgatókönyvíró</item>
+        <item>útirajzíró</item>
+        <item>szerkesztő</item>
+        <item>teológus</item>
+        <item>politikaelmélet szakértője</item>
+        <item>diplomata</item>
+        <item>pszichiáter</item>
+        <item>neurológus</item>
+        <item>kozmológus</item>
+        <item>zoológus</item>
+        <item>tudós</item>
+        <item>befektető</item>
+        <item>rendező</item>
+        <item>művész</item>
+        <item>polgárjogi aktivista</item>
+        <item>képregényrajzoló</item>
+        <item>feltaláló</item>
+        <item>felfedező</item>
+        <item>tanácsadó</item>
+        <item>szinkronszínész</item>
+        <item>Osztrák–Magyar Monarchia</item>
+        <item>Kína</item>
+        <item>Oroszországi Szovjet Szövetségi Szocialista Köztársaság</item>
+        <item>nemzetiszocialista Németország</item>
+        <item>Brit Birodalom</item>
+        <item>Csing-dinasztia</item>
+        <item>ókori Görögország</item>
+        <item>Bizánci Birodalom</item>
+        <item>Német-római Birodalom</item>
+        <item>Oszmán Birodalom</item>
+        <item>Porosz Királyság</item>
+        <item>Holland Királyság</item>
+        <item>Orosz Birodalom</item>
+        <item>Jugoszlávia</item>
+        <item>Weimari Köztársaság</item>
+        <item>Német Császárság</item>
+        <item>Francia Királyság</item>
+        <item>Brit India</item>
+        <item>Osztrák Császárság</item>
+        <item>Firenzei Köztársaság</item>
+        <item>Nagy-Britannia Királysága</item>
+        <item>Egyesült Tartományok</item>
+        <item>Magyar Királyság</item>
+        <item>Olasz Királyság</item>
+        <item>Nagy-Britannia és Írország Egyesült Királysága</item>
+        <item>Angol Királyság</item>
+        <item>Japán Birodalom</item>
+        <item>Palesztin Mandátum</item>
+        <item>Második Lengyel Köztársaság</item>
+        <item>Kínai Köztársaság</item>
+        <item>ókori Róma</item>
+        <item>Elefántcsontpart</item>
+        <item>Palesztina</item>
+        <item>Törökország</item>
+        <item>Csehország</item>
+        <item>Bosznia-Hercegovina</item>
+        <item>Mianmar</item>
+        <item>Kongói Demokratikus Köztársaság</item>
+        <item>Hongkong</item>
+        <item>Szovjetunió</item>
+        <item>Csehszlovákia</item>
+        <item>hontalan</item>
+        <item>Német Demokratikus Köztársaság</item>
+        <item>amerikai angol</item>
+        <item>brit angol</item>
+        <item>ófrancia</item>
+        <item>ógörög</item>
+        <item>középangol</item>
+        <item>klasszikus kínai</item>
+        <item>óangol</item>
+        <item>ausztráliai angol</item>
+        <item>osztrák német</item>
+        <item>svájci német</item>
+        <item>sztenderd mandarin</item>
+        <item>brazíliai portugál</item>
+        <item>Anglia</item>
+        <item>Skócia</item>
+        <item>Wales</item>
+        <item>Észak-Írország</item>
+    </string-array>
+</resources>

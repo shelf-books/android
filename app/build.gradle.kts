@@ -229,6 +229,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.coroutines)
     implementation(libs.serialization.json)
+    implementation(libs.bookinfo)
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.jsoup)

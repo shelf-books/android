@@ -62,8 +62,10 @@ fun OnboardingScreen() {
     val downloads by viewModel.downloads.collectAsStateWithLifecycle()
     val complete by viewModel.completeLanguage.collectAsStateWithLifecycle()
     val core = packs?.firstOrNull { it.pack == "core" }
-    val required = core?.let { it.state == PackState.Available }
+    val online = settings.onlineCatalogue && !offline
+    val missing = core?.let { it.state == PackState.Available }
         ?: !BuildConfig.BUNDLED_CATALOGUE
+    val required = missing && !online
     val coreDownload = downloads["$language-core"]
     var started by rememberSaveable(language) { mutableStateOf(false) }
     var voices by rememberSaveable(language) { mutableStateOf(emptyList<String>()) }
@@ -76,7 +78,7 @@ fun OnboardingScreen() {
     }
 
     LaunchedEffect(started, core?.state) {
-        if (!started || core?.state == PackState.Available) return@LaunchedEffect
+        if (!started || required) return@LaunchedEffect
         finish()
     }
     LaunchedEffect(complete) { complete?.let(::finish) }
@@ -97,9 +99,14 @@ fun OnboardingScreen() {
             }
             SettingsGroup(stringResource(R.string.catalogue)) {
                 if (!offline) {
+                    OnlineSwitch(OnlineFeature.Catalogue)
                     if (required) CoreRow(core, coreDownload)
                     val skip = if (required) "core" else null
-                    ExtraPacks(packs, selected, skip) { selected = selected.toggled(it) }
+                    if (!online) {
+                        ExtraPacks(packs, selected, skip) {
+                            selected = selected.toggled(it)
+                        }
+                    }
                     OnboardingVoices(language, voices) { voices = it }
                 }
                 OfflineRow(settings, update)
@@ -112,7 +119,8 @@ fun OnboardingScreen() {
             return@Column
         }
         OnboardingActions(
-            available = packs.orEmpty().filter { it.state == PackState.Available },
+            available = packs.orEmpty()
+                .filter { !online && it.state == PackState.Available },
             selected = if (required) listOf("core") + selected else selected,
             voiceBytes = pickedVoices.sumOf { it.size },
             canSkip = !required || core?.state == PackState.Installed,

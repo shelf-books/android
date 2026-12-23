@@ -709,7 +709,7 @@ class LibraryTest {
     }
 
     @Test
-    fun linkingMovesLocalBooksOntoCatalogueMatches() {
+    fun linkingMovesLocalBooksOntoCatalogueMatches() = runBlocking {
         val linked = Book(42, "Fox Runner", cover = 7)
         val find: BookFinder = { title, _ -> linked.takeIf { title == linked.title } }
         val imported = Saved(-5, Shelf.Reading, 1, "Fox Runner", "A", cover = 3)

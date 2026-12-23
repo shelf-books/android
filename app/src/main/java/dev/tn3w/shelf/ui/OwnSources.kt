@@ -152,46 +152,37 @@ private fun SourceChoices(
 }
 
 @Composable
-fun AdvancedSourcesRow(settings: Settings, update: SettingsUpdate, enabled: Boolean) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    val title = stringResource(R.string.advanced)
-    LinkRow(title, stringResource(R.string.advanced_sources_hint)) { open = true }
-    if (!open) return
-    val hint = stringResource(R.string.free_books_own_hint)
-    Sheet({ open = false }, title, hint, padded = false) {
-        if (!enabled) OfflineNote()
-        OwnSourceRows(settings, update, enabled)
-    }
-}
-
-@Composable
-private fun OwnSourceRows(settings: Settings, update: SettingsUpdate, enabled: Boolean) {
-    val viewModel = sourcesViewModel()
-    val recipes by viewModel.sources.own.collectAsStateWithLifecycle()
-    val exportFailed by viewModel.exportFailed.collectAsStateWithLifecycle()
+fun OwnSourceRows(settings: Settings, update: SettingsUpdate, enabled: Boolean) {
+    val recipes by sourcesViewModel().sources.own.collectAsStateWithLifecycle()
     var editing by rememberSaveable(stateSaver = jsonSaver<Recipe?>()) {
         mutableStateOf(null)
     }
-    val exporter = rememberLauncherForActivityResult(CreateDocument("application/json")) {
-        it?.let(viewModel::export)
-    }
-
     recipes.forEach { recipe ->
         ProviderSwitch(Provider(recipe), settings, update, enabled) { editing = recipe }
     }
-    ActionRow(R.string.provider_own_new, Icons.Rounded.Add) { editing = STARTER_RECIPE }
-    if (recipes.isNotEmpty()) {
-        val secrets = recipes.any { it.headers.isNotEmpty() }
-        val exportStatus = when {
-            exportFailed -> stringResource(R.string.export_failed)
-            secrets -> stringResource(R.string.free_books_export_headers)
-            else -> null
-        }
-        ActionRow(R.string.free_books_export, Icons.Rounded.Upload, exportStatus) {
-            exporter.launch(SOURCES_FILE)
-        }
-    }
     editing?.let { RecipeEditor(it) { editing = null } }
+}
+
+@Composable
+fun ExportSourcesRow() {
+    val viewModel = sourcesViewModel()
+    val recipes by viewModel.sources.own.collectAsStateWithLifecycle()
+    val exportFailed by viewModel.exportFailed.collectAsStateWithLifecycle()
+    val exporter = rememberLauncherForActivityResult(CreateDocument("application/json")) {
+        it?.let(viewModel::export)
+    }
+    if (recipes.isEmpty()) return
+    val status = when {
+        exportFailed -> stringResource(R.string.export_failed)
+
+        recipes.any { it.headers.isNotEmpty() } ->
+            stringResource(R.string.free_books_export_headers)
+
+        else -> null
+    }
+    ActionRow(R.string.free_books_export, Icons.Rounded.Upload, status) {
+        exporter.launch(SOURCES_FILE)
+    }
 }
 
 @Composable

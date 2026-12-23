@@ -53,7 +53,7 @@ private class VoiceCache(
 
 class Voicing(
     private val app: ShelfApp,
-    work: Int,
+    private val work: Int,
     private val passages: List<Passage>,
     private val model: File,
     private val isSpeechStarving: () -> Boolean,
@@ -149,6 +149,7 @@ class Voicing(
                 style,
                 cached?.characters.orEmpty().toMutableList(),
                 cached?.checked.orEmpty().toMutableSet(),
+                app.charactersOf(work),
             )
             cached = null
             try {

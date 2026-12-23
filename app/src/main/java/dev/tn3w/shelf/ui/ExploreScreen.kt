@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.LibraryAdd
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.SearchOff
@@ -40,9 +41,7 @@ import dev.tn3w.shelf.data.*
 import kotlinx.coroutines.flow.*
 import kotlin.math.abs
 
-private const val SIMILAR_LIMIT = 40
-private const val FAN_POOL = 24
-private const val HERO_FAN = 5
+private const val MORE_BOOKS = 12
 private const val CARD_FAN = 3
 private val HeroCover = 84.dp
 private val CardCover = 56.dp
@@ -52,181 +51,101 @@ private val SECTIONS = listOf(
     "form" to R.string.formats,
     "topic" to R.string.topics,
 )
-private const val THEME_CHIPS = 24
-private const val GENRE_TILES = 6
-private val SUBGENRES = mapOf(
-    "romance" to listOf("contemporary-romance", "historical-romance", "regency-romance"),
-    "fantasy" to listOf("epic-fantasy", "urban-fantasy"),
-    "science-fiction" to listOf("space-opera", "dystopian"),
-    "mystery" to listOf("crime", "thriller", "cozy-mystery"),
-)
-
-private fun Loaded.seedOf(route: SimilarRoute): Pair<String, RecommendSeed>? {
-    if (route.kind == SimilarKind.Writer) {
-        val author = Author(route.ids.first(), route.name)
-        return author.name to RecommendSeed.Writer(author)
-    }
-    val books = route.ids.mapNotNull(::seedBook)
-    val first = books.firstOrNull() ?: return null
-    return when {
-        route.kind == SimilarKind.Saga ->
-            (recommender.series(first)?.name ?: first.title) to RecommendSeed.Saga(first)
-
-        books.size == 1 -> first.title to RecommendSeed.Work(first)
-
-        else -> books.joinToString(", ") { it.title } to RecommendSeed.Mix(books)
-    }
-}
-
-data class Genre(
-    val tag: Tag,
-    val books: List<Book>,
-    val count: Int,
-    val parts: List<Tag> = emptyList(),
-)
-
-internal fun parentGenres(tags: List<Tag>): List<Tag> {
-    val folded = SUBGENRES.values.flatten()
-    return tags.filter { it.slug !in folded }
-}
-
-private fun Loaded.partsOf(tag: Tag) = SUBGENRES[tag.slug].orEmpty()
-    .mapNotNull { catalogue.tagBySlug[it] }
-    .filter { catalogue.tagCount(it.id) > 0 }
-
-private fun Loaded.genres(tags: List<Tag>): List<Genre> {
-    val shown = mutableSetOf<Int>()
-    return tags.map { tag ->
-        val parts = partsOf(tag)
-        val ids = parts.map { it.id }
-        val books = recommender.popular(FAN_POOL, tag.id, parts = ids)
-            .asSequence()
-            .filter { shown.add(it.work) }
-            .take(HERO_FAN)
-            .toList()
-        val count = catalogue.genreWorks(listOf(tag.id) + ids).size
-        Genre(tag, books, count, parts)
-    }
-}
 
 class ExploreViewModel(app: ShelfApp) : ShelfViewModel(app) {
-    val tags = catalogueState {
-        val counted = catalogue.tags
-            .filter { catalogue.tagCount(it.id) > 0 }
-            .sortedByDescending { catalogue.tagCount(it.id) }
-        val themes = counted.filter { it.category == THEME }.take(THEME_CHIPS).toSet()
-        counted
-            .filter { it.category != THEME || it in themes }
-            .groupBy { if (it.category == THEME) "topic" else it.category }
-    }
-    val genres = catalogueState {
-        val tags = catalogue.tags
-            .filter { it.category == "genre" && catalogue.tagCount(it.id) > 0 }
-            .sortedByDescending { catalogue.tagCount(it.id) }
-        val parents = parentGenres(tags)
-        val tiles = genres(parents.take(GENRE_TILES + 1)).filter { it.books.isNotEmpty() }
-        val tiled = tiles.map { it.tag }.toSet()
-        tiles to parents.filter { it !in tiled }
-    }
-    val missing = catalogueState { catalogue.workCount == 0 }
+    val genres = bookState { genres() }
+    val missing = bookState { isEmpty }
 }
 
-fun ShelfApp.missingPack(language: String, tags: List<Tag>): Pair<String, String>? {
-    val available = packs.packs(language)
+fun ShelfApp.missingPack(books: Books, tags: List<Tag>): Pair<String, String>? {
+    if (books.isOnline) return null
+    val available = packs.packs(books.language)
         .filter { it.state == PackState.Available }
         .map { it.pack }
     val pack = tags.mapNotNull(::packFor)
         .flatMap { listOfNotNull(it, PARENT_PACKS[it]) }
         .firstOrNull { it in available } ?: return null
-    return language to pack
+    return books.language to pack
 }
 
+data class TagChoice(
+    val sort: TagSort = TagSort.Popular,
+    val era: Int? = null,
+    val part: Int? = null,
+)
+
 class TagViewModel(app: ShelfApp, id: Int) : ShelfViewModel(app) {
-    private val _sort = MutableStateFlow(TagSort.Popular)
-    val sort = _sort.asStateFlow()
-    private val _era = MutableStateFlow<Int?>(null)
-    val era = _era.asStateFlow()
-    private val _part = MutableStateFlow<Int?>(null)
-    val part = _part.asStateFlow()
-    val tag = catalogueState { catalogue.tags.getOrNull(id) }
-    val parts =
-        catalogueState { catalogue.tags.getOrNull(id)?.let { partsOf(it) }.orEmpty() }
-    val missingPack = catalogueState {
-        app.missingPack(catalogue.language, listOfNotNull(catalogue.tags.getOrNull(id)))
+    private val _choice = MutableStateFlow(TagChoice())
+    val choice = _choice.asStateFlow()
+    val tag = bookState { tags().getOrNull(id) }
+    val parts = bookState { tags().getOrNull(id)?.let { partsOf(it) }.orEmpty() }
+    val missingPack = bookState {
+        app.missingPack(this, listOfNotNull(tags().getOrNull(id)))
     }
-    val books = combine(loaded.filterNotNull(), sort, era, part) {
-            current,
-            order,
-            chosen,
-            pick,
-        ->
-        val range = chosen?.let(ERAS::get)
-        val recommender = current.recommender
-        if (pick != null) return@combine recommender.popular(90, pick, order, era = range)
-        val tag = current.catalogue.tags.getOrNull(id)
-        val parts = tag?.let { current.partsOf(it) }.orEmpty().map { it.id }
-        recommender.popular(90, id, order, parts = parts, era = range)
-    }.asState()
+    val pages = bookPages(choice) { chosen, page ->
+        val tags = tags()
+        val tag = tags.getOrNull(chosen.part ?: id) ?: return@bookPages emptyList()
+        val parts = if (chosen.part == null) partsOf(tag) else emptyList()
+        tagged(TagQuery(tag, parts, chosen.sort, chosen.era?.let(ERAS::get)), page)
+    }
 
-    fun sortBy(order: TagSort) = _sort.update { order }
+    fun sortBy(order: TagSort) = _choice.update { it.copy(sort = order) }
 
-    fun filterBy(chosen: Int?) = _era.update { chosen }
+    fun filterBy(era: Int?) = _choice.update { it.copy(era = era) }
 
-    fun narrowTo(chosen: Int?) = _part.update { chosen }
+    fun narrowTo(part: Int?) = _choice.update { it.copy(part = part) }
 
     fun download(language: String, pack: String) = app.download(language, pack)
 }
 
-class SeriesViewModel(app: ShelfApp, private val work: Int) : ShelfViewModel(app) {
-    val series = catalogueState { seriesBooks() }
-    val tags = catalogueState {
-        commonTags(seriesBooks()?.books.orEmpty(), catalogue.tags).map {
-            it.id to it.label
-        }
+class SeriesViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
+    val page = bookState { series(work) }
+    val after = bookState(page.filterNotNull()) {
+        similar(SimilarRoute(SimilarKind.Saga, listOf(work)), MORE_BOOKS).books
     }
-    val description = catalogueState {
-        val first = seriesBooks()?.books?.firstOrNull()
-        val about = first?.let { catalogueOf(it.work)?.description(it.work) }
-        about?.copy(text = withoutVolumePrefix(about.text))
-    }
-    val after = catalogueState {
-        seedBook(work)?.let { recommender.recommended(RecommendSeed.Saga(it)) }
-    }
-
-    private fun Loaded.seriesBooks() = book(work)?.let(recommender::series)
 }
 
 class AuthorViewModel(app: ShelfApp, author: Author) : ShelfViewModel(app) {
-    val groups = catalogueState { recommender.authorShelf(author) }
-    val born = catalogueState { catalogue.authorBorn(author) }
-    val tags = catalogueState {
-        val books = recommender.authorShelf(author).flatMap { it.books }
-        commonTags(books, catalogue.tags).map { it.id to it.label }
+    val page = bookState { author(author) }
+    val facts = moreDetails(page, AuthorPage::facts) {
+        app.bookApi.author(author.number, bookLanguage(library.settings.first()))
     }
-    val similar = catalogueState { recommender.recommended(RecommendSeed.Writer(author)) }
+    private val more = bookPages(flowOf(Unit), firstPage = 1) { _, page ->
+        moreByAuthor(author, page)
+    }
+    val isCutOff = more.isCutOff
+    val groups = combine(page, more.books) { page, more ->
+        val groups = page?.groups ?: return@combine null
+        if (more.isNullOrEmpty()) return@combine groups
+        val books = (groups.last().books + more).distinctBy { it.work }
+        groups.dropLast(1) + AuthorGroup(null, books)
+    }.asState()
+    val similar = bookState {
+        val route = SimilarRoute(SimilarKind.Writer, listOf(author.number), author.name)
+        similar(route, MORE_BOOKS).books
+    }
+
+    fun loadMore() {
+        val shown = groups.value.orEmpty().sumOf { it.books.size }
+        if (shown >= PAGE_BOOKS) more.more()
+    }
 }
 
 class SimilarViewModel(app: ShelfApp, route: SimilarRoute) : ShelfViewModel(app) {
-    val similar = catalogueState {
-        val (name, seed) = seedOf(route) ?: return@catalogueState "" to emptyList<Book>()
-        name to recommender.recommended(seed, SIMILAR_LIMIT)
-    }
+    val similar = bookState { similar(route) }
 }
 
 class TopViewModel(app: ShelfApp, starters: Boolean) : ShelfViewModel(app) {
-    val books = catalogueState {
-        val limit = SIMILAR_LIMIT
-        if (starters) recommender.starters(limit) else recommender.popular(limit)
-    }
+    val pages = bookPages(flowOf(Unit)) { _, page -> top(starters, page) }
 }
 
 @Composable
 fun ExploreScreen(navigator: Navigator) {
     val viewModel = shelfViewModel(create = ::ExploreViewModel)
-    val tags by viewModel.tags.collectAsStateWithLifecycle()
     val genres by viewModel.genres.collectAsStateWithLifecycle()
     val missing by viewModel.missing.collectAsStateWithLifecycle()
-    val tiles = genres?.first.orEmpty()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
+    val tiles = genres?.tiles.orEmpty()
     val hero = tiles.firstOrNull()
     val tones = tileTones(tiles.map { it.books })
 
@@ -235,6 +154,9 @@ fun ExploreScreen(navigator: Navigator) {
         if (missing == true) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }
             return@LazyColumn
+        }
+        if (genres == null && unreachable) {
+            return@LazyColumn item { Unreachable(viewModel::retry) }
         }
         if (genres == null) return@LazyColumn item { LoadingBar() }
         hero?.let { item { HeroCard(it, tones.first()) { navigator.tag(it.tag.id) } } }
@@ -245,13 +167,13 @@ fun ExploreScreen(navigator: Navigator) {
                 GenreRow(row) { navigator.tag(it) }
             }
         }
-        val more = genres?.second.orEmpty()
+        val more = genres?.more.orEmpty()
         if (more.isNotEmpty()) {
             item { SectionHeader(stringResource(R.string.more_genres)) }
             item { TagChips(more, navigator) }
         }
         SECTIONS.forEach { (category, title) ->
-            val list = tags?.get(category) ?: return@forEach
+            val list = genres?.sections?.get(category) ?: return@forEach
             item { SectionHeader(stringResource(title)) }
             item { TagChips(list, navigator) }
         }
@@ -380,13 +302,14 @@ private fun TagChips(tags: List<Tag>, navigator: Navigator) =
 fun TagScreen(id: Int, navigator: Navigator) {
     val viewModel = shelfViewModel { TagViewModel(it, id) }
     val tag by viewModel.tag.collectAsStateWithLifecycle()
-    val sort by viewModel.sort.collectAsStateWithLifecycle()
-    val books by viewModel.books.collectAsStateWithLifecycle()
+    val choice by viewModel.choice.collectAsStateWithLifecycle()
+    val (sort, era, part) = choice
+    val books by viewModel.pages.books.collectAsStateWithLifecycle()
+    val isCutOff by viewModel.pages.isCutOff.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val missingPack by viewModel.missingPack.collectAsStateWithLifecycle()
     val downloads by viewModel.downloads.collectAsStateWithLifecycle()
     val offline = loadedSettings()?.isOffline(LocalContext.current) ?: true
-    val era by viewModel.era.collectAsStateWithLifecycle()
-    val part by viewModel.part.collectAsStateWithLifecycle()
     val parts by viewModel.parts.collectAsStateWithLifecycle()
     val readable by viewModel.readable.collectAsStateWithLifecycle()
     var onlyReadable by rememberSaveable { mutableStateOf(false) }
@@ -405,10 +328,18 @@ fun TagScreen(id: Int, navigator: Navigator) {
             if (subgenres.isNotEmpty()) GenreChip(subgenres, part, viewModel::narrowTo)
             EraChip(era, viewModel::filterBy)
         }
-        BookGrid(shown, "tag-$id", navigator::book, footer = {
+        if (shown == null && unreachable) return@Column Unreachable(viewModel::retry)
+        val loadMore = { if (!onlyReadable) viewModel.pages.more() }
+        BookGrid(
+            shown,
+            "tag-$id",
+            navigator::book,
+            isCutOff = isCutOff && !onlyReadable,
+            onEnd = loadMore,
+        ) {
             val missing = missingPack.takeUnless { offline }
             missingPackFooter(missing, downloads, viewModel::download)
-        })
+        }
     }
     if (!options) return
     Sheet({ options = false }, stringResource(R.string.sort_filter)) {
@@ -443,7 +374,7 @@ private fun MissingPack(pack: String, download: Download?, onDownload: () -> Uni
     }
 }
 
-private fun LazyGridScope.tagsRow(tags: List<Pair<Int, String>>?, navigator: Navigator) {
+private fun LazyGridScope.tagsRow(tags: List<Tag>?, navigator: Navigator) {
     if (tags.isNullOrEmpty()) return
     fullWidth { TagFlow(tags.take(6), navigator) }
 }
@@ -466,15 +397,19 @@ private fun LazyGridScope.moreRow(
 @Composable
 fun SeriesScreen(work: Int, navigator: Navigator) {
     val viewModel = shelfViewModel { SeriesViewModel(it, work) }
-    val series by viewModel.series.collectAsStateWithLifecycle()
+    val page by viewModel.page.collectAsStateWithLifecycle()
     val after by viewModel.after.collectAsStateWithLifecycle()
-    val tags by viewModel.tags.collectAsStateWithLifecycle()
-    val description by viewModel.description.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
+    val series = page?.series
     ScreenTheme(coverTone(series?.books?.firstOrNull())) {
         Column(Modifier.glow().padding(top = statusBarHeight())) {
             BackBar(navigator::back) {
-                series?.let { PageMenu(it.name, seriesWebsite(work)) }
+                series?.let {
+                    val label = R.string.edit_series
+                    PageMenu(it.name, seriesWebsite(work), label, "series/$work")
+                }
             }
+            if (page == null && unreachable) return@Column Unreachable(viewModel::retry)
             BookGrid(
                 series?.books,
                 "series-$work",
@@ -489,8 +424,8 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
                         ).filter { it.isNotEmpty() }.joinToString(" · ")
                         PageHeader(name, summary)
                     }
-                    tagsRow(tags, navigator)
-                    val about = description?.text?.takeIf { it.isNotBlank() }
+                    tagsRow(page?.tags, navigator)
+                    val about = page?.description?.takeIf { it.isNotBlank() }
                     if (about != null) fullWidth { About(about) }
                 },
                 footer = {
@@ -536,29 +471,38 @@ private fun PageHeader(title: String, summary: String, top: @Composable () -> Un
 fun AuthorScreen(author: Author, navigator: Navigator) {
     val viewModel = shelfViewModel { AuthorViewModel(it, author) }
     val groups by viewModel.groups.collectAsStateWithLifecycle()
-    val born by viewModel.born.collectAsStateWithLifecycle()
+    val facts by viewModel.facts.collectAsStateWithLifecycle()
+    val isCutOff by viewModel.isCutOff.collectAsStateWithLifecycle()
+    val page by viewModel.page.collectAsStateWithLifecycle()
     val similar by viewModel.similar.collectAsStateWithLifecycle()
-    val tags by viewModel.tags.collectAsStateWithLifecycle()
-    val books = groups?.flatMap { it.books }
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
+    val books = groups?.flatMap { it.books }?.takeIf { page?.isComplete == true }
     val details = listOfNotNull(
-        born?.takeIf { it > 0 }?.let { stringResource(R.string.born, it) },
+        page?.born?.takeIf { it > 0 }?.let { stringResource(R.string.born, it) },
         books?.size?.let { pluralStringResource(R.plurals.books, it, it) },
         books?.let(::yearSpan)?.ifEmpty { null },
     )
     Column(Modifier.padding(top = statusBarHeight())) {
-        BackBar(navigator::back) { PageMenu(author.name, authorWebsite(author)) }
+        BackBar(navigator::back) {
+            val page = "author/${author.number}"
+            PageMenu(author.name, authorWebsite(author), R.string.edit_author, page)
+        }
+        if (groups == null && unreachable) return@Column Unreachable(viewModel::retry)
         GroupedBookGrid(
             groups,
             "author-${author.number}",
             navigator::book,
             navigator::series,
+            isCutOff = isCutOff,
+            onEnd = viewModel::loadMore,
             header = {
                 fullWidth {
                     PageHeader(author.name, details.joinToString(" · ")) {
                         AuthorAvatar(author, 104.dp, Modifier.padding(bottom = 10.dp))
                     }
                 }
-                tagsRow(tags, navigator)
+                tagsRow(page?.tags, navigator)
+                facts?.let { fullBleed { AuthorDetails(it) } }
             },
             footer = {
                 val route =
@@ -576,9 +520,18 @@ fun bookWebsite(work: Int, language: String) = "$COVER_PROXY/b/$work/$language"
 fun authorWebsite(author: Author) =
     "$COVER_PROXY/a/${author.number}".takeIf { author.number < SYNTHETIC }
 
+fun editWebsite(page: String, language: String) =
+    "$COVER_PROXY/edit#page=/$page/$language"
+
 @Composable
-private fun PageMenu(title: String, website: String?) {
+private fun PageMenu(
+    title: String,
+    website: String?,
+    @StringRes editLabel: Int,
+    page: String,
+) {
     if (website == null) return
+    val language = loadedSettings()?.let(shelfViewModel()::bookLanguage).orEmpty()
     var open by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -595,28 +548,44 @@ private fun PageMenu(title: String, website: String?) {
             open = false
             uriHandler.openUri(website)
         }
+        OptionRow(stringResource(editLabel), Icons.Rounded.Edit) {
+            open = false
+            uriHandler.openUri(editWebsite(page, language))
+        }
     }
 }
 
 @Composable
 fun SimilarScreen(route: SimilarRoute, navigator: Navigator) {
-    val similar by shelfViewModel { SimilarViewModel(it, route) }.similar
-        .collectAsStateWithLifecycle()
-    val name = similar?.first.orEmpty()
+    val viewModel = shelfViewModel { SimilarViewModel(it, route) }
+    val similar by viewModel.similar.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
+    val name = similar?.name.orEmpty()
     val title = if (name.isEmpty()) "" else stringResource(R.string.like_title, name)
     Column(Modifier.padding(top = statusBarHeight())) {
         BackBar(navigator::back, title)
-        BookGrid(similar?.second, "like-${route.ids.joinToString("-")}", navigator::book)
+        if (similar?.needsConsent == true) return@Column RecommendationConsent()
+        if (similar == null && unreachable) return@Column Unreachable(viewModel::retry)
+        BookGrid(similar?.books, "like-${route.ids.joinToString("-")}", navigator::book)
     }
 }
 
 @Composable
 fun TopScreen(starters: Boolean, navigator: Navigator) {
-    val books by shelfViewModel { TopViewModel(it, starters) }.books
-        .collectAsStateWithLifecycle()
+    val viewModel = shelfViewModel { TopViewModel(it, starters) }
+    val books by viewModel.pages.books.collectAsStateWithLifecycle()
+    val isCutOff by viewModel.pages.isCutOff.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val title = if (starters) R.string.start_a_series else R.string.popular
     Column(Modifier.padding(top = statusBarHeight())) {
         BackBar(navigator::back, stringResource(title))
-        BookGrid(books, "top-$starters", navigator::book)
+        if (books == null && unreachable) return@Column Unreachable(viewModel::retry)
+        BookGrid(
+            books,
+            "top-$starters",
+            navigator::book,
+            isCutOff = isCutOff,
+            onEnd = viewModel.pages::more,
+        )
     }
 }

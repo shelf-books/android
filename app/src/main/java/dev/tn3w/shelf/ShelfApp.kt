@@ -26,6 +26,14 @@ private const val MONTH_MILLIS = 30L * 24 * 60 * 60 * 1000
 private const val AUTOMATIC_UPDATE_BYTES = 5L * 1024 * 1024
 private const val SCAN_MODEL = "scan.bin"
 private const val IMAGE_MEMORY = 0.15
+private const val ANSWER_MILLIS = 10_000L
+
+private data class Shown(
+    val language: String,
+    val online: Boolean,
+    val mayRecommend: Boolean,
+    val api: String,
+)
 
 class ShelfApp :
     Application(),
@@ -49,8 +57,12 @@ class ShelfApp :
     private val scanCopy by lazy { filesDir.resolve(SCAN_MODEL) }
     val canScan get() = BuildConfig.BUNDLED_SCAN_MODEL || scanCopy.exists()
     val recognizer get() = Recognizer(scanModel())
-    private val _loaded = MutableStateFlow<Loaded?>(null)
-    val loaded = _loaded.asStateFlow()
+    val bookApi by lazy {
+        val known = KnownBooks(filesDir.resolve("known.json"))
+        BookApi(http, cacheDir.resolve("books"), known)
+    }
+    private val _books = MutableStateFlow<Books?>(null)
+    val books = _books.asStateFlow()
     private val _downloads = MutableStateFlow<Map<String, Download>>(emptyMap())
     val downloads = _downloads.asStateFlow()
     private val downloadJobs = ConcurrentHashMap<String, Job>()
@@ -80,7 +92,7 @@ class ShelfApp :
             packs.source = settings.catalogueSource
             library.deleteTemporaryFiles()
             removeBundledCopies()
-            showLanguage(bookLanguage(settings))
+            showBooks(settings)
             if (settings.onboarded) checkCatalogue()
         }
     }
@@ -111,7 +123,7 @@ class ShelfApp :
         super.onTrimMemory(level)
         if (level < TRIM_MEMORY_UI_HIDDEN) return
         SingletonImageLoader.get(this).memoryCache?.clear()
-        loaded.value?.trim()
+        books.value?.trim()
     }
 
     private fun scanModel() = if (BuildConfig.BUNDLED_SCAN_MODEL) {
@@ -140,26 +152,44 @@ class ShelfApp :
     fun bookLanguage(settings: Settings) = settings.language.ifEmpty { systemLanguage() }
 
     private var reloadJob: Job? = null
-    private var requestedLanguage: String? = null
+    private var shown: Shown? = null
+
+    private fun shownBy(settings: Settings) = Shown(
+        bookLanguage(settings),
+        settings.onlineCatalogue,
+        settings.onlineRecommendations,
+        settings.bookApi(),
+    )
 
     @Synchronized
-    fun showLanguage(language: String) {
-        if (language != requestedLanguage) reload(language)
+    fun showBooks(settings: Settings) {
+        val wanted = shownBy(settings)
+        if (wanted != shown) show(wanted)
     }
 
     @Synchronized
     fun reload(language: String) {
-        requestedLanguage = language
+        show(shown?.copy(language = language) ?: Shown(language, false, false, BOOK_API))
+    }
+
+    private fun show(wanted: Shown) {
+        shown = wanted
+        bookApi.address = wanted.api
         reloadJob?.cancel()
+        val language = wanted.language
         reloadJob = scope.launch(Dispatchers.IO) {
-            val next = Loaded(packs.load(language)) {
+            if (wanted.online) {
+                _books.value = OnlineBooks(bookApi, language, wanted.mayRecommend)
+                return@launch linkUnanswered()
+            }
+            val next = LocalBooks(packs.load(language)) {
                 LANGUAGES.filter { it != language }
                     .map(packs::load)
                     .filter { it.segments.isNotEmpty() }
             }
             next.catalogue.warmUp()
             ensureActive()
-            _loaded.value = next
+            _books.value = next
             library.redirect(next.catalogue::alias)
             library.linkToCatalogue(next.searcher::find)
         }
@@ -185,7 +215,7 @@ class ShelfApp :
 
     fun importFromFolder() = scope.launch(Dispatchers.IO) {
         if (library.settings.first().watchFolder.isEmpty()) return@launch
-        loaded.filterNotNull().first()
+        books.filterNotNull().first()
         val imported = folderImport.withLock {
             library.importFromFolder(::findInCatalogue)
         }
@@ -211,7 +241,7 @@ class ShelfApp :
                     progress(key, 1f)
                     delay(DOWNLOAD_SETTLE_MILLIS)
                     _downloads.update { it - key }
-                    if (loaded.value?.catalogue?.language == language) reload(language)
+                    if (books.value?.language == language) reload(language)
                 }
                 .onFailure { _downloads.update { it + (key to Download.Failed) } }
         }
@@ -274,13 +304,44 @@ class ShelfApp :
 
     fun openFile(uri: Uri) = scope.launch {
         val content = uri.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
-        loaded.filterNotNull().first()
+        books.filterNotNull().first()
         reloadJob?.join()
         open(content?.let { library.importFile(it, ::findInCatalogue) })
     }
 
-    fun findInCatalogue(title: String, author: String) =
-        loaded.value?.searcher?.find(title, author)
+    suspend fun findInCatalogue(title: String, author: String): Book? {
+        val books = books.value ?: return null
+        val answer = withTimeoutOrNull(ANSWER_MILLIS) {
+            runSuspendCatching { books.find(title, author) }
+        }
+        if (books.isOnline) {
+            val isAnswered = answer?.isSuccess == true
+            bookApi.known.remember(WantedBook(title, author), isAnswered)
+        }
+        return answer?.getOrNull()
+    }
+
+    private suspend fun linkUnanswered() {
+        val unanswered = bookApi.known.unanswered
+        if (unanswered.isEmpty() || library.settings.first().isOffline(this)) return
+        library.linkToCatalogue { title, author ->
+            val isUnanswered = WantedBook(title, author) in unanswered
+            if (isUnanswered) findInCatalogue(title, author) else null
+        }
+    }
+
+    suspend fun charactersOf(work: Int): List<String> {
+        bookApi.known.of(work)?.let { return it.characters }
+        val settings = library.settings.first()
+        val mayAsk = settings.bookDetails || settings.onlineCatalogue
+        if (!mayAsk || settings.isOffline(this)) return emptyList()
+        val details = runSuspendCatching {
+            withTimeoutOrNull(ANSWER_MILLIS) {
+                bookApi.work(work, bookLanguage(settings))
+            }
+        }.getOrNull()
+        return details?.characters.orEmpty()
+    }
 
     fun open(work: Int?) {
         if (work != null) _openedWork.value = work else show(R.string.unsupported_file)
@@ -312,7 +373,8 @@ class ShelfApp :
 
     private suspend fun checkCatalogue() {
         val settings = library.settings.first()
-        if (!settings.catalogueUpdates || settings.isOffline(this)) return
+        if (!settings.catalogueUpdates || settings.onlineCatalogue) return
+        if (settings.isOffline(this)) return
         val now = System.currentTimeMillis()
         if (now - settings.lastCatalogueCheck < MONTH_MILLIS) return
         runSuspendCatching { packs.refreshManifest() }.getOrElse { return }

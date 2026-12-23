@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>escritor</item>
+        <item>novelista</item>
+        <item>guionista</item>
+        <item>escritor de literatura infantil</item>
+        <item>periodista</item>
+        <item>poeta</item>
+        <item>escritor de ciencia ficción</item>
+        <item>dramaturgo</item>
+        <item>filósofo</item>
+        <item>ensayista</item>
+        <item>profesor universitario</item>
+        <item>autor</item>
+        <item>escritor de cuentos</item>
+        <item>prosista</item>
+        <item>profesor</item>
+        <item>traductor</item>
+        <item>autobiógrafo</item>
+        <item>escritor de literatura juvenil</item>
+        <item>productor de cine</item>
+        <item>ilustrador</item>
+        <item>crítico literario</item>
+        <item>escritor de no ficción</item>
+        <item>pintor</item>
+        <item>bloguero</item>
+        <item>abogado</item>
+        <item>libretista</item>
+        <item>psicólogo</item>
+        <item>actor</item>
+        <item>político</item>
+        <item>informático teórico</item>
+        <item>fotógrafo</item>
+        <item>emprendedor</item>
+        <item>biógrafo</item>
+        <item>médico</item>
+        <item>pedagogo</item>
+        <item>economista</item>
+        <item>guionista de historieta</item>
+        <item>empresario</item>
+        <item>diarista</item>
+        <item>guionista de cine</item>
+        <item>director de cine</item>
+        <item>periodista de opinión</item>
+        <item>ingeniero</item>
+        <item>orador motivacional</item>
+        <item>profesor</item>
+        <item>corresponsal de guerra</item>
+        <item>profesor de educación superior</item>
+        <item>compositor</item>
+        <item>matemático</item>
+        <item>productor ejecutivo</item>
+        <item>músico</item>
+        <item>jurista</item>
+        <item>psicoterapeuta</item>
+        <item>historiador</item>
+        <item>editor</item>
+        <item>podcaster</item>
+        <item>historietista</item>
+        <item>lingüista</item>
+        <item>letrista</item>
+        <item>productor de televisión</item>
+        <item>columnista</item>
+        <item>dramaturgo</item>
+        <item>soldado</item>
+        <item>escritor de ciencia</item>
+        <item>satírico</item>
+        <item>asesor personal</item>
+        <item>sociólogo</item>
+        <item>divulgador científico</item>
+        <item>académico</item>
+        <item>físico</item>
+        <item>oficial militar</item>
+        <item>asesor</item>
+        <item>guionista de televisión</item>
+        <item>escritor de viajes</item>
+        <item>editor</item>
+        <item>teólogo</item>
+        <item>teórico político</item>
+        <item>diplomático</item>
+        <item>psiquiatra</item>
+        <item>neurólogo</item>
+        <item>cosmólogo</item>
+        <item>zoólogo</item>
+        <item>científico</item>
+        <item>inversor</item>
+        <item>realizador</item>
+        <item>artista</item>
+        <item>activista por los derechos civiles</item>
+        <item>dibujante</item>
+        <item>inventor</item>
+        <item>explorador</item>
+        <item>consultor</item>
+        <item>actor de voz</item>
+        <item>Imperio austrohúngaro</item>
+        <item>República Popular China</item>
+        <item>República Socialista Federativa Soviética de Rusia</item>
+        <item>Alemania nazi</item>
+        <item>Imperio británico</item>
+        <item>Dinastía Qing</item>
+        <item>Antigua Grecia</item>
+        <item>Imperio bizantino</item>
+        <item>Sacro Imperio Romano Germánico</item>
+        <item>Imperio otomano</item>
+        <item>Reino de Prusia</item>
+        <item>Reino de los Países Bajos</item>
+        <item>Imperio ruso</item>
+        <item>Yugoslavia</item>
+        <item>República de Weimar</item>
+        <item>Imperio alemán</item>
+        <item>Reino de Francia</item>
+        <item>Raj británico</item>
+        <item>Imperio austríaco</item>
+        <item>República de Florencia</item>
+        <item>Reino de Gran Bretaña</item>
+        <item>Provincias Unidas de los Países Bajos</item>
+        <item>Reino de Hungría</item>
+        <item>Reino de Italia</item>
+        <item>Reino Unido de Gran Bretaña e Irlanda</item>
+        <item>Reino de Inglaterra</item>
+        <item>Imperio del Japón</item>
+        <item>Mandato británico de Palestina</item>
+        <item>Segunda República polaca</item>
+        <item>República de China</item>
+        <item>Antigua Roma</item>
+        <item>Costa de Marfil</item>
+        <item>Palestina</item>
+        <item>Turquía</item>
+        <item>República Checa</item>
+        <item>Bosnia y Herzegovina</item>
+        <item>Birmania</item>
+        <item>República Democrática del Congo</item>
+        <item>Hong Kong</item>
+        <item>Unión Soviética</item>
+        <item>Checoslovaquia</item>
+        <item>apátrida</item>
+        <item>Alemania Oriental</item>
+        <item>inglés estadounidense</item>
+        <item>inglés británico</item>
+        <item>francés antiguo</item>
+        <item>griego antiguo</item>
+        <item>inglés medio</item>
+        <item>chino clásico</item>
+        <item>inglés antiguo</item>
+        <item>inglés australiano</item>
+        <item>alemán de Austria</item>
+        <item>alemán de Suiza</item>
+        <item>mandarín estándar</item>
+        <item>portugués brasileño</item>
+        <item>Inglaterra</item>
+        <item>Escocia</item>
+        <item>Gales</item>
+        <item>Irlanda del Norte</item>
+    </string-array>
+</resources>

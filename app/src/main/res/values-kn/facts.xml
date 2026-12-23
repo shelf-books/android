@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>ಲೇಖಕ</item>
+        <item>ಕಾದಂಬರಿಕಾರ</item>
+        <item>ಚಿತ್ರಕಥೆಗಾರ</item>
+        <item>ಮಕ್ಕಳ ಸಾಹಿತ್ಯ</item>
+        <item>ಪತ್ರಕರ್ತ</item>
+        <item>ಕವಿ</item>
+        <item>ವೈಜ್ಞಾನಿಕ ಕಾದಂಬರಿ ಲೇಖಕ</item>
+        <item>ನಾಟಕಕಾರ</item>
+        <item>ತತ್ವಜ್ಞಾನಿ</item>
+        <item>ಪ್ರಬಂಧಕಾರ</item>
+        <item>ವಿಶ್ವವಿದ್ಯಾಲಯ ಶಿಕ್ಷಕ</item>
+        <item>ಲೇಖಕ</item>
+        <item>ಸಣ್ಣ ಕಥೆಗಾರ</item>
+        <item>ಗದ್ಯ ಲೇಖಕ</item>
+        <item>ಶಿಕ್ಷಕ</item>
+        <item>ಅನುವಾದಕರು</item>
+        <item>ಆತ್ಮಚರಿತ್ರೆಕಾರ</item>
+        <item>ಯುವಜನರ ಸಾಹಿತ್ಯ ಲೇಖಕ</item>
+        <item>ಚಲನಚಿತ್ರ ನಿರ್ಮಾಪಕ</item>
+        <item>ಚಿತ್ರಕಾರ</item>
+        <item>ಸಾಹಿತ್ಯ ವಿಮರ್ಶಕ</item>
+        <item>ಲೇಖಕ</item>
+        <item>ವರ್ಣಚಿತ್ರಕಾರ</item>
+        <item>ಬ್ಲಾಗರ್</item>
+        <item>ವಕೀಲ</item>
+        <item>ಲಿಬ್ರೆಟೊ ಲೇಖಕ</item>
+        <item>ಮನೋವಿಜ್ಞಾನಿ</item>
+        <item>ನಟ</item>
+        <item>ರಾಜಕಾರಣಿ</item>
+        <item>ಗಣಕ ವಿಜ್ಞಾನಿ</item>
+        <item>ಛಾಯಾಗ್ರಾಹಕ</item>
+        <item>ವಾಣಿಜ್ಯೋದ್ಯಮಿ</item>
+        <item>ಜೀವನಚರಿತ್ರೆಕಾರ</item>
+        <item>ವೈದ್ಯ</item>
+        <item>ಶಿಕ್ಷಣತಜ್ಞ</item>
+        <item>ಅರ್ಥಶಾಸ್ತ್ರಜ್ಞ</item>
+        <item>ಕಾಮಿಕ್ಸ್ ಲೇಖಕ</item>
+        <item>ಉದ್ಯಮಿ</item>
+        <item>ದಿನಚರಿ ಲೇಖಕ</item>
+        <item>ಚಿತ್ರಕಥೆಗಾರ</item>
+        <item>ಚಲನಚಿತ್ರ ನಿರ್ದೇಶಕ</item>
+        <item>ಪ್ರಚಾರಕ</item>
+        <item>ಎಂಜಿನಿಯರ್</item>
+        <item>ಪ್ರೇರಣಾದಾಯಕ ಭಾಷಣಕಾರ</item>
+        <item>ಪ್ರಾಚಾರ್ಯ</item>
+        <item>ಯುದ್ಧ ವರದಿಗಾರ</item>
+        <item>ಉಪನ್ಯಾಸಕ</item>
+        <item>ಸಂಗೀತ ನಿರ್ದೇಶಕ</item>
+        <item>ಗಣಿತಜ್ಞ</item>
+        <item>ಕಾರ್ಯನಿರ್ವಾಹಕ ನಿರ್ಮಾಪಕ</item>
+        <item>ಸಂಗೀತಗಾರ</item>
+        <item>ನ್ಯಾಯಧೀಶಕರು</item>
+        <item>ಮನೋಚಿಕಿತ್ಸಕ</item>
+        <item>ಇತಿಹಾಸಕಾರ</item>
+        <item>ಪ್ರಕಾಶಕ</item>
+        <item>ಪಾಡ್‌ಕಾಸ್ಟರ್</item>
+        <item>ಕಾಮಿಕ್ಸ್ ಕಲಾವಿದ</item>
+        <item>ಭಾಷಾವಿಜ್ಞಾನಿ</item>
+        <item>ಗೀತರಚನೆಕಾರ</item>
+        <item>ದೂರದರ್ಶನ ನಿರ್ಮಾಪಕ</item>
+        <item>ಅಂಕಣಕಾರ</item>
+        <item>ನಾಟಕ ಸಲಹೆಗಾರ</item>
+        <item>ಸೈನಿಕ</item>
+        <item>ವಿಜ್ಞಾನ ಲೇಖಕ</item>
+        <item>ವಿಡಂಬನಕಾರ</item>
+        <item>ಜೀವನ ತರಬೇತುದಾರ</item>
+        <item>ಸಮಾಜಶಾಸ್ತ್ರಜ್ಞ</item>
+        <item>ವಿಜ್ಞಾನ ಸಂವಹನಕಾರ</item>
+        <item>ಶೈಕ್ಷಣಿಕ ವಿದ್ವಾಂಸ</item>
+        <item>ಭೌತವಿಜ್ಞಾನಿ</item>
+        <item>ಸೇನಾ ಅಧಿಕಾರಿ</item>
+        <item>ಸಲಹೆಗಾರ</item>
+        <item>ದೂರದರ್ಶನ ಲೇಖಕ</item>
+        <item>ಪ್ರವಾಸ ಲೇಖಕ</item>
+        <item>ಸಂಪಾದಕ</item>
+        <item>ದೇವತಾಶಾಸ್ತ್ರಜ್ಞ</item>
+        <item>ರಾಜಕೀಯ ಸಿದ್ಧಾಂತಿ</item>
+        <item>ರಾಜತಾಂತ್ರಿಕ</item>
+        <item>ಮನೋರೋಗ ಚಿಕಿತ್ಸಕ</item>
+        <item>ನರವಿಜ್ಞಾನಿ</item>
+        <item>ವಿಶ್ವವಿಜ್ಞಾನಿ</item>
+        <item>ಪ್ರಾಣಿಶಾಸ್ತ್ರಜ್ಞ</item>
+        <item>ವಿಜ್ಞಾನಿ</item>
+        <item>ಹೂಡಿಕೆದಾರ</item>
+        <item>ನಿರ್ದೇಶಕ</item>
+        <item>ಕಲಾವಿದ</item>
+        <item>ನಾಗರಿಕ ಹಕ್ಕುಗಳ ಹೋರಾಟಗಾರ</item>
+        <item>ವ್ಯಂಗ್ಯಚಿತ್ರಕಾರ</item>
+        <item>ಆವಿಷ್ಕಾರಕ</item>
+        <item>ಪರಿಶೋಧಕ</item>
+        <item>ಸಮಾಲೋಚಕ</item>
+        <item>ಧ್ವನಿ ನಟ</item>
+        <item>ಆಸ್ಟ್ರಿಯಾ-ಹಂಗೇರಿ</item>
+        <item>ಚೀನಿ ಗಣರಾಜ್ಯ</item>
+        <item>ರಷ್ಯಾದ ಸೋವಿಯತ್ ಒಕ್ಕೂಟ ಸಮಾಜವಾದಿ ಗಣರಾಜ್ಯ</item>
+        <item>ನಾಜಿ ಜರ್ಮನಿ</item>
+        <item>ಬ್ರಿಟೀಷ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಚಿಂಗ್ ರಾಜವಂಶ</item>
+        <item>ಪ್ರಾಚೀನ ಗ್ರೀಸ್</item>
+        <item>ಬೈಝೆಂಟೈನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಪವಿತ್ರ ರೋಮನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಆಟಮನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಪ್ರಷ್ಯಾ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ನೆದರ್‌ಲ್ಯಾಂಡ್ಸ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ರಷ್ಯಾದ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಯುಗೊಸ್ಲಾವಿಯ</item>
+        <item>ವೈಮರ್ ಗಣರಾಜ್ಯ</item>
+        <item>ಜರ್ಮನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಫ್ರಾನ್ಸ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಬ್ರಿಟಿಷ್ ರಾಜ್</item>
+        <item>ಆಸ್ಟ್ರಿಯನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಫ್ಲಾರೆನ್ಸ್ ಗಣರಾಜ್ಯ</item>
+        <item>ಗ್ರೇಟ್ ಬ್ರಿಟನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಡಚ್ ಗಣರಾಜ್ಯ</item>
+        <item>ಹಂಗೇರಿ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಇಟಲಿ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಗ್ರೇಟ್ ಬ್ರಿಟನ್ ಮತ್ತು ಅಯರ್ಲಾಂಡ್ನ ಸಂಯುಕ್ತ ಸಂಸ್ಥಾನ</item>
+        <item>ಇಂಗ್ಲೆಂಡ್</item>
+        <item>ಜಪಾನ್ ಸಾಮ್ರಾಜ್ಯ</item>
+        <item>ಬ್ರಿಟಿಷ್ ಆಡಳಿತದ ಪ್ಯಾಲೆಸ್ಟೈನ್</item>
+        <item>ಎರಡನೇ ಪೋಲಿಷ್ ಗಣರಾಜ್ಯ</item>
+        <item>ಚೀನಾ ಗಣರಾಜ್ಯ</item>
+        <item>ಪ್ರಾಚೀನ ರೋಮ್</item>
+        <item>ಕೋತ್ ದ್\'ಇವಾರ್</item>
+        <item>ಸ್ಟೇಟ್ ಆಫ್ ಪ್ಯಾಲೆಸ್ಟೈನ್</item>
+        <item>ಟರ್ಕಿ</item>
+        <item>ಜೆಕ್ ಗಣರಾಜ್ಯ</item>
+        <item>ಬೊಸ್ನಿಯ ಮತ್ತು ಹೆರ್ಜೆಗೊವಿನ</item>
+        <item>ಮಯನ್ಮಾರ್</item>
+        <item>ಕಾಂಗೋ ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಗಣರಾಜ್ಯ</item>
+        <item>ಹಾಂಗ್ ಕಾಂಗ್</item>
+        <item>ಸೊವಿಯೆಟ್ ಒಕ್ಕೂಟ</item>
+        <item>ಚೆಕೊಸ್ಲೊವೇಕಿಯಾ</item>
+        <item>ರಾಷ್ಟ್ರರಹಿತ</item>
+        <item>ಪೂರ್ವ ಜರ್ಮನಿ</item>
+        <item>ಅಮೇರಿಕನ್ ಇಂಗ್ಲಿಷ್</item>
+        <item>ಬ್ರಿಟಿಷ್ ಇಂಗ್ಲಿಷ್</item>
+        <item>ಹಳೆಯ ಫ್ರೆಂಚ್</item>
+        <item>ಅನ್ಸಿಯೆಂಟ್ ಗ್ರೀಕ್ ಭಾಷೆ</item>
+        <item>ಮಧ್ಯಕಾಲೀನ ಇಂಗ್ಲಿಷ್</item>
+        <item>ಶಾಸ್ತ್ರೀಯ ಚೀನೀ</item>
+        <item>ಹಳೆಯ ಇಂಗ್ಲಿಷ್</item>
+        <item>ಆಸ್ಟ್ರೇಲಿಯಾದ ಇಂಗ್ಲಿಷ್</item>
+        <item>ಆಸ್ಟ್ರಿಯನ್ ಜರ್ಮನ್</item>
+        <item>ಸ್ವಿಸ್ ಜರ್ಮನ್</item>
+        <item>ಮ್ಯಾಂಡರಿನ್</item>
+        <item>ಬ್ರಜಿಲಿಯನ್ ಪೊರ್ಚುಗೀಸ್</item>
+        <item>ಇಂಗ್ಲೆಂಡ್</item>
+        <item>ಸ್ಕಾಟ್‌ಲೆಂಡ್</item>
+        <item>ವೇಲ್ಸ್</item>
+        <item>ಉತ್ತರ ಐರ್ಲೆಂಡ್</item>
+    </string-array>
+</resources>

@@ -203,6 +203,18 @@ fun withoutArticle(text: String) = text.replaceFirst(ARTICLE, "")
 
 fun mainTitle(title: String) = title.split(TITLE_BREAK).first()
 
+fun titleParts(title: String, author: String): List<String> {
+    val parts = title.split(TITLE_BREAK).filter { tokenize(it).isNotEmpty() }
+    return if (surname(author).isEmpty()) parts.take(1) else parts
+}
+
+fun Book.isNamed(name: String, by: String): Boolean {
+    val surname = surname(by)
+    val titles = listOf(title, alternate).map { tokenize(mainTitle(it)) }
+    return tokenize(name) in titles &&
+        (surname.isEmpty() || authors.any { surname in tokenize(it.name) })
+}
+
 fun editDistance(left: String, right: String, limit: Int): Int {
     if (abs(left.length - right.length) > limit) return limit + 1
     var beforePrevious: IntArray? = null
@@ -535,23 +547,11 @@ class Searcher(private val catalogue: Catalogue) {
             .sorted(filter.sort)
     }
 
-    fun find(title: String, author: String): Book? {
-        val parts = title.split(TITLE_BREAK).filter { it.isNotBlank() }
-        val tried = if (surname(author).isEmpty()) parts.take(1) else parts
-        return tried.firstNotNullOfOrNull { findTitle(it, author) }
-    }
-
-    private fun findTitle(title: String, author: String): Book? {
-        val wanted = tokenize(title)
-        val surname = surname(author)
-        return search("${wanted.joinToString(" ")} $author", 5).firstOrNull { book ->
-            val titles = listOf(book.title, book.alternate).map {
-                tokenize(mainTitle(it))
-            }
-            wanted in titles &&
-                (surname.isEmpty() || book.authors.any { surname in tokenize(it.name) })
+    fun find(title: String, author: String) =
+        titleParts(title, author).firstNotNullOfOrNull { part ->
+            val query = "${tokenize(part).joinToString(" ")} $author"
+            search(query, 5).firstOrNull { it.isNamed(part, author) }
         }
-    }
 
     private fun completes(word: String, last: String): Boolean {
         if (word == last) return false

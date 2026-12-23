@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>писац</item>
+        <item>романописац</item>
+        <item>сценариста</item>
+        <item>дечји писац</item>
+        <item>новинар</item>
+        <item>песник</item>
+        <item>писац научне фантастике</item>
+        <item>драматург</item>
+        <item>филозоф</item>
+        <item>есејиста</item>
+        <item>универзитетски професор</item>
+        <item>аутор</item>
+        <item>писац приповетки</item>
+        <item>прозаиста</item>
+        <item>учитељ</item>
+        <item>преводилац</item>
+        <item>аутобиограф</item>
+        <item>писац за младе</item>
+        <item>филмски продуцент</item>
+        <item>илустратор</item>
+        <item>књижевни критичар</item>
+        <item>стручни писац</item>
+        <item>сликар</item>
+        <item>блогер</item>
+        <item>адвокат</item>
+        <item>либретист</item>
+        <item>психолог</item>
+        <item>глумац</item>
+        <item>политичар</item>
+        <item>информатичар</item>
+        <item>фотограф</item>
+        <item>Предузетник</item>
+        <item>биограф</item>
+        <item>лекар</item>
+        <item>педагог</item>
+        <item>економиста</item>
+        <item>сценариста стрипова</item>
+        <item>привредник</item>
+        <item>писац дневника</item>
+        <item>сценариста</item>
+        <item>редитељ</item>
+        <item>публициста</item>
+        <item>инжењер</item>
+        <item>мотивациони тренер</item>
+        <item>професор</item>
+        <item>ратни дописник</item>
+        <item>предавач</item>
+        <item>композитор</item>
+        <item>математичар</item>
+        <item>извршни продуцент</item>
+        <item>музичар</item>
+        <item>правник</item>
+        <item>психотерапеут</item>
+        <item>историчар</item>
+        <item>издавач</item>
+        <item>поткастер</item>
+        <item>цртач стрипова</item>
+        <item>лингвиста</item>
+        <item>текстописац</item>
+        <item>телевизијски продуцент</item>
+        <item>Колумниста</item>
+        <item>драматург</item>
+        <item>војник</item>
+        <item>научни писац</item>
+        <item>сатиричар</item>
+        <item>животни тренер</item>
+        <item>социолог</item>
+        <item>популаризатор науке</item>
+        <item>академик</item>
+        <item>физичар</item>
+        <item>официр</item>
+        <item>саветник</item>
+        <item>телевизијски сценариста</item>
+        <item>путописац</item>
+        <item>уредник</item>
+        <item>теолог</item>
+        <item>политички теоретичар</item>
+        <item>дипломата</item>
+        <item>психијатар</item>
+        <item>неуролог</item>
+        <item>космолог</item>
+        <item>зоолог</item>
+        <item>научник</item>
+        <item>инвеститор</item>
+        <item>режисер</item>
+        <item>уметник</item>
+        <item>борац за грађанска права</item>
+        <item>карикатуриста</item>
+        <item>проналазач</item>
+        <item>истраживач</item>
+        <item>саветник</item>
+        <item>гласовни глумац</item>
+        <item>Аустроугарска</item>
+        <item>Кина</item>
+        <item>Руска Совјетска Федеративна Социјалистичка Република</item>
+        <item>Нацистичка Немачка</item>
+        <item>Британска империја</item>
+        <item>Династија Ћинг</item>
+        <item>Античка Грчка</item>
+        <item>Византија</item>
+        <item>Свето римско царство</item>
+        <item>Османско царство</item>
+        <item>Краљевина Пруска</item>
+        <item>Краљевина Холандија</item>
+        <item>Руска Империја</item>
+        <item>Југославија</item>
+        <item>Вајмарска република</item>
+        <item>Немачко царство</item>
+        <item>Краљевство Француска</item>
+        <item>Британска Индија</item>
+        <item>Аустријско царство</item>
+        <item>Фирентинска република</item>
+        <item>Краљевство Велика Британија</item>
+        <item>Низоземска република</item>
+        <item>Краљевина Угарска</item>
+        <item>Краљевина Италија</item>
+        <item>Уједињено Краљевство Велике Британије и Ирске</item>
+        <item>Краљевство Енглеска</item>
+        <item>Јапанско царство</item>
+        <item>Британски мандат над Палестином</item>
+        <item>Друга пољска република</item>
+        <item>Република Кина</item>
+        <item>Антички Рим</item>
+        <item>Обала Слоноваче</item>
+        <item>Држава Палестина</item>
+        <item>Турска</item>
+        <item>Чешка</item>
+        <item>Босна и Херцеговина</item>
+        <item>Мјанмар</item>
+        <item>Демократска Република Конго</item>
+        <item>Хонгконг</item>
+        <item>Савез Совјетских Социјалистичких Република</item>
+        <item>Чехословачка</item>
+        <item>апатрид</item>
+        <item>Источна Немачка</item>
+        <item>амерички енглески језик</item>
+        <item>британски енглески језик</item>
+        <item>старофранцуски језик</item>
+        <item>старогрчки језик</item>
+        <item>средњоенглески</item>
+        <item>класични кинески језик</item>
+        <item>староенглески језик</item>
+        <item>аустралијски енглески језик</item>
+        <item>аустријски немачки језик</item>
+        <item>швајцарски немачки језик</item>
+        <item>стандардни мандарински језик</item>
+        <item>бразилски португалски језик</item>
+        <item>Енглеска</item>
+        <item>Шкотска</item>
+        <item>Велс</item>
+        <item>Северна Ирска</item>
+    </string-array>
+</resources>

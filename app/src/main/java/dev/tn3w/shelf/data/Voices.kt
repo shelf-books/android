@@ -64,7 +64,7 @@ private fun words(text: String) = text.trim().split(WHITESPACE).filter(String::i
 private fun narration(text: String, start: Int) =
     Utterance(Utterance.Kind.Narration, text, start)
 
-private fun isCased(text: String) =
+internal fun isCased(text: String) =
     text.firstOrNull()?.let { it.uppercaseChar() != it.lowercaseChar() } == true
 
 private fun quotePattern(pair: String) = Regex("${pair[0]}([^${pair[1]}\\n]+)${pair[1]}")
@@ -133,17 +133,18 @@ class Roster(val characters: List<Character>) {
 
     fun mentioned(text: String, character: Character) =
         mentions(character).any { mentioned(text, it) }
+}
 
-    private fun mentioned(text: String, name: String): Boolean {
-        var at = text.indexOf(name)
-        while (at >= 0) {
-            val before = text.getOrNull(at - 1)
-            val after = text.getOrNull(at + name.length)
-            if (before?.isLetter() != true && after?.isLetter() != true) return true
-            at = text.indexOf(name, at + 1)
-        }
-        return false
+internal fun mentioned(text: String, name: String): Boolean {
+    var at = text.indexOf(name)
+    if (!isCased(name)) return at >= 0
+    while (at >= 0) {
+        val before = text.getOrNull(at - 1)
+        val after = text.getOrNull(at + name.length)
+        if (before?.isLetter() != true && after?.isLetter() != true) return true
+        at = text.indexOf(name, at + 1)
     }
+    return false
 }
 
 private fun tagStart(text: String): String {
@@ -267,7 +268,7 @@ fun tagNames(paragraphs: List<String>, style: QuoteStyle): Map<String, Int> {
     return found.filterKeys { name -> !(name.endsWith("s") && name.dropLast(1) in found) }
 }
 
-private fun coreOf(name: String) = words(name).toSet() - TITLES
+internal fun coreOf(name: String) = words(name).toSet() - TITLES
 
 fun mergedNames(names: Collection<String>): List<List<String>> {
     val groups = mutableListOf<MutableList<String>>()
@@ -331,8 +332,27 @@ class Attributor(
     private val style: QuoteStyle,
     val characters: MutableList<Character> = mutableListOf(),
     val checked: MutableSet<String> = mutableSetOf(),
+    private val known: List<String> = emptyList(),
 ) {
     private val recent = ArrayDeque<Pair<String, String>>()
+
+    private fun knownAs(name: String) = known.filter { isFormOf(name, it) }
+
+    private fun isFormOf(name: String, full: String): Boolean {
+        val core = coreOf(name)
+        return core.isNotEmpty() && coreOf(full).containsAll(core)
+    }
+
+    private fun grouped(names: Collection<String>): List<List<String>> {
+        val (listed, others) = names.partition { knownAs(it).size == 1 }
+        val byCharacter = listed.groupBy { knownAs(it).single() }
+        return byCharacter.map { (full, forms) -> (listOf(full) + forms).distinct() } +
+            mergedNames(others)
+    }
+
+    private fun indexOf(name: String) = characters.indexOfFirst {
+        if (knownAs(name).size > 1) it.name == name else isFormOf(name, it.name)
+    }
 
     fun learn(paragraphs: List<String>) {
         val found = tagNames(paragraphs, style).filterKeys { it !in checked }
@@ -340,17 +360,20 @@ class Attributor(
         val people = found.mapNotNull { (name, index) ->
             val context = paragraphs.subList((index - 2).coerceAtLeast(0), index + 1)
                 .joinToString("\n")
-            if (isPerson(name, context)) profiled(name, context) else null
+            val isListed = knownAs(name).isNotEmpty()
+            if (isListed || isPerson(name, context)) profiled(name, context) else null
         }.associateBy { it.name }
-        for (group in mergedNames(people.keys)) {
-            val core = coreOf(group[0])
-            val known = characters.indexOfFirst { coreOf(it.name).containsAll(core) }
-            if (known < 0) {
-                characters += people.getValue(group[0]).copy(aliases = group.drop(1))
+        for (group in grouped(people.keys)) {
+            val name = group.first()
+            val index = indexOf(name)
+            if (index < 0) {
+                val profile = people.getValue(group.first(people::containsKey))
+                characters += profile.copy(name = name, aliases = group.drop(1))
                 continue
             }
-            val character = characters[known]
-            characters[known] = character.copy(aliases = character.aliases + group)
+            val character = characters[index]
+            val aliases = (character.aliases + group - character.name).distinct()
+            characters[index] = character.copy(aliases = aliases)
         }
     }
 

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_names" translatable="false">
+        <item>writer</item>
+        <item>novelist</item>
+        <item>screenwriter</item>
+        <item>children\'s writer</item>
+        <item>journalist</item>
+        <item>poet</item>
+        <item>science fiction writer</item>
+        <item>playwright</item>
+        <item>philosopher</item>
+        <item>essayist</item>
+        <item>university teacher</item>
+        <item>author</item>
+        <item>short story writer</item>
+        <item>prose writer</item>
+        <item>teacher</item>
+        <item>translator</item>
+        <item>autobiographer</item>
+        <item>young adult author</item>
+        <item>film producer</item>
+        <item>illustrator</item>
+        <item>literary critic</item>
+        <item>non fiction writer</item>
+        <item>painter</item>
+        <item>blogger</item>
+        <item>lawyer</item>
+        <item>librettist</item>
+        <item>psychologist</item>
+        <item>actor</item>
+        <item>politician</item>
+        <item>computer scientist</item>
+        <item>photographer</item>
+        <item>entrepreneur</item>
+        <item>biographer</item>
+        <item>physician</item>
+        <item>pedagogue</item>
+        <item>economist</item>
+        <item>comics writer</item>
+        <item>businessperson</item>
+        <item>diarist</item>
+        <item>film screenwriter</item>
+        <item>film director</item>
+        <item>publicist</item>
+        <item>engineer</item>
+        <item>motivational speaker</item>
+        <item>professor</item>
+        <item>war correspondent</item>
+        <item>lecturer</item>
+        <item>composer</item>
+        <item>mathematician</item>
+        <item>executive producer</item>
+        <item>musician</item>
+        <item>jurist</item>
+        <item>psychotherapist</item>
+        <item>historian</item>
+        <item>publisher</item>
+        <item>podcaster</item>
+        <item>comics artist</item>
+        <item>linguist</item>
+        <item>lyricist</item>
+        <item>television producer</item>
+        <item>columnist</item>
+        <item>dramaturge</item>
+        <item>soldier</item>
+        <item>science writer</item>
+        <item>satirist</item>
+        <item>life coach</item>
+        <item>sociologist</item>
+        <item>science communicator</item>
+        <item>academic</item>
+        <item>physicist</item>
+        <item>military officer</item>
+        <item>adviser</item>
+        <item>television writer</item>
+        <item>travel writer</item>
+        <item>editor</item>
+        <item>theologian</item>
+        <item>political theorist</item>
+        <item>diplomat</item>
+        <item>psychiatrist</item>
+        <item>neurologist</item>
+        <item>cosmologist</item>
+        <item>zoologist</item>
+        <item>scientist</item>
+        <item>investor</item>
+        <item>director</item>
+        <item>artist</item>
+        <item>civil rights advocate</item>
+        <item>cartoonist</item>
+        <item>inventor</item>
+        <item>explorer</item>
+        <item>consultant</item>
+        <item>voice actor</item>
+        <item>Austria–Hungary</item>
+        <item>People\'s Republic of China</item>
+        <item>Russian Soviet Federative Socialist Republic</item>
+        <item>Nazi Germany</item>
+        <item>British Empire</item>
+        <item>Qing dynasty</item>
+        <item>Ancient Greece</item>
+        <item>Byzantine Empire</item>
+        <item>Holy Roman Empire</item>
+        <item>Ottoman Empire</item>
+        <item>Kingdom of Prussia</item>
+        <item>Kingdom of the Netherlands</item>
+        <item>Russian Empire</item>
+        <item>Yugoslavia</item>
+        <item>Weimar Republic</item>
+        <item>German Empire</item>
+        <item>Kingdom of France</item>
+        <item>British Raj</item>
+        <item>Austrian Empire</item>
+        <item>Republic of Florence</item>
+        <item>Kingdom of Great Britain</item>
+        <item>Dutch Republic</item>
+        <item>Kingdom of Hungary</item>
+        <item>Kingdom of Italy</item>
+        <item>United Kingdom of Great Britain and Ireland</item>
+        <item>Kingdom of England</item>
+        <item>Empire of Japan</item>
+        <item>Mandatory Palestine</item>
+        <item>Second Polish Republic</item>
+        <item>Republic of China</item>
+        <item>Ancient Rome</item>
+        <item>Ivory Coast</item>
+        <item>State of Palestine</item>
+        <item>Turkey</item>
+        <item>Czech Republic</item>
+        <item>Bosnia and Herzegovina</item>
+        <item>Myanmar</item>
+        <item>Democratic Republic of the Congo</item>
+        <item>Hong Kong</item>
+        <item>Soviet Union</item>
+        <item>Czechoslovakia</item>
+        <item>statelessness</item>
+        <item>German Democratic Republic</item>
+        <item>American English</item>
+        <item>British English</item>
+        <item>Old French</item>
+        <item>Ancient Greek</item>
+        <item>Middle English</item>
+        <item>Classical Chinese</item>
+        <item>Old English</item>
+        <item>Australian English</item>
+        <item>Austrian German</item>
+        <item>Swiss German</item>
+        <item>Standard Chinese</item>
+        <item>Brazilian Portuguese</item>
+        <item>England</item>
+        <item>Scotland</item>
+        <item>Wales</item>
+        <item>Northern Ireland</item>
+    </string-array>
+    <string-array name="fact_labels">
+        <item>writer</item>
+        <item>novelist</item>
+        <item>screenwriter</item>
+        <item>children\'s writer</item>
+        <item>journalist</item>
+        <item>poet</item>
+        <item>science fiction writer</item>
+        <item>playwright</item>
+        <item>philosopher</item>
+        <item>essayist</item>
+        <item>university teacher</item>
+        <item>author</item>
+        <item>short story writer</item>
+        <item>prose writer</item>
+        <item>teacher</item>
+        <item>translator</item>
+        <item>autobiographer</item>
+        <item>young adult author</item>
+        <item>film producer</item>
+        <item>illustrator</item>
+        <item>literary critic</item>
+        <item>non-fiction writer</item>
+        <item>painter</item>
+        <item>blogger</item>
+        <item>lawyer</item>
+        <item>librettist</item>
+        <item>psychologist</item>
+        <item>actor</item>
+        <item>politician</item>
+        <item>computer scientist</item>
+        <item>photographer</item>
+        <item>entrepreneur</item>
+        <item>biographer</item>
+        <item>physician</item>
+        <item>pedagogue</item>
+        <item>economist</item>
+        <item>comics writer</item>
+        <item>businessperson</item>
+        <item>diarist</item>
+        <item>film screenwriter</item>
+        <item>film director</item>
+        <item>publicist</item>
+        <item>engineer</item>
+        <item>motivational speaker</item>
+        <item>professor</item>
+        <item>war correspondent</item>
+        <item>lecturer</item>
+        <item>composer</item>
+        <item>mathematician</item>
+        <item>executive producer</item>
+        <item>musician</item>
+        <item>jurist</item>
+        <item>psychotherapist</item>
+        <item>historian</item>
+        <item>publisher</item>
+        <item>podcaster</item>
+        <item>comics artist</item>
+        <item>linguist</item>
+        <item>lyricist</item>
+        <item>television producer</item>
+        <item>columnist</item>
+        <item>dramaturge</item>
+        <item>soldier</item>
+        <item>science writer</item>
+        <item>satirist</item>
+        <item>life coach</item>
+        <item>sociologist</item>
+        <item>science communicator</item>
+        <item>academic</item>
+        <item>physicist</item>
+        <item>military officer</item>
+        <item>adviser</item>
+        <item>television writer</item>
+        <item>travel writer</item>
+        <item>editor</item>
+        <item>theologian</item>
+        <item>political theorist</item>
+        <item>diplomat</item>
+        <item>psychiatrist</item>
+        <item>neurologist</item>
+        <item>cosmologist</item>
+        <item>zoologist</item>
+        <item>scientist</item>
+        <item>investor</item>
+        <item>director</item>
+        <item>artist</item>
+        <item>civil rights advocate</item>
+        <item>cartoonist</item>
+        <item>inventor</item>
+        <item>explorer</item>
+        <item>consultant</item>
+        <item>voice actor</item>
+        <item>Austria–Hungary</item>
+        <item>People\'s Republic of China</item>
+        <item>Russian Soviet Federative Socialist Republic</item>
+        <item>Nazi Germany</item>
+        <item>British Empire</item>
+        <item>Qing dynasty</item>
+        <item>Ancient Greece</item>
+        <item>Byzantine Empire</item>
+        <item>Holy Roman Empire</item>
+        <item>Ottoman Empire</item>
+        <item>Kingdom of Prussia</item>
+        <item>Kingdom of the Netherlands</item>
+        <item>Russian Empire</item>
+        <item>Yugoslavia</item>
+        <item>Weimar Republic</item>
+        <item>German Empire</item>
+        <item>Kingdom of France</item>
+        <item>British Raj</item>
+        <item>Austrian Empire</item>
+        <item>Republic of Florence</item>
+        <item>Kingdom of Great Britain</item>
+        <item>Dutch Republic</item>
+        <item>Kingdom of Hungary</item>
+        <item>Kingdom of Italy</item>
+        <item>United Kingdom of Great Britain and Ireland</item>
+        <item>Kingdom of England</item>
+        <item>Empire of Japan</item>
+        <item>Mandatory Palestine</item>
+        <item>Second Polish Republic</item>
+        <item>Republic of China</item>
+        <item>Ancient Rome</item>
+        <item>Ivory Coast</item>
+        <item>State of Palestine</item>
+        <item>Turkey</item>
+        <item>Czech Republic</item>
+        <item>Bosnia and Herzegovina</item>
+        <item>Myanmar</item>
+        <item>Democratic Republic of the Congo</item>
+        <item>Hong Kong</item>
+        <item>Soviet Union</item>
+        <item>Czechoslovakia</item>
+        <item>statelessness</item>
+        <item>German Democratic Republic</item>
+        <item>American English</item>
+        <item>British English</item>
+        <item>Old French</item>
+        <item>Ancient Greek</item>
+        <item>Middle English</item>
+        <item>Classical Chinese</item>
+        <item>Old English</item>
+        <item>Australian English</item>
+        <item>Austrian German</item>
+        <item>Swiss German</item>
+        <item>Standard Chinese</item>
+        <item>Brazilian Portuguese</item>
+        <item>England</item>
+        <item>Scotland</item>
+        <item>Wales</item>
+        <item>Northern Ireland</item>
+    </string-array>
+</resources>

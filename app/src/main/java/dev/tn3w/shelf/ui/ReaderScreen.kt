@@ -151,6 +151,15 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
             ?.takeIf { it.sections.any(List<Block>::isNotEmpty) }
     }
 
+    private val passages =
+        viewModelScope.async(Dispatchers.Default, CoroutineStart.LAZY) {
+            text.await()?.let(::allPassages).orEmpty()
+        }
+
+    suspend fun people(section: Int, offset: Int) = withContext(Dispatchers.Default) {
+        peopleIn(passages.await().readUntil(section, offset), app.charactersOf(work))
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val opened = library.progress.map { it[work]?.asText == true }
         .distinctUntilChanged()
@@ -1157,6 +1166,7 @@ private fun TextReader(
             save = { index -> pageProgress(index).also { position = it } },
             pageOf = ::pageOf,
             notes = { onSelect -> NotesTab(state, current, export, onSelect) },
+            people = { shown, onSelect -> PeopleTab(state, current, shown, onSelect) },
             onTap = { first, offset ->
                 val spread = if (twoPages) first..first + 1 else first..first
                 val point = zoom.value.content(offset)
@@ -1786,6 +1796,20 @@ private fun NotesTab(
 }
 
 @Composable
+private fun PeopleTab(
+    state: ReaderState,
+    pages: List<TextPage>,
+    shown: Int,
+    onSelect: (Int) -> Unit,
+) {
+    val next = pages.getOrNull(shown + 1)
+    val people by produceState<List<Person>?>(null, next) {
+        value = state.viewModel.people(next?.section ?: Int.MAX_VALUE, next?.start ?: 0)
+    }
+    PeopleList(people) { onSelect(pages.indexAt(it.section, it.offset)) }
+}
+
+@Composable
 private fun HighlightEditor(state: ReaderState) {
     val viewModel = state.viewModel
     val context = LocalContext.current
@@ -1885,6 +1909,9 @@ private fun PagedReader(
             pageOf = { shown(it.page) },
             notes = text?.let {
                 { onSelect -> NotesTab(state, textPages, export, onSelect) }
+            },
+            people = text?.let {
+                { shown, onSelect -> PeopleTab(state, textPages, shown, onSelect) }
             },
             search = text?.let {
                 { onSelect ->
@@ -2417,6 +2444,7 @@ private fun Pages(
     save: (Int) -> Progress,
     pageOf: (Progress) -> Int,
     notes: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
+    people: (@Composable (shown: Int, onSelect: (Int) -> Unit) -> Unit)? = null,
     search: (@Composable (onSelect: (Int) -> Unit) -> Unit)? = null,
     onTap: (Int, Offset) -> Boolean = { _, _ -> false },
     onListen: (() -> Unit)? = null,
@@ -2698,6 +2726,7 @@ private fun Pages(
                     marks.placed,
                     pager.pageCount,
                     notes,
+                    people?.let { tab -> { tab(pager.shown.last, ::jumpTo) } },
                     onDismiss = { showChapters = false },
                     onRemove = viewModel::removeBookmark,
                     onSelect = ::jumpTo,
@@ -2977,6 +3006,7 @@ private fun TextSheet(
 private enum class SheetTab(@StringRes val label: Int) {
     Contents(R.string.contents),
     Saved(R.string.saved),
+    People(R.string.characters),
 }
 
 private enum class SavedKind(@StringRes val label: Int) {
@@ -2991,12 +3021,17 @@ private fun ContentsSheet(
     bookmarks: List<Pair<Bookmark, Int>>,
     pageCount: Int,
     notes: (@Composable (onSelect: (Int) -> Unit) -> Unit)?,
+    people: (@Composable () -> Unit)?,
     onDismiss: () -> Unit,
     onRemove: (Bookmark) -> Unit,
     onSelect: (Int) -> Unit,
 ) {
     val listed = chapters.filter { it.second >= 0 }
-    val tabs = SheetTab.entries.filter { it != SheetTab.Contents || listed.isNotEmpty() }
+    val tabs = listOfNotNull(
+        SheetTab.Contents.takeIf { listed.isNotEmpty() },
+        SheetTab.Saved,
+        SheetTab.People.takeIf { people != null },
+    )
     var selected by rememberSaveable { mutableStateOf(tabs.first()) }
     val title = stringResource(selected.label).takeIf { tabs.size == 1 }
     Sheet(onDismiss, title, padded = false, scroll = false) {
@@ -3007,6 +3042,7 @@ private fun ContentsSheet(
         if (selected == SheetTab.Contents) {
             return@Sheet ChapterList(listed, current, onSelect)
         }
+        if (selected == SheetTab.People) return@Sheet people?.invoke() ?: Unit
         var kind by rememberSaveable { mutableStateOf(SavedKind.Bookmarks) }
         if (notes != null) {
             Row(

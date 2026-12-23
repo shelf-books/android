@@ -34,7 +34,7 @@ private val STOP_PHRASES = listOf(
     "penguin classics", "the classic", "edition", "winner of", "copies sold",
     "exclusive", "signed copy", "prix goncourt", "sale",
 ).map(::tokenize)
-private val LETTER_GAP = Regex("(?<=\\p{L})[.·•‧∙-](?=\\p{L})")
+internal val LETTER_GAP = Regex("(?<=\\p{L})[.·•‧∙-](?=\\p{L})")
 
 class ScanSettings(
     val lines: Int = 8,
@@ -202,7 +202,7 @@ private class BookProfile(
     val popularity: Double,
 )
 
-private fun withoutStopPhrases(tokens: List<String>): List<String> {
+internal fun withoutStopPhrases(tokens: List<String>): List<String> {
     val result = tokens.toMutableList()
     for (phrase in STOP_PHRASES) {
         var index = indexOf(result, phrase)
@@ -219,14 +219,14 @@ private fun indexOf(tokens: List<String>, phrase: List<String>) =
         phrase.indices.all { tokens[start + it] == phrase[it] }
     } ?: -1
 
-private fun similarity(token: String, word: String): Double {
+internal fun wordLikeness(token: String, word: String): Double {
     if (token == word) return 1.0
     val partial = word.length >= 3 && (token.startsWith(word) || token.endsWith(word))
     return max(if (partial) 0.8 * word.length / token.length else 0.0, typos(token, word))
 }
 
 private fun fits(token: String, word: String) =
-    similarity(token, word) >= 0.5 || (word.length >= 3 && word in token)
+    wordLikeness(token, word) >= 0.5 || (word.length >= 3 && word in token)
 
 private fun typos(token: String, word: String): Double {
     val limit = if (token.length == 3) 1 else allowedTypos(token)
@@ -342,7 +342,7 @@ class Matcher(private val catalogue: Catalogue, private val searcher: Searcher) 
     }
 
     private fun best(token: String, words: List<Word>) = words.maxOfOrNull {
-        similarity(token, it.text) * (0.6 + 0.4 * it.confidence)
+        wordLikeness(token, it.text) * (0.6 + 0.4 * it.confidence)
     } ?: 0.0
 
     private fun coverage(
@@ -528,12 +528,18 @@ class Look(val work: Int?, val lines: List<TextLine>, val scores: Map<Int, Doubl
 
 class Step(val work: Int?, val dots: List<Dot>)
 
+interface CoverScanner {
+    fun next(frame: Gray, tapped: Boolean = false): Step
+
+    fun book(work: Int): Book?
+}
+
 class Scanner(
     private val catalogue: Catalogue,
     searcher: Searcher,
     recognizer: Recognizer,
     private val others: () -> List<Catalogue> = { emptyList() },
-) {
+) : CoverScanner {
     private val vocabulary = ConcurrentHashMap<String, Boolean>()
     private val settings = ScanSettings()
     private val reader = Reader(recognizer, settings) { word ->
@@ -550,7 +556,10 @@ class Scanner(
         return Look(null, lines, matcher.scores(lines))
     }
 
-    fun next(frame: Gray, tapped: Boolean = false): Step {
+    override fun book(work: Int) = catalogue.book(work)
+        ?: others().firstNotNullOfOrNull { it.book(work) }
+
+    override fun next(frame: Gray, tapped: Boolean): Step {
         val look = look(frame)
         if (look.work != null) return Step(look.work, emptyList())
         val work = rule.update(look.scores, tapped) ?: return Step(null, emptyList())
@@ -565,7 +574,7 @@ class Scanner(
             .filter { it.length >= 3 }
         return lines.filter { line ->
             tokenize(line.text.replace(LETTER_GAP, "")).any { token ->
-                words.any { similarity(it, token) >= 0.75 }
+                words.any { wordLikeness(it, token) >= 0.75 }
             }
         }.flatMap { it.dots }
     }

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>రచయిత</item>
+        <item>నవలాకారుడు</item>
+        <item>స్క్రీన్ప్లే రచయిత</item>
+        <item>బాలసాహిత్య రచయిత</item>
+        <item>విలేఖరి</item>
+        <item>కవి</item>
+        <item>సైన్స్ ఫిక్షన్ రచయిత</item>
+        <item>నాటక కర్త</item>
+        <item>తత్వవేత్త</item>
+        <item>వ్యాసకర్త</item>
+        <item>విశ్వవిద్యాలయ ఉపాధ్యాయుడు</item>
+        <item>కృతికర్త</item>
+        <item>చిన్న కథల రచయిత</item>
+        <item>గద్య రచయిత</item>
+        <item>ఉపాధ్యాయుడు</item>
+        <item>అనువాదకుడు</item>
+        <item>ఆత్మకథా రచయిత</item>
+        <item>యువజన సాహిత్య రచయిత</item>
+        <item>సినీ నిర్మాత</item>
+        <item>పుస్తక చిత్రకారుడు</item>
+        <item>సాహితీ విమర్శకులు</item>
+        <item>కాల్పనికేతర రచయిత</item>
+        <item>చిత్రకారుడు</item>
+        <item>బ్లాగర్</item>
+        <item>న్యాయవాది</item>
+        <item>లిబ్రెట్టో రచయిత</item>
+        <item>మనస్తత్వవేత్త</item>
+        <item>నటులు</item>
+        <item>రాజకీయ నాయకులు</item>
+        <item>కంప్యూటర్ శాస్త్రవేత్త</item>
+        <item>ఛాయాగ్రాహకుడు</item>
+        <item>కార్యకర్త</item>
+        <item>జీవిత చరిత్రకారుడు</item>
+        <item>వైద్యుడు</item>
+        <item>విద్యావేత్త</item>
+        <item>ఆర్థికవేత్త</item>
+        <item>కామిక్స్ రచయిత</item>
+        <item>వ్యాపారవేత్త</item>
+        <item>డైరీ రచయిత</item>
+        <item>స్క్రీన్ప్లే రచయిత</item>
+        <item>సినీ దర్శకుడు</item>
+        <item>ప్రచారకర్త</item>
+        <item>ఇంజనీరు</item>
+        <item>ప్రేరణాత్మక వక్త</item>
+        <item>ఆచార్యుడు</item>
+        <item>యుద్ధ విలేకరి</item>
+        <item>లెక్చరర్</item>
+        <item>సంగీత కర్త</item>
+        <item>గణితశాస్త్రజ్ఞుడు</item>
+        <item>కార్యనిర్వాహక నిర్మాత</item>
+        <item>సగీతకారులు</item>
+        <item>న్యాయవేత్త</item>
+        <item>మానసిక చికిత్సకుడు</item>
+        <item>చరిత్రకారుడు</item>
+        <item>ప్రచురణకర్త</item>
+        <item>పాడ్‌కాస్టర్</item>
+        <item>కామిక్స్ కళాకారుడు</item>
+        <item>భాషావేత్త</item>
+        <item>పాటల రచయిత</item>
+        <item>టెలివిజన్ నిర్మాత</item>
+        <item>కాలమిస్ట్</item>
+        <item>నాటక సలహాదారు</item>
+        <item>సైనికుడు</item>
+        <item>విజ్ఞాన రచయిత</item>
+        <item>వ్యంగ్య రచయిత</item>
+        <item>లైఫ్ కోచ్</item>
+        <item>సామాజిక శాస్త్రవేత్త</item>
+        <item>విజ్ఞాన ప్రచారకుడు</item>
+        <item>విద్యా సంబంధి</item>
+        <item>ఫిజిసిస్టు</item>
+        <item>అధికారి</item>
+        <item>సలహాదారు</item>
+        <item>టెలివిజన్ రచయిత</item>
+        <item>యాత్రా రచయిత</item>
+        <item>సంపాదకుడు</item>
+        <item>వేదాంతవేత్త</item>
+        <item>రాజకీయ సిద్ధాంతకర్త</item>
+        <item>దౌత్యవేత్త</item>
+        <item>మనోరోగ వైద్యుడు</item>
+        <item>నాడీ వైద్యుడు</item>
+        <item>విశ్వశాస్త్రవేత్త</item>
+        <item>జంతుశాస్త్రవేత్త</item>
+        <item>శాస్త్రవేత్త</item>
+        <item>పెట్టుబడిదారు</item>
+        <item>దర్శకుడు</item>
+        <item>కళాకారుడు</item>
+        <item>పౌరహక్కుల కార్యకర్త</item>
+        <item>కార్టూనిస్ట్</item>
+        <item>ఆవిష్కర్త</item>
+        <item>అన్వేషకుడు</item>
+        <item>సలహాదారుడు</item>
+        <item>గాత్ర నటుడు</item>
+        <item>ఆస్ట్రియా-హంగేరీ</item>
+        <item>చైనా</item>
+        <item>రష్యన్ సోవియట్ సమాఖ్య సోషలిస్ట్ రిపబ్లిక్</item>
+        <item>నాజీ జర్మనీ</item>
+        <item>బ్రిటిషు సామ్రాజ్యం</item>
+        <item>క్వింగు సామ్రాజ్యం</item>
+        <item>పురాతన గ్రీసు</item>
+        <item>బైజాంటైన్ సామ్రాజ్యం</item>
+        <item>హోలీ రోమన్ ఎంపైర్</item>
+        <item>ఉస్మానియా సామ్రాజ్యం</item>
+        <item>ప్రష్యా రాజ్యం</item>
+        <item>నెదెర్లాండ్స్ రాజ్యం</item>
+        <item>రష్యా</item>
+        <item>యుగోస్లేవియా</item>
+        <item>వైమార్ రిపబ్లిక్</item>
+        <item>జర్మనీ సామ్రాజ్యం</item>
+        <item>కింగ్డమ్ అఫ్ ఫ్రాన్స్</item>
+        <item>బ్రిటిషు భారతదేశం</item>
+        <item>ఆస్ట్రియా సామ్రాజ్యం</item>
+        <item>ఫ్లోరెన్స్ రిపబ్లిక్</item>
+        <item>గ్రేట్ బ్రిటన్ రాజ్యం</item>
+        <item>డచ్ రిపబ్లిక్</item>
+        <item>కింగ్డమ్ అఫ్ హన్గేరి</item>
+        <item>ఇటలీ రాజ్యం</item>
+        <item>యు.కె. గ్రేట్ బ్రిటన్, ఉత్తర ఐర్లాండ్</item>
+        <item>ఇంగ్లాండ్ రాజ్యం</item>
+        <item>జపాన్ సామ్రాజ్యం</item>
+        <item>బ్రిటిష్ పాలనలోని పాలస్తీనా</item>
+        <item>రెండవ పోలిష్ రిపబ్లిక్</item>
+        <item>రిపబ్లిక్ ఆఫ్ చైనా</item>
+        <item>పురాతన రోమ్</item>
+        <item>కోటె డి ఐవొరి</item>
+        <item>పాలస్తీనా</item>
+        <item>టర్కీ</item>
+        <item>చెక్ రిపబ్లిక్</item>
+        <item>బోస్నియా, హెర్జెగోవినా</item>
+        <item>మయన్మార్</item>
+        <item>కాంగో గణారాజ్యం</item>
+        <item>హాంగ్కాంగ్</item>
+        <item>సోవియట్ యూనియన్</item>
+        <item>ఛెకోస్లోవేకియా</item>
+        <item>దేశరహితుడు</item>
+        <item>తూర్పు జర్మనీ</item>
+        <item>అమెరికన్ ఇంగ్లీష్</item>
+        <item>బ్రిటిష్ ఆంగ్లం</item>
+        <item>పాత ఫ్రెంచ్</item>
+        <item>పురాతన గ్రీకు భాష</item>
+        <item>మధ్యయుగ ఇంగ్లీష్</item>
+        <item>సాంప్రదాయ చైనీస్</item>
+        <item>పాత ఇంగ్లీష్</item>
+        <item>ఆస్ట్రేలియన్ ఇంగ్లీష్</item>
+        <item>ఆస్ట్రియన్ జర్మన్</item>
+        <item>స్విస్ జర్మన్</item>
+        <item>ప్రామాణిక చైనీస్</item>
+        <item>బ్రెజిలియన్ పోర్చుగీస్</item>
+        <item>ఇంగ్లాండ్</item>
+        <item>స్కాట్లాండ్</item>
+        <item>వేల్స్</item>
+        <item>ఉత్తర ఐర్లండ్</item>
+    </string-array>
+</resources>

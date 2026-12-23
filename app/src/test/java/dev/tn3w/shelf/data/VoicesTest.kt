@@ -226,6 +226,21 @@ class VoicesTest {
     }
 
     @Test
+    fun knownNamesMergeTheFormsOfOneCharacter() {
+        val judge = FakeJudge("{}")
+        val known = listOf("Ada Fenn", "Tom Vale", "Mira Vale")
+        val attributor = Attributor(judge, german, known = known)
+        attributor.learn(listOf("»Hallo«, sagte Ada.", "»Ja«, sagte Vale."))
+        attributor.learn(listOf("»Gut«, sagte Fenn.", "»Nein«, sagte Tom."))
+        assertEquals(
+            listOf("Ada Fenn", "Vale", "Tom Vale"),
+            attributor.characters.map { it.name },
+        )
+        assertEquals(listOf("Ada", "Fenn"), attributor.characters.first().aliases)
+        assertTrue(judge.prompts.none { "the name of a person" in it })
+    }
+
+    @Test
     fun splitsSentencesIntoVoices() {
         val paragraph = "»Hallo«, sagte Anna. »Wie geht es?«"
         val utterances = utterancesOf(paragraph, german)

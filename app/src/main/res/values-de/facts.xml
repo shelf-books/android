@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>Schriftsteller</item>
+        <item>Romancier</item>
+        <item>Drehbuchautor</item>
+        <item>Kinderbuchautor</item>
+        <item>Journalist</item>
+        <item>Dichter</item>
+        <item>Science-Fiction-Schriftsteller</item>
+        <item>Dramatiker</item>
+        <item>Philosoph</item>
+        <item>Essayist</item>
+        <item>Hochschullehrer</item>
+        <item>Autor</item>
+        <item>Kurzgeschichtenautor</item>
+        <item>Prosaist</item>
+        <item>Lehrer</item>
+        <item>Übersetzer</item>
+        <item>Autobiograf</item>
+        <item>Jugendbuchautor</item>
+        <item>Filmproduzent</item>
+        <item>Illustrator</item>
+        <item>Literaturkritiker</item>
+        <item>Sachbuchautor</item>
+        <item>Maler</item>
+        <item>Blogger</item>
+        <item>Rechtsanwalt</item>
+        <item>Librettist</item>
+        <item>Psychologe</item>
+        <item>Schauspieler</item>
+        <item>Politiker</item>
+        <item>Informatiker</item>
+        <item>Fotograf</item>
+        <item>Unternehmer</item>
+        <item>Biograf</item>
+        <item>Arzt</item>
+        <item>Pädagoge</item>
+        <item>Wirtschaftswissenschaftler</item>
+        <item>Comicautor</item>
+        <item>Geschäftsmann</item>
+        <item>Tagebuchschreiber</item>
+        <item>Filmautor</item>
+        <item>Filmregisseur</item>
+        <item>Publizist</item>
+        <item>Ingenieur</item>
+        <item>Motivationstrainer</item>
+        <item>Professor</item>
+        <item>Kriegsberichterstatter</item>
+        <item>Dozent</item>
+        <item>Komponist</item>
+        <item>Mathematiker</item>
+        <item>Executive Producer</item>
+        <item>Musiker</item>
+        <item>Jurist</item>
+        <item>Psychotherapeut</item>
+        <item>Historiker</item>
+        <item>Verleger</item>
+        <item>Podcaster</item>
+        <item>Comickünstler</item>
+        <item>Linguist</item>
+        <item>Liedtexter</item>
+        <item>Fernsehproduzent</item>
+        <item>Kolumnist</item>
+        <item>Dramaturg</item>
+        <item>Soldat</item>
+        <item>Wissenschaftsautor</item>
+        <item>Satiriker</item>
+        <item>Lebensberater</item>
+        <item>Soziologe</item>
+        <item>Wissenschaftskommunikator</item>
+        <item>Akademiker</item>
+        <item>Physiker</item>
+        <item>Offizier</item>
+        <item>Berater</item>
+        <item>Fernsehautor</item>
+        <item>Reiseschriftsteller</item>
+        <item>Herausgeber</item>
+        <item>Theologe</item>
+        <item>politischer Theoretiker</item>
+        <item>Diplomat</item>
+        <item>Psychiater</item>
+        <item>Neurologe</item>
+        <item>Kosmologe</item>
+        <item>Zoologe</item>
+        <item>Wissenschaftler</item>
+        <item>Kapitalanleger</item>
+        <item>Regisseur</item>
+        <item>Künstler</item>
+        <item>Bürgerrechtler</item>
+        <item>Cartoonzeichner</item>
+        <item>Erfinder</item>
+        <item>Forschungsreisender</item>
+        <item>Berater</item>
+        <item>Sprecher</item>
+        <item>Österreich-Ungarn</item>
+        <item>Volksrepublik China</item>
+        <item>Russische Sozialistische Föderative Sowjetrepublik</item>
+        <item>NS-Staat</item>
+        <item>Britisches Weltreich</item>
+        <item>Qing-Dynastie</item>
+        <item>Antikes Griechenland</item>
+        <item>Byzantinisches Reich</item>
+        <item>Heiliges Römisches Reich</item>
+        <item>Osmanisches Reich</item>
+        <item>Königreich Preußen</item>
+        <item>Königreich der Niederlande</item>
+        <item>Russisches Kaiserreich</item>
+        <item>Jugoslawien</item>
+        <item>Weimarer Republik</item>
+        <item>Deutsches Kaiserreich</item>
+        <item>Königreich Frankreich</item>
+        <item>Britisch-Indien</item>
+        <item>Kaisertum Österreich</item>
+        <item>Republik Florenz</item>
+        <item>Königreich Großbritannien</item>
+        <item>Republik der Vereinigten Niederlande</item>
+        <item>Königreich Ungarn</item>
+        <item>Königreich Italien</item>
+        <item>Vereinigtes Königreich Großbritannien und Irland</item>
+        <item>Königreich England</item>
+        <item>Japanisches Kaiserreich</item>
+        <item>Völkerbundsmandat für Palästina</item>
+        <item>Zweite Polnische Republik</item>
+        <item>Republik China</item>
+        <item>Römisches Reich</item>
+        <item>Elfenbeinküste</item>
+        <item>Palästina</item>
+        <item>Türkei</item>
+        <item>Tschechien</item>
+        <item>Bosnien und Herzegowina</item>
+        <item>Myanmar</item>
+        <item>Demokratische Republik Kongo</item>
+        <item>Hongkong</item>
+        <item>Sowjetunion</item>
+        <item>Tschechoslowakei</item>
+        <item>staatenlos</item>
+        <item>Deutsche Demokratische Republik</item>
+        <item>amerikanisches Englisch</item>
+        <item>britisches Englisch</item>
+        <item>Altfranzösisch</item>
+        <item>Altgriechisch</item>
+        <item>Mittelenglisch</item>
+        <item>klassisches Chinesisch</item>
+        <item>Altenglisch</item>
+        <item>australisches Englisch</item>
+        <item>österreichisches Deutsch</item>
+        <item>Schweizerdeutsch</item>
+        <item>Hochchinesisch</item>
+        <item>brasilianisches Portugiesisch</item>
+        <item>England</item>
+        <item>Schottland</item>
+        <item>Wales</item>
+        <item>Nordirland</item>
+    </string-array>
+</resources>

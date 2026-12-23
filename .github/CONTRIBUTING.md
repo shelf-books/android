@@ -72,12 +72,14 @@ And next to it:
 | The reader | `ui/ReaderScreen.kt` |
 | A file format | `openDocument` in `data/Documents.kt` |
 | Shelves, progress, settings, backups | `data/Library.kt` |
+| Where books come from, on the phone or shlf.bid | `data/Books.kt`, `data/LocalBooks.kt`, `data/OnlineBooks.kt` |
 | Search | `data/Search.kt` |
 | Recommendations | `data/Recommend.kt` |
 | Catalogue files and their download | `data/Segment.kt`, `data/Packs.kt` |
-| Cover scanning | `data/Scan.kt`, `data/Recognizer.kt` |
+| Cover scanning | `data/Scan.kt`, `data/OnlineScan.kt`, `data/Recognizer.kt` |
 | Audiobooks | `AudiobookPlayer.kt`, `data/Audiobooks.kt` |
 | Reading aloud | `Narrator.kt`, `SpeechOutput.kt`, `data/Speech.kt` |
+| Characters in the reader and the voices | `data/Characters.kt`, `data/Voices.kt` |
 | Matching audiobooks with text | `Aligner.kt`, `data/Alignment.kt` |
 
 ### Good to know
@@ -140,7 +142,7 @@ App texts and the store listing are translated on
 <summary><b>Add a source of free books</b></summary>
 
 A source is a JSON file in [`assets/sources/`](../app/src/main/assets/sources), data only.
-Copy one that is close and try it in the app under Settings › Free books › Own sources,
+Copy one that is close and try it in the app under Settings › Online libraries › Add source,
 where **Test** shows every request. `data/Providers.kt` reads them.
 </details>
 

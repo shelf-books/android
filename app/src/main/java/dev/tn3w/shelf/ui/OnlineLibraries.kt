@@ -194,12 +194,12 @@ private fun String.toHttpHost() = runCatching { URI(this).host }.getOrNull()
 
 @Composable
 fun CatalogRows(
+    catalogs: List<Catalog>,
     navigator: Navigator,
     settings: Settings,
     update: SettingsUpdate,
     enabled: Boolean,
 ) {
-    val catalogs by shelfViewModel().catalogs.all.collectAsStateWithLifecycle()
     catalogs.forEach { catalog ->
         val on = catalog.id in settings.providers
         fun toggle(value: Boolean) = update { it.withProvider(catalog.id, value) }
@@ -382,7 +382,7 @@ fun CatalogScreen(route: CatalogRoute, navigator: Navigator) {
 
             needed != null -> SignInPrompt(needed.realm) { signingIn = true }
 
-            current == null && error != null -> Unreachable(viewModel::load)
+            current == null && error != null -> LibraryUnreachable(viewModel::load)
 
             current == null -> LoadingBar()
 
@@ -442,7 +442,7 @@ private fun Entries(
         }
         if (feed.next == null) return@LazyColumn
         item {
-            if (failed && !loading) return@item Unreachable(viewModel::load)
+            if (failed && !loading) return@item LibraryUnreachable(viewModel::load)
             LaunchedEffect(feed.entries.size) { viewModel.load() }
             LoadingBar()
         }
@@ -545,7 +545,7 @@ private fun FileRow(file: Acquisition, download: Download?, onClick: () -> Unit)
 }
 
 @Composable
-private fun Unreachable(onRetry: () -> Unit) = EmptyAction(
+private fun LibraryUnreachable(onRetry: () -> Unit) = EmptyAction(
     Icons.Rounded.CloudOff,
     stringResource(R.string.free_books_unreachable),
     stringResource(R.string.free_books_retry),

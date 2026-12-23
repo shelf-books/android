@@ -108,6 +108,11 @@ license.
 Only to download the catalogue in your language once, then everything works offline. The
 GitHub download already contains English, German, Spanish, Portuguese and Chinese. Covers
 load online only if you allow it.
+
+If you prefer, switch on the online catalogue instead: search, browse and scan then use
+[shlf.bid](https://shlf.bid/api) and nothing has to be downloaded. Your library and the
+reader keep working without internet. Or keep the offline catalogue and only load more
+details for the books and authors you open. Both are off until you switch them on.
 </details>
 
 <details>

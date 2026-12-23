@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>kirjanik</item>
+        <item>romaanikirjanik</item>
+        <item>stsenarist</item>
+        <item>lastekirjanik</item>
+        <item>ajakirjanik</item>
+        <item>luuletaja</item>
+        <item>ulmekirjanik</item>
+        <item>näitekirjanik</item>
+        <item>filosoof</item>
+        <item>esseist</item>
+        <item>õppejõud</item>
+        <item>autor</item>
+        <item>lühijuttude kirjutaja</item>
+        <item>proosakirjanik</item>
+        <item>õpetaja</item>
+        <item>tõlkija</item>
+        <item>autobiograaf</item>
+        <item>noortekirjanik</item>
+        <item>filmiprodutsent</item>
+        <item>illustraator</item>
+        <item>kirjanduskriitik</item>
+        <item>aimekirjanik</item>
+        <item>maalikunstnik</item>
+        <item>blogija</item>
+        <item>advokaat</item>
+        <item>libretist</item>
+        <item>psühholoog</item>
+        <item>näitleja</item>
+        <item>poliitik</item>
+        <item>informaatik</item>
+        <item>fotograaf</item>
+        <item>ettevõtja</item>
+        <item>biograaf</item>
+        <item>arst</item>
+        <item>pedagoog</item>
+        <item>majandusteadlane</item>
+        <item>koomiksikirjanik</item>
+        <item>äriinimene</item>
+        <item>päevikupidaja</item>
+        <item>filmistsenarist</item>
+        <item>filmirežissöör</item>
+        <item>publitsist</item>
+        <item>insener</item>
+        <item>motivatsioonikõneleja</item>
+        <item>professor</item>
+        <item>sõjakorrespondent</item>
+        <item>lektor</item>
+        <item>helilooja</item>
+        <item>matemaatik</item>
+        <item>tegevprodutsent</item>
+        <item>muusik</item>
+        <item>jurist</item>
+        <item>psühhoterapeut</item>
+        <item>ajaloolane</item>
+        <item>kirjastaja</item>
+        <item>taskuhäälingu tegija</item>
+        <item>koomiksikunstnik</item>
+        <item>keeleteadlane</item>
+        <item>laulusõnade kirjutaja</item>
+        <item>teleprodutsent</item>
+        <item>kolumnist</item>
+        <item>dramaturg</item>
+        <item>sõdur</item>
+        <item>teaduskirjanik</item>
+        <item>satiirik</item>
+        <item>elutreener</item>
+        <item>sotsioloog</item>
+        <item>teaduse populariseerija</item>
+        <item>õpetlane</item>
+        <item>füüsik</item>
+        <item>ohvitser</item>
+        <item>nõuandja</item>
+        <item>telestsenarist</item>
+        <item>reisikirjanik</item>
+        <item>toimetaja</item>
+        <item>teoloog</item>
+        <item>poliitikateoreetik</item>
+        <item>diplomaat</item>
+        <item>psühhiaater</item>
+        <item>neuroloog</item>
+        <item>kosmoloog</item>
+        <item>zooloog</item>
+        <item>teadlane</item>
+        <item>Investor</item>
+        <item>režissöör</item>
+        <item>kunstnik</item>
+        <item>kodanikuõiguste kaitsja</item>
+        <item>koomiksikunstnik</item>
+        <item>leiutaja</item>
+        <item>maadeavastaja</item>
+        <item>konsultant</item>
+        <item>dublaažinäitleja</item>
+        <item>Austria-Ungari</item>
+        <item>Hiina</item>
+        <item>Vene NFSV</item>
+        <item>Kolmas Riik</item>
+        <item>Briti impeerium</item>
+        <item>Qingi dünastia</item>
+        <item>Vana-Kreeka</item>
+        <item>Bütsants</item>
+        <item>Saksa-Rooma riik</item>
+        <item>Osmanite riik</item>
+        <item>Preisi kuningriik</item>
+        <item>Madalmaade Kuningriik</item>
+        <item>Venemaa keisririik</item>
+        <item>Jugoslaavia</item>
+        <item>Weimari vabariik</item>
+        <item>Saksa keisririik</item>
+        <item>Prantsusmaa kuningriik</item>
+        <item>Briti India</item>
+        <item>Austria keisririik</item>
+        <item>Firenze Vabariik</item>
+        <item>Suurbritannia kuningriik</item>
+        <item>Hollandi Vabariik</item>
+        <item>Ungari kuningriik</item>
+        <item>Itaalia kuningriik</item>
+        <item>Suurbritannia ja Iirimaa Ühendkuningriik</item>
+        <item>Inglismaa kuningriik</item>
+        <item>Jaapani Keisririik</item>
+        <item>Mandatoorne Palestiina</item>
+        <item>II Rzeczpospolita</item>
+        <item>Hiina Vabariik</item>
+        <item>Rooma riik</item>
+        <item>Elevandiluurannik</item>
+        <item>Palestiina Riik</item>
+        <item>Türgi</item>
+        <item>Tšehhi</item>
+        <item>Bosnia ja Hertsegoviina</item>
+        <item>Myanmar</item>
+        <item>Kongo Demokraatlik Vabariik</item>
+        <item>Hongkong</item>
+        <item>Nõukogude Sotsialistlike Vabariikide Liit</item>
+        <item>Tšehhoslovakkia</item>
+        <item>kodakondsuseta isik</item>
+        <item>Saksa Demokraatlik Vabariik</item>
+        <item>Ameerika inglise keel</item>
+        <item>briti inglise keel</item>
+        <item>Vanaprantsuse keel</item>
+        <item>vanakreeka keel</item>
+        <item>keskinglise keel</item>
+        <item>Vanahiina kirjakeel</item>
+        <item>Vanainglise keel</item>
+        <item>austraalia inglise keel</item>
+        <item>austria saksa keel</item>
+        <item>šveitsisaksa keel</item>
+        <item>Põhjahiina keel</item>
+        <item>Brasiilia portugali keel</item>
+        <item>Inglismaa</item>
+        <item>Šotimaa</item>
+        <item>Wales</item>
+        <item>Põhja-Iirimaa</item>
+    </string-array>
+</resources>

@@ -48,29 +48,42 @@ fun CatalogueSettings() {
         ) { chosen -> update { it.copy(language = chosen) } }
     }
 
-    PackList(language, packInfos(language), settings.isOffline(LocalContext.current))
+    SettingsGroup(stringResource(R.string.online)) {
+        OnlineSwitch(OnlineFeature.Catalogue)
+        val online = settings.onlineCatalogue
+        OnlineSwitch(if (online) OnlineFeature.Recommendations else OnlineFeature.Details)
+        ApiRow()
+    }
+    if (!settings.onlineCatalogue) {
+        val offline = settings.isOffline(LocalContext.current)
+        PackList(language, packInfos(language), offline)
+    }
     HiddenBooks()
 }
 
 @Composable
 private fun HiddenBooks() {
     val viewModel = settingsViewModel()
-    val books = viewModel.hiddenBooks.collectAsStateWithLifecycle().value.orEmpty()
+    val hidden = viewModel.hidden.collectAsStateWithLifecycle().value.orEmpty()
     var open by rememberSaveable { mutableStateOf(false) }
-    val count = pluralStringResource(R.plurals.hidden_count, books.size, books.size)
+    val count = pluralStringResource(R.plurals.hidden_count, hidden.size, hidden.size)
     val title = stringResource(R.string.hidden_books)
     SettingsGroup(title, stringResource(R.string.hidden_books_hint)) {
-        if (books.isEmpty()) return@SettingsGroup SettingRow(count)
+        if (hidden.isEmpty()) return@SettingsGroup SettingRow(count)
         LinkRow(stringResource(R.string.review_hidden), count) { open = true }
     }
-    if (!open || books.isEmpty()) return
+    if (!open || hidden.isEmpty()) return
     val unhideAll = @Composable {
         Pill(stringResource(R.string.unhide_all), kind = PillKind.Bare) {
-            viewModel.unhide(books.map { it.work }.toSet())
+            viewModel.unhide(hidden)
         }
     }
+    val books by viewModel.hiddenBooks.collectAsStateWithLifecycle()
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     Sheet({ open = false }, title, padded = false, action = unhideAll) {
-        books.forEach { book ->
+        if (books == null && unreachable) return@Sheet Unreachable(viewModel::retry)
+        if (books == null) return@Sheet LoadingBar()
+        books.orEmpty().forEach { book ->
             SettingRow(book.title, book.author) {
                 val label = stringResource(R.string.show_again)
                 IconAction(Icons.Rounded.Visibility, label) {

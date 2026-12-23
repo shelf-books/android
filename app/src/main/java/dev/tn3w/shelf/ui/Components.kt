@@ -201,7 +201,7 @@ private fun coverSource(book: Book): Any? {
     val settings = loadedSettings()
     val viewModel = shelfViewModel()
     val covers by viewModel.library.covers.collectAsStateWithLifecycle(emptyMap())
-    val catalogue = viewModel.loaded.collectAsStateWithLifecycle().value?.catalogue
+    val books by viewModel.books.collectAsStateWithLifecycle()
     val online =
         settings?.onlineCovers == true && !settings.isOffline(LocalContext.current)
     val chosen = covers[book.work]
@@ -209,16 +209,16 @@ private fun coverSource(book: Book): Any? {
         settings == null -> null
         chosen != null -> viewModel.library.coverModel(chosen)
         book.isLocal && book.cover != 0 -> viewModel.library.coverFile(book)
-        else -> book.coverUrl("L").takeIf { online } ?: coverRequest(book, catalogue)
+        else -> book.coverUrl("L").takeIf { online } ?: coverRequest(book, books)
     }
 }
 
 @Composable
 private fun proxiedCover(book: Book, base: String?, pixels: Int): String? {
     if (base == null) return null
-    val catalogue = shelfViewModel().loaded.collectAsStateWithLifecycle().value?.catalogue
-    val language = remember(book.work, book.language, catalogue) {
-        coverLanguage(book, catalogue)
+    val books by shelfViewModel().books.collectAsStateWithLifecycle()
+    val language = remember(book.work, book.language, books) {
+        coverLanguage(book, books)
     }
     if (language.isEmpty()) return null
     return proxyCoverUrl(base, language, book.work, pixels)
@@ -325,17 +325,11 @@ fun BookCover(
     }
 }
 
-fun coverLanguage(book: Book, catalogue: Catalogue?) = book.language.ifEmpty {
-    catalogue?.language?.takeIf { catalogue.locate(book.work) != null }.orEmpty()
-}
+fun coverLanguage(book: Book, books: Books?) =
+    book.language.ifEmpty { books?.languageOf(book.work).orEmpty() }
 
-fun coverRequest(book: Book, catalogue: Catalogue?): CoverRequest {
-    val tags = book.tags.ifEmpty {
-        catalogue?.facts(book.work)?.tags?.toList().orEmpty()
-    }
-    val slugs = tags.mapNotNull { catalogue?.tags?.getOrNull(it)?.slug }
-    return CoverRequest(book.work, book.title, book.author, slugs)
-}
+fun coverRequest(book: Book, books: Books?) =
+    CoverRequest(book.work, book.title, book.author, books?.slugsOf(book).orEmpty())
 
 fun frontCoverBias(width: Float, height: Float): Float {
     if (width <= height) return 0f
@@ -386,9 +380,9 @@ fun AuthorAvatar(author: Author, size: Dp, modifier: Modifier = Modifier) {
 
 @Composable
 private fun DrawnCover(book: Book, description: String, onShown: (Image) -> Unit) {
-    val catalogue = shelfViewModel().loaded.collectAsStateWithLifecycle().value?.catalogue
-    val request = remember(book.work, book.title, book.author, book.tags, catalogue) {
-        coverRequest(book, catalogue)
+    val books by shelfViewModel().books.collectAsStateWithLifecycle()
+    val request = remember(book.work, book.title, book.author, book.tags, books) {
+        coverRequest(book, books)
     }
     AsyncImage(
         model = request,
@@ -749,6 +743,14 @@ fun NoCatalogue(onSettings: () -> Unit) = EmptyAction(
     onSettings,
 )
 
+@Composable
+fun Unreachable(onRetry: () -> Unit) {
+    val offline = loadedSettings()?.isOffline(LocalContext.current) == true
+    val text = if (offline) R.string.online_needs_network else R.string.unreachable
+    val retry = stringResource(R.string.free_books_retry)
+    EmptyAction(Icons.Rounded.CloudOff, apiText(text), retry, onRetry)
+}
+
 private const val VARIANT_COLUMNS = 3
 
 class CoverChoices(
@@ -1078,14 +1080,17 @@ fun BookGrid(
     onOpen: (Book, String) -> Unit,
     selection: Selection? = null,
     header: LazyGridScope.() -> Unit = {},
-    footer: LazyGridScope.() -> Unit = {},
     curated: Boolean = true,
+    isCutOff: Boolean = false,
+    onEnd: () -> Unit = {},
+    footer: LazyGridScope.() -> Unit = {},
 ) {
     val (shown, onDismiss) = curation(books, curated)
     TileGrid {
         header()
         if (shown == null) skeletonTiles()
         shown?.let { bookTiles(it, origin, onOpen, selection, onDismiss) }
+        books?.let { end(it, isCutOff, onEnd) }
         footer()
     }
 }
@@ -1096,6 +1101,8 @@ fun GroupedBookGrid(
     origin: String,
     onOpen: (Book, String) -> Unit,
     onSeries: (Int) -> Unit,
+    isCutOff: Boolean,
+    onEnd: () -> Unit,
     header: LazyGridScope.() -> Unit,
     footer: LazyGridScope.() -> Unit,
 ) {
@@ -1111,6 +1118,7 @@ fun GroupedBookGrid(
                 if (it.year > 0) "${it.year}" else ""
             }
         }
+        end(groups, isCutOff, onEnd)
         footer()
     }
 }
@@ -1130,6 +1138,12 @@ private fun GroupHeader(group: AuthorGroup, onSeries: (Int) -> Unit) {
         }
     }
 }
+
+private fun LazyGridScope.end(shown: List<Any>, isCutOff: Boolean, onEnd: () -> Unit) =
+    fullWidth {
+        LaunchedEffect(shown) { onEnd() }
+        if (isCutOff) Unreachable(onEnd)
+    }
 
 fun LazyGridScope.fullWidth(content: @Composable () -> Unit) =
     item(span = { GridItemSpan(maxLineSpan) }) { content() }

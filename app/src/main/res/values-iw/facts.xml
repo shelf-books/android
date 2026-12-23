@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>סופר</item>
+        <item>מחבר רומנים</item>
+        <item>תסריטאי</item>
+        <item>סופר ילדים</item>
+        <item>עיתונאי</item>
+        <item>משורר</item>
+        <item>כותב מדע בדיוני</item>
+        <item>מחזאי</item>
+        <item>פילוסוף</item>
+        <item>מסאי</item>
+        <item>מרצה באוניברסיטה</item>
+        <item>מחבר</item>
+        <item>כותב סיפורים קצרים</item>
+        <item>פרוזאיסט</item>
+        <item>מורה</item>
+        <item>מתרגם</item>
+        <item>אוטוביוגרף</item>
+        <item>מחבר ספרי נוער</item>
+        <item>מפיק קולנוע</item>
+        <item>מאייר</item>
+        <item>מבקר ספרות</item>
+        <item>כותב ספרי עיון</item>
+        <item>צייר</item>
+        <item>בלוגר</item>
+        <item>עורך דין</item>
+        <item>לבריתן</item>
+        <item>פסיכולוג</item>
+        <item>שחקן</item>
+        <item>פוליטיקאי</item>
+        <item>מדען מחשב</item>
+        <item>צלם</item>
+        <item>יזם</item>
+        <item>ביוגרף</item>
+        <item>רופא</item>
+        <item>איש חינוך</item>
+        <item>כלכלן</item>
+        <item>מחבר קומיקס</item>
+        <item>איש עסקים</item>
+        <item>כותב יומן</item>
+        <item>תסריטאי קולנוע</item>
+        <item>במאי קולנוע</item>
+        <item>פובליציסט</item>
+        <item>מהנדס</item>
+        <item>נואם מעורר מוטיבציה</item>
+        <item>פרופסור</item>
+        <item>כתב צבאי</item>
+        <item>מרצה</item>
+        <item>מלחין</item>
+        <item>מתמטיקאי</item>
+        <item>מפיק בפועל</item>
+        <item>מוזיקאי</item>
+        <item>משפטן</item>
+        <item>פסיכותרפיסט</item>
+        <item>היסטוריון</item>
+        <item>מוציא לאור</item>
+        <item>מגיש פודקאסט</item>
+        <item>צייר קומיקס</item>
+        <item>בלשן</item>
+        <item>תמלילן</item>
+        <item>מפיק טלוויזיה</item>
+        <item>בעל טור</item>
+        <item>דרמטורג</item>
+        <item>חייל</item>
+        <item>כותב מדע</item>
+        <item>סאטיריקן</item>
+        <item>מאמן אישי</item>
+        <item>סוציולוג</item>
+        <item>מתקשר מדע</item>
+        <item>אקדמאי</item>
+        <item>פיזיקאי</item>
+        <item>קצין</item>
+        <item>יועץ</item>
+        <item>תסריטאי טלוויזיה</item>
+        <item>כותב ספרי מסע</item>
+        <item>עורך</item>
+        <item>תאולוג</item>
+        <item>תאורטיקן פוליטי</item>
+        <item>דיפלומט</item>
+        <item>פסיכיאטר</item>
+        <item>נוירולוג</item>
+        <item>קוסמולוג</item>
+        <item>זואולוג</item>
+        <item>מדען</item>
+        <item>משקיע</item>
+        <item>במאי</item>
+        <item>אמן</item>
+        <item>פעיל זכויות האזרח</item>
+        <item>צייר קומיקס</item>
+        <item>ממציא</item>
+        <item>חוקר ארצות</item>
+        <item>יועץ</item>
+        <item>מדבב</item>
+        <item>האימפריה האוסטרו-הונגרית</item>
+        <item>הרפובליקה העממית של סין</item>
+        <item>הרפובליקה הסובייטית הפדרטיבית הסוציאליסטית הרוסית</item>
+        <item>גרמניה הנאצית</item>
+        <item>האימפריה הבריטית</item>
+        <item>שושלת צ\'ינג</item>
+        <item>יוון העתיקה</item>
+        <item>האימפריה הביזנטית</item>
+        <item>האימפריה הרומית הקדושה</item>
+        <item>האימפריה העות\'מאנית</item>
+        <item>ממלכת פרוסיה</item>
+        <item>ממלכת ארצות השפלה</item>
+        <item>האימפריה הרוסית</item>
+        <item>יוגוסלביה</item>
+        <item>רפובליקת ויימאר</item>
+        <item>הקיסרות הגרמנית</item>
+        <item>ממלכת צרפת</item>
+        <item>הראג\' הבריטי</item>
+        <item>האימפריה האוסטרית</item>
+        <item>רפובליקת פירנצה</item>
+        <item>ממלכת בריטניה הגדולה</item>
+        <item>הרפובליקה ההולנדית</item>
+        <item>ממלכת הונגריה</item>
+        <item>ממלכת איטליה</item>
+        <item>הממלכה המאוחדת של בריטניה הגדולה ואירלנד</item>
+        <item>ממלכת אנגליה</item>
+        <item>האימפריה היפנית</item>
+        <item>פלשתינה</item>
+        <item>הרפובליקה הפולנית השנייה</item>
+        <item>הרפובליקה הסינית</item>
+        <item>רומא העתיקה</item>
+        <item>חוף השנהב</item>
+        <item>פלסטין</item>
+        <item>טורקיה</item>
+        <item>צ\'כיה</item>
+        <item>בוסניה והרצגובינה</item>
+        <item>מיאנמר</item>
+        <item>הרפובליקה הדמוקרטית של קונגו</item>
+        <item>הונג קונג</item>
+        <item>ברית המועצות</item>
+        <item>צ\'כוסלובקיה</item>
+        <item>חסר אזרחות</item>
+        <item>גרמניה המזרחית</item>
+        <item>אנגלית אמריקאית</item>
+        <item>אנגלית בריטית</item>
+        <item>צרפתית עתיקה</item>
+        <item>יוונית עתיקה</item>
+        <item>אנגלית תיכונה</item>
+        <item>סינית קלאסית</item>
+        <item>אנגלית עתיקה</item>
+        <item>אנגלית אוסטרלית</item>
+        <item>גרמנית אוסטרית</item>
+        <item>גרמנית שווייצרית</item>
+        <item>מנדרינית תקנית</item>
+        <item>פורטוגלית ברזילאית</item>
+        <item>אנגליה</item>
+        <item>סקוטלנד</item>
+        <item>ויילס</item>
+        <item>צפון אירלנד</item>
+    </string-array>
+</resources>

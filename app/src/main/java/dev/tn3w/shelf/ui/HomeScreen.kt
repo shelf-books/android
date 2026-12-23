@@ -51,19 +51,20 @@ class HomeViewModel(app: ShelfApp) : ShelfViewModel(app) {
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val rows = combine(loaded.filterNotNull(), library.saved, library.dismissed, ::Triple)
-        .transformLatest { (current, saved, dismissed) ->
+    val rows = booksWith(combine(library.saved, library.dismissed, ::Pair))
+        .transformLatest { (current, library) ->
+            val (saved, dismissed) = library
             val seed = cached.filterNotNull().first().seed
-            emit(current.recommender.rows(saved, seed, dismissed))
-            if (current.catalogue.workCount == 0) return@transformLatest
+            attempt { emit(current.rows(saved, seed, dismissed)) }
+            if (current.isEmpty || current.isOnline) return@transformLatest
 
             delay(CACHE_DELAY_MILLIS)
             val next = Random.nextLong()
-            val upcoming = current.recommender.rows(saved, next, dismissed)
+            val upcoming = current.rows(saved, next, dismissed)
             app.homeCache.write(HomeRows(next, upcoming))
         }
         .asState()
-    val missing = catalogueState { catalogue.workCount == 0 }
+    val missing = bookState { isEmpty }
     val wrapped = combine(
         library.saved,
         library.activity,
@@ -89,7 +90,9 @@ fun HomeScreen(navigator: Navigator) {
     val scope = rememberCoroutineScope()
     val computed by viewModel.rows.collectAsStateWithLifecycle()
     val cached by viewModel.cached.collectAsStateWithLifecycle()
-    val rows = computed ?: cached?.rows
+    val online = settings.onlineCatalogue
+    val rows = computed ?: cached?.rows?.takeUnless { online }
+    val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val missing by viewModel.missing.collectAsStateWithLifecycle()
     val wrapped by viewModel.wrapped.collectAsStateWithLifecycle()
     val reading = saved.orEmpty().filter { it.shelf == Shelf.Reading }
@@ -137,12 +140,19 @@ fun HomeScreen(navigator: Navigator) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }
             return@LazyColumn
         }
-        if (rows == null) return@LazyColumn
+        if (rows == null && unreachable) {
+            return@LazyColumn item { Unreachable(viewModel::retry) }
+        }
+        if (rows == null) {
+            if (online) item { LoadingBar() }
+            return@LazyColumn
+        }
         if (rows.isEmpty()) return@LazyColumn item { LoadingBar() }
         items(rows, key = { it.key }) { row ->
             val more = rowMore(row, navigator)
             BookSection(rowTitle(row), row.books, row.key, navigator::book, onMore = more)
         }
+        if (online && !settings.onlineRecommendations) item { RecommendationConsent() }
     }
 }
 

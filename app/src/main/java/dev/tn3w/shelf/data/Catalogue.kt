@@ -19,6 +19,7 @@ const val DNB = 1
 const val DIGAR = 2
 const val ISBN_COVER = 3
 const val BOOKBITES = 4
+const val SHLF = 5
 private const val QUALITY_STEPS = 255.0
 private const val GALLOP = 8
 
@@ -38,6 +39,7 @@ data class LibraryCover(val source: Int, @SerialName("isbn") val key: String) {
             DIGAR -> "$DIGAR_COVERS/arhiiv/nlib-digar:$key?thumb=1"
             ISBN_COVER -> "$COVERS/b/isbn/$key-L.jpg?default=false"
             BOOKBITES -> "$BOOKBITES_COVERS/$key"
+            SHLF -> "$COVER_PROXY/b/$key/640.avif"
             else -> null
         }
 }
@@ -488,30 +490,4 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
         private fun entry(work: Int, segment: Int, local: Int): Long =
             (work.toLong() shl 32) or (segment.toLong() shl LOCAL_BITS) or local.toLong()
     }
-}
-
-class Loaded(
-    val catalogue: Catalogue,
-    loadOthers: () -> List<Catalogue> = { emptyList() },
-) {
-    val searcher = Searcher(catalogue)
-    private val loadingOthers = lazy(loadOthers)
-    val others by loadingOthers
-    val recommender = Recommender(catalogue, ::foreignBook)
-
-    fun catalogueOf(work: Int) =
-        (listOf(catalogue) + others).firstOrNull { it.locate(work) != null }
-
-    fun book(work: Int) = catalogueOf(work)?.book(work)
-
-    private fun foreignBook(work: Int) = others.firstNotNullOfOrNull { other ->
-        other.book(work)?.let { catalogue.adopt(it, other) }
-    }
-
-    fun trim() {
-        catalogue.trim()
-        if (loadingOthers.isInitialized()) others.forEach(Catalogue::trim)
-    }
-
-    fun seedBook(work: Int) = catalogue.book(work) ?: foreignBook(work)
 }

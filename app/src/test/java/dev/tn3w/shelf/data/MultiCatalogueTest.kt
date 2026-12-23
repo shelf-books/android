@@ -28,7 +28,7 @@ private val OTHER = (101..106).map { fixture(it, CRIME_TAGS) } +
 class MultiCatalogueTest {
     private val primary = language("de", PRIMARY)
     private val other = language("en", OTHER, TAGS.reversed())
-    private val loaded = Loaded(primary) { listOf(other) }
+    private val loaded = LocalBooks(primary) { listOf(other) }
     private val library = (101..104).map {
         Saved(it, Shelf.Read, it.toLong(), added = it.toLong())
     }

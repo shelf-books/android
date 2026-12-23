@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>كاتب</item>
+        <item>روائي</item>
+        <item>كاتب سيناريو</item>
+        <item>كاتب للأطفال</item>
+        <item>صحفي</item>
+        <item>شاعر</item>
+        <item>كاتب خيال علمي</item>
+        <item>كاتب مسرحي</item>
+        <item>فيلسوف</item>
+        <item>كاتب مقالات</item>
+        <item>مُدرِّس جامعي</item>
+        <item>مؤلف</item>
+        <item>كاتب قصص قصيرة</item>
+        <item>ناثر</item>
+        <item>مدرس</item>
+        <item>مترجم</item>
+        <item>كاتب سير ذاتية</item>
+        <item>كاتب أدب اليافعين</item>
+        <item>منتج أفلام</item>
+        <item>رسام توضيحي</item>
+        <item>ناقد أدبي</item>
+        <item>كاتب غير روائي</item>
+        <item>رسام</item>
+        <item>مدون</item>
+        <item>محام</item>
+        <item>واضع كلمات الأوبرا</item>
+        <item>عالم نفس</item>
+        <item>ممثل</item>
+        <item>سياسي</item>
+        <item>عالم حاسوب</item>
+        <item>مصور</item>
+        <item>رائد أعمال</item>
+        <item>كاتب سير</item>
+        <item>طبيب</item>
+        <item>تربوي</item>
+        <item>اقتصادي</item>
+        <item>كاتب قصص مصورة</item>
+        <item>صاحب أعمال</item>
+        <item>كاتب يوميات</item>
+        <item>كاتب سينمائي</item>
+        <item>مخرج أفلام</item>
+        <item>صحفي الرأي</item>
+        <item>مهندس</item>
+        <item>متحدث تحفيزي</item>
+        <item>أستاذ جامعي</item>
+        <item>مراسل حربي</item>
+        <item>محاضر</item>
+        <item>ملحن</item>
+        <item>رياضياتي</item>
+        <item>منتج منفذ</item>
+        <item>موسيقي</item>
+        <item>رجل قانون</item>
+        <item>معالج نفسي</item>
+        <item>مؤرخ</item>
+        <item>ناشر</item>
+        <item>مدون صوتي</item>
+        <item>فنان قصص مصورة</item>
+        <item>لغوي</item>
+        <item>شاعر غنائي</item>
+        <item>منتج تلفزيوني</item>
+        <item>كاتب عمود</item>
+        <item>درامي</item>
+        <item>جندي</item>
+        <item>كاتب علم</item>
+        <item>كاتب ساخر</item>
+        <item>مدرب حياة</item>
+        <item>عالم اجتماع</item>
+        <item>متواصل علمي</item>
+        <item>أكاديمي</item>
+        <item>فيزيائي</item>
+        <item>ضابط</item>
+        <item>مستشار</item>
+        <item>كاتب تلفازي</item>
+        <item>كاتب رحلات</item>
+        <item>محرر</item>
+        <item>عالم عقيدة</item>
+        <item>منظر سياسي</item>
+        <item>دبلوماسي</item>
+        <item>طبيب نفسي</item>
+        <item>طبيب أعصاب</item>
+        <item>عالم كونيات</item>
+        <item>عالم حيوانات</item>
+        <item>عالم</item>
+        <item>مستثمر</item>
+        <item>مخرج</item>
+        <item>فنان</item>
+        <item>مدافع عن الحقوق المدنية</item>
+        <item>رسام كرتون</item>
+        <item>مخترع</item>
+        <item>مستكشف</item>
+        <item>مستشار</item>
+        <item>مؤدي أصوات</item>
+        <item>الإمبراطورية النمساوية المجرية</item>
+        <item>الصين</item>
+        <item>جمهورية روسيا الاتحادية الاشتراكية السوفيتية</item>
+        <item>ألمانيا النازية</item>
+        <item>الإمبراطورية البريطانية</item>
+        <item>سلالة تشينغ الحاكمة</item>
+        <item>اليونان القديمة</item>
+        <item>الإمبراطورية البيزنطية</item>
+        <item>الإمبراطورية الرومانية المقدسة</item>
+        <item>الدولة العثمانية</item>
+        <item>مملكة بروسيا</item>
+        <item>مملكة هولندا</item>
+        <item>الإمبراطورية الروسية</item>
+        <item>يوغوسلافيا</item>
+        <item>جمهورية فايمار</item>
+        <item>الإمبراطورية الألمانية</item>
+        <item>مملكة فرنسا</item>
+        <item>الراج البريطاني</item>
+        <item>الإمبراطورية النمساوية</item>
+        <item>جمهورية فلورنسا</item>
+        <item>مملكة بريطانيا العظمى</item>
+        <item>جمهورية هولندا</item>
+        <item>مملكة المجر</item>
+        <item>مملكة إيطاليا</item>
+        <item>المملكة المتحدة لبريطانيا العظمى وأيرلندا</item>
+        <item>مملكة إنجلترا</item>
+        <item>إمبراطورية اليابان</item>
+        <item>فلسطين الانتدابية</item>
+        <item>الجمهورية البولندية الثانية</item>
+        <item>جمهورية الصين</item>
+        <item>روما القديمة</item>
+        <item>ساحل العاج</item>
+        <item>دولة فلسطين</item>
+        <item>تركيا</item>
+        <item>جمهورية التشيك</item>
+        <item>البوسنة والهرسك</item>
+        <item>ميانمار</item>
+        <item>جمهورية الكونغو الديمقراطية</item>
+        <item>هونغ كونغ</item>
+        <item>الاتحاد السوفيتي</item>
+        <item>تشيكوسلوفاكيا</item>
+        <item>بدون جنسية</item>
+        <item>ألمانيا الشرقية</item>
+        <item>الإنجليزية الأمريكية</item>
+        <item>الإنجليزية البريطانية</item>
+        <item>الفرنسية القديمة</item>
+        <item>الإغريقية</item>
+        <item>الإنجليزية الوسطى</item>
+        <item>الصينية الكلاسيكية</item>
+        <item>الإنجليزية القديمة</item>
+        <item>إنجليزية أسترالية</item>
+        <item>ألمانية نمساوية</item>
+        <item>ألمانية سويسرية</item>
+        <item>الصينية القياسية</item>
+        <item>برتغالية برازيلية</item>
+        <item>إنجلترا</item>
+        <item>إسكتلندا</item>
+        <item>ويلز</item>
+        <item>أيرلندا الشمالية</item>
+    </string-array>
+</resources>

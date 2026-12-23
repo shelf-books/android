@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>pisarz</item>
+        <item>powieściopisarz</item>
+        <item>scenarzysta</item>
+        <item>pisarz dziecięcy</item>
+        <item>dziennikarz</item>
+        <item>poeta</item>
+        <item>pisarz science-fiction</item>
+        <item>dramaturg</item>
+        <item>filozof</item>
+        <item>eseista</item>
+        <item>wykładowca akademicki</item>
+        <item>autor</item>
+        <item>autor opowiadań</item>
+        <item>prozaik</item>
+        <item>nauczyciel</item>
+        <item>tłumacz</item>
+        <item>autor autobiografii</item>
+        <item>autor literatury młodzieżowej</item>
+        <item>producent filmowy</item>
+        <item>ilustrator</item>
+        <item>krytyk literacki</item>
+        <item>autor literatury faktu</item>
+        <item>malarz</item>
+        <item>bloger</item>
+        <item>adwokat</item>
+        <item>librecista</item>
+        <item>psycholog</item>
+        <item>aktor</item>
+        <item>polityk</item>
+        <item>informatyk</item>
+        <item>fotograf</item>
+        <item>przedsiębiorca</item>
+        <item>biograf</item>
+        <item>lekarz</item>
+        <item>pedagog</item>
+        <item>ekonomista</item>
+        <item>scenarzysta komiksów</item>
+        <item>biznesmen</item>
+        <item>pamiętnikarz</item>
+        <item>scenarzysta filmowy</item>
+        <item>reżyser filmowy</item>
+        <item>publicysta</item>
+        <item>inżynier</item>
+        <item>mówca motywacyjny</item>
+        <item>profesor</item>
+        <item>reporter wojenny</item>
+        <item>wykładowca</item>
+        <item>kompozytor</item>
+        <item>matematyk</item>
+        <item>producent wykonawczy</item>
+        <item>muzyk</item>
+        <item>prawnik</item>
+        <item>psychoterapeuta</item>
+        <item>historyk</item>
+        <item>wydawca</item>
+        <item>podkaster</item>
+        <item>autor komiksów</item>
+        <item>językoznawca</item>
+        <item>tekściarz</item>
+        <item>producent telewizyjny</item>
+        <item>felietonista</item>
+        <item>dramaturg</item>
+        <item>żołnierz</item>
+        <item>autor popularnonaukowy</item>
+        <item>satyryk</item>
+        <item>trener osobisty</item>
+        <item>socjolog</item>
+        <item>popularyzator nauki</item>
+        <item>nauczyciel akademicki</item>
+        <item>fizyk</item>
+        <item>oficer</item>
+        <item>doradca</item>
+        <item>scenarzysta telewizyjny</item>
+        <item>pisarz podróżnik</item>
+        <item>edytor</item>
+        <item>teolog</item>
+        <item>teoretyk polityki</item>
+        <item>dyplomata</item>
+        <item>psychiatra</item>
+        <item>neurolog</item>
+        <item>kosmolog</item>
+        <item>zoolog</item>
+        <item>naukowiec</item>
+        <item>inwestor</item>
+        <item>reżyser</item>
+        <item>artysta</item>
+        <item>rzecznik praw obywatelskich</item>
+        <item>komiksiarz</item>
+        <item>wynalazca</item>
+        <item>odkrywca</item>
+        <item>konsultant</item>
+        <item>aktor głosowy</item>
+        <item>Austro-Węgry</item>
+        <item>Chińska Republika Ludowa</item>
+        <item>Rosyjska Federacyjna Socjalistyczna Republika Radziecka</item>
+        <item>III Rzesza</item>
+        <item>Imperium brytyjskie</item>
+        <item>Dynastia Qing</item>
+        <item>starożytna Grecja</item>
+        <item>Cesarstwo Bizantyńskie</item>
+        <item>Święte Cesarstwo Rzymskie</item>
+        <item>Imperium osmańskie</item>
+        <item>Królestwo Prus</item>
+        <item>Królestwo Niderlandów</item>
+        <item>Imperium Rosyjskie</item>
+        <item>Jugosławia</item>
+        <item>Republika Weimarska</item>
+        <item>Cesarstwo Niemieckie</item>
+        <item>Królestwo Francji</item>
+        <item>Indie Brytyjskie</item>
+        <item>Cesarstwo Austrii</item>
+        <item>Republika Florencka</item>
+        <item>Królestwo Wielkiej Brytanii</item>
+        <item>Republika Zjednoczonych Prowincji</item>
+        <item>Królestwo Węgier</item>
+        <item>Zjednoczone Królestwo Włoch</item>
+        <item>Zjednoczone Królestwo Wielkiej Brytanii i Irlandii</item>
+        <item>Królestwo Anglii</item>
+        <item>Cesarstwo Wielkiej Japonii</item>
+        <item>Mandat Palestyny</item>
+        <item>II Rzeczpospolita</item>
+        <item>Republika Chińska</item>
+        <item>starożytny Rzym</item>
+        <item>Wybrzeże Kości Słoniowej</item>
+        <item>Państwo Palestyna</item>
+        <item>Turcja</item>
+        <item>Czechy</item>
+        <item>Bośnia i Hercegowina</item>
+        <item>Mjanma</item>
+        <item>Demokratyczna Republika Konga</item>
+        <item>Hongkong</item>
+        <item>Związek Socjalistycznych Republik Radzieckich</item>
+        <item>Czechosłowacja</item>
+        <item>bezpaństwowiec</item>
+        <item>Niemiecka Republika Demokratyczna</item>
+        <item>amerykańska odmiana języka angielskiego</item>
+        <item>brytyjska odmiana języka angielskiego</item>
+        <item>język starofrancuski</item>
+        <item>język starogrecki</item>
+        <item>język średnioangielski</item>
+        <item>klasyczny język chiński</item>
+        <item>język staroangielski</item>
+        <item>australijska odmiana języka angielskiego</item>
+        <item>język niemiecki w Austrii</item>
+        <item>gwary schwyzertüütsch</item>
+        <item>standardowy język mandaryński</item>
+        <item>brazylijska odmiana języka portugalskiego</item>
+        <item>Anglia</item>
+        <item>Szkocja</item>
+        <item>Walia</item>
+        <item>Irlandia Północna</item>
+    </string-array>
+</resources>

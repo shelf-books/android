@@ -96,7 +96,7 @@ private suspend fun widgetBook(
 
 suspend fun coverOf(app: ShelfApp, book: Book, settings: Settings, width: Int): Bitmap {
     val loader = SingletonImageLoader.get(app)
-    val drawn = coverRequest(book, app.loaded.value?.catalogue)
+    val drawn = coverRequest(book, app.books.value)
     val proxy = settings.coverProxyBase()
     return coverSources(app, book, settings).firstNotNullOfOrNull { source ->
         val isProxied = proxy != null && "$source".startsWith("$proxy/")
@@ -123,7 +123,7 @@ private suspend fun coverSources(
     val source = book.coverUrl("L")
     val online = !settings.isOffline(app) && settings.onlineCovers
     if (!online || source == null) return listOfNotNull(chosen)
-    val language = coverLanguage(book, app.loaded.value?.catalogue)
+    val language = coverLanguage(book, app.books.value)
     val proxied = settings.coverProxyBase()
         ?.takeIf { language.isNotEmpty() }
         ?.let { proxyCoverUrl(it, language, book.work, 320) }

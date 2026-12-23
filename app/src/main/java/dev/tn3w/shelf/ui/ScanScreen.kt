@@ -75,13 +75,27 @@ class Found(val book: Book, val frame: Bitmap?, val marks: Marks)
 class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val attempts = MutableStateFlow(0)
     private val warmRecognizer = flow { emit(recognizer.apply { warmUp() }) }
-    val scanner = combine(loaded.filterNotNull(), warmRecognizer, attempts) {
+    val scanner = combine(books.filterNotNull(), warmRecognizer, attempts) {
             current,
             model,
             _,
         ->
-        Scanner(current.catalogue, current.searcher, model) { current.others }
+        scannerOf(current, model)
     }.asState()
+
+    private fun scannerOf(books: Books, model: Recognizer) = when (books) {
+        is LocalBooks -> Scanner(books.catalogue, books.searcher, model) { books.others }
+
+        is OnlineBooks -> {
+            val reader = Reader(model, ScanSettings())
+            OnlineScanner(books, onAnswer = ::showReachable, read = reader::read)
+        }
+    }
+
+    private fun showReachable(reachable: Boolean) {
+        failure = R.string.unreachable.takeUnless { reachable }
+    }
+
     var found by mutableStateOf<Found?>(null)
         private set
     var frozen by mutableStateOf<Found?>(null)
@@ -92,7 +106,7 @@ class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
         private set
 
     fun show(work: Int, frame: Bitmap?, marks: Marks): Boolean {
-        val book = loaded.value?.book(work) ?: return false
+        val book = scanner.value?.book(work) ?: return false
         found = Found(book, frame, marks).also { frozen = it }
         return true
     }
@@ -145,7 +159,7 @@ fun ScanScreen(navigator: Navigator) {
         val current = scanner
         if (found == null && current != null && !viewModel.paused) {
             CameraPreview(
-                analyze = current::next,
+                analyze = { frame, tapped -> current.next(frame, tapped) },
                 onFailed = viewModel::fail,
                 onShown = viewModel::unfreeze,
                 onTap = { taps++ },
@@ -162,7 +176,7 @@ fun ScanScreen(navigator: Navigator) {
         if (found == null && !viewModel.paused) {
             val hint = if (missed) R.string.scan_nothing else R.string.scan_hint
             Text(
-                stringResource(viewModel.failure ?: hint),
+                apiText(viewModel.failure ?: hint),
                 Modifier.align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .padding(32.dp)

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>écrivain ou écrivaine</item>
+        <item>romancier ou romancière</item>
+        <item>scénariste</item>
+        <item>auteur ou autrice de littérature pour la jeunesse</item>
+        <item>journaliste</item>
+        <item>poète ou poétesse</item>
+        <item>écrivain ou écrivaine de science-fiction</item>
+        <item>dramaturge</item>
+        <item>philosophe</item>
+        <item>essayiste</item>
+        <item>professeur d\'université</item>
+        <item>auteur ou autrice</item>
+        <item>nouvelliste</item>
+        <item>prosateur ou prosatrice</item>
+        <item>enseignant ou enseignante</item>
+        <item>traducteur ou traductrice</item>
+        <item>autobiographe</item>
+        <item>auteur de livres jeunesse</item>
+        <item>producteur ou productrice de cinéma</item>
+        <item>illustrateur ou illustratrice</item>
+        <item>critique littéraire</item>
+        <item>auteur ou autrice de non-fiction</item>
+        <item>artiste peintre</item>
+        <item>blogueur ou blogueuse</item>
+        <item>avocat ou avocate</item>
+        <item>librettiste</item>
+        <item>psychologue</item>
+        <item>acteur ou actrice</item>
+        <item>personnalité politique</item>
+        <item>informaticien ou informaticienne</item>
+        <item>photographe</item>
+        <item>entrepreneur ou entrepreneuse</item>
+        <item>biographe</item>
+        <item>médecin</item>
+        <item>pédagogue</item>
+        <item>économiste</item>
+        <item>scénariste de bande dessinée</item>
+        <item>personnalité du monde des affaires</item>
+        <item>diariste</item>
+        <item>scénariste de cinéma</item>
+        <item>réalisateur ou réalisatrice de cinéma</item>
+        <item>publiciste</item>
+        <item>ingénieur ou ingénieure</item>
+        <item>motivateur</item>
+        <item>professeur</item>
+        <item>correspondant ou correspondante de guerre</item>
+        <item>chargé ou chargée de cours</item>
+        <item>compositeur ou compositrice</item>
+        <item>mathématicien ou mathématicienne</item>
+        <item>producteur délégué ou productrice déléguée</item>
+        <item>musicien ou musicienne</item>
+        <item>juriste</item>
+        <item>psychothérapeute</item>
+        <item>historien ou historienne</item>
+        <item>éditeur ou éditrice</item>
+        <item>podcasteur ou podcasteuse</item>
+        <item>créateur ou créatrice de bandes dessinées</item>
+        <item>linguiste</item>
+        <item>parolier ou parolière</item>
+        <item>producteur ou productrice de télévision</item>
+        <item>chroniqueur ou chroniqueuse de presse</item>
+        <item>dramaturge</item>
+        <item>soldat</item>
+        <item>écrivain ou écrivaine scientifique</item>
+        <item>satiriste</item>
+        <item>coach de vie</item>
+        <item>sociologue</item>
+        <item>vulgarisateur ou vulgarisatrice scientifique</item>
+        <item>universitaire</item>
+        <item>physicien ou physicienne</item>
+        <item>officier</item>
+        <item>conseiller ou conseillère</item>
+        <item>scénariste de télévision</item>
+        <item>chroniqueur de voyage</item>
+        <item>éditeur ou éditrice</item>
+        <item>théologien ou théologienne</item>
+        <item>théoricien ou théoricienne politique</item>
+        <item>diplomate</item>
+        <item>psychiatre</item>
+        <item>neurologue</item>
+        <item>cosmologiste</item>
+        <item>zoologiste</item>
+        <item>scientifique</item>
+        <item>investisseur ou investisseuse</item>
+        <item>réalisateur ou réalisatrice</item>
+        <item>artiste</item>
+        <item>militant des droits civiques</item>
+        <item>dessinateur ou dessinatrice humoristique</item>
+        <item>inventeur</item>
+        <item>explorateur ou exploratrice</item>
+        <item>consultant ou consultante</item>
+        <item>acteur ou actrice de voix-off</item>
+        <item>Autriche-Hongrie</item>
+        <item>République populaire de Chine</item>
+        <item>république socialiste fédérative soviétique de Russie</item>
+        <item>Troisième Reich</item>
+        <item>Empire britannique</item>
+        <item>dynastie Qing</item>
+        <item>Grèce antique</item>
+        <item>Empire byzantin</item>
+        <item>Saint-Empire romain germanique</item>
+        <item>Empire ottoman</item>
+        <item>royaume de Prusse</item>
+        <item>Royaume des Pays-Bas</item>
+        <item>Empire russe</item>
+        <item>Yougoslavie</item>
+        <item>république de Weimar</item>
+        <item>Empire allemand</item>
+        <item>royaume de France</item>
+        <item>Raj britannique</item>
+        <item>empire d\'Autriche</item>
+        <item>République florentine</item>
+        <item>royaume de Grande-Bretagne</item>
+        <item>Provinces-Unies</item>
+        <item>royaume de Hongrie</item>
+        <item>royaume d\'Italie</item>
+        <item>Royaume-Uni de Grande-Bretagne et d\'Irlande</item>
+        <item>royaume d\'Angleterre</item>
+        <item>empire du Japon</item>
+        <item>Palestine mandataire</item>
+        <item>Deuxième République de Pologne</item>
+        <item>république de Chine</item>
+        <item>Rome antique</item>
+        <item>Côte d\'Ivoire</item>
+        <item>État de Palestine</item>
+        <item>Turquie</item>
+        <item>Tchéquie</item>
+        <item>Bosnie-Herzégovine</item>
+        <item>Birmanie</item>
+        <item>République démocratique du Congo</item>
+        <item>Hong Kong</item>
+        <item>Union soviétique</item>
+        <item>Tchécoslovaquie</item>
+        <item>apatride</item>
+        <item>République démocratique allemande</item>
+        <item>anglais américain</item>
+        <item>anglais britannique</item>
+        <item>ancien français</item>
+        <item>grec ancien</item>
+        <item>moyen anglais</item>
+        <item>chinois classique</item>
+        <item>vieil anglais</item>
+        <item>anglais australien</item>
+        <item>allemand autrichien</item>
+        <item>suisse allemand</item>
+        <item>mandarin standard</item>
+        <item>portugais brésilien</item>
+        <item>Angleterre</item>
+        <item>Écosse</item>
+        <item>Pays de Galles</item>
+        <item>Irlande du Nord</item>
+    </string-array>
+</resources>

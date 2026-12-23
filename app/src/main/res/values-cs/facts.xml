@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>spisovatel</item>
+        <item>romanopisec</item>
+        <item>scenárista</item>
+        <item>autor dětské literatury</item>
+        <item>novinář</item>
+        <item>básník</item>
+        <item>autor sci-fi</item>
+        <item>dramatik</item>
+        <item>filozof</item>
+        <item>esejista</item>
+        <item>vysokoškolský učitel</item>
+        <item>autor</item>
+        <item>povídkář</item>
+        <item>prozaik</item>
+        <item>učitel</item>
+        <item>překladatel</item>
+        <item>autor autobiografie</item>
+        <item>autor literatury pro dospívající</item>
+        <item>filmový producent</item>
+        <item>ilustrátor</item>
+        <item>literární kritik</item>
+        <item>spisovatel literatury faktu</item>
+        <item>malíř</item>
+        <item>bloger</item>
+        <item>advokát</item>
+        <item>libretista</item>
+        <item>psycholog</item>
+        <item>herec</item>
+        <item>politik</item>
+        <item>počítačový vědec</item>
+        <item>fotograf</item>
+        <item>podnikatel</item>
+        <item>životopisec</item>
+        <item>lékař</item>
+        <item>pedagog</item>
+        <item>ekonom</item>
+        <item>komiksový scenárista</item>
+        <item>byznysmen</item>
+        <item>autor deníků</item>
+        <item>filmový scenárista</item>
+        <item>filmový režisér</item>
+        <item>publicista</item>
+        <item>inženýr</item>
+        <item>motivační řečník</item>
+        <item>profesor</item>
+        <item>válečný zpravodaj</item>
+        <item>lektor</item>
+        <item>hudební skladatel</item>
+        <item>matematik</item>
+        <item>vedoucí producent</item>
+        <item>hudebník</item>
+        <item>právník</item>
+        <item>psychoterapeut</item>
+        <item>historik</item>
+        <item>vydavatel</item>
+        <item>podcaster</item>
+        <item>autor komiksů</item>
+        <item>jazykovědec</item>
+        <item>textař</item>
+        <item>televizní producent</item>
+        <item>sloupkař</item>
+        <item>dramaturg</item>
+        <item>voják</item>
+        <item>vědecký spisovatel</item>
+        <item>satirik</item>
+        <item>kouč</item>
+        <item>sociolog</item>
+        <item>popularizátor vědy</item>
+        <item>akademik</item>
+        <item>fyzik</item>
+        <item>důstojník</item>
+        <item>rádce</item>
+        <item>televizní scenárista</item>
+        <item>autor cestopisů</item>
+        <item>editor</item>
+        <item>teolog</item>
+        <item>politický teoretik</item>
+        <item>diplomat</item>
+        <item>psychiatr</item>
+        <item>neurolog</item>
+        <item>kosmolog</item>
+        <item>zoolog</item>
+        <item>vědec</item>
+        <item>investor</item>
+        <item>režisér</item>
+        <item>umělec</item>
+        <item>advokát lidských práv</item>
+        <item>kreslíř</item>
+        <item>vynálezce</item>
+        <item>objevitel</item>
+        <item>konzultant</item>
+        <item>hlasový herec</item>
+        <item>Rakousko-Uhersko</item>
+        <item>Čína</item>
+        <item>Ruská sovětská federativní socialistická republika</item>
+        <item>nacistické Německo</item>
+        <item>Britské impérium</item>
+        <item>Čching</item>
+        <item>starověké Řecko</item>
+        <item>Byzantská říše</item>
+        <item>Svatá říše římská</item>
+        <item>Osmanská říše</item>
+        <item>Pruské království</item>
+        <item>Nizozemské království</item>
+        <item>Ruské impérium</item>
+        <item>Jugoslávie</item>
+        <item>Výmarská republika</item>
+        <item>Německé císařství</item>
+        <item>Francouzské království</item>
+        <item>Britská Indie</item>
+        <item>Rakouské císařství</item>
+        <item>Florentská republika</item>
+        <item>Království Velké Británie</item>
+        <item>Spojené provincie nizozemské</item>
+        <item>Uhersko</item>
+        <item>Italské království</item>
+        <item>Spojené království Velké Británie a Irska</item>
+        <item>Anglické království</item>
+        <item>Japonské císařství</item>
+        <item>Mandátní Palestina</item>
+        <item>druhá Polská republika</item>
+        <item>Čínská republika</item>
+        <item>starověký Řím</item>
+        <item>Pobřeží slonoviny</item>
+        <item>Stát Palestina</item>
+        <item>Turecko</item>
+        <item>Česko</item>
+        <item>Bosna a Hercegovina</item>
+        <item>Myanmar</item>
+        <item>Konžská demokratická republika</item>
+        <item>Hongkong</item>
+        <item>Sovětský svaz</item>
+        <item>Československo</item>
+        <item>apatrida</item>
+        <item>Německá demokratická republika</item>
+        <item>americká angličtina</item>
+        <item>britská angličtina</item>
+        <item>starofrancouzština</item>
+        <item>starořečtina</item>
+        <item>střední angličtina</item>
+        <item>klasická čínština</item>
+        <item>staroangličtina</item>
+        <item>australská angličtina</item>
+        <item>rakouská němčina</item>
+        <item>švýcarská němčina</item>
+        <item>standardní čínština</item>
+        <item>brazilská portugalština</item>
+        <item>Anglie</item>
+        <item>Skotsko</item>
+        <item>Wales</item>
+        <item>Severní Irsko</item>
+    </string-array>
+</resources>

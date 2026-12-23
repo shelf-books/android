@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>escriptor</item>
+        <item>novel·lista</item>
+        <item>guionista</item>
+        <item>escriptor de literatura infantil</item>
+        <item>periodista</item>
+        <item>poeta</item>
+        <item>escriptor de ciència-ficció</item>
+        <item>dramaturg</item>
+        <item>filòsof</item>
+        <item>assagista</item>
+        <item>professor universitari</item>
+        <item>autor</item>
+        <item>escriptor de contes</item>
+        <item>prosista</item>
+        <item>professor</item>
+        <item>traductor</item>
+        <item>autobiògraf</item>
+        <item>escriptor de literatura juvenil</item>
+        <item>productor de cinema</item>
+        <item>il·lustrador</item>
+        <item>crític literari</item>
+        <item>escriptor de no-ficció</item>
+        <item>pintor</item>
+        <item>bloguer</item>
+        <item>advocat</item>
+        <item>llibretista</item>
+        <item>psicòleg</item>
+        <item>actor</item>
+        <item>polític</item>
+        <item>informàtic</item>
+        <item>fotògraf</item>
+        <item>emprenedor</item>
+        <item>biògraf</item>
+        <item>metge</item>
+        <item>pedagog</item>
+        <item>economista</item>
+        <item>guionista de còmics</item>
+        <item>empresari</item>
+        <item>diarista</item>
+        <item>guionista de cinema</item>
+        <item>director de cinema</item>
+        <item>periodista d\'opinió</item>
+        <item>enginyer</item>
+        <item>orador motivacional</item>
+        <item>catedràtic</item>
+        <item>corresponsal de guerra</item>
+        <item>professor lector</item>
+        <item>compositor</item>
+        <item>matemàtic</item>
+        <item>productor executiu</item>
+        <item>músic</item>
+        <item>jurista</item>
+        <item>psicoterapeuta</item>
+        <item>historiador</item>
+        <item>editor</item>
+        <item>podcaster</item>
+        <item>autor de còmic</item>
+        <item>lingüista</item>
+        <item>lletrista</item>
+        <item>productor de televisió</item>
+        <item>columnista</item>
+        <item>dramaturg</item>
+        <item>soldat</item>
+        <item>escriptor científic</item>
+        <item>escriptor satíric</item>
+        <item>assessor personal</item>
+        <item>sociòleg</item>
+        <item>divulgador científic</item>
+        <item>acadèmic</item>
+        <item>físic</item>
+        <item>oficial</item>
+        <item>assessor</item>
+        <item>guionista de televisió</item>
+        <item>escriptor de viatges</item>
+        <item>editor</item>
+        <item>teòleg</item>
+        <item>teòric polític</item>
+        <item>diplomàtic</item>
+        <item>psiquiatre</item>
+        <item>neuròleg</item>
+        <item>cosmòleg</item>
+        <item>zoòleg</item>
+        <item>científic</item>
+        <item>inversor</item>
+        <item>realitzador</item>
+        <item>artista</item>
+        <item>activista pels drets civils</item>
+        <item>dibuixant</item>
+        <item>inventor</item>
+        <item>explorador</item>
+        <item>consultor</item>
+        <item>actor de veu</item>
+        <item>Imperi austrohongarès</item>
+        <item>República Popular de la Xina</item>
+        <item>República Socialista Federativa Soviètica de Rússia</item>
+        <item>Tercer Reich</item>
+        <item>Imperi Britànic</item>
+        <item>dinastia Qing</item>
+        <item>antiga Grècia</item>
+        <item>Imperi Romà d\'Orient</item>
+        <item>Sacre Imperi Romanogermànic</item>
+        <item>Imperi Otomà</item>
+        <item>Regne de Prússia</item>
+        <item>Regne dels Països Baixos</item>
+        <item>Imperi Rus</item>
+        <item>Iugoslàvia</item>
+        <item>República de Weimar</item>
+        <item>Imperi Alemany</item>
+        <item>Regne de França</item>
+        <item>Raj britànic</item>
+        <item>Imperi Austríac</item>
+        <item>República de Florència</item>
+        <item>Regne de la Gran Bretanya</item>
+        <item>Províncies Unides</item>
+        <item>Regne d\'Hongria</item>
+        <item>Regne d\'Itàlia</item>
+        <item>Regne Unit de la Gran Bretanya i Irlanda</item>
+        <item>Regne d\'Anglaterra</item>
+        <item>Imperi Japonès</item>
+        <item>Mandat Britànic de Palestina</item>
+        <item>Segona República Polonesa</item>
+        <item>República de la Xina</item>
+        <item>antiga Roma</item>
+        <item>Costa d\'Ivori</item>
+        <item>Estat de Palestina</item>
+        <item>Turquia</item>
+        <item>Txèquia</item>
+        <item>Bòsnia i Hercegovina</item>
+        <item>Myanmar</item>
+        <item>República Democràtica del Congo</item>
+        <item>Hong Kong</item>
+        <item>Unió Soviètica</item>
+        <item>Txecoslovàquia</item>
+        <item>apàtrida</item>
+        <item>República Democràtica Alemanya</item>
+        <item>anglès americà</item>
+        <item>anglès britànic</item>
+        <item>francès antic</item>
+        <item>grec antic</item>
+        <item>anglès mitjà</item>
+        <item>xinès clàssic</item>
+        <item>anglès antic</item>
+        <item>anglès australià</item>
+        <item>alemany austríac</item>
+        <item>alemany suís</item>
+        <item>mandarí estàndard</item>
+        <item>portuguès brasiler</item>
+        <item>Anglaterra</item>
+        <item>Escòcia</item>
+        <item>Gal·les</item>
+        <item>Irlanda del Nord</item>
+    </string-array>
+</resources>

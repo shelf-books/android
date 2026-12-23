@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import bid.shlf.bookinfo.BookInfoException
 import dev.tn3w.shelf.*
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.data.*
@@ -125,9 +126,8 @@ class SettingsViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val _actions = MutableStateFlow<Map<SettingsAction, ActionStatus>>(emptyMap())
     val actions = _actions.asStateFlow()
     val packRevision = app.packs.revision
-    val hiddenBooks = loaded.filterNotNull()
-        .combine(library.dismissed) { current, works -> works.mapNotNull(current::book) }
-        .asState()
+    val hidden = library.dismissed.asState()
+    val hiddenBooks = bookState(library.dismissed) { books(it) }
     private val _release = MutableStateFlow<Release?>(null)
     val release = _release.asStateFlow()
     private val _completeLanguage = MutableStateFlow<String?>(null)
@@ -297,13 +297,17 @@ class SettingsViewModel(app: ShelfApp) : ShelfViewModel(app) {
     fun scanWatchFolder() = app.importFromFolder()
 
     fun importCsv(uri: Uri) = runAction(SettingsAction.CsvImport) {
-        val catalogue = loaded.value
-        val report = transfer({ _csvProgress.value = it }) { progress ->
-            library.importCsv(uri, catalogue, progress)
+        try {
+            val report = transfer({ _csvProgress.value = it }) { progress ->
+                library.importCsv(uri, books.value, progress)
+            }
+            _csvReport.value = report
+            R.string.backup_failed.takeIf { report == null }
+        } catch (_: BookInfoException) {
+            R.string.unreachable
+        } finally {
+            _csvProgress.value = null
         }
-        _csvProgress.value = null
-        _csvReport.value = report
-        R.string.backup_failed.takeIf { report == null }
     }
 
     fun dismissCsvReport() = _csvReport.update { null }
@@ -316,7 +320,7 @@ fun settingsViewModel() = shelfViewModel(create = ::SettingsViewModel)
 fun actionStatus(action: SettingsAction): Pair<Boolean, String?> {
     val actions by settingsViewModel().actions.collectAsStateWithLifecycle()
     val status = actions[action] ?: ActionStatus()
-    return status.busy to status.message?.let { stringResource(it) }
+    return status.busy to status.message?.let { apiText(it) }
 }
 
 val LocalSettings = compositionLocalOf<Settings?> { null }

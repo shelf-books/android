@@ -40,11 +40,12 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.compose.rememberNavController
 import coil3.imageLoader
+import dev.tn3w.shelf.data.Books
 import dev.tn3w.shelf.data.COVERS
 import dev.tn3w.shelf.data.COVER_PROXY
 import dev.tn3w.shelf.data.Catalogue
 import dev.tn3w.shelf.data.Gray
-import dev.tn3w.shelf.data.Loaded
+import dev.tn3w.shelf.data.LocalBooks
 import dev.tn3w.shelf.data.Scanner
 import dev.tn3w.shelf.data.http
 import dev.tn3w.shelf.data.json
@@ -60,7 +61,7 @@ import dev.tn3w.shelf.ui.ShelfTheme
 import dev.tn3w.shelf.ui.WrappedScreen
 import dev.tn3w.shelf.widget.WIDGETS
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
@@ -202,9 +203,12 @@ class Screenshots : Instrumentation() {
         }
     }
 
+    private fun localBooks() =
+        runBlocking { app.books.filterIsInstance<LocalBooks>().first() }
+
     @Suppress("UNCHECKED_CAST")
     private fun showOnlyClassics() {
-        val whole = runBlocking { app.loaded.filterNotNull().first() }.catalogue
+        val whole = localBooks().catalogue
         val catalogue = Catalogue(whole.language, whole.segments, whole.ranks)
         val visible = hidden(catalogue, "visible") as List<BitSet>
         catalogue.segments.zip(visible).forEach { (segment, works) ->
@@ -214,7 +218,7 @@ class Screenshots : Instrumentation() {
             }.filter { it >= 0 }.forEach(kept::set)
             works.and(kept)
         }
-        (hidden(app, "_loaded") as MutableStateFlow<Loaded?>).value = Loaded(catalogue)
+        (hidden(app, "_books") as MutableStateFlow<Books?>).value = LocalBooks(catalogue)
     }
 
     private fun hidden(owner: Any, name: String): Any = owner.javaClass
@@ -349,11 +353,11 @@ class Screenshots : Instrumentation() {
     }
 
     private fun shootScan() {
-        val loaded = runBlocking { app.loaded.filterNotNull().first() }
+        val books = localBooks()
         for (scene in plan.scenes) {
             val photo = BitmapFactory.decodeFile("$INPUT/tables/${scene.image}")
             val frame = grayOf(photo)
-            val scanner = Scanner(loaded.catalogue, loaded.searcher, app.recognizer)
+            val scanner = Scanner(books.catalogue, books.searcher, app.recognizer)
             if (scanner.look(frame).scores.maxByOrNull { it.value }?.key != scene.work) {
                 continue
             }

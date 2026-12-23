@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>लेखक</item>
+        <item>उपन्यासकार</item>
+        <item>पटकथा लेखक</item>
+        <item>बच्चों के लेखक</item>
+        <item>पत्रकार</item>
+        <item>कवि</item>
+        <item>विज्ञान कथा लेखक</item>
+        <item>नाटककार</item>
+        <item>दार्शनिक</item>
+        <item>निबंधकार</item>
+        <item>विश्वविद्यालय शिक्षक</item>
+        <item>लेखक</item>
+        <item>लघुकथा लेखक</item>
+        <item>गद्यकार</item>
+        <item>शिक्षक</item>
+        <item>अनुवादक</item>
+        <item>आत्मकथाकार</item>
+        <item>युवा साहित्य लेखक</item>
+        <item>फ़िल्म निर्माता</item>
+        <item>व्याख्याता</item>
+        <item>साहित्यिक आलोचक</item>
+        <item>कथेतर लेखक</item>
+        <item>चित्रकार</item>
+        <item>ब्लॉगर</item>
+        <item>वकील</item>
+        <item>लिब्रेटो लेखक</item>
+        <item>मनोवैज्ञानिक</item>
+        <item>अभिनयशिल्पी</item>
+        <item>राजनीतिज्ञ</item>
+        <item>कंप्यूटर वैज्ञानिक</item>
+        <item>फोटोग्राफर</item>
+        <item>उद्यमी</item>
+        <item>चरित्रकार</item>
+        <item>चिकित्सक</item>
+        <item>शिक्षाशास्त्री</item>
+        <item>अर्थशास्त्री</item>
+        <item>कॉमिक्स लेखक</item>
+        <item>व्यापारी</item>
+        <item>डायरी लेखक</item>
+        <item>पटकथा लेखक</item>
+        <item>फ़िल्म निर्देशक</item>
+        <item>विचार स्तंभकार</item>
+        <item>अभियन्ता</item>
+        <item>प्रेरक वक्ता</item>
+        <item>प्राध्यापक</item>
+        <item>युद्ध संवाददाता</item>
+        <item>व्याख्याता</item>
+        <item>संगीत रचयिता</item>
+        <item>गणितज्ञ</item>
+        <item>कार्यकारी निर्माता</item>
+        <item>संगीतकार</item>
+        <item>विधिवेत्ता</item>
+        <item>मनोचिकित्सक</item>
+        <item>इतिहासकार</item>
+        <item>प्रकाशक</item>
+        <item>संवाद कार्यक्रम</item>
+        <item>कॉमिक्स कलाकार</item>
+        <item>भाषाविद</item>
+        <item>गीतकार</item>
+        <item>दूरदर्शन निर्माता</item>
+        <item>स्तंभकार</item>
+        <item>नाट्य सलाहकार</item>
+        <item>सैनिक</item>
+        <item>विज्ञान लेखक</item>
+        <item>व्यंग्यकार</item>
+        <item>जीवन प्रशिक्षक</item>
+        <item>समाजशास्त्री</item>
+        <item>विज्ञान संचारक</item>
+        <item>शैक्षणिक व्यक्ती</item>
+        <item>भौतिक विज्ञानी</item>
+        <item>सैन्य अफसर</item>
+        <item>सलाहकार</item>
+        <item>टेलीविज़न लेखक</item>
+        <item>यात्रा वृतांत लेखक</item>
+        <item>संपादक</item>
+        <item>धर्मशास्त्री</item>
+        <item>राजनीतिक सिद्धांतकार</item>
+        <item>राजनियक दूत</item>
+        <item>मनोचिकित्सक</item>
+        <item>तंत्रिका विज्ञानी</item>
+        <item>ब्रह्मांड विज्ञानी</item>
+        <item>जीव विज्ञानी</item>
+        <item>वैज्ञानिक</item>
+        <item>निवेशक</item>
+        <item>निदेशक</item>
+        <item>कलाकार</item>
+        <item>नागरिक अधिकार कार्यकर्ता</item>
+        <item>व्यंग-चित्रकार</item>
+        <item>आविष्कारक</item>
+        <item>अन्वेषक</item>
+        <item>परामर्शदाता</item>
+        <item>ध्वनि कलाकार</item>
+        <item>ऑस्ट्रिया-हंगरी</item>
+        <item>चीन</item>
+        <item>रूसी सोवियत संघात्मक समाजवादी गणराज्य</item>
+        <item>नाज़ी जर्मनी</item>
+        <item>ब्रिटिश साम्राज्य</item>
+        <item>चिंग राजवंश</item>
+        <item>प्राचीन यूनान</item>
+        <item>बाइज़ेंटाइन साम्राज्य</item>
+        <item>पवित्र रोम साम्राज्य</item>
+        <item>उस्मानी साम्राज्य</item>
+        <item>प्रशा राज्य</item>
+        <item>नीदरलैण्ड</item>
+        <item>रूसी साम्राज्य</item>
+        <item>यूगोस्लाविया</item>
+        <item>वाइमर गणराज्य</item>
+        <item>जर्मन साम्राज्य</item>
+        <item>फ्रांस की राजशाही</item>
+        <item>ब्रिटिश राज</item>
+        <item>ऑस्ट्रियाई साम्राज्य</item>
+        <item>फ़्लोरेंस गणराज्य</item>
+        <item>ग्रेट ब्रिटेन राजशाही</item>
+        <item>डच गणराज्य</item>
+        <item>हंगरी का साम्राज्य</item>
+        <item>इटली का साम्राज्य</item>
+        <item>ग्रेट ब्रिटेन और आयरलैंड का यूनाइटेड किंगडम</item>
+        <item>इंग्लैण्ड राज्य</item>
+        <item>जापानी साम्राज्य</item>
+        <item>फ़िलिस्तीन जनादेश</item>
+        <item>द्वितीय पोलैंड गणराज्य</item>
+        <item>चीन गणराज्य</item>
+        <item>प्राचीन रोम सभ्यता</item>
+        <item>कोत दिव्वार</item>
+        <item>फ़िलिस्तीन</item>
+        <item>तुर्की</item>
+        <item>चेक गणराज्य</item>
+        <item>बोस्निया और हर्ज़ेगोविना</item>
+        <item>म्यान्मार</item>
+        <item>कांगो लोकतान्त्रिक गणराज्य</item>
+        <item>हांगकांग</item>
+        <item>सोवियत संघ</item>
+        <item>चेकोस्लोवाकिया</item>
+        <item>राज्यविहीन</item>
+        <item>पूर्व जर्मनी</item>
+        <item>अमेरिकी अंग्रेज़ी</item>
+        <item>ब्रिटिश अंग्रेज़ी</item>
+        <item>पुरानी फ्रांसीसी</item>
+        <item>प्राचीन यूनानी</item>
+        <item>मध्य अंग्रेज़ी</item>
+        <item>शास्त्रीय चीनी</item>
+        <item>पुरानी अंग्रेज़ी</item>
+        <item>ऑस्ट्रेलियाई अंग्रेजी</item>
+        <item>ऑस्ट्रियाई जर्मन</item>
+        <item>स्विस जर्मन</item>
+        <item>मानक चीनी</item>
+        <item>ब्राज़ीली पुर्तगाली</item>
+        <item>इंग्लैंड</item>
+        <item>स्कॉटलैंड</item>
+        <item>वेल्स</item>
+        <item>उत्तरी आयरलैंड</item>
+    </string-array>
+</resources>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>rašytojas</item>
+        <item>romanistas</item>
+        <item>scenaristas</item>
+        <item>vaikų rašytojas</item>
+        <item>žurnalistas</item>
+        <item>poetas</item>
+        <item>mokslinės fantastikos rašytojas</item>
+        <item>dramaturgas</item>
+        <item>filosofas</item>
+        <item>eseistas</item>
+        <item>dėstytojas</item>
+        <item>autorius</item>
+        <item>novelistas</item>
+        <item>prozininkas</item>
+        <item>mokytojas</item>
+        <item>vertėjas</item>
+        <item>autobiografas</item>
+        <item>paauglių literatūros rašytojas</item>
+        <item>kino prodiuseris</item>
+        <item>iliustratorius</item>
+        <item>literatūros kritikas</item>
+        <item>negrožinės literatūros rašytojas</item>
+        <item>dailininkas</item>
+        <item>tinklaraštininkas</item>
+        <item>advokatas</item>
+        <item>libreto autorius</item>
+        <item>psichologas</item>
+        <item>aktorius</item>
+        <item>politikas</item>
+        <item>kompiuterių mokslininkas</item>
+        <item>fotografas</item>
+        <item>antrepreneris</item>
+        <item>biografas</item>
+        <item>gydytojas</item>
+        <item>edukologas</item>
+        <item>ekonomistas</item>
+        <item>komiksų rašytojas</item>
+        <item>verslininkas</item>
+        <item>dienoraščių rašytojas</item>
+        <item>scenaristas</item>
+        <item>kino režisierius</item>
+        <item>publicistas</item>
+        <item>inžinierius</item>
+        <item>motyvacinis kalbėtojas</item>
+        <item>profesorius</item>
+        <item>karo korespondentas</item>
+        <item>lektorius</item>
+        <item>kompozitorius</item>
+        <item>matematikas</item>
+        <item>vykdomasis prodiuseris</item>
+        <item>muzikantas</item>
+        <item>teisininkas</item>
+        <item>psichoterapeutas</item>
+        <item>istorikas</item>
+        <item>leidėjas</item>
+        <item>tinklalaidininkas</item>
+        <item>komiksų dailininkas</item>
+        <item>kalbininkas</item>
+        <item>dainų žodžių autorius</item>
+        <item>televizijos prodiuseris</item>
+        <item>skyrelio redaktorius</item>
+        <item>dramaturgas</item>
+        <item>karys</item>
+        <item>mokslinis rašytojas</item>
+        <item>satyrikas</item>
+        <item>asmeninio tobulėjimo konsultantas</item>
+        <item>sociologas</item>
+        <item>mokslo populiarintojas</item>
+        <item>akademikas</item>
+        <item>fizikas</item>
+        <item>karininkas</item>
+        <item>patarėjas</item>
+        <item>televizijos scenaristas</item>
+        <item>kelionių rašytojas</item>
+        <item>redaktorius</item>
+        <item>teologas</item>
+        <item>politikos teoretikas</item>
+        <item>diplomatas</item>
+        <item>psichiatras</item>
+        <item>neurologas</item>
+        <item>kosmologas</item>
+        <item>zoologas</item>
+        <item>mokslininkas</item>
+        <item>investuotojas</item>
+        <item>režisierius</item>
+        <item>artistas</item>
+        <item>pilietinių teisių gynėjas</item>
+        <item>karikatūristas</item>
+        <item>išradėjas</item>
+        <item>tyrinėtojas</item>
+        <item>konsultantas</item>
+        <item>balso aktorius</item>
+        <item>Austrija-Vengrija</item>
+        <item>Kinijos Liaudies Respublika</item>
+        <item>Rusijos TFSR</item>
+        <item>Trečiasis Reichas</item>
+        <item>Britų imperija</item>
+        <item>Čingų dinastija</item>
+        <item>Senovės Graikija</item>
+        <item>Bizantija</item>
+        <item>Šventoji Romos imperija</item>
+        <item>Osmanų imperija</item>
+        <item>Prūsijos karalystė</item>
+        <item>Nyderlandai</item>
+        <item>Rusijos imperija</item>
+        <item>Jugoslavija</item>
+        <item>Veimaro respublika</item>
+        <item>Vokietijos imperija</item>
+        <item>Prancūzijos karalystė</item>
+        <item>Britų Indija</item>
+        <item>Austrijos imperija</item>
+        <item>Florencijos Respublika</item>
+        <item>Didžiosios Britanijos Karalystė</item>
+        <item>Jungtinės Nyderlandų provincijos</item>
+        <item>Vengrijos karalystė</item>
+        <item>Italijos Karalystė</item>
+        <item>Jungtinė Didžiosios Britanijos ir Airijos karalystė</item>
+        <item>Anglijos karalystė</item>
+        <item>Japonijos imperija</item>
+        <item>Palestinos mandatas</item>
+        <item>Antroji Lenkijos Respublika</item>
+        <item>Kinijos Respublika</item>
+        <item>Senovės Roma</item>
+        <item>Dramblio Kaulo Krantas</item>
+        <item>Palestinos valstybė</item>
+        <item>Turkija</item>
+        <item>Čekija</item>
+        <item>Bosnija ir Hercegovina</item>
+        <item>Mianmaras</item>
+        <item>Kongo Demokratinė Respublika</item>
+        <item>Honkongas</item>
+        <item>Sovietų Sąjunga</item>
+        <item>Čekoslovakija</item>
+        <item>asmuo be pilietybės</item>
+        <item>Vokietijos Demokratinė Respublika</item>
+        <item>amerikiečių anglų kalba</item>
+        <item>britų anglų kalba</item>
+        <item>senoji prancūzų kalba</item>
+        <item>senovės graikų kalba</item>
+        <item>vidurinė anglų kalba</item>
+        <item>klasikinė kinų kalba</item>
+        <item>Senoji anglų kalba</item>
+        <item>Australijos anglų kalba</item>
+        <item>Austriacizmas</item>
+        <item>Šveicarijos vokiečių kalba</item>
+        <item>bendrinė kinų kalba</item>
+        <item>Brazilijos portugalų kalba</item>
+        <item>Anglija</item>
+        <item>Škotija</item>
+        <item>Velsas</item>
+        <item>Šiaurės Airija</item>
+    </string-array>
+</resources>

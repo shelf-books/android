@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>kirjailija</item>
+        <item>romaanikirjailija</item>
+        <item>käsikirjoittaja</item>
+        <item>lastenkirjailija</item>
+        <item>journalisti</item>
+        <item>runoilija</item>
+        <item>tieteiskirjailija</item>
+        <item>näytelmäkirjailija</item>
+        <item>filosofi</item>
+        <item>esseisti</item>
+        <item>yliopisto-opettaja</item>
+        <item>kirjoittaja</item>
+        <item>novellisti</item>
+        <item>prosaisti</item>
+        <item>opettaja</item>
+        <item>kääntäjä</item>
+        <item>elämäkertakirjoittaja</item>
+        <item>nuortenkirjailija</item>
+        <item>elokuvatuottaja</item>
+        <item>kuvittaja</item>
+        <item>kirjallisuuskriitikko</item>
+        <item>tietokirjailija</item>
+        <item>taidemaalari</item>
+        <item>bloggaaja</item>
+        <item>lakimies</item>
+        <item>libretisti</item>
+        <item>psykologi</item>
+        <item>näyttelijä</item>
+        <item>poliitikko</item>
+        <item>tietojenkäsittelytieteilijä</item>
+        <item>valokuvaaja</item>
+        <item>yrittäjä</item>
+        <item>elämäkertakirjoittaja</item>
+        <item>lääkäri</item>
+        <item>pedagogi</item>
+        <item>ekonomisti</item>
+        <item>sarjakuvakäsikirjoittaja</item>
+        <item>liikehenkilö</item>
+        <item>päiväkirjan pitäjä</item>
+        <item>elokuvakäsikirjoittaja</item>
+        <item>elokuvaohjaaja</item>
+        <item>kolumnisti</item>
+        <item>insinööri</item>
+        <item>motivaatiovalmentaja</item>
+        <item>professori</item>
+        <item>sotakirjeenvaihtaja</item>
+        <item>lehtori</item>
+        <item>säveltäjä</item>
+        <item>matemaatikko</item>
+        <item>vastaava tuottaja</item>
+        <item>muusikko</item>
+        <item>juristi</item>
+        <item>psykoterapeutti</item>
+        <item>historioitsija</item>
+        <item>kustantaja</item>
+        <item>podcastaaja</item>
+        <item>sarjakuvapiirtäjä</item>
+        <item>kielitieteilijä</item>
+        <item>sanoittaja</item>
+        <item>televisiotuottaja</item>
+        <item>kolumnisti</item>
+        <item>dramaturgi</item>
+        <item>sotilas</item>
+        <item>tiedekirjoittaja</item>
+        <item>satiirikko</item>
+        <item>elämäntaitovalmentaja</item>
+        <item>sosiologi</item>
+        <item>tiedeviestijä</item>
+        <item>tiedeyhteisön jäsen</item>
+        <item>fyysikko</item>
+        <item>upseeri</item>
+        <item>neuvonantaja</item>
+        <item>televisiokäsikirjoittaja</item>
+        <item>matkakirjailija</item>
+        <item>kustannustoimittaja</item>
+        <item>teologi</item>
+        <item>poliittinen teoreetikko</item>
+        <item>diplomaatti</item>
+        <item>psykiatri</item>
+        <item>neurologi</item>
+        <item>kosmologi</item>
+        <item>eläintieteilijä</item>
+        <item>tieteentekijä</item>
+        <item>sijoittaja</item>
+        <item>ohjaaja</item>
+        <item>taiteilija</item>
+        <item>kansalaisoikeuksien puolustaja</item>
+        <item>sarjakuvapiirtäjä</item>
+        <item>keksijä</item>
+        <item>löytöretkeilijä</item>
+        <item>konsultti</item>
+        <item>ääninäyttelijä</item>
+        <item>Itävalta-Unkari</item>
+        <item>Kiinan kansantasavalta</item>
+        <item>Venäjän sosialistinen federatiivinen neuvostotasavalta</item>
+        <item>natsi-Saksa</item>
+        <item>brittiläinen imperiumi</item>
+        <item>Qing-dynastia</item>
+        <item>antiikin Kreikka</item>
+        <item>Bysantin valtakunta</item>
+        <item>Pyhä saksalais-roomalainen keisarikunta</item>
+        <item>Osmanien valtakunta</item>
+        <item>Preussin kuningaskunta</item>
+        <item>Alankomaiden kuningaskunta</item>
+        <item>Venäjän keisarikunta</item>
+        <item>Jugoslavia</item>
+        <item>Weimarin tasavalta</item>
+        <item>Saksan keisarikunta</item>
+        <item>Ranskan kuningaskunta</item>
+        <item>Brittiläinen Intia</item>
+        <item>Itävallan keisarikunta</item>
+        <item>Firenzen tasavalta</item>
+        <item>Ison-Britannian kuningaskunta</item>
+        <item>Yhdistyneet provinssit</item>
+        <item>Unkarin kuningaskunta</item>
+        <item>Italian kuningaskunta</item>
+        <item>Ison-Britannian ja Irlannin yhdistynyt kuningaskunta</item>
+        <item>Englannin kuningaskunta</item>
+        <item>Japanin imperiumi</item>
+        <item>Palestiinan brittiläinen mandaatti</item>
+        <item>Puolan tasavalta</item>
+        <item>Kiinan tasavalta</item>
+        <item>Rooman valtakunta</item>
+        <item>Norsunluurannikko</item>
+        <item>Palestiina</item>
+        <item>Turkki</item>
+        <item>Tšekki</item>
+        <item>Bosnia ja Hertsegovina</item>
+        <item>Myanmar</item>
+        <item>Kongon demokraattinen tasavalta</item>
+        <item>Hongkong</item>
+        <item>Neuvostoliitto</item>
+        <item>Tšekkoslovakia</item>
+        <item>valtioton henkilö</item>
+        <item>Saksan demokraattinen tasavalta</item>
+        <item>amerikanenglanti</item>
+        <item>brittienglanti</item>
+        <item>muinaisranska</item>
+        <item>muinaiskreikka</item>
+        <item>keskienglanti</item>
+        <item>klassinen kiina</item>
+        <item>muinaisenglanti</item>
+        <item>australianenglanti</item>
+        <item>itävallansaksa</item>
+        <item>sveitsinsaksa</item>
+        <item>mandariinikiina</item>
+        <item>brasilianportugali</item>
+        <item>Englanti</item>
+        <item>Skotlanti</item>
+        <item>Wales</item>
+        <item>Pohjois-Irlanti</item>
+    </string-array>
+</resources>

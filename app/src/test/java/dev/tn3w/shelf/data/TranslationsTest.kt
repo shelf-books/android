@@ -55,7 +55,27 @@ private fun plurals(language: String): Map<String, Map<String, String>> {
     }
 }
 
+private fun facts(folder: String, name: String): List<String> {
+    val root = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        .parse(RESOURCES.resolve("$folder/facts.xml")).documentElement
+    val arrays = root.getElementsByTagName("string-array")
+    val array = (0 until arrays.length).map { arrays.item(it) as Element }
+        .first { it.getAttribute("name") == name }
+    val items = array.getElementsByTagName("item")
+    return (0 until items.length).map { items.item(it).textContent }
+}
+
 class TranslationsTest {
+    @Test
+    fun everyFactHasALabelInEveryLanguage() {
+        val names = facts("values", "fact_names")
+        assertEquals(names.size, names.toSet().size)
+        for (folder in listOf("values") + (APP_LANGUAGES - "en").map(::folder)) {
+            val labels = facts(folder, "fact_labels")
+            assertEquals(folder, names.size, labels.count { it.isNotBlank() })
+        }
+    }
+
     @Test
     fun foldersUseTheOldCodesAndroidLooksFor() {
         for (language in ANDROID_CODES.keys) {

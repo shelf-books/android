@@ -342,6 +342,10 @@ data class Settings(
     val supportAsked: Boolean = false,
     val readerBrightness: Float? = null,
     val offline: Boolean = false,
+    val bookDetails: Boolean = false,
+    val onlineCatalogue: Boolean = false,
+    val onlineRecommendations: Boolean = false,
+    val bookApiUrl: String = "",
     val onlineCovers: Boolean = true,
     val coverProxy: Boolean = true,
     val coverProxyUrl: String = "",
@@ -455,7 +459,7 @@ private fun bookOf(
     libraryCover = libraryCover,
 )
 
-typealias BookFinder = (title: String, author: String) -> Book?
+typealias BookFinder = suspend (title: String, author: String) -> Book?
 
 val Book.isLocal
     get() = work < 0
@@ -1179,7 +1183,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun importCsv(
         uri: Uri,
-        loaded: Loaded?,
+        catalogue: Books?,
         onProgress: (Float) -> Unit,
     ): CsvReport? {
         val text =
@@ -1187,10 +1191,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val books = csvBooks(text).ifEmpty { return null }
         val missing = mutableListOf<String>()
         val entries = withContext(Dispatchers.Default) {
+            val matches = catalogue?.match(books, onProgress).orEmpty()
             books.mapIndexed { index, row ->
-                onProgress(index.toFloat() / books.size)
-                val match = loaded?.catalogue?.bookOfIsbn(row.isbn)
-                    ?: loaded?.searcher?.find(row.title, row.author)
+                val match = matches.getOrNull(index)
                 if (match == null) missing += row.title
                 val book = match ?: ownBook(row.title, row.author)
                 book.toSaved(row.shelf)
@@ -1305,7 +1308,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun linkToCatalogue(find: BookFinder) {
         val files = progress.first()
-        val found = catalogueMatches(saved.first().filter { it.work in files }, find)
+        val audio = audiobooks.first()
+        val imported = saved.first().filter { it.work in files || it.work in audio }
+        val found = catalogueMatches(imported, find)
+            .filterNot { (work, book) -> work in audio && book.work in audio }
         val matches = linkableMatches(found, files) { imported, existing ->
             sameContent(bookFile(imported), bookFile(existing))
         }
@@ -1670,6 +1676,10 @@ private fun restoredSettings(imported: Settings, current: Settings) = imported.c
     paragraphSpacing = imported.paragraphSpacing.coerceIn(PARAGRAPH_SPACING_RANGE),
     margin = imported.margin.coerceIn(MARGIN_RANGE),
     offline = current.offline,
+    bookDetails = current.bookDetails,
+    onlineCatalogue = current.onlineCatalogue,
+    onlineRecommendations = current.onlineRecommendations,
+    bookApiUrl = current.bookApiUrl,
     onlineCovers = current.onlineCovers,
     coverProxy = current.coverProxy,
     coverProxyUrl = current.coverProxyUrl,
@@ -1756,10 +1766,11 @@ internal fun ReadingState.redirect(alias: (Int) -> Int?) = copy(
     synced = synced.mapKeys { it.key.moved(alias) },
 )
 
-internal fun catalogueMatches(entries: List<Saved>, find: BookFinder) = entries
+internal suspend fun catalogueMatches(entries: List<Saved>, find: BookFinder) = entries
     .filter { it.work < 0 }
     .mapNotNull { entry ->
-        find(entry.title, entry.author)?.takeIf { !it.isLocal }?.let { entry.work to it }
+        val book = find(entry.title, entry.author)?.takeIf { !it.isLocal }
+        book?.let { entry.work to it }
     }
     .toMap()
 

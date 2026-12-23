@@ -247,7 +247,7 @@ class MainViewModel(app: ShelfApp) : ShelfViewModel(app) {
         _update.value = null
     }
 
-    fun showLanguage(language: String) = app.showLanguage(language)
+    fun showBooks(settings: Settings) = app.showBooks(settings)
 
     private suspend fun dueUpdate(): Release? {
         val settings = library.settings.first { it.onboarded }
@@ -439,8 +439,7 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
         viewModel.playerRequested = false
         openPlaying()
     }
-    val language = viewModel.bookLanguage(settings)
-    LaunchedEffect(language) { viewModel.showLanguage(language) }
+    LaunchedEffect(settings) { viewModel.showBooks(settings) }
     LaunchedEffect(entry) {
         val destination = entry?.destination ?: return@LaunchedEffect
         val tab = tabs.firstOrNull { destination.hasRoute(it.route::class) }

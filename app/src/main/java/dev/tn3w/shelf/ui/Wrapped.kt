@@ -104,7 +104,7 @@ internal fun Recap.showsRecap(today: LocalDate) =
     wrappedYear(today) == year && pages > 0 && readingDays >= MIN_RECAP_DAYS
 
 class WrappedViewModel(app: ShelfApp, year: Int) : ShelfViewModel(app) {
-    val recap = combine(library.saved, library.activity, loaded, library.settings) {
+    val recap = combine(library.saved, library.activity, books, library.settings) {
             saved,
             activity,
             current,
@@ -112,10 +112,11 @@ class WrappedViewModel(app: ShelfApp, year: Int) : ShelfViewModel(app) {
         ->
         recapState(saved, activity, current, year, settings)
     }.asState()
-    val author = combine(recap.filterNotNull(), loaded) { recap, current ->
+    val author = combine(recap.filterNotNull(), books) { recap, current ->
         val name = recap.topAuthor ?: return@combine null
         val work = recap.authorBooks.first().work
-        current?.book(work)?.authors?.firstOrNull { it.name == name } ?: Author(0, name)
+        val book = current?.takeUnless { it.isOnline }?.books(listOf(work))?.firstOrNull()
+        book?.authors?.firstOrNull { it.name == name } ?: Author(0, name)
     }.asState()
 }
 
@@ -567,6 +568,7 @@ private fun GenreSlide(recap: Recap) {
         Kicker(stringResource(R.string.wrapped_genre))
         Headline(top.tag.label, 1, TitleStyle)
         Caption(booksCount(top.books.size), 2, Gold)
+        onlineGenresNotice()?.let { Hint(it, Modifier.reveal(3), White) }
         Spacer(Modifier.height(24.dp))
         CoverFan(top.books.map { it.toBook() }, 104.dp, 3)
         Spacer(Modifier.height(24.dp))

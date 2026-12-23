@@ -39,34 +39,28 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 
-private const val GENRE = "genre"
 private const val TOP_GENRES = 5
 private val ActivityCell = 18.dp
 private val ActivityGap = 4.dp
 
-private fun Loaded?.genresOf(work: Int): List<Tag> {
-    val catalogue = this?.catalogueOf(work) ?: return emptyList()
-    val tags = catalogue.facts(work)?.tags ?: return emptyList()
-    return tags.toList()
-        .mapNotNull(catalogue.tags::getOrNull)
-        .filter { it.category == GENRE }
-}
-
 private val MonthStats.isActive get() = pages > 0 || allBooks.isNotEmpty()
 
-internal fun recapState(
+internal suspend fun recapState(
     saved: List<Saved>,
     activity: Map<String, Int>,
-    loaded: Loaded?,
+    books: Books?,
     year: Int,
     settings: Settings,
-) = recapOf(
-    year,
-    saved,
-    activity,
-    genresOf = { loaded.genresOf(it) },
-    dailyGoal = settings.dailyGoal,
-)
+): Recap {
+    val tags = books?.tagsOf(saved.map { it.work }).orEmpty()
+    return recapOf(
+        year,
+        saved,
+        activity,
+        genresOf = { tags[it].orEmpty().filter { tag -> tag.category == GENRE } },
+        dailyGoal = settings.dailyGoal,
+    )
+}
 
 class StatsViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val _year = MutableStateFlow(LocalDate.now().year)
@@ -75,7 +69,7 @@ class StatsViewModel(app: ShelfApp) : ShelfViewModel(app) {
         statsYears(saved, activity)
     }.asState()
     val recap = with(library) {
-        combine(saved, activity, loaded, year, settings, ::recapState).asState()
+        combine(saved, activity, books, year, settings, ::recapState).asState()
     }
 
     fun choose(year: Int) = _year.update { year }
@@ -88,6 +82,7 @@ fun StatsScreen(navigator: Navigator) {
     val year by viewModel.year.collectAsStateWithLifecycle()
     val recap by viewModel.recap.collectAsStateWithLifecycle()
     val current = recap?.takeIf { it.year == year }
+    val genresNotice = onlineGenresNotice()
 
     LazyColumn(contentPadding = screenInsets()) {
         item { BackBar(navigator::back) }
@@ -119,10 +114,15 @@ fun StatsScreen(navigator: Navigator) {
             item { SectionHeader(stringResource(R.string.month_by_month)) }
             item { MonthSection(current) }
         }
-        if (current.genres.isNotEmpty()) {
+        if (current.genres.isNotEmpty() || genresNotice != null) {
             item { SectionHeader(stringResource(R.string.genres)) }
-            item { GenreBars(current.genres) }
         }
+        genresNotice?.let { notice ->
+            item {
+                Hint(notice, Modifier.padding(ScreenPadding, 0.dp, ScreenPadding, 14.dp))
+            }
+        }
+        if (current.genres.isNotEmpty()) item { GenreBars(current.genres) }
         if (current.books.isNotEmpty()) readingLog(current, navigator)
         item { Spacer(Modifier.height(24.dp)) }
     }

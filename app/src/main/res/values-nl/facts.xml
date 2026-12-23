@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>schrijver</item>
+        <item>romanschrijver</item>
+        <item>scenarioschrijver</item>
+        <item>kinderboekenschrijver</item>
+        <item>journalist</item>
+        <item>dichter</item>
+        <item>sciencefictionschrijver</item>
+        <item>toneelschrijver</item>
+        <item>filosoof</item>
+        <item>essayist</item>
+        <item>academisch docent</item>
+        <item>auteur</item>
+        <item>schrijver van korte verhalen</item>
+        <item>prozaïst</item>
+        <item>onderwijzer</item>
+        <item>vertaler</item>
+        <item>autobiograaf</item>
+        <item>jeugdboekenschrijver</item>
+        <item>filmproducent</item>
+        <item>illustrator</item>
+        <item>literatuurcriticus</item>
+        <item>non-fictieschrijver</item>
+        <item>kunstschilder</item>
+        <item>blogger</item>
+        <item>advocaat</item>
+        <item>librettist</item>
+        <item>psycholoog</item>
+        <item>acteur</item>
+        <item>politicus</item>
+        <item>informaticus</item>
+        <item>fotograaf</item>
+        <item>ondernemer</item>
+        <item>biograaf</item>
+        <item>arts</item>
+        <item>pedagoog</item>
+        <item>econoom</item>
+        <item>stripscenarist</item>
+        <item>zakenpersoon</item>
+        <item>dagboekschrijver</item>
+        <item>filmscenarist</item>
+        <item>filmregisseur</item>
+        <item>publicist</item>
+        <item>ingenieur</item>
+        <item>motivatiespreker</item>
+        <item>professor</item>
+        <item>oorlogsverslaggever</item>
+        <item>lecturer</item>
+        <item>componist</item>
+        <item>wiskundige</item>
+        <item>uitvoerend producent</item>
+        <item>muzikant</item>
+        <item>jurist</item>
+        <item>psychotherapeut</item>
+        <item>historicus</item>
+        <item>uitgever</item>
+        <item>podcaster</item>
+        <item>stripauteur</item>
+        <item>taalkundige</item>
+        <item>liedtekstschrijver</item>
+        <item>televisieproducent</item>
+        <item>columnist</item>
+        <item>dramaturg</item>
+        <item>soldaat</item>
+        <item>wetenschapschrijver</item>
+        <item>satiricus</item>
+        <item>levenscoach</item>
+        <item>socioloog</item>
+        <item>wetenschapscommunicator</item>
+        <item>academicus</item>
+        <item>natuurkundige</item>
+        <item>officier</item>
+        <item>adviseur</item>
+        <item>televisieschrijver</item>
+        <item>reisschrijver</item>
+        <item>redacteur</item>
+        <item>theoloog</item>
+        <item>politiek theoreticus</item>
+        <item>diplomaat</item>
+        <item>psychiater</item>
+        <item>neuroloog</item>
+        <item>kosmoloog</item>
+        <item>zoöloog</item>
+        <item>wetenschapper</item>
+        <item>investeerder</item>
+        <item>regisseur</item>
+        <item>kunstenaar</item>
+        <item>mensenrechtenverdediger</item>
+        <item>cartoonist</item>
+        <item>uitvinder</item>
+        <item>ontdekkingsreiziger</item>
+        <item>consultant</item>
+        <item>stemacteur</item>
+        <item>Oostenrijk-Hongarije</item>
+        <item>Volksrepubliek China</item>
+        <item>Russische Socialistische Federatieve Sovjetrepubliek</item>
+        <item>nazi-Duitsland</item>
+        <item>Britse Rijk</item>
+        <item>Qing-dynastie</item>
+        <item>Oude Griekenland</item>
+        <item>Byzantijnse Rijk</item>
+        <item>Heilige Roomse Rijk</item>
+        <item>Ottomaanse Rijk</item>
+        <item>Koninkrijk Pruisen</item>
+        <item>Koninkrijk der Nederlanden</item>
+        <item>Keizerrijk Rusland</item>
+        <item>Joegoslavië</item>
+        <item>Weimarrepubliek</item>
+        <item>Duitse Keizerrijk</item>
+        <item>Koninkrijk Frankrijk</item>
+        <item>Brits-Indië</item>
+        <item>Keizerrijk Oostenrijk</item>
+        <item>Florentijnse Republiek</item>
+        <item>Koninkrijk Groot-Brittannië</item>
+        <item>Republiek der Zeven Verenigde Nederlanden</item>
+        <item>Koninkrijk Hongarije</item>
+        <item>Koninkrijk Italië</item>
+        <item>Verenigd Koninkrijk van Groot-Brittannië en Ierland</item>
+        <item>Koninkrijk Engeland</item>
+        <item>Keizerrijk Japan</item>
+        <item>Mandaatgebied Palestina</item>
+        <item>Tweede Poolse Republiek</item>
+        <item>Republiek China</item>
+        <item>Oude Rome</item>
+        <item>Ivoorkust</item>
+        <item>Palestina</item>
+        <item>Turkije</item>
+        <item>Tsjechië</item>
+        <item>Bosnië en Herzegovina</item>
+        <item>Myanmar</item>
+        <item>Congo-Kinshasa</item>
+        <item>Hongkong</item>
+        <item>Sovjet-Unie</item>
+        <item>Tsjecho-Slowakije</item>
+        <item>statenloos</item>
+        <item>Duitse Democratische Republiek</item>
+        <item>Amerikaans-Engels</item>
+        <item>Brits-Engels</item>
+        <item>Oudfrans</item>
+        <item>Oudgrieks</item>
+        <item>Middelengels</item>
+        <item>Klassiek Chinees</item>
+        <item>Oudengels</item>
+        <item>Australisch-Engels</item>
+        <item>Oostenrijks-Duits</item>
+        <item>Zwitserduits</item>
+        <item>Standaardmandarijn</item>
+        <item>Braziliaans-Portugees</item>
+        <item>Engeland</item>
+        <item>Schotland</item>
+        <item>Wales</item>
+        <item>Noord-Ierland</item>
+    </string-array>
+</resources>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>författare</item>
+        <item>romanförfattare</item>
+        <item>manusförfattare</item>
+        <item>barnboksförfattare</item>
+        <item>journalist</item>
+        <item>poet</item>
+        <item>science fiction-författare</item>
+        <item>dramatiker</item>
+        <item>filosof</item>
+        <item>essäist</item>
+        <item>universitetslärare</item>
+        <item>författare</item>
+        <item>novellförfattare</item>
+        <item>prosaist</item>
+        <item>lärare</item>
+        <item>översättare</item>
+        <item>självbiograf</item>
+        <item>ungdomsförfattare</item>
+        <item>filmproducent</item>
+        <item>illustratör</item>
+        <item>litteraturkritiker</item>
+        <item>fackboksförfattare</item>
+        <item>målare</item>
+        <item>bloggare</item>
+        <item>advokat</item>
+        <item>librettist</item>
+        <item>psykolog</item>
+        <item>skådespelare</item>
+        <item>politiker</item>
+        <item>datavetare</item>
+        <item>fotograf</item>
+        <item>entreprenör</item>
+        <item>biograf</item>
+        <item>läkare</item>
+        <item>pedagog</item>
+        <item>nationalekonom</item>
+        <item>serieförfattare</item>
+        <item>affärsidkare</item>
+        <item>dagboksskrivare</item>
+        <item>filmmanusförfattare</item>
+        <item>filmregissör</item>
+        <item>publicist</item>
+        <item>ingenjör</item>
+        <item>motivationstalare</item>
+        <item>professor</item>
+        <item>krigskorrespondent</item>
+        <item>universitetsadjunkt</item>
+        <item>kompositör</item>
+        <item>matematiker</item>
+        <item>exekutiv producent</item>
+        <item>musiker</item>
+        <item>jurist</item>
+        <item>psykoterapeut</item>
+        <item>historiker</item>
+        <item>förläggare</item>
+        <item>poddradioproducent</item>
+        <item>serieskapare</item>
+        <item>språkvetare</item>
+        <item>sångtextförfattare</item>
+        <item>tv-producent</item>
+        <item>krönikör</item>
+        <item>dramaturg</item>
+        <item>soldat</item>
+        <item>vetenskapsskribent</item>
+        <item>satiriker</item>
+        <item>livscoach</item>
+        <item>sociolog</item>
+        <item>forskningskommunikatör</item>
+        <item>akademiker</item>
+        <item>fysiker</item>
+        <item>officer</item>
+        <item>rådgivare</item>
+        <item>tv-författare</item>
+        <item>reseförfattare</item>
+        <item>redaktör</item>
+        <item>teolog</item>
+        <item>politisk teoretiker</item>
+        <item>diplomat</item>
+        <item>psykiater</item>
+        <item>neurolog</item>
+        <item>kosmolog</item>
+        <item>zoolog</item>
+        <item>forskare</item>
+        <item>investerare</item>
+        <item>regissör</item>
+        <item>konstnär</item>
+        <item>medborgarrättsaktivist</item>
+        <item>serietecknare</item>
+        <item>uppfinnare</item>
+        <item>upptäcktsresande</item>
+        <item>konsult</item>
+        <item>röstskådespelare</item>
+        <item>Österrike-Ungern</item>
+        <item>Kina</item>
+        <item>Ryska SFSR</item>
+        <item>Nazityskland</item>
+        <item>Brittiska imperiet</item>
+        <item>Qingdynastin</item>
+        <item>antikens Grekland</item>
+        <item>Bysantinska riket</item>
+        <item>Tysk-romerska riket</item>
+        <item>Osmanska riket</item>
+        <item>Konungariket Preussen</item>
+        <item>Konungariket Nederländerna</item>
+        <item>Kejsardömet Ryssland</item>
+        <item>Jugoslavien</item>
+        <item>Weimarrepubliken</item>
+        <item>Kejsardömet Tyskland</item>
+        <item>Kungariket Frankrike</item>
+        <item>Brittiska Indien</item>
+        <item>Kejsardömet Österrike</item>
+        <item>Republiken Florens</item>
+        <item>Kungariket Storbritannien</item>
+        <item>Republiken Förenade Nederländerna</item>
+        <item>Kungariket Ungern</item>
+        <item>Kungariket Italien</item>
+        <item>Förenade kungariket Storbritannien och Irland</item>
+        <item>Kungariket England</item>
+        <item>Kejsardömet Japan</item>
+        <item>Brittiska Palestinamandatet</item>
+        <item>Andra polska republiken</item>
+        <item>Republiken Kina</item>
+        <item>romerska riket</item>
+        <item>Elfenbenskusten</item>
+        <item>Palestina</item>
+        <item>Turkiet</item>
+        <item>Tjeckien</item>
+        <item>Bosnien och Hercegovina</item>
+        <item>Myanmar</item>
+        <item>Kongo-Kinshasa</item>
+        <item>Hongkong</item>
+        <item>Sovjetunionen</item>
+        <item>Tjeckoslovakien</item>
+        <item>statslöshet</item>
+        <item>Östtyskland</item>
+        <item>amerikansk engelska</item>
+        <item>brittisk engelska</item>
+        <item>fornfranska</item>
+        <item>klassisk grekiska</item>
+        <item>medelengelska</item>
+        <item>klassisk kinesiska</item>
+        <item>fornengelska</item>
+        <item>australisk engelska</item>
+        <item>österrikisk tyska</item>
+        <item>schweizertyska</item>
+        <item>standardkinesiska</item>
+        <item>brasiliansk portugisiska</item>
+        <item>England</item>
+        <item>Skottland</item>
+        <item>Wales</item>
+        <item>Nordirland</item>
+    </string-array>
+</resources>

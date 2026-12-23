@@ -1,6 +1,7 @@
 package dev.tn3w.shelf.ui
 
 import dev.tn3w.shelf.data.Tag
+import dev.tn3w.shelf.data.parentGenres
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

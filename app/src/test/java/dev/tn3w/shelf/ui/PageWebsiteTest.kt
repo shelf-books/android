@@ -15,6 +15,12 @@ class PageWebsiteTest {
     }
 
     @Test
+    fun linksTheEditorForAPage() {
+        val expected = "https://shlf.bid/edit#page=/author/42/de"
+        assertEquals(expected, editWebsite("author/42", "de"))
+    }
+
+    @Test
     fun skipsSyntheticAuthor() {
         assertNull(authorWebsite(Author(SYNTHETIC + 1, "Local")))
     }

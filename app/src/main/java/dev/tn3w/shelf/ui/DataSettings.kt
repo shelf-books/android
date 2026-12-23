@@ -221,10 +221,13 @@ private fun CsvImportRow() {
     val import = rememberLauncherForActivityResult(OpenDocument()) {
         it?.let(viewModel::importCsv)
     }
+    val online = loadedSettings()?.onlineCatalogue == true
+    val importHint =
+        if (online) R.string.import_online_hint else R.string.import_from_hint
     val importStatus =
         progress?.let { stringResource(R.string.csv_progress, (it * 100).toInt()) }
             ?: csvStatus
-            ?: stringResource(R.string.import_from_hint)
+            ?: apiText(importHint)
     ActionRow(
         R.string.import_from, Icons.Rounded.Download, importStatus, progress != null,
     ) { import.launch(arrayOf("*/*")) }

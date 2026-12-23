@@ -33,17 +33,15 @@ import kotlinx.coroutines.flow.*
 private val ListColumnWidth = 360.dp
 
 class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
-    private val savedInCatalogue = combine(loaded.filterNotNull(), library.saved, ::Pair)
-    val tagsByWork = savedInCatalogue.map { (current, saved) ->
-        saved.associate { it.work to current.catalogue.facts(it.work)?.tags?.toList() }
-    }.asState()
-    val catalogueTags = catalogueState { catalogue.tags }
-    val languagesByWork = savedInCatalogue.map { (current, saved) ->
-        saved.associate { entry ->
-            val catalogue = current.catalogueOf(entry.work)?.language.orEmpty()
-            entry.work to entry.language.ifEmpty { catalogue }
-        }
-    }.asState()
+    val tagsByWork = bookState(library.saved) { saved ->
+        val ids = tags().associate { it.slug to it.id }
+        tagsOf(saved.map { it.work })
+            .mapValues { (_, tags) -> tags.mapNotNull { ids[it.slug] } }
+    }
+    val catalogueTags = bookState { tags() }
+    val languagesByWork = bookState(library.saved) { saved ->
+        saved.associate { it.work to it.language.ifEmpty { languageOf(it.work) } }
+    }
     val lastRead = library.lastRead.asState()
     val words = library.words.asState()
 
@@ -251,6 +249,7 @@ private fun LibraryOptions(
         val labels = genres.map { it.label to it.id }
         ChoiceGroup(stringResource(R.string.genre), labels, tag, onTag)
     }
+    onlineGenresNotice()?.let { Hint(it) }
     if (languages.isNotEmpty()) {
         val labels = languages.map { nativeName(it) to it }.sortedBy { it.first }
         ChoiceGroup(stringResource(R.string.language), labels, language, onLanguage)

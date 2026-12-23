@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>scriitor</item>
+        <item>romancier</item>
+        <item>scenarist</item>
+        <item>scriitor de literatură pentru copii</item>
+        <item>jurnalist</item>
+        <item>poet</item>
+        <item>scriitor de literatură științifico-fantastică</item>
+        <item>dramaturg</item>
+        <item>filozof</item>
+        <item>eseist</item>
+        <item>profesor universitar</item>
+        <item>autor</item>
+        <item>povestitor</item>
+        <item>prozator</item>
+        <item>învățător</item>
+        <item>traducător</item>
+        <item>autobiograf</item>
+        <item>autor de literatură pentru tineret</item>
+        <item>producător de film</item>
+        <item>ilustrator</item>
+        <item>critic literar</item>
+        <item>scriitor de non-ficțiune</item>
+        <item>pictor</item>
+        <item>blogger</item>
+        <item>avocat</item>
+        <item>libretist</item>
+        <item>psiholog</item>
+        <item>actor</item>
+        <item>politician</item>
+        <item>informatician</item>
+        <item>fotograf</item>
+        <item>antreprenor</item>
+        <item>biograf</item>
+        <item>medic</item>
+        <item>pedagog</item>
+        <item>economist</item>
+        <item>scriitor de benzi desenate</item>
+        <item>om de afaceri</item>
+        <item>diarist</item>
+        <item>scenarist de film</item>
+        <item>regizor de film</item>
+        <item>publicist</item>
+        <item>inginer</item>
+        <item>vorbitor motivațional</item>
+        <item>profesor</item>
+        <item>corespondent de război</item>
+        <item>lector</item>
+        <item>compozitor</item>
+        <item>matematician</item>
+        <item>producător executiv</item>
+        <item>muzician</item>
+        <item>jurist</item>
+        <item>psihoterapeut</item>
+        <item>istoric</item>
+        <item>editor</item>
+        <item>podcaster</item>
+        <item>autor de benzi desenate</item>
+        <item>lingvist</item>
+        <item>textier</item>
+        <item>producător de televiziune</item>
+        <item>editorialist</item>
+        <item>dramaturg</item>
+        <item>soldat</item>
+        <item>scriitor științific</item>
+        <item>autor satiric</item>
+        <item>consilier dezvoltare personală</item>
+        <item>sociolog</item>
+        <item>scriitor de popularizare a științei</item>
+        <item>universitar</item>
+        <item>fizician</item>
+        <item>ofițer militar</item>
+        <item>consilier</item>
+        <item>scenarist de televiziune</item>
+        <item>memorialist de călătorie</item>
+        <item>redactor</item>
+        <item>teolog</item>
+        <item>teoretician politic</item>
+        <item>diplomat</item>
+        <item>psihiatru</item>
+        <item>neurolog</item>
+        <item>cosmolog</item>
+        <item>zoolog</item>
+        <item>om de știință</item>
+        <item>investitor</item>
+        <item>regizor</item>
+        <item>artist</item>
+        <item>activist pentru drepturile civile</item>
+        <item>caricaturist</item>
+        <item>inventator</item>
+        <item>explorator</item>
+        <item>consultant</item>
+        <item>actor de voce</item>
+        <item>Austro-Ungaria</item>
+        <item>China</item>
+        <item>Republica Sovietică Federativă Socialistă Rusă</item>
+        <item>Germania Nazistă</item>
+        <item>Imperiul Britanic</item>
+        <item>Dinastia Qing</item>
+        <item>Grecia Antică</item>
+        <item>Imperiul Roman de Răsărit</item>
+        <item>Sfântul Imperiu Roman</item>
+        <item>Imperiul Otoman</item>
+        <item>Regatul Prusiei</item>
+        <item>Regatul Țărilor de Jos</item>
+        <item>Imperiul Rus</item>
+        <item>Iugoslavia</item>
+        <item>Republica de la Weimar</item>
+        <item>Imperiul German</item>
+        <item>Regatul Franței</item>
+        <item>Rajul Britanic</item>
+        <item>Imperiul Austriac</item>
+        <item>Republica Florentină</item>
+        <item>Regatul Marii Britanii</item>
+        <item>Provinciile Unite</item>
+        <item>Regatul Ungariei</item>
+        <item>Regatul Italiei</item>
+        <item>Regatul Unit al Marii Britanii și Irlandei</item>
+        <item>Regatul Angliei</item>
+        <item>Imperiul Japonez</item>
+        <item>Palestina Mandatară</item>
+        <item>A Doua Republică Poloneză</item>
+        <item>Republica Chineză</item>
+        <item>Roma antică</item>
+        <item>Coasta de Fildeș</item>
+        <item>Palestina</item>
+        <item>Turcia</item>
+        <item>Cehia</item>
+        <item>Bosnia și Herțegovina</item>
+        <item>Myanmar</item>
+        <item>Republica Democratică Congo</item>
+        <item>Hong Kong</item>
+        <item>Uniunea Sovietică</item>
+        <item>Cehoslovacia</item>
+        <item>apatrid</item>
+        <item>Republica Democrată Germană</item>
+        <item>engleză americană</item>
+        <item>engleza britanică</item>
+        <item>franceza veche</item>
+        <item>greacă veche</item>
+        <item>limba engleză medie</item>
+        <item>chineză clasică</item>
+        <item>engleză veche</item>
+        <item>engleză australiană</item>
+        <item>germană austriacă</item>
+        <item>limba elvețiană germană</item>
+        <item>chineză standard</item>
+        <item>portugheză braziliană</item>
+        <item>Anglia</item>
+        <item>Scoția</item>
+        <item>Țara Galilor</item>
+        <item>Irlanda de Nord</item>
+    </string-array>
+</resources>

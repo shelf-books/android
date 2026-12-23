@@ -10,6 +10,7 @@ collection = "1.7.0"
 okhttp = "5.5.1"
 serialization = "1.13.0"
 coil = "3.7.0"
+bookinfo = "1.0.0"
 jsoup = "1.24.1"
 junit = "4.13.2"
 zxing = "3.5.4"
@@ -34,6 +35,7 @@ okhttp-coroutines = { group = "com.squareup.okhttp3", name = "okhttp-coroutines"
 collection = { group = "androidx.collection", name = "collection", version.ref = "collection" }
 datastore = { group = "androidx.datastore", name = "datastore", version.ref = "datastore" }
 serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+bookinfo = { group = "bid.shlf", name = "bookinfo", version.ref = "bookinfo" }
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
