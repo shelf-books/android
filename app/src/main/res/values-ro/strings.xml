@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Caută un cuvânt offline: apasă lung pe el în timp ce citești și atinge „Caută”.</string>
     <string name="define">Definiție</string>
     <string name="no_definition">Nu s-a găsit nicio definiție. Dicționarele pot fi descărcate în Setări.</string>
+    <string name="translate">Tradu</string>
+    <string name="translate_page">Tradu pagina</string>
+    <string name="translation">Traducere</string>
+    <string name="translation_hint">Se traduce pe acest dispozitiv. Textul nu este trimis nicăieri.</string>
+    <string name="translation_failed">Acest text nu a putut fi tradus.</string>
     <string name="save_word">Salvează cuvântul</string>
     <string name="word_saved">Cuvânt salvat</string>
     <string name="words">Cuvinte</string>

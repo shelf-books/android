@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Потражи реч офлајн: дуго је притисни током читања и додирни „Потражи”.</string>
     <string name="define">Потражи</string>
     <string name="no_definition">Дефиниција није пронађена. Речнике можеш да преузмеш у Подешавањима.</string>
+    <string name="translate">Преведи</string>
+    <string name="translate_page">Преведи страницу</string>
+    <string name="translation">Превод</string>
+    <string name="translation_hint">Преводи се на овом уређају. Текст се никуда не шаље.</string>
+    <string name="translation_failed">Овај текст није могао да се преведе.</string>
     <string name="save_word">Сачувај реч</string>
     <string name="word_saved">Реч је сачувана</string>
     <string name="words">Речи</string>

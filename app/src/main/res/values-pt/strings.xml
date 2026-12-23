@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Consulte palavras offline: mantenha uma palavra pressionada durante a leitura e toque em “Consultar”.</string>
     <string name="define">Consultar</string>
     <string name="no_definition">Nenhuma definição encontrada. Os dicionários podem ser baixados nas Configurações.</string>
+    <string name="translate">Traduzir</string>
+    <string name="translate_page">Traduzir página</string>
+    <string name="translation">Tradução</string>
+    <string name="translation_hint">Traduzido neste aparelho. Seu texto não é enviado a lugar nenhum.</string>
+    <string name="translation_failed">Não foi possível traduzir este texto.</string>
     <string name="save_word">Salvar palavra</string>
     <string name="word_saved">Palavra salva</string>
     <string name="words">Palavras</string>

@@ -46,18 +46,6 @@ struct Whisper {
     float languages[LAST_LANGUAGE + 1];
 };
 
-static int load_sized(const Engine *engine, Linear *linear, const char *name, int columns,
-                      int rows) {
-    return load_linear(engine, linear, name) && linear->columns == columns &&
-           linear->rows == rows;
-}
-
-static const float *load_norm(const Engine *engine, const char *name, int width) {
-    const Tensor *tensor = find(engine, name);
-    if (!tensor || tensor->type != TYPE_F32 || elements(tensor) != width) return NULL;
-    return (const float *)tensor->data;
-}
-
 static int load_attention(const Engine *engine, Attention *attention, const char *stack,
                           int layer, const char *name, int width) {
     char prefix[80], full[120];
@@ -140,10 +128,6 @@ static int load(Whisper *whisper) {
            load_sized(engine, &whisper->second_conv, "encoder.conv2", TAPS * width, width) &&
            load_stack(engine, &whisper->encoder, "encoder", width, AUDIO, 0) &&
            load_stack(engine, &whisper->decoder, "decoder", width, TEXT, 1);
-}
-
-static float *floats(size_t count) {
-    return calloc(count, sizeof(float));
 }
 
 static void allocate(Whisper *whisper) {
@@ -271,10 +255,6 @@ static void normalize(const float *x, float *output, int count, int width,
     }
 }
 
-static void add_all(float *target, const float *update, size_t count) {
-    for (size_t at = 0; at < count; at++) target[at] += update[at];
-}
-
 static void feed_forward(Whisper *whisper, const Layer *layer, float *x, int count) {
     Engine *engine = &whisper->engine;
     int width = whisper->width;
@@ -360,14 +340,6 @@ static void decode(Whisper *whisper, int32_t token, int position) {
         feed_forward(whisper, layer, x, 1);
     }
     normalize(x, normed, 1, width, stack->norm, stack->norm_bias);
-}
-
-static int32_t likeliest(const float *scores, int32_t from, int32_t until) {
-    int32_t best = from;
-    for (int32_t token = from; token < until; token++) {
-        if (scores[token] > scores[best]) best = token;
-    }
-    return best;
 }
 
 static void score_tokens(Whisper *whisper) {

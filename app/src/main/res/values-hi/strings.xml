@@ -551,6 +551,11 @@
     <string name="dictionaries_hint">ऑफ़लाइन शब्द देखें: पढ़ते समय उसे देर तक दबाएं और “अर्थ देखें” टैप करें।</string>
     <string name="define">अर्थ देखें</string>
     <string name="no_definition">कोई परिभाषा नहीं मिली। शब्दकोश सेटिंग्स में डाउनलोड किए जा सकते हैं।</string>
+    <string name="translate">अनुवाद करें</string>
+    <string name="translate_page">पेज का अनुवाद करें</string>
+    <string name="translation">अनुवाद</string>
+    <string name="translation_hint">अनुवाद इसी डिवाइस पर होता है। आपका टेक्स्ट कहीं नहीं भेजा जाता।</string>
+    <string name="translation_failed">इस टेक्स्ट का अनुवाद नहीं हो सका।</string>
     <string name="save_word">शब्द सहेजें</string>
     <string name="word_saved">शब्द सहेजा गया</string>
     <string name="words">शब्द</string>

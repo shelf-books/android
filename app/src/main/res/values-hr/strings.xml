@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Potraži riječ izvan mreže: dugo je pritisni tijekom čitanja i dodirni „Potraži”.</string>
     <string name="define">Potraži</string>
     <string name="no_definition">Definicija nije pronađena. Rječnike možeš preuzeti u Postavkama.</string>
+    <string name="translate">Prevedi</string>
+    <string name="translate_page">Prevedi stranicu</string>
+    <string name="translation">Prijevod</string>
+    <string name="translation_hint">Prevodi se na ovom uređaju. Tekst se nikamo ne šalje.</string>
+    <string name="translation_failed">Ovaj tekst nije bilo moguće prevesti.</string>
     <string name="save_word">Spremi riječ</string>
     <string name="word_saved">Riječ spremljena</string>
     <string name="words">Riječi</string>

@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Hae sanoja ilman verkkoyhteyttä: paina sanaa pitkään lukiessasi ja napauta ”Hae”.</string>
     <string name="define">Hae</string>
     <string name="no_definition">Määritelmää ei löytynyt. Sanakirjoja voi ladata asetuksista.</string>
+    <string name="translate">Käännä</string>
+    <string name="translate_page">Käännä sivu</string>
+    <string name="translation">Käännös</string>
+    <string name="translation_hint">Käännetään tällä laitteella. Tekstiä ei lähetetä minnekään.</string>
+    <string name="translation_failed">Tekstiä ei voitu kääntää.</string>
     <string name="save_word">Tallenna sana</string>
     <string name="word_saved">Sana tallennettu</string>
     <string name="words">Sanat</string>

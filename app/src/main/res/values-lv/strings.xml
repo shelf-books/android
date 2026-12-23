@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Meklējiet vārdus bezsaistē: lasot ilgi turiet vārdu un pieskarieties “Skatīt vārdnīcā”.</string>
     <string name="define">Skatīt vārdnīcā</string>
     <string name="no_definition">Definīcija nav atrasta. Vārdnīcas var lejupielādēt iestatījumos.</string>
+    <string name="translate">Tulkot</string>
+    <string name="translate_page">Tulkot lapu</string>
+    <string name="translation">Tulkojums</string>
+    <string name="translation_hint">Tulko šajā ierīcē. Teksts nekur netiek nosūtīts.</string>
+    <string name="translation_failed">Šo tekstu neizdevās iztulkot.</string>
     <string name="save_word">Saglabāt vārdu</string>
     <string name="word_saved">Vārds saglabāts</string>
     <string name="words">Vārdi</string>

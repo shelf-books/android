@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Consulta una paraula fora de línia: mantén-la premuda mentre llegeixes i toca «Consulta».</string>
     <string name="define">Consulta</string>
     <string name="no_definition">No s’ha trobat cap definició. Pots baixar diccionaris a Configuració.</string>
+    <string name="translate">Tradueix</string>
+    <string name="translate_page">Tradueix la pàgina</string>
+    <string name="translation">Traducció</string>
+    <string name="translation_hint">Es tradueix en aquest dispositiu. El text no s\'envia enlloc.</string>
+    <string name="translation_failed">No s\'ha pogut traduir aquest text.</string>
     <string name="save_word">Desa la paraula</string>
     <string name="word_saved">Paraula desada</string>
     <string name="words">Paraules</string>

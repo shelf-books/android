@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">חיפוש מילה בלי חיבור: לוחצים לחיצה ארוכה על המילה בזמן הקריאה ומקישים על „חיפוש”.</string>
     <string name="define">מילון</string>
     <string name="no_definition">לא נמצאה הגדרה. אפשר להוריד מילונים בהגדרות.</string>
+    <string name="translate">תרגום</string>
+    <string name="translate_page">תרגום העמוד</string>
+    <string name="translation">תרגום</string>
+    <string name="translation_hint">התרגום נעשה במכשיר הזה. הטקסט לא נשלח לשום מקום.</string>
+    <string name="translation_failed">לא ניתן היה לתרגם את הטקסט.</string>
     <string name="save_word">שמירת המילה</string>
     <string name="word_saved">המילה נשמרה</string>
     <string name="words">מילים</string>

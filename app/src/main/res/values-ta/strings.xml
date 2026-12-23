@@ -551,6 +551,11 @@
     <string name="dictionaries_hint">ஆஃப்லைனில் சொல்லைப் பாருங்கள்: படிக்கும்போது அதை நீண்ட நேரம் அழுத்தி “பொருள் பார்” என்பதைத் தட்டவும்.</string>
     <string name="define">பொருள் பார்</string>
     <string name="no_definition">வரையறை கிடைக்கவில்லை. அகராதிகளை அமைப்புகளில் பதிவிறக்கலாம்.</string>
+    <string name="translate">மொழிபெயர்</string>
+    <string name="translate_page">பக்கத்தை மொழிபெயர்</string>
+    <string name="translation">மொழிபெயர்ப்பு</string>
+    <string name="translation_hint">இந்தச் சாதனத்திலேயே மொழிபெயர்க்கப்படுகிறது. உங்கள் உரை எங்கும் அனுப்பப்படாது.</string>
+    <string name="translation_failed">இந்த உரையை மொழிபெயர்க்க முடியவில்லை.</string>
     <string name="save_word">சொல்லைச் சேமி</string>
     <string name="word_saved">சொல் சேமிக்கப்பட்டது</string>
     <string name="words">சொற்கள்</string>

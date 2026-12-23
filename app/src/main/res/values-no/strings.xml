@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Slå opp et ord uten nett: trykk lenge på det mens du leser, og trykk på «Slå opp».</string>
     <string name="define">Slå opp</string>
     <string name="no_definition">Fant ingen definisjon. Ordbøker kan lastes ned i Innstillinger.</string>
+    <string name="translate">Oversett</string>
+    <string name="translate_page">Oversett siden</string>
+    <string name="translation">Oversettelse</string>
+    <string name="translation_hint">Oversettes på denne enheten. Teksten sendes ikke noe sted.</string>
+    <string name="translation_failed">Teksten kunne ikke oversettes.</string>
     <string name="save_word">Lagre ord</string>
     <string name="word_saved">Ord lagret</string>
     <string name="words">Ord</string>

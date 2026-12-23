@@ -536,6 +536,11 @@
     <string name="dictionaries_hint">オフラインで単語を調べる：読書中に単語を長押しし、「調べる」をタップします。</string>
     <string name="define">調べる</string>
     <string name="no_definition">定義が見つかりません。辞書は設定からダウンロードできます。</string>
+    <string name="translate">翻訳</string>
+    <string name="translate_page">ページを翻訳</string>
+    <string name="translation">翻訳</string>
+    <string name="translation_hint">この端末上で翻訳します。テキストはどこにも送信されません。</string>
+    <string name="translation_failed">このテキストを翻訳できませんでした。</string>
     <string name="save_word">単語を保存</string>
     <string name="word_saved">単語を保存しました</string>
     <string name="words">単語</string>

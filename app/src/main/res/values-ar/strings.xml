@@ -611,6 +611,11 @@
     <string name="dictionaries_hint">ابحث عن كلمة دون اتصال: اضغط عليها مطولًا أثناء القراءة وانقر على «بحث».</string>
     <string name="define">بحث</string>
     <string name="no_definition">لم يُعثر على تعريف. يمكن تنزيل القواميس من الإعدادات.</string>
+    <string name="translate">ترجمة</string>
+    <string name="translate_page">ترجمة الصفحة</string>
+    <string name="translation">الترجمة</string>
+    <string name="translation_hint">تتم الترجمة على هذا الجهاز. لا يُرسَل نصك إلى أي مكان.</string>
+    <string name="translation_failed">تعذرت ترجمة هذا النص.</string>
     <string name="save_word">حفظ الكلمة</string>
     <string name="word_saved">حُفظت الكلمة</string>
     <string name="words">الكلمات</string>

@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Busca palabras sin conexión: mantén pulsada una palabra mientras lees y toca «Consultar».</string>
     <string name="define">Consultar</string>
     <string name="no_definition">No se encontró ninguna definición. Puedes descargar diccionarios en Ajustes.</string>
+    <string name="translate">Traducir</string>
+    <string name="translate_page">Traducir página</string>
+    <string name="translation">Traducción</string>
+    <string name="translation_hint">Se traduce en este dispositivo. El texto no se envía a ningún sitio.</string>
+    <string name="translation_failed">No se pudo traducir este texto.</string>
     <string name="save_word">Guardar palabra</string>
     <string name="word_saved">Palabra guardada</string>
     <string name="words">Palabras</string>

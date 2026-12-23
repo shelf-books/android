@@ -161,12 +161,12 @@ class Tokenizer(tokens: List<String>, types: List<Int>, merges: List<String>) {
 private const val SPACE = "▁"
 private const val UNKNOWN_PENALTY = 10f
 
-class Unigram(pieces: List<Pair<String, Float>>) {
+class Unigram(pieces: List<Pair<String, Float>>, unknown: Int = 0) {
     private val ids = pieces.withIndex().associate { (id, piece) -> piece.first to id }
     private val scores = pieces.map { it.second }.toFloatArray()
     private val longest = pieces.maxOf { it.first.codePointCount(0, it.first.length) }
     private val unknownScore = pieces.minOf { it.second } - UNKNOWN_PENALTY
-    private val bytes = IntArray(256) { ids["<0x%02X>".format(it)] ?: 0 }
+    private val bytes = IntArray(256) { ids["<0x%02X>".format(it)] ?: unknown }
 
     fun encode(text: String): IntArray {
         val result = mutableListOf<Int>()

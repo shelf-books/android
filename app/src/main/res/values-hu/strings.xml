@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Szavak offline keresése: olvasás közben nyomj hosszan a szóra, és koppints a „Keresés” gombra.</string>
     <string name="define">Jelentés</string>
     <string name="no_definition">Nincs meghatározás. Szótárakat a Beállításokban tölthetsz le.</string>
+    <string name="translate">Fordítás</string>
+    <string name="translate_page">Oldal fordítása</string>
+    <string name="translation">Fordítás</string>
+    <string name="translation_hint">A fordítás ezen az eszközön készül. A szöveg nem kerül elküldésre sehová.</string>
+    <string name="translation_failed">Ezt a szöveget nem sikerült lefordítani.</string>
     <string name="save_word">Szó mentése</string>
     <string name="word_saved">Szó elmentve</string>
     <string name="words">Szavak</string>

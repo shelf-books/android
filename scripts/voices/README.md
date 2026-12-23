@@ -74,6 +74,34 @@ weights, vocabulary, alignment heads and licence embedded) with a `.sha256`.
 (mono 16 kHz 16 bit PCM) and `SHELF_BOOK` are set and `libshelf.so`, built for the
 computer, is on `java.library.path`.
 
+## Firefox Translations to GGUF
+
+The `"kind": "translator"` entries translate one `language` to one `target`, always from or
+to English; the app chains two for other pairs (`data/Translator.kt`). They are the released
+Firefox Translations models by Mozilla (MPL-2.0). `convert_marian.py` converts all of them
+for `app/src/main/cpp/translator.c` and lists them in `voices.json`:
+
+```sh
+uv run --with gguf --with numpy --with sentencepiece --with protobuf -- \
+    python -I convert_marian.py app/src/main/assets/voices.json OUT
+```
+
+The 8 bit weights keep their values. Decoding is greedy and, unlike in Firefox, uses no
+lexical shortlist, so a few sentences get another wording than from Mozilla's runtime.
+
+`TranslatorTest` translates with real models when `SHELF_TRANSLATORS` is their folder and
+`libshelf.so`, built for the computer, is on `java.library.path`. `bench_translator.c` times
+`translator.c`; it reads token ids, one sentence per line, each ending with `0`:
+
+```sh
+$NDK/aarch64-linux-android26-clang -O2 -D_GNU_SOURCE -I$C -DVARIANT= \
+  -march=armv8.2-a+dotprod -o bench-translator scripts/voices/bench_translator.c \
+  $C/translator.c -lm
+adb push bench-translator shelf-translator-en-de-q8_0.gguf sentences.ids /data/local/tmp/
+adb shell 'cd /data/local/tmp && ./bench-translator \
+  shelf-translator-en-de-q8_0.gguf 4 < sentences.ids'
+```
+
 ## Native speaker benchmark
 
 `bench.c` times prompt, greedy and constrained generation of

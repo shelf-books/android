@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Търси дума офлайн: задръж върху нея по време на четене и докосни „Търсене“.</string>
     <string name="define">Справка</string>
     <string name="no_definition">Не е намерено определение. Речници могат да се изтеглят от Настройки.</string>
+    <string name="translate">Превод</string>
+    <string name="translate_page">Превод на страницата</string>
+    <string name="translation">Превод</string>
+    <string name="translation_hint">Превежда се на това устройство. Текстът не се изпраща никъде.</string>
+    <string name="translation_failed">Този текст не можа да бъде преведен.</string>
     <string name="save_word">Запазване на думата</string>
     <string name="word_saved">Думата е запазена</string>
     <string name="words">Думи</string>

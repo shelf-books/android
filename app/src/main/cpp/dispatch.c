@@ -1,5 +1,6 @@
 #include "pocket.h"
 #include "speaker.h"
+#include "translator.h"
 #include "whisper.h"
 
 #define DECLARE(prefix)                                                                   \
@@ -20,7 +21,11 @@
     void prefix##whisper_close(Whisper *whisper);                                         \
     int prefix##whisper_transcribe(Whisper *whisper, const float *samples, int count,     \
                                    const int32_t *prompt, int prompt_count,               \
-                                   int32_t *tokens, int32_t *millis);
+                                   int32_t *tokens, int32_t *millis);                     \
+    Translator *prefix##translator_open(const char *path, int threads);                   \
+    void prefix##translator_close(Translator *translator);                                \
+    int prefix##translator_translate(Translator *translator, const int32_t *source,       \
+                                     int count, int32_t *target);
 
 DECLARE(base_)
 
@@ -89,4 +94,17 @@ int whisper_transcribe(Whisper *whisper, const float *samples, int count,
                        int32_t *millis) {
     return PICK(whisper_transcribe)(whisper, samples, count, prompt, prompt_count, tokens,
                                     millis);
+}
+
+Translator *translator_open(const char *path, int threads) {
+    return PICK(translator_open)(path, threads);
+}
+
+void translator_close(Translator *translator) {
+    PICK(translator_close)(translator);
+}
+
+int translator_translate(Translator *translator, const int32_t *source, int count,
+                         int32_t *target) {
+    return PICK(translator_translate)(translator, source, count, target);
 }

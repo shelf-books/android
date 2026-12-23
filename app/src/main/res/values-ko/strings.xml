@@ -537,6 +537,11 @@
     <string name="dictionaries_hint">오프라인으로 단어 찾기: 읽는 중 단어를 길게 누른 뒤 \'찾아보기\'를 누르세요.</string>
     <string name="define">찾아보기</string>
     <string name="no_definition">정의를 찾을 수 없습니다. 사전은 설정에서 다운로드할 수 있습니다.</string>
+    <string name="translate">번역</string>
+    <string name="translate_page">페이지 번역</string>
+    <string name="translation">번역</string>
+    <string name="translation_hint">이 기기에서 번역합니다. 텍스트는 어디로도 전송되지 않습니다.</string>
+    <string name="translation_failed">이 텍스트를 번역할 수 없습니다.</string>
     <string name="save_word">단어 저장</string>
     <string name="word_saved">단어 저장됨</string>
     <string name="words">단어</string>

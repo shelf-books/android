@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Cherchez un mot hors ligne : appuyez longuement dessus pendant la lecture, puis touchez « Définir ».</string>
     <string name="define">Définir</string>
     <string name="no_definition">Aucune définition trouvée. Des dictionnaires peuvent être téléchargés dans les Réglages.</string>
+    <string name="translate">Traduire</string>
+    <string name="translate_page">Traduire la page</string>
+    <string name="translation">Traduction</string>
+    <string name="translation_hint">Traduit sur cet appareil. Votre texte n\'est envoyé nulle part.</string>
+    <string name="translation_failed">Ce texte n\'a pas pu être traduit.</string>
     <string name="save_word">Enregistrer le mot</string>
     <string name="word_saved">Mot enregistré</string>
     <string name="words">Mots</string>

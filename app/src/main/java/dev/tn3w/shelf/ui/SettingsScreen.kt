@@ -540,7 +540,9 @@ private fun ReadingSettings() {
             settings.brightnessSwipe,
         ) { on -> update { it.copy(brightnessSwipe = on, readerBrightness = null) } }
     }
-    Dictionaries(settings.isOffline(LocalContext.current))
+    val offline = settings.isOffline(LocalContext.current)
+    Dictionaries(offline)
+    Translators(offline)
 }
 
 @Composable

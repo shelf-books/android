@@ -551,6 +551,11 @@
     <string name="dictionaries_hint">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪದ ನೋಡಿ: ಓದುವಾಗ ಅದನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ “ಅರ್ಥ ನೋಡಿ” ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="define">ಅರ್ಥ ನೋಡಿ</string>
     <string name="no_definition">ವ್ಯಾಖ್ಯಾನ ಕಂಡುಬಂದಿಲ್ಲ. ನಿಘಂಟುಗಳನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.</string>
+    <string name="translate">ಅನುವಾದಿಸಿ</string>
+    <string name="translate_page">ಪುಟವನ್ನು ಅನುವಾದಿಸಿ</string>
+    <string name="translation">ಅನುವಾದ</string>
+    <string name="translation_hint">ಈ ಸಾಧನದಲ್ಲೇ ಅನುವಾದಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="translation_failed">ಈ ಪಠ್ಯವನ್ನು ಅನುವಾದಿಸಲು ಆಗಲಿಲ್ಲ.</string>
     <string name="save_word">ಪದ ಉಳಿಸಿ</string>
     <string name="word_saved">ಪದ ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="words">ಪದಗಳು</string>

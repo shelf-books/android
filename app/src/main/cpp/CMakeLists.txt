@@ -11,7 +11,7 @@ target_link_libraries(shelf PRIVATE m)
 target_link_options(shelf PRIVATE -s -Wl,--gc-sections)
 
 function(engine_variant prefix)
-    add_library(engine_${prefix} OBJECT speaker.c pocket.c whisper.c)
+    add_library(engine_${prefix} OBJECT speaker.c pocket.c whisper.c translator.c)
     target_compile_definitions(engine_${prefix} PRIVATE VARIANT=${prefix}_)
     target_compile_options(engine_${prefix} PRIVATE ${ARGN})
     target_link_libraries(shelf PRIVATE engine_${prefix})

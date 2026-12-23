@@ -582,6 +582,11 @@
     <string name="dictionaries_hint">Vyhledávejte slova offline: podržte slovo při čtení a klepněte na „Vyhledat“.</string>
     <string name="define">Vyhledat</string>
     <string name="no_definition">Definice nenalezena. Slovníky lze stáhnout v Nastavení.</string>
+    <string name="translate">Přeložit</string>
+    <string name="translate_page">Přeložit stránku</string>
+    <string name="translation">Překlad</string>
+    <string name="translation_hint">Překládá se v tomto zařízení. Text se nikam neodesílá.</string>
+    <string name="translation_failed">Tento text se nepodařilo přeložit.</string>
     <string name="save_word">Uložit slovo</string>
     <string name="word_saved">Slovo uloženo</string>
     <string name="words">Slova</string>

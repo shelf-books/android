@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Zoek woorden offline op: houd tijdens het lezen een woord ingedrukt en tik op ‘Opzoeken’.</string>
     <string name="define">Opzoeken</string>
     <string name="no_definition">Geen definitie gevonden. Woordenboeken kun je downloaden in Instellingen.</string>
+    <string name="translate">Vertalen</string>
+    <string name="translate_page">Pagina vertalen</string>
+    <string name="translation">Vertaling</string>
+    <string name="translation_hint">Wordt op dit apparaat vertaald. Je tekst wordt nergens heen gestuurd.</string>
+    <string name="translation_failed">Deze tekst kon niet worden vertaald.</string>
     <string name="save_word">Woord opslaan</string>
     <string name="word_saved">Woord opgeslagen</string>
     <string name="words">Woorden</string>

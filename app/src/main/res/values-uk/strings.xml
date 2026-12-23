@@ -582,6 +582,11 @@
     <string name="dictionaries_hint">Шукайте слова офлайн: утримуйте слово під час читання й торкніться «Знайти».</string>
     <string name="define">Знайти</string>
     <string name="no_definition">Визначення не знайдено. Словники можна завантажити в Налаштуваннях.</string>
+    <string name="translate">Перекласти</string>
+    <string name="translate_page">Перекласти сторінку</string>
+    <string name="translation">Переклад</string>
+    <string name="translation_hint">Переклад виконується на цьому пристрої. Текст нікуди не надсилається.</string>
+    <string name="translation_failed">Не вдалося перекласти цей текст.</string>
     <string name="save_word">Зберегти слово</string>
     <string name="word_saved">Слово збережено</string>
     <string name="words">Слова</string>

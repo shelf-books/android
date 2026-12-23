@@ -536,6 +536,11 @@
     <string name="dictionaries_hint">离线查词：阅读时长按单词，然后点按“查词”。</string>
     <string name="define">查词</string>
     <string name="no_definition">未找到释义。可在设置中下载词典。</string>
+    <string name="translate">翻译</string>
+    <string name="translate_page">翻译页面</string>
+    <string name="translation">翻译</string>
+    <string name="translation_hint">在本设备上翻译，文字不会发送到任何地方。</string>
+    <string name="translation_failed">无法翻译这段文字。</string>
     <string name="save_word">保存单词</string>
     <string name="word_saved">单词已保存</string>
     <string name="words">单词</string>

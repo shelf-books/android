@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Slå upp ord offline: tryck länge på ett ord medan du läser och tryck på ”Slå upp”.</string>
     <string name="define">Slå upp</string>
     <string name="no_definition">Ingen definition hittades. Ordböcker kan laddas ned i Inställningar.</string>
+    <string name="translate">Översätt</string>
+    <string name="translate_page">Översätt sidan</string>
+    <string name="translation">Översättning</string>
+    <string name="translation_hint">Översätts på den här enheten. Texten skickas ingenstans.</string>
+    <string name="translation_failed">Texten kunde inte översättas.</string>
     <string name="save_word">Spara ord</string>
     <string name="word_saved">Ordet sparat</string>
     <string name="words">Ord</string>

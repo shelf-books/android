@@ -555,6 +555,11 @@
     <string name="dictionaries_hint">Look up a word offline: long-press it while reading and tap “Look up”.</string>
     <string name="define">Look up</string>
     <string name="no_definition">No definition found. Dictionaries can be downloaded in Settings.</string>
+    <string name="translate">Translate</string>
+    <string name="translate_page">Translate page</string>
+    <string name="translation">Translation</string>
+    <string name="translation_hint">Translated on this device. Your text is not sent anywhere.</string>
+    <string name="translation_failed">This text could not be translated.</string>
     <string name="save_word">Save word</string>
     <string name="word_saved">Word saved</string>
     <string name="words">Words</string>

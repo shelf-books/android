@@ -3234,6 +3234,2115 @@
      "sha256": "b92cc6093c07e8efc51434ef990958b6297b2fa67f7cfe165c871a1f8f96c0ae"
     }
    ]
+  },
+  {
+   "id": "translator-af-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "af",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/af-en/next26_HIyjLJaNReijN0eJouAJBw/exported/model.afen.intgemm.alphas.bin.gz",
+   "ram": 184149344,
+   "files": [
+    {
+     "name": "shelf-translator-af-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-af-en-q8_0.gguf",
+     "size": 34149344,
+     "sha256": "e61acc9edfc0f8f4c98d9d450a5e4e385957758e83501459f7c071187ba358cc"
+    }
+   ]
+  },
+  {
+   "id": "translator-ar-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ar",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ar-en/retrain_base-memory_X9fDxFreTOCslPKzb1CXTg/exported/model.aren.intgemm.alphas.bin.gz",
+   "ram": 184202720,
+   "files": [
+    {
+     "name": "shelf-translator-ar-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ar-en-q8_0.gguf",
+     "size": 34202720,
+     "sha256": "37f06020fd20244b6836ae4dc630170a5de8d5215be7d0afd9ba1689afed49c9"
+    }
+   ]
+  },
+  {
+   "id": "translator-be-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "be",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/be-en/next26-distil-bt_XYnREECUTc2uO371KfMnkA/exported/model.been.intgemm.alphas.bin.gz",
+   "ram": 184277504,
+   "files": [
+    {
+     "name": "shelf-translator-be-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-be-en-q8_0.gguf",
+     "size": 34277504,
+     "sha256": "c38973b873f32d23ae0d56aa5f34ae3b3b1c5145f9e28c3ce26d9d4942ecd7d7"
+    }
+   ]
+  },
+  {
+   "id": "translator-bg-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "bg",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/bg-en/retrain_hr_WvwHu4k6TgmJ2YTvL4Mu2g/exported/model.bgen.intgemm.alphas.bin.gz",
+   "ram": 184265184,
+   "files": [
+    {
+     "name": "shelf-translator-bg-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-bg-en-q8_0.gguf",
+     "size": 34265184,
+     "sha256": "e346e421bda2061bcfc1b3732fd458c1fe8de27da5ad983ef066309939926c5c"
+    }
+   ]
+  },
+  {
+   "id": "translator-bn-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "bn",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/bn-en/h1-2025_XcpBlhA1SyOJCH2UzoIMyQ/exported/model.bnen.intgemm.alphas.bin.gz",
+   "ram": 169017728,
+   "files": [
+    {
+     "name": "shelf-translator-bn-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-bn-en-q8_0.gguf",
+     "size": 19017728,
+     "sha256": "d0160d3c38748657d196cda302f8160f6681be866f5e73262e7f44f76aaeb6d0"
+    }
+   ]
+  },
+  {
+   "id": "translator-ca-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ca",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ca-en/target-side-dedup_xxxxxxxxRxSxxxxxxxxxxA/exported/model.caen.intgemm.alphas.bin.gz",
+   "ram": 184152992,
+   "files": [
+    {
+     "name": "shelf-translator-ca-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ca-en-q8_0.gguf",
+     "size": 34152992,
+     "sha256": "0d54b8e4ac9b77050303ad2a2a5054916b872865b0a76964ba9ab26c4588a3e9"
+    }
+   ]
+  },
+  {
+   "id": "translator-cs-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "cs",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/cs-en/retrain_hr_EwWhUov8TP6D_oolATvbUA/exported/model.csen.intgemm.alphas.bin.gz",
+   "ram": 184157856,
+   "files": [
+    {
+     "name": "shelf-translator-cs-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-cs-en-q8_0.gguf",
+     "size": 34157856,
+     "sha256": "d3b653fe2267395a7cd723ddcdf341e70bae82a4e185cce95682281a50078a4a"
+    }
+   ]
+  },
+  {
+   "id": "translator-da-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "da",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/da-en/spring-2024_U1vVpsWWT-K4L9pRfP1K1g/exported/model.daen.intgemm.alphas.bin.gz",
+   "ram": 168832480,
+   "files": [
+    {
+     "name": "shelf-translator-da-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-da-en-q8_0.gguf",
+     "size": 18832480,
+     "sha256": "a560125d73c298495cd0d0245d84c655cce9fea8e8d93d6898bc20849a407f29"
+    }
+   ]
+  },
+  {
+   "id": "translator-de-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "de",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/model.deen.intgemm.alphas.bin.gz",
+   "ram": 184152800,
+   "files": [
+    {
+     "name": "shelf-translator-de-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-de-en-q8_0.gguf",
+     "size": 34152800,
+     "sha256": "7cfc3106b5fb954a75b29ba1f8b8ce6dd19f95a13d986b3a7c873277c0eb7d10"
+    }
+   ]
+  },
+  {
+   "id": "translator-el-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "el",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/el-en/spring-2024_RJucgx7LRMKB9E4oSSzdtA/exported/model.elen.intgemm.alphas.bin.gz",
+   "ram": 168931424,
+   "files": [
+    {
+     "name": "shelf-translator-el-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-el-en-q8_0.gguf",
+     "size": 18931424,
+     "sha256": "d1a2dcc3297f0901b7a1f48826baf4fccceefdc1f16b9404fe048c5c6c22f48c"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-af",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "af",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-af/next26_CqoXSiBvSUq9Co3ePAYA1w/exported/model.enaf.intgemm.alphas.bin.gz",
+   "ram": 184149216,
+   "files": [
+    {
+     "name": "shelf-translator-en-af-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-af-q8_0.gguf",
+     "size": 34149216,
+     "sha256": "7dcc8829e0c2bd3c63fa2b7271518994dc336fcc81b117d87873e933d0adff0e"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ar",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ar",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ar/retrain_base-memory_G3CmhwG_TZext3cys-udHg/exported/model.enar.intgemm.alphas.bin.gz",
+   "ram": 184206272,
+   "files": [
+    {
+     "name": "shelf-translator-en-ar-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ar-q8_0.gguf",
+     "size": 34206272,
+     "sha256": "1dd685d01f022ac54c562195325727298514ce566989b0412d146b9c71e4746b"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-az",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "az",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-az/next26_ZfHA551CQiOdY5lzUcGhVA/exported/model.enaz.intgemm.alphas.bin.gz",
+   "ram": 184180800,
+   "files": [
+    {
+     "name": "shelf-translator-en-az-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-az-q8_0.gguf",
+     "size": 34180800,
+     "sha256": "09178c5f05bbc62f5e3d588f26a214cb3d9a91c51e57c6a75c24748f3c0eb6ed"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-be",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "be",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-be/next26-beam4_EsLoydFIQ42maj5NJ8d6Qg/exported/model.enbe.intgemm.alphas.bin.gz",
+   "ram": 184281760,
+   "files": [
+    {
+     "name": "shelf-translator-en-be-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-be-q8_0.gguf",
+     "size": 34281760,
+     "sha256": "e4cafbbcf698e1f4fe858c84d2d9ac0977acffe3daf5d867d1e3d02b657f500f"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-bg",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "bg",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-bg/retrain_hr_eAF9fkYRScmBmvvfdT4XWw/exported/model.enbg.intgemm.alphas.bin.gz",
+   "ram": 184265184,
+   "files": [
+    {
+     "name": "shelf-translator-en-bg-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-bg-q8_0.gguf",
+     "size": 34265184,
+     "sha256": "cab805143c047a256be924cf08aee2faca248e80049529ef48a2c2b2a93c01dc"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-bn",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "bn",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-bn/h1-2025_TYlSskC_Sk6lBlfWRetXmg/exported/model.enbn.intgemm.alphas.bin.gz",
+   "ram": 169017696,
+   "files": [
+    {
+     "name": "shelf-translator-en-bn-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-bn-q8_0.gguf",
+     "size": 19017696,
+     "sha256": "7b6955b158185323ca90007b52866c74191b0e25245beb6dd3427c1a93256d61"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-bs",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "bs",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-bs/hbs-topk10_HBBkp2ozSYaY9f7WVGRtpA/exported/model.enbs.intgemm.alphas.bin.gz",
+   "ram": 184163456,
+   "files": [
+    {
+     "name": "shelf-translator-en-bs-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-bs-q8_0.gguf",
+     "size": 34163456,
+     "sha256": "765db0100384153864ff6274e6aaeb8218b0d8f175c64cc71a0a3dc7643ebe47"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ca",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ca",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ca/short-sentences_dqpjVFEaT2WLVB2nV0_H2g/exported/model.enca.intgemm.alphas.bin.gz",
+   "ram": 184153376,
+   "files": [
+    {
+     "name": "shelf-translator-en-ca-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ca-q8_0.gguf",
+     "size": 34153376,
+     "sha256": "7ba2f7d6353ed72e6a7cd4aeef60fac039506b37a76c9c0fac38a456e55910eb"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-cs",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "cs",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-cs/retrain_hr_F_JF0vqvSjSwn3caQQcicA/exported/model.encs.intgemm.alphas.bin.gz",
+   "ram": 184157856,
+   "files": [
+    {
+     "name": "shelf-translator-en-cs-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-cs-q8_0.gguf",
+     "size": 34157856,
+     "sha256": "a38e378a50f01fe56b7f9d1bcbb469903f22bb407c3466f07726681c127d28e8"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-da",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "da",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-da/spring-2024_XUm0Ij8WSfabkKeKA_Xv_g/exported/model.enda.intgemm.alphas.bin.gz",
+   "ram": 168831840,
+   "files": [
+    {
+     "name": "shelf-translator-en-da-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-da-q8_0.gguf",
+     "size": 18831840,
+     "sha256": "9c43344216c375768187dc290a2929677009ff3fe34e5427a8e79b70f32b64ed"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-de",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "de",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/model.ende.intgemm.alphas.bin.gz",
+   "ram": 184152800,
+   "files": [
+    {
+     "name": "shelf-translator-en-de-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-de-q8_0.gguf",
+     "size": 34152800,
+     "sha256": "5f6df75e1c2a18d0faa50c9f7801d39b0d32bc5bfcc0db49b42ff8e40c8b114d"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-el",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "el",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-el/spring-2024_Y3ThG3XkTxG4ROUQK2LpVg/exported/model.enel.intgemm.alphas.bin.gz",
+   "ram": 168932640,
+   "files": [
+    {
+     "name": "shelf-translator-en-el-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-el-q8_0.gguf",
+     "size": 18932640,
+     "sha256": "14471238bad3509d768460583b8f32681d1171f53b42f2b9c8bec24a159bdf67"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-es",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "es",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/model.enes.intgemm.alphas.bin.gz",
+   "ram": 184158784,
+   "files": [
+    {
+     "name": "shelf-translator-en-es-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-es-q8_0.gguf",
+     "size": 34158784,
+     "sha256": "076225810526c1d3da46022185aa4b93b99de1ea3bc557879d0c8a3c4db83550"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-et",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "et",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-et/retrain_hr_GubU3EaMRY2VkR8p1dPUNw/exported/model.enet.intgemm.alphas.bin.gz",
+   "ram": 184160288,
+   "files": [
+    {
+     "name": "shelf-translator-en-et-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-et-q8_0.gguf",
+     "size": 34160288,
+     "sha256": "15ce5472e877e8de252309fb279b6afb32144c7d8b7963229dd46672d345b4a5"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-eu",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "eu",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-eu/eneu-baseline_IXuA7hOrQPCVZJOp6LIYVw/exported/model.eneu.intgemm.alphas.bin.gz",
+   "ram": 184163392,
+   "files": [
+    {
+     "name": "shelf-translator-en-eu-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-eu-q8_0.gguf",
+     "size": 34163392,
+     "sha256": "9c1046dc9dbc9fa2414db236f8cf1e4918d3df974fd9288e4ce2bceb678b11d2"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-fa",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "fa",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-fa/h1-2025_c_TYU1BOTByxOnnkAunO7g/exported/model.enfa.intgemm.alphas.bin.gz",
+   "ram": 168879616,
+   "files": [
+    {
+     "name": "shelf-translator-en-fa-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-fa-q8_0.gguf",
+     "size": 18879616,
+     "sha256": "2c2d0e402a89396e59e3893db20e8469ce766a28a6abe5d37694afc666644a84"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-fi",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "fi",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-fi/retrain_hr_b45LsGaNQFyDRhHAvBbKrA/exported/model.enfi.intgemm.alphas.bin.gz",
+   "ram": 184161472,
+   "files": [
+    {
+     "name": "shelf-translator-en-fi-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-fi-q8_0.gguf",
+     "size": 34161472,
+     "sha256": "ca667fb6de83b6525aadbbf93ec037e4b35385ad9f2b2b85c604959a04559dd0"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-fr",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "fr",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/exported/model.enfr.intgemm.alphas.bin.gz",
+   "ram": 184157120,
+   "files": [
+    {
+     "name": "shelf-translator-en-fr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-fr-q8_0.gguf",
+     "size": 34157120,
+     "sha256": "b823f3816451ce263417d2511b87a4fe6dd1e6f1d38ecf864d8ff25306e9b3d0"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-gl",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "gl",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-gl/engl-finetranslations_d_vpGU94Qz-VGUAvC-QW1w/exported/model.engl.intgemm.alphas.bin.gz",
+   "ram": 184169600,
+   "files": [
+    {
+     "name": "shelf-translator-en-gl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-gl-q8_0.gguf",
+     "size": 34169600,
+     "sha256": "67619c8db4d9836a0141872f238a21f156b3ed334ed8447acf472cdde76c2f54"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-gu",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "gu",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-gu/h1-2025_Na2-WpCIR1Sdy17l-XDeLA/exported/model.engu.intgemm.alphas.bin.gz",
+   "ram": 169001568,
+   "files": [
+    {
+     "name": "shelf-translator-en-gu-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-gu-q8_0.gguf",
+     "size": 19001568,
+     "sha256": "4f8f422b1b748d68431781e56748294a859e56c6475539b9b7455d7742af16e3"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-he",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "he",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-he/h1-2025_QtanzRiDRISacRVw4WzWYQ/exported/model.enhe.intgemm.alphas.bin.gz",
+   "ram": 168881472,
+   "files": [
+    {
+     "name": "shelf-translator-en-he-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-he-q8_0.gguf",
+     "size": 18881472,
+     "sha256": "2434c14069ff04fd2bf3eb40852a49f98eb5edd0c3e88f8e48f5734270e4ee14"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-hi",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "hi",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-hi/h1-2025_KoJuCNf_Q42R2Bz6j2jlOQ/exported/model.enhi.intgemm.alphas.bin.gz",
+   "ram": 168961824,
+   "files": [
+    {
+     "name": "shelf-translator-en-hi-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-hi-q8_0.gguf",
+     "size": 18961824,
+     "sha256": "4d64130e0d8caddfb67c3a4a982c5d57921797f7fef2883f861ac521e241bae3"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-hr",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "hr",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-hr/hbs-topk10_PLHJ-5OxSNyWlwZM12Kghw/exported/model.enhr.intgemm.alphas.bin.gz",
+   "ram": 184160800,
+   "files": [
+    {
+     "name": "shelf-translator-en-hr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-hr-q8_0.gguf",
+     "size": 34160800,
+     "sha256": "0759ef17a4f72c64e157ad4e8faf78a30ce2844261ca945df36dc454bea2e0a5"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-hu",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "hu",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-hu/next26_Tzv045N-SASkA8X287pEqg/exported/model.enhu.intgemm.alphas.bin.gz",
+   "ram": 184172864,
+   "files": [
+    {
+     "name": "shelf-translator-en-hu-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-hu-q8_0.gguf",
+     "size": 34172864,
+     "sha256": "abe5d7b519e37943b89d748968925474e1522ac2dd6fbfe0a42d9235082bed6e"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-id",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "id",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-id/spring-2024_bbjDBFoDTNGSUo2if3ET_A/exported/model.enid.intgemm.alphas.bin.gz",
+   "ram": 168809696,
+   "files": [
+    {
+     "name": "shelf-translator-en-id-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-id-q8_0.gguf",
+     "size": 18809696,
+     "sha256": "46890e7d736d85233c10a17e6c156133e05380ce8c945a6ace66cf8e7cba3778"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-is",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "is",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-is/docmt-vocab_EkZBaZqDS5Cce_lC2BpxlA/exported/model.enis.intgemm.alphas.bin.gz",
+   "ram": 184152544,
+   "files": [
+    {
+     "name": "shelf-translator-en-is-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-is-q8_0.gguf",
+     "size": 34152544,
+     "sha256": "f96258432c652c20f3928d844640385a3d4156257d56e212dc608455a9738b34"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-it",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "it",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/exported/model.enit.intgemm.alphas.bin.gz",
+   "ram": 184155456,
+   "files": [
+    {
+     "name": "shelf-translator-en-it-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-it-q8_0.gguf",
+     "size": 34155456,
+     "sha256": "dcc926689ce492e8e73fc520685bbe9cdcffb28063bfd77a585c6d37e9993060"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ja",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ja",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ja/llmaat_finetune10M_qe8_f2_ApiGGQIwTKuF9i_k3n9Q2Q/exported/model.enja.intgemm.alphas.bin.gz",
+   "ram": 197879872,
+   "files": [
+    {
+     "name": "shelf-translator-en-ja-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ja-q8_0.gguf",
+     "size": 47879872,
+     "sha256": "726ab5762e2dfa0e6e4383c2b09e1ebc0367aca7a6b30a9681533e0ffd7727ec"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-kn",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "kn",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-kn/h1-2025_DDVsjRwsQ8GL3-JAiAmmfQ/exported/model.enkn.intgemm.alphas.bin.gz",
+   "ram": 169101664,
+   "files": [
+    {
+     "name": "shelf-translator-en-kn-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-kn-q8_0.gguf",
+     "size": 19101664,
+     "sha256": "7c08ef1262f2ac13ec6aa2d46d8ac2e642fef9b6066c8827a7aee53e32a774b3"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ko",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ko",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ko/cjk_retrain_base-memory_GP50C3MpQ9apCWZOW-f3PA/exported/model.enko.intgemm.alphas.bin.gz",
+   "ram": 197863072,
+   "files": [
+    {
+     "name": "shelf-translator-en-ko-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ko-q8_0.gguf",
+     "size": 47863072,
+     "sha256": "6b016410aab7097b0a84f637dcf39b73157833eb458b58b09f03e5e0c068afb2"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-lt",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "lt",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-lt/h1-2025_CpawQ31iTrmnax9Xi0DkBw/exported/model.enlt.intgemm.alphas.bin.gz",
+   "ram": 184149536,
+   "files": [
+    {
+     "name": "shelf-translator-en-lt-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-lt-q8_0.gguf",
+     "size": 34149536,
+     "sha256": "92dd02db67da0d3ade6ffb6df19a8cc277621d004f72b633f6cd225a25124fd8"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-lv",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "lv",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-lv/h1-2025_L9sajlF2TCKfEzDro4tK3Q/exported/model.enlv.intgemm.alphas.bin.gz",
+   "ram": 184159008,
+   "files": [
+    {
+     "name": "shelf-translator-en-lv-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-lv-q8_0.gguf",
+     "size": 34159008,
+     "sha256": "47e6d4886576c9ec6148c50f86192eb6887de6e4f915d94364d4076fda8d62f3"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ml",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ml",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ml/h1-2025_UylcthuMRoelqd6lsCbXJw/exported/model.enml.intgemm.alphas.bin.gz",
+   "ram": 169145472,
+   "files": [
+    {
+     "name": "shelf-translator-en-ml-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ml-q8_0.gguf",
+     "size": 19145472,
+     "sha256": "4490f7f2582e745da27f82a45c3e5ac8f1081cff49a1861e703a35a099971a1f"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-mr",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "mr",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-mr/indictrans2-teacher_YxWwPatgTHy0imIiIafh5A/exported/model.enmr.intgemm.alphas.bin.gz",
+   "ram": 184349728,
+   "files": [
+    {
+     "name": "shelf-translator-en-mr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-mr-q8_0.gguf",
+     "size": 34349728,
+     "sha256": "4a9e0d8f6feaf63bdb6d5ee3954818e62b85f9de419e889250ffe7d94d19ba41"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ms",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ms",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ms/h1-2025_Ba76abX1Qtums6Vbv95tzg/exported/model.enms.intgemm.alphas.bin.gz",
+   "ram": 168838912,
+   "files": [
+    {
+     "name": "shelf-translator-en-ms-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ms-q8_0.gguf",
+     "size": 18838912,
+     "sha256": "923a4802923e1528a27ee0cc46aabd488903fd638d218a0900212cd8f2d88cd0"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-nl",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "nl",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-nl/retrain_hr_fix_names_fR8XhBiBQniIbi4I_ebJ2Q/exported/model.ennl.intgemm.alphas.bin.gz",
+   "ram": 184150432,
+   "files": [
+    {
+     "name": "shelf-translator-en-nl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-nl-q8_0.gguf",
+     "size": 34150432,
+     "sha256": "c327992bc71588bb393de0905c8c1580ac503759690591e133415dd9afd9b549"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-no",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "no",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-no/h1-2025_A0d8NsivR6Szy2dI4Nz6FQ/exported/model.enno.intgemm.alphas.bin.gz",
+   "ram": 168838656,
+   "files": [
+    {
+     "name": "shelf-translator-en-no-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-no-q8_0.gguf",
+     "size": 18838656,
+     "sha256": "83cec06cc90b9802c9d9c64418d174603fb266e2ab7ffcff468f8b37a32b15ac"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-pl",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "pl",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-pl/retrain_hr_fix_names_YmTlfuUsSKCbUp75UXaUuw/exported/model.enpl.intgemm.alphas.bin.gz",
+   "ram": 184164352,
+   "files": [
+    {
+     "name": "shelf-translator-en-pl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-pl-q8_0.gguf",
+     "size": 34164352,
+     "sha256": "bad08aa2db3af580588ba8ee4590e79d952dcfcc0555072163784e45fa4ad560"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-pt",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "pt",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/model.enpt.intgemm.alphas.bin.gz",
+   "ram": 184159456,
+   "files": [
+    {
+     "name": "shelf-translator-en-pt-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-pt-q8_0.gguf",
+     "size": 34159456,
+     "sha256": "ea932a3ca52e8f235a42f30f4c459f195d548c94e98ff5839fce0adc1b3b4a15"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ro",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ro",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ro/spring-2024_Ov3G4D_DRJa-4qTlILkPhg/exported/model.enro.intgemm.alphas.bin.gz",
+   "ram": 168837984,
+   "files": [
+    {
+     "name": "shelf-translator-en-ro-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ro-q8_0.gguf",
+     "size": 18837984,
+     "sha256": "49b41fe558be1e133cedaf57dd6062369c114f0d8ab49b150293f4bd075b71dc"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ru",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ru",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ru/retrain_base-memory_KJ23-iDVTcymG1ZldWY17w/exported/model.enru.intgemm.alphas.bin.gz",
+   "ram": 184247168,
+   "files": [
+    {
+     "name": "shelf-translator-en-ru-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ru-q8_0.gguf",
+     "size": 34247168,
+     "sha256": "ec1a1c0e2f18abd9cc7f864b0ec6f8a69e25f24070dc29bf78626ac3ba2e7d75"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-sk",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "sk",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-sk/h1-2025_NbGVkenLTPiss8w800509A/exported/model.ensk.intgemm.alphas.bin.gz",
+   "ram": 184151616,
+   "files": [
+    {
+     "name": "shelf-translator-en-sk-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-sk-q8_0.gguf",
+     "size": 34151616,
+     "sha256": "76b44f234c015192bc39c115e7261662c31066870e5171531c5b66b5747ae10e"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-sl",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "sl",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-sl/h1-2025_Ph0DK4RhRMe7z4cLk-f7eg/exported/model.ensl.intgemm.alphas.bin.gz",
+   "ram": 184145920,
+   "files": [
+    {
+     "name": "shelf-translator-en-sl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-sl-q8_0.gguf",
+     "size": 34145920,
+     "sha256": "65cfbdc4624dd18a2e134702d176ee8bc015bd5db5539c2cdeaa3ab4c59bb51e"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-sq",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "sq",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-sq/h1-2025_HIreYm8_RDymI1qFdn0V5Q/exported/model.ensq.intgemm.alphas.bin.gz",
+   "ram": 168856512,
+   "files": [
+    {
+     "name": "shelf-translator-en-sq-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-sq-q8_0.gguf",
+     "size": 18856512,
+     "sha256": "c99602e11b41a12617fd30fd54dfd75facd250539be4fc98119d2198fbab2f94"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-sr",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "sr",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-sr/hbs-topk10_KZK68xhrQWWeK6xcMRtd9A/exported/model.ensr.intgemm.alphas.bin.gz",
+   "ram": 184262624,
+   "files": [
+    {
+     "name": "shelf-translator-en-sr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-sr-q8_0.gguf",
+     "size": 34262624,
+     "sha256": "6df814d545549aecee21c3535a7f355c81462667ac04c27fe01149d1b25d5775"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-sv",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "sv",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-sv/spring-2024_bQQme71PS4eZRDl3NM-kgA/exported/model.ensv.intgemm.alphas.bin.gz",
+   "ram": 168830336,
+   "files": [
+    {
+     "name": "shelf-translator-en-sv-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-sv-q8_0.gguf",
+     "size": 18830336,
+     "sha256": "7dc598d34078425f03f35d39a96e1ad32902aafdba12a9dda98950ee74a5e864"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ta",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ta",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ta/next26-nobcbpcc_RgO3iURPQH2EjhUm533NWA/exported/model.enta.intgemm.alphas.bin.gz",
+   "ram": 184437376,
+   "files": [
+    {
+     "name": "shelf-translator-en-ta-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ta-q8_0.gguf",
+     "size": 34437376,
+     "sha256": "6f910050e2e8ce75dfa15dcc92b93ac9edc0f2216120f8c33b0b7add3d55f843"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-te",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "te",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-te/h1-2025_J_7yoPHaRJqsevUR512RsQ/exported/model.ente.intgemm.alphas.bin.gz",
+   "ram": 169092896,
+   "files": [
+    {
+     "name": "shelf-translator-en-te-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-te-q8_0.gguf",
+     "size": 19092896,
+     "sha256": "8aacecdc7b67b77cb08673b05da2dc2835062394bd88c0848f178423a92c5736"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-th",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "th",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-th/new-opuscleaner-en-th-onestage-topk10_WIvJuHhrSyiXLtJBJOUrsA/exported/model.enth.intgemm.alphas.bin.gz",
+   "ram": 184336096,
+   "files": [
+    {
+     "name": "shelf-translator-en-th-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-th-q8_0.gguf",
+     "size": 34336096,
+     "sha256": "f5e206c1740e18a63d5ae1f088e0a64f35691bc3cd1a91f09a4eef36f4874a51"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-tl",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "tl",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-tl/next26-nllb-bc09_DGa0cH2-QKOhfrPkVbnJFQ/exported/model.entl.intgemm.alphas.bin.gz",
+   "ram": 184152128,
+   "files": [
+    {
+     "name": "shelf-translator-en-tl-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-tl-q8_0.gguf",
+     "size": 34152128,
+     "sha256": "94e5f8e2168f34d83db11d70ac298e19b84c4a9edc54c5203107bee9aa557415"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-tr",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "tr",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-tr/spring-2024_LiFGeNrEQpKdNlziG2qP_A/exported/model.entr.intgemm.alphas.bin.gz",
+   "ram": 168835264,
+   "files": [
+    {
+     "name": "shelf-translator-en-tr-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-tr-q8_0.gguf",
+     "size": 18835264,
+     "sha256": "4eb2d0e44678c01338a762282819e21041fae9b45e98a7ca3b20fdcaf222ca05"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ug",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ug",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ug/davidv-hymt2_xxxxxxxxRxSxxxxxxxxxxA/exported/model.enug.intgemm.alphas.bin.gz",
+   "ram": 184209504,
+   "files": [
+    {
+     "name": "shelf-translator-en-ug-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ug-q8_0.gguf",
+     "size": 34209504,
+     "sha256": "25cd13b7303c9945d048357fe90d1bb02c4c3c7d5736983f7fec53e91c1f6e3b"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-uk",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "uk",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-uk/docmt-vocab_a2OVwdI-Sg-SBZ_0Joqb0w/exported/model.enuk.intgemm.alphas.bin.gz",
+   "ram": 184264640,
+   "files": [
+    {
+     "name": "shelf-translator-en-uk-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-uk-q8_0.gguf",
+     "size": 34264640,
+     "sha256": "7a9b67444d2e2d9abdcf0c5fff8ae7a4fcf4d218f639c4f86cf49078955793b3"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-ur",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "ur",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ur/indictrans2_SUOSu0mESlOMc6IkS5_3sQ/exported/model.enur.intgemm.alphas.bin.gz",
+   "ram": 184182560,
+   "files": [
+    {
+     "name": "shelf-translator-en-ur-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-ur-q8_0.gguf",
+     "size": 34182560,
+     "sha256": "5880d0cfbc87b43dd61fdb322235735fdcedc29dbc4ef5635af68bdc8b70b199"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-vi",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "vi",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-vi/test_prompsit_Ep8JhBQ3QRizDT91JVy8KQ/exported/model.envi.intgemm.alphas.bin.gz",
+   "ram": 184127776,
+   "files": [
+    {
+     "name": "shelf-translator-en-vi-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-vi-q8_0.gguf",
+     "size": 34127776,
+     "sha256": "bc86f51c8b72281618f0e20c6bc113f2e14c787c9810510e6f6718eb451f2d67"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-zh",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "zh",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-zh/llmaat_finetune10M_qe8_f2_ByQcSxGXQRqGi-UTxYE43g/exported/model.enzh.intgemm.alphas.bin.gz",
+   "ram": 197835424,
+   "files": [
+    {
+     "name": "shelf-translator-en-zh-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-zh-q8_0.gguf",
+     "size": 47835424,
+     "sha256": "81f2c096bef4c9358e29639dd31abf465ed07d29d63f6cc0dc3e1bb4433a0d8d"
+    }
+   ]
+  },
+  {
+   "id": "translator-en-zh-Hant",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "en",
+   "target": "zh-Hant",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-zh_hant/zh_hant_llmaat_finetune10M_qe8_f2_aQ8azdOMQOSBVjBDOVDIZQ/exported/model.enzh_hant.intgemm.alphas.bin.gz",
+   "ram": 197811552,
+   "files": [
+    {
+     "name": "shelf-translator-en-zh-hant-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-en-zh-hant-q8_0.gguf",
+     "size": 47811552,
+     "sha256": "a4947dc3e22fb0d0009edcaf9df1f9bf6e5b6a9f991fc805d5490efcbe0989c3"
+    }
+   ]
+  },
+  {
+   "id": "translator-es-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "es",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/model.esen.intgemm.alphas.bin.gz",
+   "ram": 184158784,
+   "files": [
+    {
+     "name": "shelf-translator-es-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-es-en-q8_0.gguf",
+     "size": 34158784,
+     "sha256": "b2dc04244490e6faac45349ed7c71efeb078ba073226127053e92775bb6d9ae1"
+    }
+   ]
+  },
+  {
+   "id": "translator-et-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "et",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/et-en/retrain_hr_RNXxp-Q9Q4GRExCoMAT77Q/exported/model.eten.intgemm.alphas.bin.gz",
+   "ram": 184160288,
+   "files": [
+    {
+     "name": "shelf-translator-et-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-et-en-q8_0.gguf",
+     "size": 34160288,
+     "sha256": "351982217392b6d9e0d16fbec6139f670164bdc284b95ae1169039ff03a16123"
+    }
+   ]
+  },
+  {
+   "id": "translator-eu-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "eu",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/eu-en/euen-finetranslations_Blfz7PCVT4qOGYPj9q6oMg/exported/model.euen.intgemm.alphas.bin.gz",
+   "ram": 184168640,
+   "files": [
+    {
+     "name": "shelf-translator-eu-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-eu-en-q8_0.gguf",
+     "size": 34168640,
+     "sha256": "3fbd539f6fb8ac63bd43085485b2a568f371772bcc6594812d768c5fb900bfbe"
+    }
+   ]
+  },
+  {
+   "id": "translator-fa-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "fa",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/fa-en/h1-2025_dyvKzoMQToKWHx7bbP-TtQ/exported/model.faen.intgemm.alphas.bin.gz",
+   "ram": 168879584,
+   "files": [
+    {
+     "name": "shelf-translator-fa-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-fa-en-q8_0.gguf",
+     "size": 18879584,
+     "sha256": "f66473443b5698890666883c0f76f9ae8db495e739c507ec00b2bb016a7950c2"
+    }
+   ]
+  },
+  {
+   "id": "translator-fi-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "fi",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/fi-en/retrain_hr_C7-zSzS7Tm6zkOfVP7k0Gw/exported/model.fien.intgemm.alphas.bin.gz",
+   "ram": 184161472,
+   "files": [
+    {
+     "name": "shelf-translator-fi-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-fi-en-q8_0.gguf",
+     "size": 34161472,
+     "sha256": "b269b0f5b2cbaeeca1be8d927953acd3818a680277bdb06d3016ce284f853122"
+    }
+   ]
+  },
+  {
+   "id": "translator-fr-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "fr",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/exported/model.fren.intgemm.alphas.bin.gz",
+   "ram": 184157120,
+   "files": [
+    {
+     "name": "shelf-translator-fr-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-fr-en-q8_0.gguf",
+     "size": 34157120,
+     "sha256": "cdb9c869a3e63f7bd61794c477deeb66d0940657a2068947b8498c857db51ac8"
+    }
+   ]
+  },
+  {
+   "id": "translator-gl-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "gl",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/gl-en/gl-finetranslations_M9yGl6Y4Q5ysCI8bqEZfTQ/exported/model.glen.intgemm.alphas.bin.gz",
+   "ram": 184169600,
+   "files": [
+    {
+     "name": "shelf-translator-gl-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-gl-en-q8_0.gguf",
+     "size": 34169600,
+     "sha256": "7117fd9785cd66c71cc253cc477772ea44be5ae4578a4c65f96a21eb32ea7c9f"
+    }
+   ]
+  },
+  {
+   "id": "translator-gu-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "gu",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/gu-en/h1-2025_AbHCTUgSSguJ1-Pq-XLnVA/exported/model.guen.intgemm.alphas.bin.gz",
+   "ram": 169001568,
+   "files": [
+    {
+     "name": "shelf-translator-gu-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-gu-en-q8_0.gguf",
+     "size": 19001568,
+     "sha256": "2e452ead3d82e86e3214845ea5c65fe9421ee5c458337bb823607237d7a20cbe"
+    }
+   ]
+  },
+  {
+   "id": "translator-hbs-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "hbs",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/hbs-en/hbs_d85wHYN_SUmGIqekvLSNjA/exported/model.hbsen.intgemm.alphas.bin.gz",
+   "ram": 184157952,
+   "files": [
+    {
+     "name": "shelf-translator-hbs-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-hbs-en-q8_0.gguf",
+     "size": 34157952,
+     "sha256": "2e8ba7da046a66739402d528feca20a0a3f48378905d89d6d10c0c37e837ed14"
+    }
+   ]
+  },
+  {
+   "id": "translator-he-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "he",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/he-en/h1-2025_IZKPrf3xQaKu56F3zmH0cw/exported/model.heen.intgemm.alphas.bin.gz",
+   "ram": 168881600,
+   "files": [
+    {
+     "name": "shelf-translator-he-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-he-en-q8_0.gguf",
+     "size": 18881600,
+     "sha256": "a11e2c097dfb3a83909e9decdc089c007e9a4827cc3882c67aa844dc42d64220"
+    }
+   ]
+  },
+  {
+   "id": "translator-hi-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "hi",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/hi-en/h1-2025_IcUQD-GbSJWB6WV08oDoEw/exported/model.hien.intgemm.alphas.bin.gz",
+   "ram": 168961856,
+   "files": [
+    {
+     "name": "shelf-translator-hi-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-hi-en-q8_0.gguf",
+     "size": 18961856,
+     "sha256": "aa473ffffe47bbb643a73962cbf19f805cb685ce22efdc40e65a3c59c72d2167"
+    }
+   ]
+  },
+  {
+   "id": "translator-hu-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "hu",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/hu-en/next26_ehk9UNnTTNCsQ0eZhWcNXg/exported/model.huen.intgemm.alphas.bin.gz",
+   "ram": 184172928,
+   "files": [
+    {
+     "name": "shelf-translator-hu-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-hu-en-q8_0.gguf",
+     "size": 34172928,
+     "sha256": "2a70d4531658e13b95d0775bfe42193cd12e9c2a31e88b69bc32cf5652d98f89"
+    }
+   ]
+  },
+  {
+   "id": "translator-id-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "id",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/id-en/spring-2024_Yl0wXq-iQE6G9PpA3AQfcg/exported/model.iden.intgemm.alphas.bin.gz",
+   "ram": 168809408,
+   "files": [
+    {
+     "name": "shelf-translator-id-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-id-en-q8_0.gguf",
+     "size": 18809408,
+     "sha256": "aae961327aee60df25fccaeadde2dd731d57bf4ad8445659263f1cfbaf2e76c6"
+    }
+   ]
+  },
+  {
+   "id": "translator-is-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "is",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/is-en/docmt-vocab_I4Fy2MnOQHSOT4SYlCjPWw/exported/model.isen.intgemm.alphas.bin.gz",
+   "ram": 184150880,
+   "files": [
+    {
+     "name": "shelf-translator-is-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-is-en-q8_0.gguf",
+     "size": 34150880,
+     "sha256": "9f2cc28b8504b704c954ee93ded0db9f05fde29fa8c981cb7a5754c7d361f8c1"
+    }
+   ]
+  },
+  {
+   "id": "translator-it-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "it",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/exported/model.iten.intgemm.alphas.bin.gz",
+   "ram": 184155456,
+   "files": [
+    {
+     "name": "shelf-translator-it-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-it-en-q8_0.gguf",
+     "size": 34155456,
+     "sha256": "0a7d902bd523c84177487d2cb540df0dd430573eb3973ef5182aeec3e66c7ae9"
+    }
+   ]
+  },
+  {
+   "id": "translator-ja-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ja",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ja-en/cjk_retrain_base-memory_NLRJLD_pQFyrvgKtbie2nA/exported/model.jaen.intgemm.alphas.bin.gz",
+   "ram": 198065920,
+   "files": [
+    {
+     "name": "shelf-translator-ja-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ja-en-q8_0.gguf",
+     "size": 48065920,
+     "sha256": "aae9a8dfc3603c6025f91bae181ea274bdede69b9211f939e34637c3f0491007"
+    }
+   ]
+  },
+  {
+   "id": "translator-kn-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "kn",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/kn-en/h1-2025_Ql24XjW0Sp-zWsmLrV5TGQ/exported/model.knen.intgemm.alphas.bin.gz",
+   "ram": 169102048,
+   "files": [
+    {
+     "name": "shelf-translator-kn-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-kn-en-q8_0.gguf",
+     "size": 19102048,
+     "sha256": "82bb64aa855e4e636b4be193e1aebade585a02a6062fa7ecdd6f87ce84c7c6ea"
+    }
+   ]
+  },
+  {
+   "id": "translator-ko-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ko",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ko-en/cjk_retrain_base-memory_QgYNtG3BTzKBFSV1wl06Pg/exported/model.koen.intgemm.alphas.bin.gz",
+   "ram": 198032736,
+   "files": [
+    {
+     "name": "shelf-translator-ko-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ko-en-q8_0.gguf",
+     "size": 48032736,
+     "sha256": "9be1fb1f33c6fd09551fbae5f8fe73bf7af2c80d187a2367242fadd5e3f5e9c5"
+    }
+   ]
+  },
+  {
+   "id": "translator-lt-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "lt",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/lt-en/spring-2024_aAroslw9Ru-c5cam6SvLBg/exported/model.lten.intgemm.alphas.bin.gz",
+   "ram": 168844096,
+   "files": [
+    {
+     "name": "shelf-translator-lt-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-lt-en-q8_0.gguf",
+     "size": 18844096,
+     "sha256": "53470a0db2033e047fd2bb91b80af8558aa5f067d531b0bca07c62d60519d47e"
+    }
+   ]
+  },
+  {
+   "id": "translator-lv-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "lv",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/lv-en/spring-2024_fkUrjGNcQiWrTQ5BcYbkgg/exported/model.lven.intgemm.alphas.bin.gz",
+   "ram": 168851744,
+   "files": [
+    {
+     "name": "shelf-translator-lv-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-lv-en-q8_0.gguf",
+     "size": 18851744,
+     "sha256": "515757203c899bcd060d6b0622b70b237949371843fa3f4c758b01ceb5e44f8b"
+    }
+   ]
+  },
+  {
+   "id": "translator-ml-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ml",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ml-en/h1-2025_Ahkzk6jNTAut7rz6laKkGQ/exported/model.mlen.intgemm.alphas.bin.gz",
+   "ram": 169145472,
+   "files": [
+    {
+     "name": "shelf-translator-ml-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ml-en-q8_0.gguf",
+     "size": 19145472,
+     "sha256": "a6d28d75a224a35f570a82cceeaddb7bf27480e6b8ccd7951780002a8c97abd7"
+    }
+   ]
+  },
+  {
+   "id": "translator-mr-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "mr",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/mr-en/indictrans2_TZJkvk4_Qy6353ek8nD7cw/exported/model.mren.intgemm.alphas.bin.gz",
+   "ram": 184349504,
+   "files": [
+    {
+     "name": "shelf-translator-mr-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-mr-en-q8_0.gguf",
+     "size": 34349504,
+     "sha256": "4b056f298aa6b71d85980bf965a3921dc1ebabea8eed7a5b0cc1f7678a5f98c5"
+    }
+   ]
+  },
+  {
+   "id": "translator-ms-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ms",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ms-en/h1-2025_afzwIUAqQRWx5PtvozOHnw/exported/model.msen.intgemm.alphas.bin.gz",
+   "ram": 168838624,
+   "files": [
+    {
+     "name": "shelf-translator-ms-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ms-en-q8_0.gguf",
+     "size": 18838624,
+     "sha256": "2eaac077a070ed2492c7a4806d69385e0aff9551852015db650edb810dfa0d23"
+    }
+   ]
+  },
+  {
+   "id": "translator-nl-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "nl",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/nl-en/retrain_hr_JbTCb42HREGvK8d6aOCjFQ/exported/model.nlen.intgemm.alphas.bin.gz",
+   "ram": 184150432,
+   "files": [
+    {
+     "name": "shelf-translator-nl-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-nl-en-q8_0.gguf",
+     "size": 34150432,
+     "sha256": "8967ad560bb5e17e817b2068585e94054f661e354c2a89c894e77cd2f6a34d55"
+    }
+   ]
+  },
+  {
+   "id": "translator-no-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "no",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/no-en/h1-2025_YKogHXi6Q4es3P7fEWEaBw/exported/model.noen.intgemm.alphas.bin.gz",
+   "ram": 168838784,
+   "files": [
+    {
+     "name": "shelf-translator-no-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-no-en-q8_0.gguf",
+     "size": 18838784,
+     "sha256": "3e4523092bce99a21ec6f91771106029b7a53116fbf0bb26fbe25743c64db45c"
+    }
+   ]
+  },
+  {
+   "id": "translator-pl-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "pl",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/pl-en/retrain_hr_HLLa6ZwsSomB0kyBr7Iz6w/exported/model.plen.intgemm.alphas.bin.gz",
+   "ram": 184164320,
+   "files": [
+    {
+     "name": "shelf-translator-pl-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-pl-en-q8_0.gguf",
+     "size": 34164320,
+     "sha256": "cbc606f3c62aaf42889bb863297eda348825dce4332f105804b708f10cfbab6d"
+    }
+   ]
+  },
+  {
+   "id": "translator-pt-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "pt",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/model.pten.intgemm.alphas.bin.gz",
+   "ram": 184159456,
+   "files": [
+    {
+     "name": "shelf-translator-pt-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-pt-en-q8_0.gguf",
+     "size": 34159456,
+     "sha256": "deaf75eaffae07918e63c178f62cbdbc5f5b7fc83528dbe54ce294340b2ee04e"
+    }
+   ]
+  },
+  {
+   "id": "translator-ro-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ro",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ro-en/spring-2024_RwH0W_MDRK2BmZA6VzAmBg/exported/model.roen.intgemm.alphas.bin.gz",
+   "ram": 168837312,
+   "files": [
+    {
+     "name": "shelf-translator-ro-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ro-en-q8_0.gguf",
+     "size": 18837312,
+     "sha256": "b6961896347b93148fc4ef593f1b8e33cf809fccf6df34a6bf6e0d94d1f4f902"
+    }
+   ]
+  },
+  {
+   "id": "translator-ru-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ru",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ru-en/next26_RSpwfHrcSUC_rKTnhOEXzw/exported/model.ruen.intgemm.alphas.bin.gz",
+   "ram": 184292384,
+   "files": [
+    {
+     "name": "shelf-translator-ru-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ru-en-q8_0.gguf",
+     "size": 34292384,
+     "sha256": "a3a30d0322c6a19e8eec5929f4878f3748d6f74fced62155fcc5f3fd5f840bf5"
+    }
+   ]
+  },
+  {
+   "id": "translator-sk-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "sk",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/sk-en/spring-2024_TD01UwWXRKacv3wnYeVKbg/exported/model.sken.intgemm.alphas.bin.gz",
+   "ram": 168844544,
+   "files": [
+    {
+     "name": "shelf-translator-sk-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-sk-en-q8_0.gguf",
+     "size": 18844544,
+     "sha256": "54a3cce714092225235d39ae332f7c7602c15add9452d4aee9071e5ba8dc4d6e"
+    }
+   ]
+  },
+  {
+   "id": "translator-sl-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "sl",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/sl-en/h1-2025_TCeLyjkQRL2YbTXrUhTlAg/exported/model.slen.intgemm.alphas.bin.gz",
+   "ram": 184145792,
+   "files": [
+    {
+     "name": "shelf-translator-sl-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-sl-en-q8_0.gguf",
+     "size": 34145792,
+     "sha256": "486cdc0135af01811d1a173094bd4cf437b105a7297a19bd5387157d3b2fb3be"
+    }
+   ]
+  },
+  {
+   "id": "translator-sq-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "sq",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/sq-en/h1-2025_I8xy7KMeQoe3mMEV3umzfQ/exported/model.sqen.intgemm.alphas.bin.gz",
+   "ram": 168856640,
+   "files": [
+    {
+     "name": "shelf-translator-sq-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-sq-en-q8_0.gguf",
+     "size": 18856640,
+     "sha256": "4885189c34b70f015c6b619fa47a0cbe1c483b75045eaaa07b22f5aacc7124bc"
+    }
+   ]
+  },
+  {
+   "id": "translator-sv-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "sv",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/sv-en/spring-2024_ObaRXwXeSW6HA_-J5_dE-g/exported/model.sven.intgemm.alphas.bin.gz",
+   "ram": 168829536,
+   "files": [
+    {
+     "name": "shelf-translator-sv-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-sv-en-q8_0.gguf",
+     "size": 18829536,
+     "sha256": "9bff2e41abc30ea64a0c77c9af99053c0e4b065afa4bc4be1651be49562c926d"
+    }
+   ]
+  },
+  {
+   "id": "translator-ta-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ta",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ta-en/next26_dwRqBIcMSDG7drW2_xDIMA/exported/model.taen.intgemm.alphas.bin.gz",
+   "ram": 184444704,
+   "files": [
+    {
+     "name": "shelf-translator-ta-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ta-en-q8_0.gguf",
+     "size": 34444704,
+     "sha256": "03ed73983209c007f1f0e321737e846f5be97f1cf6b808b2a267d667d2d706b6"
+    }
+   ]
+  },
+  {
+   "id": "translator-te-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "te",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/te-en/h1-2025_YEapi_rWRsSUVTqbBTqupw/exported/model.teen.intgemm.alphas.bin.gz",
+   "ram": 169092608,
+   "files": [
+    {
+     "name": "shelf-translator-te-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-te-en-q8_0.gguf",
+     "size": 19092608,
+     "sha256": "1ac128e61beb297b522d318e4460e248bc0dc936b21725fb341b6120f5358db3"
+    }
+   ]
+  },
+  {
+   "id": "translator-th-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "th",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/th-en/new-opuscleaner-en-th_aIiNAAZbRny4ODcYGOMlEA/exported/model.then.intgemm.alphas.bin.gz",
+   "ram": 184338016,
+   "files": [
+    {
+     "name": "shelf-translator-th-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-th-en-q8_0.gguf",
+     "size": 34338016,
+     "sha256": "440b7610eb13e11e7b973d576cdb1ecceb03c6db2be17fd1b1e34cd0a289c69f"
+    }
+   ]
+  },
+  {
+   "id": "translator-tl-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "tl",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/tl-en/next26-nllb-bc09_d-OV7HWbQLiAMXe-r1_EoA/exported/model.tlen.intgemm.alphas.bin.gz",
+   "ram": 184154592,
+   "files": [
+    {
+     "name": "shelf-translator-tl-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-tl-en-q8_0.gguf",
+     "size": 34154592,
+     "sha256": "17ac5f445f9c0d3cbbb9ba6e0f6cf8d8b6f363deacf758f487c4c759f8904da0"
+    }
+   ]
+  },
+  {
+   "id": "translator-tr-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "tr",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/tr-en/statmt_xxxxxxxxRxSxxxxxxxxxxA/exported/model.tren.intgemm.alphas.bin.gz",
+   "ram": 168848512,
+   "files": [
+    {
+     "name": "shelf-translator-tr-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-tr-en-q8_0.gguf",
+     "size": 18848512,
+     "sha256": "d3066f3c8ac21465238cda12c1c81319514d4e572a53c65bd0be62455ecebb97"
+    }
+   ]
+  },
+  {
+   "id": "translator-ug-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ug",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ug-en/davidv-hymt2_xxxxxxxxRxSxxxxxxxxxxA/exported/model.ugen.intgemm.alphas.bin.gz",
+   "ram": 184209504,
+   "files": [
+    {
+     "name": "shelf-translator-ug-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ug-en-q8_0.gguf",
+     "size": 34209504,
+     "sha256": "7243dd1efc341cf17395b90304b79561a3c0003eebd5ce2809a2f76c30f2da79"
+    }
+   ]
+  },
+  {
+   "id": "translator-uk-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "uk",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/uk-en/spring-2024_WEPBsc-zQWSDn34b5KFscw/exported/model.uken.intgemm.alphas.bin.gz",
+   "ram": 168922880,
+   "files": [
+    {
+     "name": "shelf-translator-uk-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-uk-en-q8_0.gguf",
+     "size": 18922880,
+     "sha256": "5bc59b4da71421a6cae290622ea51190b11c2bd59ee91ea3c65a4875795b50b3"
+    }
+   ]
+  },
+  {
+   "id": "translator-ur-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "ur",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/ur-en/indictrans2-bt_UkKC_Ph4SVqxtSbkfmVM2g/exported/model.uren.intgemm.alphas.bin.gz",
+   "ram": 184183136,
+   "files": [
+    {
+     "name": "shelf-translator-ur-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-ur-en-q8_0.gguf",
+     "size": 34183136,
+     "sha256": "d82170c7d3adfbe15de4fc904998171e3cf7d3feedef5a4f050ac383ff9326ec"
+    }
+   ]
+  },
+  {
+   "id": "translator-vi-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "vi",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/vi-en/spring-2024_Nc0SHbrgQaiFt4_FmKBXOA/exported/model.vien.intgemm.alphas.bin.gz",
+   "ram": 168793728,
+   "files": [
+    {
+     "name": "shelf-translator-vi-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-vi-en-q8_0.gguf",
+     "size": 18793728,
+     "sha256": "a5bfbf9ea2ca0d5bd994aa025b82b350e158d259608e2997a966dcfab06faf03"
+    }
+   ]
+  },
+  {
+   "id": "translator-zh-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "zh",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/zh-en/cjk_retrain_base-memory_cNY_yaJCStGwnTeXgW8A5w/exported/model.zhen.intgemm.alphas.bin.gz",
+   "ram": 197982368,
+   "files": [
+    {
+     "name": "shelf-translator-zh-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-zh-en-q8_0.gguf",
+     "size": 47982368,
+     "sha256": "13ae5cc30116eaff8071a64fba95dae844e8eca46a37ed6e87f51568b4777e61"
+    }
+   ]
+  },
+  {
+   "id": "translator-zh-Hant-en",
+   "kind": "translator",
+   "version": "2026-12",
+   "licence": "MPL-2.0",
+   "language": "zh-Hant",
+   "target": "en",
+   "attribution": "Firefox Translations by Mozilla, MPL 2.0; converted to GGUF by Shelf",
+   "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/zh_hant-en/zh_hant_openlid_zh_tw_lr0002_WJi5Ozi7SZWC6hgfD5GhTA/exported/model.zh_hanten.intgemm.alphas.bin.gz",
+   "ram": 197838400,
+   "files": [
+    {
+     "name": "shelf-translator-zh-hant-en-q8_0.gguf",
+     "url": "https://dl.shlf.bid/voices-2026-12/shelf-translator-zh-hant-en-q8_0.gguf",
+     "size": 47838400,
+     "sha256": "8fab8b1b8e1e8a456dea6b84e6edb775c1d51d0f28c2af534494d12de885fb29"
+    }
+   ]
   }
  ]
 }

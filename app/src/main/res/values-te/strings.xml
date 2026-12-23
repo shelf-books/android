@@ -551,6 +551,11 @@
     <string name="dictionaries_hint">ఆఫ్‌లైన్‌లో పదాన్ని చూడండి: చదువుతున్నప్పుడు దాన్ని ఎక్కువసేపు నొక్కి “అర్థం చూడండి” నొక్కండి.</string>
     <string name="define">అర్థం చూడండి</string>
     <string name="no_definition">నిర్వచనం కనుగొనబడలేదు. నిఘంటువులను సెట్టింగ్‌లలో డౌన్‌లోడ్ చేయవచ్చు.</string>
+    <string name="translate">అనువదించండి</string>
+    <string name="translate_page">పేజీని అనువదించండి</string>
+    <string name="translation">అనువాదం</string>
+    <string name="translation_hint">ఈ పరికరంలోనే అనువదించబడుతుంది. మీ వచనం ఎక్కడికీ పంపబడదు.</string>
+    <string name="translation_failed">ఈ వచనాన్ని అనువదించడం సాధ్యం కాలేదు.</string>
     <string name="save_word">పదాన్ని సేవ్ చేయండి</string>
     <string name="word_saved">పదం సేవ్ అయింది</string>
     <string name="words">పదాలు</string>

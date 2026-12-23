@@ -238,9 +238,37 @@ static int load_linearf(const Engine *engine, Linear *linear, const char *format
     return load_linear(engine, linear, prefix);
 }
 
+static int load_sized(const Engine *engine, Linear *linear, const char *name, int columns,
+                      int rows) {
+    return load_linear(engine, linear, name) && linear->columns == columns &&
+           linear->rows == rows;
+}
+
+static const float *load_norm(const Engine *engine, const char *name, int width) {
+    const Tensor *tensor = find(engine, name);
+    if (!tensor || tensor->type != TYPE_F32 || elements(tensor) != width) return NULL;
+    return (const float *)tensor->data;
+}
+
 static const float *vector(const Engine *engine, const char *format, int number) {
     const Tensor *tensor = findf(engine, format, number);
     return tensor && tensor->type == TYPE_F32 ? (const float *)tensor->data : NULL;
+}
+
+static float *floats(size_t count) {
+    return calloc(count, sizeof(float));
+}
+
+static void add_all(float *target, const float *update, size_t count) {
+    for (size_t at = 0; at < count; at++) target[at] += update[at];
+}
+
+static int32_t likeliest(const float *scores, int32_t from, int32_t until) {
+    int32_t best = from;
+    for (int32_t token = from; token < until; token++) {
+        if (scores[token] > scores[best]) best = token;
+    }
+    return best;
 }
 
 typedef float Lanes __attribute__((vector_size(16)));

@@ -537,6 +537,11 @@
     <string name="dictionaries_hint">Tra từ ngoại tuyến: nhấn giữ từ khi đang đọc rồi nhấn “Tra từ”.</string>
     <string name="define">Tra từ</string>
     <string name="no_definition">Không tìm thấy định nghĩa. Bạn có thể tải từ điển trong Cài đặt.</string>
+    <string name="translate">Dịch</string>
+    <string name="translate_page">Dịch trang</string>
+    <string name="translation">Bản dịch</string>
+    <string name="translation_hint">Dịch ngay trên thiết bị này. Văn bản của bạn không được gửi đi đâu.</string>
+    <string name="translation_failed">Không thể dịch văn bản này.</string>
     <string name="save_word">Lưu từ</string>
     <string name="word_saved">Đã lưu từ</string>
     <string name="words">Từ vựng</string>

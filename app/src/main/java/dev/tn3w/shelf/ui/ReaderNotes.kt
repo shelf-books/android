@@ -286,6 +286,7 @@ fun SelectionBar(
     onCopy: () -> Unit,
     onShare: () -> Unit,
     onDefine: (() -> Unit)?,
+    onTranslate: (() -> Unit)?,
 ) {
     val (gap, edge) = with(LocalDensity.current) { BAR_GAP.toPx() to BAR_EDGE.toPx() }
     val lift = if (Look.colors.plain) 0.dp else 12.dp
@@ -296,7 +297,9 @@ fun SelectionBar(
                 .blockTouches()
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-        ) { SelectionButtons(onHighlight, onNote, onCopy, onShare, onDefine) }
+        ) {
+            SelectionButtons(onHighlight, onNote, onCopy, onShare, onDefine, onTranslate)
+        }
     }
 }
 
@@ -307,6 +310,7 @@ private fun SelectionButtons(
     onCopy: () -> Unit,
     onShare: () -> Unit,
     onDefine: (() -> Unit)?,
+    onTranslate: (() -> Unit)?,
 ) {
     HighlightColor.entries.forEach { color ->
         ColorDot(color, selected = false, size = 40) { onHighlight(color) }
@@ -322,6 +326,10 @@ private fun SelectionButtons(
         stringResource(if (share) R.string.share else R.string.define),
         onClick = onDefine ?: onShare,
     )
+    onTranslate?.let {
+        val translate = stringResource(R.string.translate)
+        IconAction(Icons.Rounded.Translate, translate, onClick = it)
+    }
 }
 
 @Composable

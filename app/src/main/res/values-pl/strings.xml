@@ -582,6 +582,11 @@
     <string name="dictionaries_hint">Sprawdzaj słowa offline: podczas czytania przytrzymaj słowo i stuknij „Sprawdź”.</string>
     <string name="define">Sprawdź</string>
     <string name="no_definition">Nie znaleziono definicji. Słowniki można pobrać w Ustawieniach.</string>
+    <string name="translate">Przetłumacz</string>
+    <string name="translate_page">Przetłumacz stronę</string>
+    <string name="translation">Tłumaczenie</string>
+    <string name="translation_hint">Tłumaczenie odbywa się na tym urządzeniu. Tekst nie jest nigdzie wysyłany.</string>
+    <string name="translation_failed">Nie udało się przetłumaczyć tego tekstu.</string>
     <string name="save_word">Zapisz słowo</string>
     <string name="word_saved">Słowo zapisane</string>
     <string name="words">Słowa</string>

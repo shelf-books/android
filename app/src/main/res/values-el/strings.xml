@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Αναζήτηση λέξης εκτός σύνδεσης: πάτησέ την παρατεταμένα κατά την ανάγνωση και πάτησε «Αναζήτηση».</string>
     <string name="define">Λεξικό</string>
     <string name="no_definition">Δεν βρέθηκε ορισμός. Μπορείς να κατεβάσεις λεξικά από τις Ρυθμίσεις.</string>
+    <string name="translate">Μετάφραση</string>
+    <string name="translate_page">Μετάφραση σελίδας</string>
+    <string name="translation">Μετάφραση</string>
+    <string name="translation_hint">Η μετάφραση γίνεται σε αυτή τη συσκευή. Το κείμενο δεν αποστέλλεται πουθενά.</string>
+    <string name="translation_failed">Δεν ήταν δυνατή η μετάφραση του κειμένου.</string>
     <string name="save_word">Αποθήκευση λέξης</string>
     <string name="word_saved">Η λέξη αποθηκεύτηκε</string>
     <string name="words">Λέξεις</string>

@@ -53,6 +53,26 @@ fun Dictionaries(offline: Boolean) {
     }
 }
 
+fun translatorName(model: Model) =
+    "${nativeName(model.language)} → ${nativeName(model.target)}"
+
+@Composable
+fun Translators(offline: Boolean) {
+    val viewModel = settingsViewModel()
+    val installed by viewModel.models.installed.collectAsStateWithLifecycle()
+    val translators = usableModels().filter {
+        it.kind == "translator" && stateOf(it, installed) != PackState.Available
+    }
+    if (translators.isEmpty()) return
+    SettingsGroup(
+        stringResource(R.string.translation),
+        stringResource(R.string.translation_hint),
+    ) {
+        translators.forEach { ModelRow(translatorName(it), listOf(it), offline) }
+        Credits(translators)
+    }
+}
+
 internal fun sharedCredits(models: List<Model>) = models
     .map { it.attribution.replace(" (${it.language})", "") }
     .filter(String::isNotEmpty)

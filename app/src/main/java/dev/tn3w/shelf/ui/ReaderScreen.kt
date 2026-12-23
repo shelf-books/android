@@ -115,6 +115,7 @@ private val HeadingLines =
     LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 private const val SEARCH_DELAY = 250L
 private const val TURN_DELAY = 600L
+private const val TRANSLATOR_THREADS = 4
 private const val SPOKEN_ALPHA = 0.22f
 private const val NOTE = "note"
 private val SEARCH_MATCH = Color(0x669575CD)
@@ -244,11 +245,32 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     var editing by mutableStateOf<Editing?>(null)
     var removed by mutableStateOf<Highlight?>(null)
     var defining by mutableStateOf<Lookup?>(null)
+    var translating by mutableStateOf<String?>(null)
+    private val translation = Dispatchers.Default.limitedParallelism(1)
+    private var translator: Pair<List<Model>, Translator>? = null
     val words = library.words.asState()
     var footnote by mutableStateOf<String?>(null)
 
     suspend fun define(word: String, language: String) = withContext(Dispatchers.IO) {
         runCatching { app.define(word, language) }.getOrNull()
+    }
+
+    suspend fun detectedLanguage() = languageOf(passages.await())
+
+    fun translate(text: String, route: List<Model>) = flow {
+        emitAll(translatorOf(route).translate(text))
+    }.flowOn(translation)
+
+    private fun translatorOf(route: List<Model>): Translator {
+        translator?.let { (opened, translator) ->
+            if (opened == route) return translator
+            translator.close()
+        }
+        translator = null
+        val files = route.map(app.models::fileOf)
+        val opened = Translator(files, route.last().target, TRANSLATOR_THREADS)
+        translator = route to opened
+        return opened
     }
 
     fun toggleWord(word: SavedWord, saved: Boolean) = detached {
@@ -361,6 +383,7 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
 
     override fun onCleared() {
         app.syncWithKoreader()
+        app.scope.launch(translation) { translator?.second?.close() }
         app.scope.launch(Dispatchers.IO) {
             (opening.await() as? Opened.Ready)?.document?.close()
         }
@@ -967,6 +990,12 @@ private fun TextPage.plain(): PageText {
     return PageText(start, text.text, paragraphs.filter { it > 0 || !continued })
 }
 
+private fun pageText(pages: List<TextPage>, shown: IntRange) = shown
+    .mapNotNull { pages.getOrNull(it)?.plain() }
+    .joinToString("\n") { page ->
+        selectedText(listOf(page), page.start, page.start + page.text.length)
+    }
+
 private class PageMarks(
     val placed: List<Pair<Bookmark, Int>>,
     val create: (Int) -> Bookmark,
@@ -1184,6 +1213,7 @@ private fun TextReader(
             },
             onTextView = { viewModel.showPages(pageProgress(pager.currentPage)) }
                 .takeIf { document.paged },
+            textOf = { shown -> pageText(current, shown) },
             highlightsSpoken = true,
             zoom = zoom,
             doubleTapZoom = false,
@@ -1258,6 +1288,7 @@ private fun BoxScope.Annotations(state: ReaderState, annotator: Annotator, docke
     SelectionActions(state, annotator)
     HighlightEditor(state)
     DefinitionSheet(state)
+    TranslationSheet(state)
     val above = Modifier.align(Alignment.BottomCenter).padding(bottom = docked)
     UndoRemove(state.viewModel, above)
 }
@@ -1637,6 +1668,7 @@ private fun SelectionActions(state: ReaderState, annotator: Annotator) {
     val viewModel = state.viewModel
     val context = LocalContext.current
     val word = annotator.textOf(chosen).trim()
+    val translates = rememberTranslationRoute(state).isNotEmpty()
     fun add(color: HighlightColor, writing: Boolean) {
         val highlight = annotator.highlightOf(chosen, color)
         viewModel.addHighlight(highlight)
@@ -1661,6 +1693,56 @@ private fun SelectionActions(state: ReaderState, annotator: Annotator) {
             viewModel.defining = Lookup(word, annotator.sentenceOf(chosen))
             annotator.clear()
         }.takeIf { word.none(Char::isWhitespace) },
+        onTranslate = {
+            viewModel.translating = word
+            annotator.clear()
+        }.takeIf { translates },
+    )
+}
+
+@Composable
+private fun rememberTranslationRoute(state: ReaderState): List<Model> {
+    val stated = state.book?.language.orEmpty()
+    val source by produceState(stated, stated) {
+        if (stated.isEmpty()) value = state.viewModel.detectedLanguage().orEmpty()
+    }
+    val target = translationTarget(LocalConfiguration.current.locales[0])
+    val models = usableModels()
+    return remember(models, source, target) { translationRoute(models, source, target) }
+}
+
+@Composable
+private fun TranslationSheet(state: ReaderState) {
+    val viewModel = state.viewModel
+    val text = viewModel.translating ?: return
+    val route = rememberTranslationRoute(state).ifEmpty { return }
+    val settings = loadedSettings() ?: return
+    val installed by settingsViewModel().models.installed.collectAsStateWithLifecycle()
+    val missing = route.filter { stateOf(it, installed) == PackState.Available }
+    val title = translatorName(route.first().copy(target = route.last().target))
+    Sheet(onDismiss = { viewModel.translating = null }, title, padded = false) {
+        if (missing.isEmpty()) return@Sheet Translation(viewModel, text, route)
+        val side = Modifier.padding(horizontal = ScreenPadding)
+        Hint(stringResource(R.string.translation_hint), side)
+        val offline = settings.isOffline(LocalContext.current)
+        missing.forEach { ModelRow(translatorName(it), listOf(it), offline) }
+        Credits(missing)
+    }
+}
+
+@Composable
+private fun Translation(viewModel: ReaderViewModel, text: String, route: List<Model>) {
+    val failed = stringResource(R.string.translation_failed)
+    val translated by produceState("", text, route) {
+        viewModel.translate(text, route)
+            .catch { emit(failed) }
+            .collect { value = it }
+    }
+    val language = LocaleList(route.last().target)
+    Text(
+        translated.ifEmpty { "…" },
+        Modifier.padding(horizontal = ScreenPadding),
+        style = Look.type.body.copy(localeList = language),
     )
 }
 
@@ -1935,6 +2017,7 @@ private fun PagedReader(
             }.takeIf { document is PdfDocument || hasAudio },
             onTextView = { state.viewModel.showText(progressAt(pager.currentPage)) }
                 .takeIf { document is PdfDocument && document.hasTexts },
+            textOf = text?.let { { shown -> pageText(textPages, shown) } },
             zoom = zoom,
             rightToLeft = rightToLeft,
             onDirection = {
@@ -2453,6 +2536,7 @@ private fun Pages(
     rightToLeft: Boolean = false,
     onDirection: (() -> Unit)? = null,
     onTextView: (() -> Unit)? = null,
+    textOf: ((IntRange) -> String)? = null,
     spoken: Int? = null,
     scrollPage: ScrollPage = ScrollPage(),
     percentAt: (Int) -> Int = { (it + 1) * 100 / maxOf(1, pager.pageCount) },
@@ -2470,6 +2554,7 @@ private fun Pages(
     var showText by rememberSaveable { mutableStateOf(false) }
     var autoScroll by rememberAutoScroll(pager, chapters)
     val moving = autoScroll == AutoScroll.Moving
+    val translates = rememberTranslationRoute(state).isNotEmpty()
     fun toggleAutoScroll() {
         autoScroll = if (moving) AutoScroll.Paused else AutoScroll.Moving
     }
@@ -2688,6 +2773,9 @@ private fun Pages(
                             chrome = false
                             autoScroll = AutoScroll.Moving
                         }.takeIf { state.scroll && !listening },
+                        onTranslate = textOf?.takeIf { translates }?.let { textOf ->
+                            { viewModel.translating = textOf(pager.shown) }
+                        },
                         pageDirection,
                         jump?.from?.takeIf { it != page },
                         percentAt,
@@ -2912,6 +3000,7 @@ private fun ReaderBottomBar(
     timeLeft: String?,
     onText: (() -> Unit)?,
     onAutoScroll: (() -> Unit)?,
+    onTranslate: (() -> Unit)?,
     pageDirection: LayoutDirection,
     returnTo: Int?,
     percentAt: (Int) -> Int,
@@ -2952,11 +3041,20 @@ private fun ReaderBottomBar(
                     )
                 }
             }
-            onText?.let {
-                val description = stringResource(R.string.text_size)
-                val described = Modifier.align(Alignment.CenterEnd)
-                    .semantics { contentDescription = description }
-                Tag("Aa", described) { it() }
+            Row(
+                Modifier.align(Alignment.CenterEnd),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                onTranslate?.let {
+                    val description = stringResource(R.string.translate_page)
+                    IconAction(Icons.Rounded.Translate, description, onClick = it)
+                }
+                onText?.let {
+                    val description = stringResource(R.string.text_size)
+                    val described =
+                        Modifier.semantics { contentDescription = description }
+                    Tag("Aa", described) { it() }
+                }
             }
         }
         timeLeft?.let { Hint(it, textAlign = TextAlign.Center) }

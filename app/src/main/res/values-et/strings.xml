@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Otsi sõnu võrguühenduseta: vajuta lugedes sõnale pikalt ja puuduta „Vaata järele“.</string>
     <string name="define">Vaata järele</string>
     <string name="no_definition">Definitsiooni ei leitud. Sõnastikke saab alla laadida seadetes.</string>
+    <string name="translate">Tõlgi</string>
+    <string name="translate_page">Tõlgi lehekülg</string>
+    <string name="translation">Tõlge</string>
+    <string name="translation_hint">Tõlgitakse selles seadmes. Teksti ei saadeta kuhugi.</string>
+    <string name="translation_failed">Seda teksti ei õnnestunud tõlkida.</string>
     <string name="save_word">Salvesta sõna</string>
     <string name="word_saved">Sõna salvestatud</string>
     <string name="words">Sõnad</string>

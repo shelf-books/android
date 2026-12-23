@@ -4,6 +4,7 @@
 
 #include "pocket.h"
 #include "speaker.h"
+#include "translator.h"
 #include "whisper.h"
 
 #define FUNCTION(name) Java_dev_tn3w_shelf_data_SpeakerModel_##name
@@ -153,4 +154,40 @@ JNIEXPORT jint JNICALL LISTENER(transcribe)(JNIEnv *env, jclass type, jlong hand
     if (start) (*env)->ReleaseIntArrayElements(env, prompt, start, JNI_ABORT);
     if (audio) (*env)->ReleaseFloatArrayElements(env, samples, audio, JNI_ABORT);
     return length;
+}
+
+#define TRANSLATOR(name) Java_dev_tn3w_shelf_data_TranslationModel_##name
+
+static Translator *translator_of(jlong handle) {
+    return (Translator *)(intptr_t)handle;
+}
+
+JNIEXPORT jlong JNICALL TRANSLATOR(load)(JNIEnv *env, jclass type, jstring path,
+                                         jint threads) {
+    (void)type;
+    const char *chars = (*env)->GetStringUTFChars(env, path, NULL);
+    if (!chars) return 0;
+    Translator *translator = translator_open(chars, threads);
+    (*env)->ReleaseStringUTFChars(env, path, chars);
+    return (jlong)(intptr_t)translator;
+}
+
+JNIEXPORT void JNICALL TRANSLATOR(release)(JNIEnv *env, jclass type, jlong handle) {
+    (void)env;
+    (void)type;
+    translator_close(translator_of(handle));
+}
+
+JNIEXPORT jintArray JNICALL TRANSLATOR(translate)(JNIEnv *env, jclass type, jlong handle,
+                                                  jintArray source) {
+    (void)type;
+    jint *tokens = (*env)->GetIntArrayElements(env, source, NULL);
+    if (!tokens) return NULL;
+    jint found[TRANSLATOR_TOKENS];
+    int count = translator_translate(translator_of(handle), (const int32_t *)tokens,
+                                     (*env)->GetArrayLength(env, source), (int32_t *)found);
+    (*env)->ReleaseIntArrayElements(env, source, tokens, JNI_ABORT);
+    jintArray result = (*env)->NewIntArray(env, count);
+    if (result) (*env)->SetIntArrayRegion(env, result, 0, count, found);
+    return result;
 }

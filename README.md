@@ -175,7 +175,7 @@ flowchart LR
     app --> catalogue["Catalogue<br>search, recommendations"]
     app --> playback["Playback<br>audiobooks, read aloud"]
     packs["Packs<br>downloaded catalogue files"] --> catalogue
-    playback --> native["cpp/<br>voice models"]
+    playback --> native["cpp/<br>voice and translation models"]
 ```
 
 | Start here | For |

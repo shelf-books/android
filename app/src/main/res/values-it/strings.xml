@@ -567,6 +567,11 @@
     <string name="dictionaries_hint">Cerca le parole offline: tieni premuta una parola durante la lettura e tocca “Definisci”.</string>
     <string name="define">Definisci</string>
     <string name="no_definition">Nessuna definizione trovata. Puoi scaricare i dizionari nelle Impostazioni.</string>
+    <string name="translate">Traduci</string>
+    <string name="translate_page">Traduci pagina</string>
+    <string name="translation">Traduzione</string>
+    <string name="translation_hint">Tradotto su questo dispositivo. Il testo non viene inviato da nessuna parte.</string>
+    <string name="translation_failed">Impossibile tradurre questo testo.</string>
     <string name="save_word">Salva parola</string>
     <string name="word_saved">Parola salvata</string>
     <string name="words">Parole</string>

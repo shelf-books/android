@@ -552,6 +552,11 @@
     <string name="dictionaries_hint">Wörter offline nachschlagen: Beim Lesen ein Wort lange drücken und auf „Nachschlagen“ tippen.</string>
     <string name="define">Nachschlagen</string>
     <string name="no_definition">Keine Definition gefunden. Wörterbücher lassen sich in den Einstellungen herunterladen.</string>
+    <string name="translate">Übersetzen</string>
+    <string name="translate_page">Seite übersetzen</string>
+    <string name="translation">Übersetzung</string>
+    <string name="translation_hint">Wird auf diesem Gerät übersetzt. Dein Text wird nirgendwohin gesendet.</string>
+    <string name="translation_failed">Dieser Text konnte nicht übersetzt werden.</string>
     <string name="save_word">Wort merken</string>
     <string name="word_saved">Wort gemerkt</string>
     <string name="words">Wörter</string>
