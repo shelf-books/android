@@ -840,12 +840,12 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             written.delete()
             return null
         }
-        if (book.work != hashed && known != null) deleteBook(hashed)
+        if (book.work != hashed && known != null) link(mapOf(hashed to book))
         deleteOtherFormats(booksDir, book.work, keep = name)
         readingStore.change {
             it.copy(progress = importedProgress(it.progress, book.work, name))
         }
-        val shelf = entries.firstOrNull { it.work == book.work }?.shelf
+        val shelf = entries.firstOrNull { it.work == book.work }?.shelf ?: known?.shelf
         place(book, shelf ?: Shelf.Reading)
         if (!book.isLocal) useEmbeddedCover(book.work, bookFile(name))
         val language = metadata?.language.orEmpty()
@@ -1309,7 +1309,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val matches = linkableMatches(found, files) { imported, existing ->
             sameContent(bookFile(imported), bookFile(existing))
         }
-        if (matches.isEmpty()) return
+        if (matches.isNotEmpty()) link(matches)
+    }
+
+    private suspend fun link(matches: Map<Int, Book>) {
         val alias = { work: Int -> matches[work]?.work }
         withContext(Dispatchers.IO) { moveFiles(alias) }
         libraryStore.change { it.linked(matches, System.currentTimeMillis()) }
@@ -1738,9 +1741,12 @@ internal fun LibraryState.redirect(
 }
 
 internal fun ReadingState.redirect(alias: (Int) -> Int?) = copy(
-    progress = progress.entries.associate { (work, progress) ->
-        work.moved(alias) to progress.copy(file = movedFile(progress.file, alias))
-    },
+    progress = progress.entries
+        .groupBy({ it.key.moved(alias) }, { it.value })
+        .mapValues { (_, same) ->
+            val furthest = same.maxBy { it.fraction ?: 0f }
+            furthest.copy(file = movedFile(furthest.file, alias))
+        },
     bookmarks = bookmarks.moved(alias),
     highlights = highlights.moved(alias),
     audiobooks = audiobooks.mapKeys { it.key.moved(alias) },

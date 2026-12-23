@@ -275,6 +275,8 @@ class ShelfApp :
 
     fun openFile(uri: Uri) = scope.launch {
         val content = uri.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
+        loaded.filterNotNull().first()
+        reloadJob?.join()
         open(content?.let { library.importFile(it, ::findInCatalogue) })
     }
 

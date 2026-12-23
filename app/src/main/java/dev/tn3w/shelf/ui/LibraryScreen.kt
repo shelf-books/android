@@ -47,8 +47,7 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val lastRead = library.lastRead.asState()
     val words = library.words.asState()
 
-    fun importFile(uri: Uri) =
-        detached { app.open(library.importFile(uri, app::findInCatalogue)) }
+    fun importFile(uri: Uri) = app.openFile(uri)
 
     fun renameList(from: String, to: String?) = detached { library.renameList(from, to) }
 

@@ -732,6 +732,24 @@ class LibraryTest {
     }
 
     @Test
+    fun linkingKeepsTheFurthestPositionAndAllHighlights() {
+        val read = Progress("42.pdf", page = 48, pages = 440)
+        val reopened = Progress("-5.pdf", page = 0, pages = 440)
+        val old = Highlight(48, 0, 4, "lamp", created = 1)
+        val new = Highlight(2, 0, 3, "fox", created = 2)
+        val alias = mapOf(-5 to 42)::get
+        for (progress in listOf(
+            mapOf(42 to read, -5 to reopened),
+            mapOf(-5 to reopened, 42 to read),
+        )) {
+            val highlights = mapOf(42 to listOf(old), -5 to listOf(new))
+            val linked = ReadingState(progress, highlights = highlights).redirect(alias)
+            assertEquals(mapOf(42 to read), linked.progress)
+            assertEquals(mapOf(42 to listOf(old, new)), linked.highlights)
+        }
+    }
+
+    @Test
     fun linkingKeepsTheCoverOfTheImportedFile() {
         val matches = mapOf(-5 to Book(42, "Fox Runner", cover = 7))
         val imported = Saved(-5, Shelf.Reading, 1, "Fox Runner", "A", cover = 3)
