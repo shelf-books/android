@@ -72,7 +72,9 @@ pip install onnx pyyaml numpy
 python3 scripts/scan.py
 ```
 
-**Store screenshots and the social preview** need an emulator and `ffmpeg`:
+**Store screenshots, the year in books, the widgets and the social preview** need an
+emulator and `ffmpeg`. They show classics only, with covers drawn by `scripts/covers.py`
+from public domain paintings: modern covers are protected by copyright.
 
 ```sh
 python3 scripts/screenshots.py --locales en de

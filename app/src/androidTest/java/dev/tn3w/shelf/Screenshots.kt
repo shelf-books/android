@@ -20,6 +20,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE
 import android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK
 import android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_TEXT
+import android.widget.FrameLayout
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,7 +32,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.glance.appwidget.compose
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -39,7 +42,9 @@ import androidx.navigation.compose.rememberNavController
 import coil3.imageLoader
 import dev.tn3w.shelf.data.COVERS
 import dev.tn3w.shelf.data.COVER_PROXY
+import dev.tn3w.shelf.data.Catalogue
 import dev.tn3w.shelf.data.Gray
+import dev.tn3w.shelf.data.Loaded
 import dev.tn3w.shelf.data.Scanner
 import dev.tn3w.shelf.data.http
 import dev.tn3w.shelf.data.json
@@ -53,12 +58,15 @@ import dev.tn3w.shelf.ui.ScanScreen
 import dev.tn3w.shelf.ui.ScanViewModel
 import dev.tn3w.shelf.ui.ShelfTheme
 import dev.tn3w.shelf.ui.WrappedScreen
+import dev.tn3w.shelf.widget.WIDGETS
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import java.io.File
 import java.nio.ByteBuffer
+import java.util.BitSet
 import java.util.Locale
 import kotlin.math.abs
 
@@ -71,16 +79,24 @@ private const val CALM_FRAMES = 2
 private const val SCAN_WIDTH = 960
 private const val SCAN_FRAMES = 6
 private val COVER_WIDTHS = listOf(160, 320, 640)
+private val PHOTO_WIDTHS = listOf(96, 192)
 private const val SEAM_GAP = 56
 private const val OVERSHOOT = 60
 private const val SWIPE_START = 1900f
 private const val SWIPE_STEPS = 20
 private const val HOLD_MILLIS = 100L
 private const val MOST_SWIPES = 5
+private const val SLIDES = 10
+private const val WIDGET_TOP = 300
+private const val WIDGET_HEIGHT = 224
+private val WIDGET_WIDTHS = listOf(0 to 172, 0 to 360, 1 to 172, 1 to 360, 2 to 265)
 private val VisibleHeight = 780.dp
 
 @Serializable
 private data class Scene(val work: Int, val image: String)
+
+@Serializable
+private data class Cover(val work: Int, val number: Int, val image: String)
 
 @Serializable
 private data class Plan(
@@ -88,9 +104,10 @@ private data class Plan(
     val catalogue: String,
     val main: String,
     val reader: Int,
-    val covers: Map<Int, Int>,
+    val covers: List<Cover>,
+    val photos: Map<Int, String>,
     val query: String,
-    val result: String,
+    val results: List<String>,
     val book: Int,
     val year: Int,
     val whole: Boolean,
@@ -150,6 +167,7 @@ class Screenshots : Instrumentation() {
     }
 
     override fun onStart() {
+        cacheImages()
         if (arguments.getString("only") == "seed") return finish(Activity.RESULT_OK, null)
         val failure = runCatching(::shootAll).exceptionOrNull()
         val report = Bundle()
@@ -157,23 +175,55 @@ class Screenshots : Instrumentation() {
         finish(if (failure == null) Activity.RESULT_OK else 1, report)
     }
 
-    private fun cacheCovers() {
-        val cache = targetContext.imageLoader.diskCache!!
-        for ((work, cover) in plan.covers) {
-            val file = File(INPUT, "covers/$cover.jpg").takeIf { it.exists() } ?: continue
+    private fun cacheImages() {
+        targetContext.imageLoader.diskCache!!.clear()
+        for ((work, number, image) in plan.covers) {
             val proxied = COVER_WIDTHS.map {
                 proxyCoverUrl(COVER_PROXY, plan.catalogue, work, it)
             }
-            for (address in proxied + "$COVERS/b/id/$cover-L.jpg") {
-                val editor = cache.openEditor(address) ?: continue
-                cache.fileSystem.write(editor.data) { write(file.readBytes()) }
-                editor.commit()
-            }
+            store(File(INPUT, "classics/$image"), proxied + "$COVERS/b/id/$number-L.jpg")
+        }
+        for ((author, image) in plan.photos) {
+            val addresses = PHOTO_WIDTHS.map { "$COVER_PROXY/a/$author/$it.avif" }
+            store(File(INPUT, "authors/$image"), addresses)
+        }
+        val oldest = plan.covers.first().work
+        val address = proxyCoverUrl(COVER_PROXY, plan.catalogue, oldest, COVER_WIDTHS[0])
+        val kept = targetContext.imageLoader.diskCache!!.openSnapshot(address)
+        checkNotNull(kept) { "too little space for all covers" }.close()
+    }
+
+    private fun store(file: File, addresses: List<String>) {
+        val cache = targetContext.imageLoader.diskCache!!
+        for (address in addresses) {
+            val editor = cache.openEditor(address) ?: continue
+            cache.fileSystem.write(editor.data) { write(file.readBytes()) }
+            editor.commit()
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
+    private fun showOnlyClassics() {
+        val whole = runBlocking { app.loaded.filterNotNull().first() }.catalogue
+        val catalogue = Catalogue(whole.language, whole.segments, whole.ranks)
+        val visible = hidden(catalogue, "visible") as List<BitSet>
+        catalogue.segments.zip(visible).forEach { (segment, works) ->
+            val kept = BitSet()
+            plan.covers.map {
+                segment.localOf(it.work)
+            }.filter { it >= 0 }.forEach(kept::set)
+            works.and(kept)
+        }
+        (hidden(app, "_loaded") as MutableStateFlow<Loaded?>).value = Loaded(catalogue)
+    }
+
+    private fun hidden(owner: Any, name: String): Any = owner.javaClass
+        .getDeclaredField(name)
+        .apply { isAccessible = true }
+        .get(owner)!!
+
     private fun shootAll() {
-        cacheCovers()
+        showOnlyClassics()
         val intent = Intent(targetContext, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         activity = startActivitySync(intent) as MainActivity
@@ -188,7 +238,7 @@ class Screenshots : Instrumentation() {
 
         click(strings.getString(R.string.search))
         type(plan.query)
-        awaitNode(plan.result)
+        await("result") { nodes().firstOrNull { "${it.text}" in plan.results } }
         shoot("3_search")
 
         shootBook()
@@ -197,6 +247,41 @@ class Screenshots : Instrumentation() {
         val close = strings.getString(R.string.close)
         shootLow("5_wrapped", close) { WrappedScreen(plan.year, it) }
         shootScan()
+        if (plan.whole) {
+            shootYear()
+            shootWidgets()
+        }
+    }
+
+    private fun shootYear() {
+        show { WrappedScreen(plan.year, it) }
+        val next = strings.getString(R.string.next_slide)
+        repeat(SLIDES) { index ->
+            val story = await(next) {
+                nodes().firstOrNull { node -> node.actionList.any { it.label == next } }
+            }
+            shoot("year_$index")
+            story.performAction(ACTION_CLICK)
+        }
+    }
+
+    private fun shootWidgets() {
+        val density = targetContext.resources.displayMetrics.density
+        WIDGET_WIDTHS.forEachIndexed { index, (widget, width) ->
+            val size = DpSize(width.dp, WIDGET_HEIGHT.dp)
+            val views =
+                runBlocking { WIDGETS[widget].compose(targetContext, size = size) }
+            runOnMainSync {
+                val frame = FrameLayout(activity)
+                val bounds = FrameLayout.LayoutParams(
+                    (width * density).toInt(), (WIDGET_HEIGHT * density).toInt(),
+                )
+                bounds.topMargin = WIDGET_TOP
+                frame.addView(views.apply(activity, frame), bounds)
+                activity.setContentView(frame)
+            }
+            shoot("widget_$index")
+        }
     }
 
     private fun shootBook() {
@@ -266,7 +351,7 @@ class Screenshots : Instrumentation() {
     private fun shootScan() {
         val loaded = runBlocking { app.loaded.filterNotNull().first() }
         for (scene in plan.scenes) {
-            val photo = BitmapFactory.decodeFile("$INPUT/scenes/${scene.image}")
+            val photo = BitmapFactory.decodeFile("$INPUT/tables/${scene.image}")
             val frame = grayOf(photo)
             val scanner = Scanner(loaded.catalogue, loaded.searcher, app.recognizer)
             if (scanner.look(frame).scores.maxByOrNull { it.value }?.key != scene.work) {

@@ -14,8 +14,6 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.io.File
 
-private const val POPULAR = 200
-
 private fun pack(folder: File, language: String, kind: String) = folder.listFiles()
     .orEmpty()
     .first { it.name.startsWith("$language-$kind-") && it.extension == "bin" }
@@ -31,14 +29,12 @@ private fun Book.row() = buildJsonArray {
     add(title)
     add(author)
     add(cover)
+    add(authors.firstOrNull()?.number ?: 0)
 }
 
 private const val PAGE_CHARACTERS = 1500
 private const val PARAGRAPH_CHARACTERS = 45
 private const val DESCRIPTION_CHARACTERS = 90
-private const val PROLIFIC = 5
-private const val FEW_STORIES = 60
-private const val DESCRIBED = 20_000
 private val HIGHLIGHT_LENGTH = 60..150
 private val PAGE_HEADER = Regex("→|Автор:")
 private val SENTENCE = Regex("[^.!?。।]+[.!?。।]")
@@ -111,28 +107,11 @@ private val JsonElement.string get() = jsonPrimitive.content
 
 private fun books(catalogue: Catalogue, request: JsonObject) = buildJsonObject {
     val works = request.getValue("works").jsonArray.map { it.jsonPrimitive.int }
-    put("books", buildJsonArray { catalogue.books(works).forEach { add(it.row()) } })
-    val fiction = catalogue.tagBySlug["fiction"]?.id
-    val popular = catalogue.popularWorks(DESCRIBED)
-        .filter { catalogue.series(it) == null }
-        .mapNotNull(catalogue::book)
-        .filter { it.cover > 0 }
-    val stories = popular.filter { fiction in it.tags }
-        .takeIf { it.size >= FEW_STORIES } ?: popular
-    val authors = catalogue.books(catalogue.popularWorks(DESCRIBED))
-        .groupingBy { it.author }.eachCount()
-    put(
-        "prolific",
-        buildJsonArray {
-            authors.filterValues { it >= PROLIFIC }.keys.forEach { add(it) }
-        },
-    )
-    put("popular", buildJsonArray { stories.take(POPULAR).forEach { add(it.row()) } })
-    val described = catalogue.books(catalogue.popularWorks(DESCRIBED))
-        .filter { it.cover > 0 && it.author.isNotEmpty() }
-        .filter { catalogue.description(it.work).text.length >= DESCRIPTION_CHARACTERS }
-        .take(POPULAR)
-    put("described", buildJsonArray { described.forEach { add(it.row()) } })
+    val books = works.mapNotNull(catalogue::book)
+    put("books", buildJsonArray { books.forEach { add(it.row()) } })
+    val described = books.map { it.work }
+        .filter { catalogue.description(it).text.length >= DESCRIPTION_CHARACTERS }
+    put("described", buildJsonArray { described.forEach { add(it) } })
     val epub = File(request.getValue("epub").string)
     put("reading", Sample(epub, request, catalogue).json())
 }

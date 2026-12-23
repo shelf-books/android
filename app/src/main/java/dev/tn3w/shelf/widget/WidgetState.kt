@@ -208,7 +208,7 @@ fun poster(cover: Bitmap, width: Int, height: Int, tint: Tint): Bitmap {
     }
     canvas.saveLayer(drawn, null)
     canvas.drawBitmap(cover, null, drawn, Paint(Paint.FILTER_BITMAP_FLAG))
-    canvas.drawRect(drawn, mask)
+    canvas.drawPaint(mask)
     canvas.restore()
     return result
 }

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Store screenshots: light in every language of the app, dark in English.
 
+Only classics, with covers drawn by covers.py: modern ones are protected by copyright.
+The emulators are offline, so that no other cover can load.
+
 An instrumentation inside the app (app/src/androidTest) opens each page and saves it once
 it is still. Emulators run side by side and tiles are drawn while they work.
 """
@@ -17,15 +20,17 @@ import time
 import urllib.parse
 import urllib.request
 import zipfile
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from functools import cache
 from pathlib import Path
 from queue import Empty, SimpleQueue
+from urllib.error import HTTPError
 from xml.etree import ElementTree
 
 import numpy
 from PIL import Image, ImageDraw, ImageFilter
 
+import covers
 import tiles
 from device import PACKAGE, SERIAL, adb, shell
 from translations import read_headlines, store_folders
@@ -44,6 +49,10 @@ OUTPUT = f"/sdcard/Android/data/{PACKAGE}/cache"
 SCREENS = ("1_home", "2_reader", "3_search", "4_book", "5_wrapped", "6_library",
            "7_explore", "8_scan")
 SCREEN = (1080, 2400)
+YEAR_AREA = (0, 270, 1080, 2262)
+YEAR_SIZE = (434, 800)
+WIDGET_TOP, WIDGET_HEIGHT = 300, 588
+WIDGET_WIDTHS = (451, 945, 451, 945, 695)
 STATUS_BAR = 137
 VISIBLE_HEIGHT = 2040
 DEMO = "am broadcast -a com.android.systemui.demo -e command"
@@ -55,8 +64,10 @@ DAILY_GOAL = 20
 STREAK = 13
 HISTORY = 24
 SCANS = 12
-PLAIN_SHARE = 0.42
-DARK_COVER = 60
+COVER_SIZE = (640, 960)
+PROLIFIC = 3
+MISTITLED = {("et", 138052)}
+WANTED = 6
 BANDS = 10
 EMPTY_BANDS = 4
 BOOK_HEIGHT = 875
@@ -86,24 +97,11 @@ tag.id=google_apis
 target=android-36
 """
 
-SHELVES = dict(
-    reading=[17091839, 16509148, 18203673, 24178205, 17370186],
-    want=[46881, 2163649, 5819456, 46125, 49488, 7924103, 52114, 17370186],
-    finished=[468431, 679358, 19096402, 103123, 471576, 63073, 85892],
-)
 XHTML = "{http://www.w3.org/1999/xhtml}"
 BOXES = {f"{XHTML}{name}" for name in ("div", "table", "p", "dl")}
 PARAGRAPH_CHARACTERS = 45
 BOX_CHARACTERS = 600
 ElementTree.register_namespace("", XHTML.strip("{}"))
-SKIPPED = {82563, 82536, 82537, 82548, 82560, 82565, 82586, 244537, 17732, 455305}
-ASIAN_SHELVES = dict(
-    ja=dict(reading=[77746, 63073], want=[468431, 471576, 29983, 471565],
-            finished=[166894, 262421, 1095427, 21177]),
-    ko=dict(reading=[17091839, 5781992], want=[77746, 32466, 675783, 15992072],
-            finished=[63073, 796465, 66554, 21177]),
-)
-SCANNED = {"et": 5819456, "ja": 24034, "ko": 102749, "pl": 49488}
 NATIVE_SCRIPT = {"ja", "ko", "zh", "hi", "te", "ru", "uk", "bg", "el", "ar", "he"}
 
 # language: (work, title, author, Gutenberg number or Wikisource page, first chapter)
@@ -130,7 +128,7 @@ READERS = {
     "ml": (337453, "ഇന്ദുലേഖ", "ഒ. ചന്തുമേനോൻ", "ഇന്ദുലേഖ", 4),
     "ta": (1040665, "சிலப்பதிகாரம்", "இளங்கோவடிகள்", "சிலப்பதிகாரம்", 2),
     "te": (1061327, "కన్యాశుల్కము", "గురజాడ అప్పారావు", "కన్యాశుల్కము", 2),
-    "zh": (659071892, "彷徨", "鲁迅", "彷徨", 2),
+    "zh": (41976152, "彷徨", "鲁迅", "彷徨", 2),
     "da": (0, "Fru Marie Grubbe", "J. P. Jacobsen", 44275, 1),
     "no": (0, "Sult", "Knut Hamsun", 30027, 0),
     "hu": (0, "Légy jó mindhalálig", "Móricz Zsigmond", 67140, 1),
@@ -148,7 +146,7 @@ READERS = {
     "tr": (0, "Kesik Bıyık", "Ömer Seyfettin", "Kesik Bıyık", 0),
     "vi": (0, "Tắt đèn", "Ngô Tất Tố", "Tắt đèn", 1),
 }
-APP_ONLY = {"ta", "kn", "ml", "vi"}
+ENGLISH_BOOKS = {"ta", "kn", "ml", "vi", "te", "bg", "lt", "hi", "sr", "hr"}
 
 
 def log(message):
@@ -169,7 +167,7 @@ def download(url, path):
 
 
 def catalogue_of(language):
-    return "en" if language in APP_ONLY else language.split("-")[0]
+    return "en" if language in ENGLISH_BOOKS else language.split("-")[0]
 
 
 def catalogue_packs(languages):
@@ -237,10 +235,8 @@ def catalogue_books(languages, packs):
     requests = {}
     for language in languages:
         *reader, _, chapter = READERS[language]
-        shelves = ASIAN_SHELVES.get(language, SHELVES)
-        works = [*sum(shelves.values(), []), SCANNED.get(language, 0)]
         requests[language] = dict(
-            catalogue=catalogue_of(language), works=works,
+            catalogue=catalogue_of(language), works=list(covers.CLASSICS),
             reader=reader, chapter=chapter, epub=str(epub(language)))
     request, answer = CACHE / "books-request.json", CACHE / "books.json"
     request.write_text(json.dumps(requests))
@@ -263,65 +259,40 @@ def is_native(title, language):
     return language not in NATIVE_SCRIPT or any(char >= "\u0370" for char in title)
 
 
-def cover_image(cover):
-    url = f"https://covers.openlibrary.org/b/id/{cover}-L.jpg"
-    return Image.open(download(url, CACHE / "covers" / f"{cover}.jpg")).convert("RGB")
+def painting_of(work, language):
+    others = covers.OTHERS
+    return covers.CLASSICS.get(work) or others[list(READERS).index(language) % len(others)]
 
 
-@cache
-def is_striking(cover):
-    """Whether no single light color fills most of the cover."""
-    if not cover:
-        return False
+def draw_cover(language, book):
+    work, title, author, *_ = book
+    path = CACHE / "classics" / f"{language}-{work}.jpg"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image = covers.cover(painting_of(work, language), title, author)
+        image.resize(COVER_SIZE, Image.LANCZOS).save(path, quality=88)
+
+
+def photo(author):
+    """The portrait of an author, if there is one."""
+    path = CACHE / "authors" / f"{author}.avif"
     try:
-        image = cover_image(cover)
-    except OSError:
-        return False
-    if image.width < 150:
-        return False
-    pixels = numpy.asarray(image.resize((60, 90))).reshape(-1, 3)
-    shades = pixels // 32 @ [64, 8, 1]
-    main = shades == numpy.bincount(shades).argmax()
-    return main.mean() < PLAIN_SHARE or pixels[main].mean() < DARK_COVER
+        return download(f"https://shlf.bid/a/{author}/192.avif", path).name
+    except HTTPError:
+        return None
 
 
 def shelves(language, found):
-    popular = {book[0]: book for book in found["popular"]
-               if book[0] not in SKIPPED and is_native(book[1], language)}
-    books = popular | {book[0]: book for book in found["books"] if book[3]}
     work, title, author, *_ = READERS[language]
-    matched = found["reading"].get("book") or [0, "", "", 0]
-    reader = [matched[0] or work or 1, title, author, matched[3]]
-    is_striking(reader[3])
-    pools = ASIAN_SHELVES.get(language, SHELVES)
-    likely = [*sum(pools.values(), []), *popular][:2 * HISTORY]
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(is_striking, [books[work][3] for work in likely if work in books]))
-    used, authors = {reader[0]}, {author}
-
-    def take(works, count):
-        chosen = []
-        for work in [*works, *popular]:
-            if len(chosen) == count:
-                break
-            if work not in books or work in used or books[work][2] in authors:
-                continue
-            if not is_striking(books[work][3]):
-                continue
-            chosen.append([work, books[work][1].split(" ; ")[0], *books[work][2:]])
-            used.add(work)
-            authors.add(books[work][2])
-        return chosen
-
-    scanned = [books[work] for work in [SCANNED.get(language)] if work in books]
-    reading, want = take(pools["reading"], 2), take(pools["want"], 6)
-    finished = take(pools["finished"], HISTORY)
-    known = {book[0] for book in found["described"]}
-    candidates = [book for book in [*reading, *want, *finished, *found["described"]]
-                  if book[0] in known]
-    described = next((book for book in candidates if is_striking(book[3])), candidates[0])
-    return dict(reader=reader, reading=reading, want=want, finished=finished,
-                scanned=scanned, described=described)
+    matched = found["reading"].get("book") or [0, "", "", 0, 0]
+    reader = [matched[0] or work or 1, title, author, *matched[3:]]
+    books = [book for book in found["books"]
+             if book[0] != reader[0] and is_native(book[1], catalogue_of(language))
+             and (language, book[0]) not in MISTITLED]
+    described = [book for book in books if book[0] in found["described"]]
+    return dict(reader=reader, reading=books[:2], want=books[2:2 + WANTED],
+                finished=books[2 + WANTED:][:HISTORY], books=books,
+                described=(described or books)[0])
 
 
 def millis(day, hour=21):
@@ -334,9 +305,9 @@ def entries(books, today):
     rated = random.Random(7)
 
     def entry(book, shelf, **more):
-        work, title, author, cover = book
-        return dict(work=work, shelf=shelf, title=title, author=author, cover=cover,
-                    **more)
+        work, title, author, cover, _ = book
+        return dict(work=work, shelf=shelf, title=title, author=author,
+                    cover=cover or work, **more)
 
     rows = [entry(book, "Reading", updated=now - index * 2 * DAY,
                   added=now - (index + 8) * DAY, started=now - (index + 2) * 6 * DAY)
@@ -394,7 +365,7 @@ def reading_state(books, reading, today):
 
 
 def query_of(book):
-    return " ".join(book[2].split()[-1:]) or book[1]
+    return book[2].split()[-1]
 
 
 def prepare(language, found, theme):
@@ -411,19 +382,23 @@ def prepare(language, found, theme):
         (folder / f"files/datastore/{name}.json").write_text(json.dumps(state))
     shutil.copy(epub(language), folder / f"files/books/{books['reader'][0]}.epub")
     shutil.copy(silence(), folder / "files/audio/screenshots")
-    prolific = set(found["prolific"])
-    library = [*books["want"], *books["reading"], *books["finished"]]
-    target = next((book for book in library if book[2] in prolific), library[0])
-    scans = [*books["scanned"], *books["want"], *books["reading"],
-             *books["finished"]][:SCANS]
+    shown = [books["reader"], *books["books"]]
+    with ThreadPoolExecutor(8) as pool:
+        photos = dict(pool.map(lambda author: (author, photo(author)),
+                               {book[4] for book in shown if book[4]}))
+    written = Counter(book[2] for book in books["books"])
+    target = next((book for book in books["books"] if written[book[2]] >= PROLIFIC),
+                  books["books"][0])
     plan = dict(locale=language, catalogue=catalogue_of(language), year=today.year,
                 main=books["reading"][0][1], reader=books["reader"][0],
-                book=books["described"][0],
-                covers={book[0]: book[3] for book in [
-                    *books["reading"], *books["want"], *books["finished"],
-                    books["reader"], books["described"]] if book[3]},
-                query=query_of(target), result=target[1],
-                scenes=[dict(work=book[0], image=f"{book[3]}.jpg") for book in scans],
+                book=books["described"][0], query=query_of(target),
+                results=[book[1] for book in books["books"] if book[2] == target[2]],
+                covers=[dict(work=book[0], number=book[3] or book[0],
+                             image=f"{language}-{book[0]}.jpg") for book in shown],
+                photos={author: image for author, image in photos.items() if image},
+                scenes=[dict(work=book[0], image=f"{edition}-{book[0]}.jpg")
+                        for edition in dict.fromkeys((language, "en"))
+                        for book in books["books"][:SCANS]],
                 whole=language == "en")
     (folder / "plan.json").write_text(json.dumps(plan))
     return folder
@@ -459,12 +434,15 @@ def volume(front):
     return sheet.rotate(4, Image.BICUBIC, expand=True)
 
 
-def scene(cover):
-    """A photo of the book on a table, as the camera would see it."""
-    path = CACHE / "scenes" / f"{cover}.jpg"
+def scene(name):
+    """A photo of the book on a table, as the camera would see it.
+
+    The scanner reads Latin letters only, so other scripts show an English edition.
+    """
+    path = CACHE / "tables" / name
     if path.exists():
         return
-    table, book = wood(), volume(cover_image(cover))
+    table, book = wood(), volume(Image.open(CACHE / "classics" / name))
     left, top = (SCREEN[0] - book.width) // 2, BOOK_CENTER - book.height // 2
     shadow = Image.new("L", SCREEN)
     shadow.paste(book.getchannel("A").point(lambda alpha: alpha * 0.6),
@@ -477,9 +455,9 @@ def scene(cover):
 
 def scenes(folders):
     plans = [json.loads((folder / "plan.json").read_text()) for folder in folders]
-    covers = {Path(each["image"]).stem for plan in plans for each in plan["scenes"]}
+    names = {each["image"] for plan in plans for each in plan["scenes"]}
     with ProcessPoolExecutor() as pool:
-        list(pool.map(scene, covers))
+        list(pool.map(scene, names))
 
 
 def create_avd(name):
@@ -508,32 +486,47 @@ def boot(serial):
     return True
 
 
+def has_whole_status_bar(serial):
+    """It is too low until the camera cutout changes once."""
+    windows = shell("dumpsys window displays", serial=serial)
+    heights = re.findall(r"type=statusBars frame=\[0,0\]\[\d+,(\d+)\]", windows)
+    return set(map(int, heights)) == {STATUS_BAR - 1}
+
+
 def set_up(serial, packs, sets):
     started = boot(serial)
     for apk in (APP, TESTS):
         adb("install", "-r", "-g", apk, serial=serial, timeout=300)
-    shell(f"rm -rf {INPUT}; mkdir -p {INPUT}/catalogue", serial=serial)
+    shell(f"rm -rf {INPUT} {OUTPUT}/*; mkdir -p {INPUT}/catalogue", serial=serial)
     catalogues = {catalogue_of(folder.name.rsplit("-", 1)[0]) for folder in sets}
     wanted = [path for kind in ("core", "ranks") for language in catalogues
               for path in packs.glob(f"{language}-{kind}-*.bin")]
     adb("push", "--sync", *wanted, f"{INPUT}/catalogue/", serial=serial)
-    adb("push", CACHE / "scenes", CACHE / "covers", *sets, INPUT, serial=serial)
+    adb("push", *(CACHE / name for name in ("tables", "classics", "authors")),
+        *sets, INPUT, serial=serial)
     shell("; ".join([
         "settings put global window_animation_scale 0",
         "settings put global transition_animation_scale 0",
         "settings put global animator_duration_scale 0",
         "settings put global hide_error_dialogs 1",
+        "svc wifi disable", "svc data disable",
         "cmd overlay enable-exclusive --category "
         "com.android.internal.systemui.navbar.gestural",
-        f"cmd overlay disable {CAMERA}", f"cmd overlay enable {OTHER_CAMERA}", "sleep 2",
-        f"cmd overlay disable {OTHER_CAMERA}", f"cmd overlay enable {CAMERA}", "sleep 2",
     ]), serial=serial)
+    while not has_whole_status_bar(serial):
+        shell("; ".join([
+            f"cmd overlay disable {CAMERA}", f"cmd overlay enable {OTHER_CAMERA}",
+            "sleep 4",
+            f"cmd overlay disable {OTHER_CAMERA}", f"cmd overlay enable {CAMERA}",
+            "sleep 4",
+        ]), serial=serial)
     return started
 
 
 def demo_mode(serial):
     shell("; ".join([
-        "settings put global sysui_demo_allowed 1", "sleep 0.5", f"{DEMO} enter",
+        "settings put global sysui_demo_allowed 1", f"{DEMO} exit", "sleep 1",
+        f"{DEMO} enter",
         f"{DEMO} clock -e hhmm 0941",
         f"{DEMO} battery -e level 100 -e plugged false",
         f"{DEMO} network -e wifi show -e level 4 -e fully true",
@@ -562,6 +555,7 @@ def capture(serial, folder):
     shutil.rmtree(target, ignore_errors=True)
     target.parent.mkdir(exist_ok=True)
     adb("pull", f"{OUTPUT}/{folder.name}", target, serial=serial)
+    shell("rm", "-rf", f"{OUTPUT}/{folder.name}", serial=serial)
     failure = re.search(r"failure=(.*)", report)
     shots = [path for path in target.glob("*.rgba") if path.stem in SCREENS]
     shot, empty = len(shots), [path.stem for path in shots if is_empty(path)]
@@ -601,6 +595,31 @@ def plain(source, page, theme):
         target / f"{page}.jpg", quality=90, optimize=True)
 
 
+def strip(images, gap, radius, target):
+    """Rounded pictures side by side."""
+    width = sum(image.width for image in images) + gap * (len(images) - 1)
+    canvas, left = Image.new("RGBA", (width, images[0].height)), 0
+    for image in images:
+        canvas.paste(image, (left, 0), tiles.rounded_mask(image.size, radius))
+        left += image.width + gap
+    canvas.save(target, optimize=True)
+
+
+def draw_strips():
+    """The year in books and the widgets, for the README and the website."""
+    def shot(name):
+        pixels = (CACHE / "raw/en-Light" / f"{name}.rgba").read_bytes()
+        return Image.frombytes("RGBA", SCREEN, pixels).convert("RGB")
+
+    slides = [shot(f"year_{index}").crop(YEAR_AREA).resize(YEAR_SIZE, Image.LANCZOS)
+              for index in range(10)]
+    strip(slides, 24, 40, ASSETS.parent / "wrapped.png")
+    widgets = [shot(f"widget_{index}").crop(
+        (0, WIDGET_TOP, width, WIDGET_TOP + WIDGET_HEIGHT))
+        for index, width in enumerate(WIDGET_WIDTHS)]
+    strip(widgets, 32, 73, ASSETS.parent / "widgets.png")
+
+
 def draw(name, index):
     language, theme = name.rsplit("-", 1)
     headlines = read_headlines("en") | read_headlines(language)
@@ -638,6 +657,8 @@ def run(sets, packs, workers, keep):
                 output.mkdir(parents=True)
                 drawing.extend(painters.submit(draw, folder.name, index)
                                for index in range(len(SCREENS)))
+                if folder.name == "en-Light":
+                    drawing.append(painters.submit(draw_strips))
         except Empty:
             if started and not keep:
                 adb("emu", "kill", serial=serial)
@@ -676,10 +697,15 @@ def main():
         return log(f"drawn in {time.monotonic() - started:.0f} s")
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    languages = list({name.rsplit("-", 1)[0]: None for name in names})
+    languages = list(dict.fromkeys(["en", *(name.rsplit("-", 1)[0] for name in names)]))
     packs = catalogue_packs(languages)
     build("assembleGithubDebug", "assembleGithubDebugAndroidTest")
     found = catalogue_books(languages, packs)
+    with ProcessPoolExecutor() as pool:
+        for language in languages:
+            books = shelves(language, found[language])
+            for book in (books["reader"], *books["books"]):
+                pool.submit(draw_cover, language, book)
     sets = [prepare(language, found[language], theme)
             for language, theme in (name.rsplit("-", 1) for name in names)]
     scenes(sets)
