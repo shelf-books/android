@@ -14,10 +14,6 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 </p>
 
 <p align="center">
-<a href="https://github.com/shelf-books/android/releases/latest"><img src="https://img.shields.io/github/v/release/shelf-books/android?style=flat-square&label=Android%208%2B%20(API%2026)&labelColor=2b2b2b&color=E4572E" alt="Latest version, for Android 8 (API 26) or newer"></a>
-</p>
-
-<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/1_home.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.jpg" width="24%" alt="home"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/2_reader.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/2_reader.jpg" width="24%" alt="reader"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/3_search.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/3_search.jpg" width="24%" alt="search"></picture>
@@ -27,6 +23,13 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/6_library.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/6_library.jpg" width="24%" alt="library"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/7_explore.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/7_explore.jpg" width="24%" alt="explore"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/dark/8_scan.jpg"><img src="app/fastlane/metadata/android/en-US/images/phoneScreenshots/8_scan.jpg" width="24%" alt="scan"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/shelf-books/android/releases/latest"><img src="https://img.shields.io/github/v/release/shelf-books/android?style=flat-square&labelColor=3a2a22&label=version&color=a34a28" alt="Latest version"></a>
+<img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-856832?style=flat-square&labelColor=3a2a22" alt="Android 8.0 or newer, API 26">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5c6636?style=flat-square&labelColor=3a2a22" alt="MIT license"></a>
+<a href="https://github.com/shelf-books/android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shelf-books/android/ci.yml?style=flat-square&labelColor=3a2a22&branch=master&label=CI&color=55359c" alt="CI status"></a>
 </p>
 
 ## Why Shelf?
