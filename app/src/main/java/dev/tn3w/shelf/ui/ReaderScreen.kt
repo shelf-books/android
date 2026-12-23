@@ -145,7 +145,7 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
             Opened.Ready(progress, openDocument(library.bookFile(progress.file)))
         }.getOrDefault(Opened.Failed)
     }
-    private val text = viewModelScope.async(Dispatchers.IO, CoroutineStart.LAZY) {
+    val text = viewModelScope.async(Dispatchers.IO, CoroutineStart.LAZY) {
         val ready = opening.await() as? Opened.Ready ?: return@async null
         runSuspendCatching { textOf(ready.document) }.getOrNull()
             ?.takeIf { it.sections.any(List<Block>::isNotEmpty) }
@@ -1071,23 +1071,8 @@ private fun TextReader(
         LaunchedEffect(pager, initial) {
             if (initial !in pager.shown) pager.scrollToPage(initial)
         }
-        val scope = rememberCoroutineScope()
-        val haptic = LocalHapticFeedback.current
-        val reduced = LocalReducedMotion.current
-        val annotator = remember(current, origin) {
-            Annotator(current, chapters, origin, scope) { target ->
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                if (reduced) return@Annotator pager.scrollToPage(target)
-                pager.animateScrollToPage(target)
-            }
-        }
+        val annotator = rememberAnnotator(current, chapters, origin, pager)
         val export = rememberNotesExport(state)
-        Box(
-            Modifier.matchParentSize().onGloballyPositioned {
-                annotator.frame = it.area()
-            },
-        )
-        LaunchedEffect(pager.currentPage) { annotator.keepOn(pager.shown) }
         val narration by viewModel.narration.collectAsStateWithLifecycle()
         val narrated = narration.active && narration.work == viewModel.work
         fun spaceAbove(index: Int) = when {
@@ -1100,7 +1085,7 @@ private fun TextReader(
             if (!scroll || narrated || index != pager.currentPage) return null
             val scrolledBy = scrolled.list.firstVisibleItemScrollOffset
             val hidden = maxOf(0f, scrolledBy - spacePixels(index))
-            return annotator.layouts[index]?.lineStartAt(hidden + 1)
+            return annotator.stackedText(index)?.lineStartAt(hidden + 1)
         }
         var restored by remember(current, scroll) { mutableStateOf(false) }
         val spokenPage = if (narrated && narration.playing) {
@@ -1115,7 +1100,6 @@ private fun TextReader(
             val space = spacePixels(spokenPage)
             scrolled.followText(spokenPage, offset, space, height, annotator)
         }
-        BackHandler(annotator.selection != null) { annotator.clear() }
         val zoom = remember { mutableStateOf(Zoom()) }
         LaunchedEffect(zoom.value.zoomed) { if (zoom.value.zoomed) annotator.clear() }
         fun pageProgress(index: Int): Progress {
@@ -1174,12 +1158,12 @@ private fun TextReader(
             pageOf = ::pageOf,
             notes = { onSelect -> NotesTab(state, current, export, onSelect) },
             onTap = { first, offset ->
+                val spread = if (twoPages) first..first + 1 else first..first
                 val point = zoom.value.content(offset)
-                val onRight = twoPages && point.x >= pagePixels
-                val left = if (onRight) pagePixels.toFloat() else 0f
+                val (index, place) = placeIn(spread, point, pagePixels, rightToLeft)
                 annotator.tap(
-                    if (twoPages && onRight != rightToLeft) first + 1 else first,
-                    point - Offset(left, 0f),
+                    index,
+                    place,
                     highlights,
                     onNote = { viewModel.footnote = it },
                 ) { viewModel.editing = Editing(it.created) }
@@ -1216,13 +1200,56 @@ private fun TextReader(
                 }
             }
         }
-        SelectionActions(state, annotator)
-        HighlightEditor(state)
-        DefinitionSheet(state)
         FootnoteSheet(viewModel)
-        val above = Modifier.align(Alignment.BottomCenter).padding(bottom = docked)
-        UndoRemove(viewModel, above)
+        Annotations(state, annotator, docked)
     }
+}
+
+internal fun placeIn(
+    spread: IntRange,
+    point: Offset,
+    pageWidth: Int,
+    rightToLeft: Boolean,
+): Pair<Int, Offset> {
+    if (spread.first == spread.last) return spread.first to point
+    val onRight = point.x >= pageWidth
+    val index = if (onRight != rightToLeft) spread.last else spread.first
+    return index to if (onRight) point - Offset(pageWidth.toFloat(), 0f) else point
+}
+
+@Composable
+private fun rememberAnnotator(
+    pages: List<TextPage>,
+    chapters: List<Pair<String, Int>>,
+    origin: Offset,
+    pager: PageState,
+    scale: () -> Float = { 1f },
+): Annotator {
+    val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
+    val reduced = LocalReducedMotion.current
+    val annotator = remember(pages, origin, pager) {
+        Annotator(pages, chapters, origin, scope, scale) { target ->
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            if (reduced) return@Annotator pager.scrollToPage(target)
+            pager.animateScrollToPage(target)
+        }
+    }
+    LaunchedEffect(pager.currentPage) { annotator.keepOn(pager.shown) }
+    BackHandler(annotator.selection != null) { annotator.clear() }
+    return annotator
+}
+
+@Composable
+private fun BoxScope.Annotations(state: ReaderState, annotator: Annotator, docked: Dp) {
+    Box(
+        Modifier.matchParentSize().onGloballyPositioned { annotator.frame = it.area() },
+    )
+    SelectionActions(state, annotator)
+    HighlightEditor(state)
+    DefinitionSheet(state)
+    val above = Modifier.align(Alignment.BottomCenter).padding(bottom = docked)
+    UndoRemove(state.viewModel, above)
 }
 
 @Composable
@@ -1318,7 +1345,10 @@ private fun UndoRemove(viewModel: ReaderViewModel, modifier: Modifier) {
     ) { viewModel.removed = null }
 }
 
-private fun LayoutCoordinates.area() = Rect(positionInRoot(), size.toSize())
+private fun LayoutCoordinates.area(scale: Float = 1f) =
+    Rect(positionInRoot(), size.toSize() * scale)
+
+private operator fun Rect.times(scale: Float) = Rect(topLeft * scale, size * scale)
 
 @Stable
 private class Annotator(
@@ -1326,19 +1356,23 @@ private class Annotator(
     val chapters: List<Pair<String, Int>>,
     val origin: Offset,
     val scope: CoroutineScope,
+    val scale: () -> Float,
     val turnTo: suspend (Int) -> Unit,
 ) {
     var selection by mutableStateOf<TextSelection?>(null)
     var frame by mutableStateOf(Rect.Zero)
-    val layouts = mutableMapOf<Int, StackedText>()
+    val layouts = mutableMapOf<Int, SelectableText>()
     private val areas = mutableStateMapOf<Int, Rect>()
     private var anchor = TextRange.Zero
     private var source: Int? = null
     private var turn: Job? = null
 
-    fun place(index: Int, area: Rect) {
+    fun place(index: Int, coordinates: LayoutCoordinates) {
+        val area = coordinates.area(scale())
         if (areas[index] != area) areas[index] = area
     }
+
+    fun stackedText(index: Int) = layouts[index] as? StackedText
 
     fun forget(index: Int) {
         areas -= index
@@ -1352,7 +1386,7 @@ private class Annotator(
     }
 
     fun keepOn(shown: IntRange) {
-        if (shown.all { pages[it].part(selection) == null }) clear()
+        if (shown.all { pages.getOrNull(it)?.part(selection) == null }) clear()
     }
 
     fun settle() {
@@ -1369,7 +1403,7 @@ private class Annotator(
     }
 
     fun stretch(index: Int, position: Offset) {
-        val point = position + (areaOf(index) ?: return).topLeft
+        val point = position * scale() + (areaOf(index) ?: return).topLeft
         drag(point, reach = 0f) {
             TextRange(minOf(anchor.min, it.min), maxOf(anchor.max, it.max))
         }
@@ -1407,17 +1441,18 @@ private class Annotator(
             val page = pages[index]
             page.section == chosen.section && edge - page.start in page.text.indices
         } ?: return null
-        val offset = edge - pages[index].start + if (start) 0 else 1
-        return layouts[index]?.cursorRect(offset)?.translate(areaOf(index)!!.topLeft)
+        return layouts[index]?.edge(edge - pages[index].start, start)?.placed(index)
     }
 
     fun bounds(chosen: TextSelection) = shown()
         .mapNotNull { index ->
             val part = pages[index].part(chosen) ?: return@mapNotNull null
-            layouts[index]?.bounds(part.first, part.last + 1)
-                ?.translate(areaOf(index)!!.topLeft)
+            layouts[index]?.bounds(part.first, part.last + 1)?.placed(index)
         }
         .reduceOrNull(Rect::union)
+
+    private fun Rect.placed(index: Int) =
+        (this * scale()).translate(areaOf(index)!!.topLeft)
 
     fun textOf(chosen: TextSelection) =
         selectedText(sectionOf(chosen), chosen.range.min, chosen.range.max)
@@ -1488,7 +1523,7 @@ private class Annotator(
 
     private fun wordAt(index: Int, point: Offset): TextRange? {
         val layout = layouts[index] ?: return null
-        return layout.wordAt(point - (areaOf(index) ?: return null).topLeft)
+        return layout.wordAt((point - (areaOf(index) ?: return null).topLeft) / scale())
     }
 
     private fun select(
@@ -1518,7 +1553,6 @@ private fun AnnotatedPage(
     val viewModel = state.viewModel
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val hits by viewModel.hits.collectAsStateWithLifecycle()
-    val haptic = LocalHapticFeedback.current
     val selectionColor = LocalTextSelectionColors.current.backgroundColor
     val selected = page.part(annotator.selection)
     val narration by viewModel.narration.collectAsStateWithLifecycle()
@@ -1535,16 +1569,9 @@ private fun AnnotatedPage(
     }
     var layout by remember { mutableStateOf<StackedText?>(null) }
     DisposableEffect(annotator, index) { onDispose { annotator.forget(index) } }
-    val selection = Modifier.wordSelection(
-        { annotator.layouts[index] },
-        onStart = {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            viewModel.chrome = false
-            annotator.begin(index, it)
-        },
-        onDrag = { annotator.stretch(index, it) },
-        onEnd = annotator::settle,
-    )
+    val selection = Modifier.annotating(viewModel, annotator, index) {
+        annotator.layouts[index]?.wordAt(it)
+    }
     ParagraphText(
         text,
         style,
@@ -1559,8 +1586,28 @@ private fun AnnotatedPage(
                 val shown = layout ?: return@drawBehind
                 spoken?.let { spokenMarks(shown, it, spokenColor) }
             }
-            .onGloballyPositioned { annotator.place(index, it.area()) }
+            .onGloballyPositioned { annotator.place(index, it) }
             .then(if (selectable) selection else Modifier),
+    )
+}
+
+@Composable
+private fun Modifier.annotating(
+    viewModel: ReaderViewModel,
+    annotator: Annotator,
+    index: Int,
+    wordAt: (Offset) -> TextRange?,
+): Modifier {
+    val haptic = LocalHapticFeedback.current
+    return wordSelection(
+        wordAt,
+        onStart = {
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            viewModel.chrome = false
+            annotator.begin(index, it)
+        },
+        onDrag = { annotator.stretch(index, it) },
+        onEnd = annotator::settle,
     )
 }
 
@@ -1790,6 +1837,11 @@ private fun PagedReader(
     }
     val hasAudio by state.viewModel.hasAudio.collectAsStateWithLifecycle()
     val listening = state.viewModel.listening()
+    val text by produceState<TextDocument?>(null) { value = state.viewModel.text.await() }
+    val textPages = remember(text) { text?.sections.orEmpty().mapIndexed(::sectionPage) }
+    val highlights by state.viewModel.highlights.collectAsStateWithLifecycle()
+    val hits by state.viewModel.hits.collectAsStateWithLifecycle()
+    val export = rememberNotesExport(state)
     val zoom = remember { mutableStateOf(Zoom()) }
     var rightToLeft by rememberSaveable {
         mutableStateOf(
@@ -1821,6 +1873,9 @@ private fun PagedReader(
         val docked = if (listening) READER_BAR else 0.dp
         val dockPixels = with(LocalDensity.current) { docked.roundToPx() }
         val pageSize = IntSize(width, height - dockPixels)
+        val annotator = rememberAnnotator(textPages, emptyList(), Offset.Zero, pager) {
+            zoom.value.scale
+        }
         Pages(
             pager,
             state.copy(onFontScale = null),
@@ -1828,9 +1883,27 @@ private fun PagedReader(
             marks,
             save = ::progressAt,
             pageOf = { shown(it.page) },
+            notes = text?.let {
+                { onSelect -> NotesTab(state, textPages, export, onSelect) }
+            },
+            search = text?.let {
+                { onSelect ->
+                    val viewModel = state.viewModel
+                    SearchPanel(viewModel, hits, emptyList(), Match::section, onSelect)
+                }
+            },
+            onTap = { first, offset ->
+                val spread = pager.pagesWith(first)
+                val point = zoom.value.content(offset)
+                val slot = width / spread.count()
+                val (index, place) = placeIn(spread, point, slot, rightToLeft)
+                annotator.tap(index, place, highlights, onNote = {}) {
+                    state.viewModel.editing = Editing(it.created)
+                }
+            },
             onListen = {
                 state.viewModel.listen(state.title) {
-                    sourceOf(document, progressAt(pager.currentPage))
+                    sourceOf(text ?: document, progressAt(pager.currentPage))
                 }
             }.takeIf { document is PdfDocument || hasAudio },
             onTextView = { state.viewModel.showText(progressAt(pager.currentPage)) }
@@ -1845,10 +1918,118 @@ private fun PagedReader(
         ) {
             val pageZoom = if (it.first == pager.currentPage) zoom.value else Zoom()
             Box(Modifier.padding(bottom = docked)) {
-                DocumentSpread(document, it, rightToLeft, pageSize, pageZoom)
+                DocumentSpread(
+                    document,
+                    it,
+                    rightToLeft,
+                    pageSize,
+                    pageZoom,
+                    overlay = { index, slot, spine, modifier ->
+                        if (document !is PdfDocument) return@DocumentSpread
+                        val page = textPages.getOrNull(index) ?: return@DocumentSpread
+                        val glyphs = rememberGlyphText(document, page, slot, spine)
+                        key(annotator, glyphs) {
+                            GlyphLayer(state, page, glyphs, annotator, modifier)
+                        }
+                    },
+                )
             }
         }
+        Annotations(state, annotator, docked)
     }
+}
+
+private fun sectionPage(section: Int, blocks: List<Block>) = TextPage(
+    section,
+    start = 0,
+    buildAnnotatedString {
+        blocks.forEach { withStyle(ParagraphStyle()) { append(it.text) } }
+    },
+)
+
+internal fun fittedPage(width: Float, height: Float, slot: IntSize, spine: Float): Rect {
+    val scale = minOf(slot.width / width, slot.height / height)
+    val size = Size(width * scale, height * scale)
+    val left = (slot.width - size.width) * (1 + spine) / 2
+    return Rect(Offset(left, (slot.height - size.height) / 2), size)
+}
+
+@Composable
+private fun rememberGlyphText(
+    pdf: PdfDocument,
+    page: TextPage,
+    slot: IntSize,
+    spine: Float,
+): GlyphText? {
+    val text by produceState<GlyphText?>(null, page, slot, spine) {
+        value = withContext(Dispatchers.IO) {
+            val found = runSuspendCatching { pdf.glyphs(page.section) }.getOrNull()
+                ?: return@withContext null
+            val frame = fittedPage(found.width, found.height, slot, spine)
+            val areas = glyphAreas(page.text.text, found.glyphs).map {
+                it?.placedOn(frame)
+            }
+            GlyphText(page.plain(), areas)
+        }
+    }
+    return text
+}
+
+private fun Area.placedOn(frame: Rect) = Rect(
+    frame.left + left * frame.width,
+    frame.top + top * frame.height,
+    frame.left + right * frame.width,
+    frame.top + bottom * frame.height,
+)
+
+@Composable
+private fun GlyphLayer(
+    state: ReaderState,
+    page: TextPage,
+    glyphs: GlyphText?,
+    annotator: Annotator,
+    modifier: Modifier,
+) {
+    if (glyphs == null) return Spacer(modifier)
+    val viewModel = state.viewModel
+    val highlights by viewModel.highlights.collectAsStateWithLifecycle()
+    val hits by viewModel.hits.collectAsStateWithLifecycle()
+    val selectionColor = LocalTextSelectionColors.current.backgroundColor
+    val matches = remember(page, hits.query) { matchRanges(page.text.text, hits.query) }
+    DisposableEffect(Unit) {
+        annotator.layouts[page.section] = glyphs
+        onDispose { annotator.forget(page.section) }
+    }
+    Spacer(
+        modifier.fillMaxHeight()
+            .onGloballyPositioned { annotator.place(page.section, it) }
+            .annotating(viewModel, annotator, page.section) { position ->
+                glyphs.charAt(position)?.let { glyphs.wordAt(position) }
+            }
+            .drawBehind {
+                highlights.forEach { highlight ->
+                    val range = highlight.rangeOn(page.section, 0, page.text.length)
+                        ?: return@forEach
+                    val noted = highlight.note.isNotBlank()
+                    glyphMarks(glyphs, range, highlight.color.wash, underlined = noted)
+                }
+                matches.forEach { glyphMarks(glyphs, it, SEARCH_MATCH) }
+                page.part(annotator.selection)
+                    ?.let { glyphMarks(glyphs, it, selectionColor) }
+            },
+    )
+}
+
+private fun DrawScope.glyphMarks(
+    glyphs: GlyphText,
+    range: IntRange,
+    color: Color,
+    underlined: Boolean = false,
+) = glyphs.lines(range.first, range.last + 1).forEach { line ->
+    val area = line.inflate(1.dp.toPx())
+    drawRect(color, area.topLeft, area.size)
+    if (!underlined) return@forEach
+    drawLine(Color.Black, area.bottomLeft, area.bottomRight, 1.dp.toPx())
 }
 
 private const val COVER = 0
@@ -1885,6 +2066,7 @@ private fun DocumentSpread(
     rightToLeft: Boolean,
     size: IntSize,
     zoom: Zoom,
+    overlay: @Composable (Int, IntSize, spine: Float, Modifier) -> Unit,
 ) = Box(Modifier.fillMaxSize().clipToBounds()) {
     val pageSize = IntSize(size.width / spread.count(), size.height)
     Row(Modifier.fillMaxSize().zoomed(zoom)) {
@@ -1893,9 +2075,16 @@ private fun DocumentSpread(
             DocumentPage(document, it, pageSize, spine, Modifier.weight(1f))
         }
     }
-    if (document !is PdfDocument || !zoom.zoomed) return@Box
-    spread.forEach {
-        SharpPdfPage(document, it, size, spineSide(it, spread, rightToLeft), zoom)
+    if (document is PdfDocument && zoom.zoomed) {
+        spread.forEach {
+            SharpPdfPage(document, it, size, spineSide(it, spread, rightToLeft), zoom)
+        }
+    }
+    Row(Modifier.fillMaxSize().zoomed(zoom)) {
+        spread.forEach {
+            val spine = spineSide(it, spread, rightToLeft)
+            overlay(it, pageSize, spine, Modifier.weight(1f))
+        }
     }
 }
 
@@ -2128,8 +2317,8 @@ private class ScrolledPages(val list: LazyListState, private val count: () -> In
     }
 
     private fun topOf(page: Int, offset: Int, space: Float, annotator: Annotator): Int? {
-        val layout = annotator.layouts[page] ?: return null
-        val top = layout.cursorRect(minOf(offset, layout.parts.last().end)).top
+        val layout = annotator.stackedText(page) ?: return null
+        val top = layout.edge(minOf(offset, layout.parts.last().end), start = true).top
         return (space + top).roundToInt()
     }
 

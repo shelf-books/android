@@ -9,9 +9,11 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.pdf.PdfRenderer
+import android.graphics.pdf.models.selection.SelectionBoundary
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.annotation.ChecksSdkIntAtLeast
+import androidx.annotation.RequiresApi
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
@@ -37,8 +39,10 @@ import java.nio.charset.Charset
 import java.nio.file.Files
 import java.util.Base64
 import java.util.Locale
+import java.util.concurrent.locks.ReentrantLock
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
+import kotlin.concurrent.withLock
 import kotlin.math.roundToInt
 
 private const val SECTION_CHARACTERS = 40_000
@@ -177,6 +181,7 @@ class PdfDocument(file: File) : PagedDocument {
     private val renderer = runCatching { PdfRenderer(descriptor) }
         .onFailure { descriptor.close() }
         .getOrThrow()
+    private val lock = ReentrantLock(true)
     override val pageCount = renderer.pageCount
 
     @get:ChecksSdkIntAtLeast(Build.VERSION_CODES.VANILLA_ICE_CREAM)
@@ -211,7 +216,7 @@ class PdfDocument(file: File) : PagedDocument {
             .apply { eraseColor(Color.WHITE) }
 
     override fun page(index: Int, width: Int, height: Int, whole: Boolean): Bitmap =
-        synchronized(renderer) {
+        lock.withLock {
             val area = if (whole) Area() else cropped(index)
             renderer.openPage(index).use { page ->
                 val source = page.rect(area)
@@ -228,7 +233,7 @@ class PdfDocument(file: File) : PagedDocument {
             }
         }
 
-    override fun isWide(index: Int) = synchronized(renderer) {
+    override fun isWide(index: Int) = lock.withLock {
         renderer.openPage(index).use { it.width > it.height }
     }
 
@@ -240,7 +245,7 @@ class PdfDocument(file: File) : PagedDocument {
         scale: Float,
         left: Float,
         top: Float,
-    ) = synchronized(renderer) {
+    ) = lock.withLock {
         val area = cropped(index)
         renderer.openPage(index).use { page ->
             val slot = if (spine == 0f) width else width / 2
@@ -267,16 +272,49 @@ class PdfDocument(file: File) : PagedDocument {
 
     fun texts(): List<String>? {
         if (!hasTexts) return null
-        return synchronized(renderer) {
+        return runCatching {
             List(pageCount) { index ->
-                renderer.openPage(index).use { page ->
-                    page.textContents.joinToString("\n") { it.text }
+                lock.withLock {
+                    renderer.openPage(index).use { page ->
+                        page.textContents.joinToString("\n") { it.text }
+                    }
                 }
+            }
+        }.getOrNull()
+    }
+
+    internal fun glyphs(index: Int): PageGlyphs? {
+        if (!hasTexts) return null
+        return lock.withLock {
+            val area = cropped(index)
+            renderer.openPage(index).use { page ->
+                val source = page.rect(area)
+                val length = page.textContents.sumOf { it.text.length }
+                val glyphs = (0 until length).flatMap { page.glyphsAt(it, source) }
+                PageGlyphs(source.width(), source.height(), glyphs)
             }
         }
     }
 
-    override fun close() = synchronized(renderer) {
+    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    private fun PdfRenderer.Page.glyphsAt(index: Int, source: RectF): List<Glyph> {
+        val selection =
+            selectContent(SelectionBoundary(index), SelectionBoundary(index + 1))
+        return selection?.selectedTextContents.orEmpty().flatMap { content ->
+            val area = content.bounds.firstOrNull()?.within(source)
+                ?: return@flatMap emptyList()
+            content.text.filterNot(Char::isWhitespace).map { Glyph(it, area) }
+        }
+    }
+
+    private fun RectF.within(source: RectF) = Area(
+        (left - source.left) / source.width(),
+        (top - source.top) / source.height(),
+        (right - source.left) / source.width(),
+        (bottom - source.top) / source.height(),
+    )
+
+    override fun close() = lock.withLock {
         renderer.close()
         descriptor.close()
     }

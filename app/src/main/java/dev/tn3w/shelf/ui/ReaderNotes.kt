@@ -97,13 +97,23 @@ class TextPart(val start: Int, val top: Float, val layout: TextLayoutResult) {
     fun local(position: Offset) = position - Offset(0f, top)
 }
 
-class StackedText(val parts: List<TextPart>) {
+interface SelectableText {
+    fun charAt(position: Offset): Int?
+
+    fun wordAt(position: Offset): TextRange?
+
+    fun edge(char: Int, start: Boolean): Rect?
+
+    fun bounds(from: Int, to: Int): Rect?
+}
+
+class StackedText(val parts: List<TextPart>) : SelectableText {
     private fun partAt(y: Float) = parts.lastOrNull { it.top <= y } ?: parts.first()
 
     private fun partOf(offset: Int) =
         parts.lastOrNull { it.start <= offset } ?: parts.first()
 
-    fun charAt(position: Offset): Int? {
+    override fun charAt(position: Offset): Int? {
         val part = partAt(position.y)
         return part.layout.charAt(part.local(position))?.plus(part.start)
     }
@@ -114,7 +124,7 @@ class StackedText(val parts: List<TextPart>) {
         return part.start + part.layout.getLineStart(line)
     }
 
-    fun wordAt(position: Offset): TextRange {
+    override fun wordAt(position: Offset): TextRange {
         val part = partAt(position.y)
         val word = part.layout.getWordBoundary(
             part.layout.getOffsetForPosition(part.local(position)),
@@ -122,12 +132,13 @@ class StackedText(val parts: List<TextPart>) {
         return TextRange(part.start + word.min, part.start + word.max)
     }
 
-    fun cursorRect(offset: Int): Rect {
-        val part = partOf(offset)
-        return part.layout.getCursorRect(offset - part.start).translate(0f, part.top)
+    override fun edge(char: Int, start: Boolean): Rect {
+        val part = partOf(char)
+        val offset = char - part.start + if (start) 0 else 1
+        return part.layout.getCursorRect(offset).translate(0f, part.top)
     }
 
-    fun bounds(from: Int, to: Int) = parts
+    override fun bounds(from: Int, to: Int) = parts
         .filter { it.start < to && it.end > from }
         .map { part ->
             val start = maxOf(from, part.start) - part.start
@@ -136,6 +147,53 @@ class StackedText(val parts: List<TextPart>) {
         }
         .reduceOrNull(Rect::union)
 }
+
+internal class GlyphText(val text: PageText, private val areas: List<Rect?>) :
+    SelectableText {
+    private fun nearest(position: Offset) = areas.indices
+        .filter { areas[it] != null }
+        .minByOrNull { areas[it]!!.distanceTo(position) }
+
+    override fun charAt(position: Offset) = nearest(position)?.takeIf {
+        val area = areas[it]!!
+        area.distanceTo(position) <= area.maxDimension
+    }
+
+    override fun wordAt(position: Offset): TextRange? {
+        val word = text.wordAround(nearest(position) ?: return null)
+        return TextRange(word.first, word.last + 1)
+    }
+
+    override fun edge(char: Int, start: Boolean): Rect? {
+        val area = areas[char] ?: return null
+        val x = if (start) area.left else area.right
+        return Rect(x, area.top, x, area.bottom)
+    }
+
+    override fun bounds(from: Int, to: Int) = lines(from, to).reduceOrNull(Rect::union)
+
+    fun lines(from: Int, to: Int): List<Rect> {
+        val lines = mutableListOf<Rect>()
+        areas.subList(from, to).filterNotNull().forEach { area ->
+            val line = lines.lastOrNull()
+            if (line == null || !line.continuesWith(area)) {
+                lines += area
+            } else {
+                lines[lines.lastIndex] = line.union(area)
+            }
+        }
+        return lines
+    }
+}
+
+private fun Rect.distanceTo(point: Offset): Float {
+    val x = point.x.coerceIn(left, right)
+    val y = point.y.coerceIn(top, bottom)
+    return (point - Offset(x, y)).getDistance()
+}
+
+private fun Rect.continuesWith(next: Rect) =
+    minOf(bottom, next.bottom) - maxOf(top, next.top) >= minOf(height, next.height) / 2
 
 fun Rect.union(other: Rect) = Rect(
     minOf(left, other.left),
@@ -163,15 +221,13 @@ fun turnStep(position: Float, top: Float, bottom: Float) = when {
 }
 
 fun Modifier.wordSelection(
-    layout: () -> StackedText?,
+    wordAt: (Offset) -> TextRange?,
     onStart: (TextRange) -> Unit,
     onDrag: (Offset) -> Unit,
     onEnd: () -> Unit,
 ) = pointerInput(Unit) {
     detectDragGesturesAfterLongPress(
-        onDragStart = { position ->
-            layout()?.let { onStart(it.wordAt(position)) }
-        },
+        onDragStart = { wordAt(it)?.let(onStart) },
         onDragEnd = onEnd,
         onDragCancel = onEnd,
     ) { change, _ ->

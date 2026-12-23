@@ -1,6 +1,7 @@
 package dev.tn3w.shelf.ui
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ParagraphStyle
@@ -13,9 +14,11 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import dev.tn3w.shelf.data.Block
+import dev.tn3w.shelf.data.PageText
 import dev.tn3w.shelf.data.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -368,5 +371,49 @@ class ReaderTest {
         assertEquals(1, turnStep(910f, top = 100f, bottom = 900f))
         assertEquals(0, turnStep(100f, top = 100f, bottom = 900f))
         assertEquals(0, turnStep(500f, top = 100f, bottom = 900f))
+    }
+
+    private fun glyphText(): GlyphText {
+        val letters = List(4) { Rect(10f * it, 0f, 10f * it + 8, 10f) }
+        val below = List(2) { Rect(10f * it, 20f, 10f * it + 8, 30f) }
+        val text = PageText(0, "ab cdef", listOf(0))
+        return GlyphText(text, letters.take(2) + null + letters.drop(2) + below)
+    }
+
+    @Test
+    fun glyphsFormOneAreaPerLine() {
+        val lines = listOf(Rect(0f, 0f, 38f, 10f), Rect(0f, 20f, 18f, 30f))
+        assertEquals(lines, glyphText().lines(0, 7))
+        assertEquals(Rect(0f, 0f, 38f, 30f), glyphText().bounds(0, 7))
+        assertEquals(emptyList<Rect>(), glyphText().lines(2, 3))
+    }
+
+    @Test
+    fun glyphsFindWordsAndEdgesAtAPosition() {
+        val text = glyphText()
+        assertEquals(TextRange(0, 2), text.wordAt(Offset(12f, 5f)))
+        assertEquals(TextRange(3, 7), text.wordAt(Offset(12f, 90f)))
+        assertEquals(1, text.charAt(Offset(12f, 5f)))
+        assertNull(text.charAt(Offset(12f, 90f)))
+        assertEquals(Rect(18f, 0f, 18f, 10f), text.edge(1, start = false))
+        assertNull(text.edge(2, start = true))
+    }
+
+    @Test
+    fun pagesOfASpreadFitTheirSlot() {
+        val slot = IntSize(100, 200)
+        assertEquals(Rect(0f, 50f, 100f, 150f), fittedPage(10f, 10f, slot, spine = 0f))
+        assertEquals(Rect(50f, 0f, 100f, 200f), fittedPage(5f, 20f, slot, spine = 1f))
+        assertEquals(Rect(0f, 0f, 50f, 200f), fittedPage(5f, 20f, slot, spine = -1f))
+    }
+
+    @Test
+    fun tapsFindThePageOfASpread() {
+        val left = Offset(30f, 5f)
+        val right = Offset(130f, 5f)
+        assertEquals(4 to left, placeIn(4..5, left, 100, rightToLeft = false))
+        assertEquals(5 to left, placeIn(4..5, right, 100, rightToLeft = false))
+        assertEquals(4 to left, placeIn(4..5, right, 100, rightToLeft = true))
+        assertEquals(4 to right, placeIn(4..4, right, 200, rightToLeft = true))
     }
 }
