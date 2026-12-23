@@ -68,6 +68,11 @@ private fun HttpExchange.reply(code: Int, body: String = "", challenge: String? 
     close()
 }
 
+private fun HttpExchange.replyForwarding(target: String) {
+    responseHeaders.add("Content-Type", "application/xhtml+xml")
+    reply(200, """<html><meta http-equiv="refresh" content="0; url=$target"/></html>""")
+}
+
 private val BOOK_PAGE = """<feed xmlns="http://www.w3.org/2005/Atom"><entry>
     <title>Pride and Prejudice</title>
     <link rel="http://opds-spec.org/acquisition" type="application/epub+zip" href="/1.epub"/>
@@ -109,6 +114,7 @@ class OpdsTest {
                 "/opds" -> exchange.reply(200, ATOM)
                 "/f/1.epub" -> exchange.reply(200, "PK\u0003\u0004 test book")
                 "/f/1.pdf" -> exchange.reply(200, "<html>login</html>")
+                "/f/2.epub" -> exchange.replyForwarding("/f/1.epub?token=5")
                 "/search" -> exchange.reply(200, results(exchange.requestURI.query))
                 "/b/1" -> exchange.reply(200, BOOK_PAGE)
                 "/b/2" -> exchange.reply(200, AUDIO_PAGE)
@@ -269,6 +275,17 @@ class OpdsTest {
             assertTrue(target.readText().endsWith("test book"))
             val page = runCatching { client.download(book.files[1], target) {} }
             assertTrue(page.isFailure)
+        } finally {
+            target.delete()
+        }
+    }
+
+    @Test
+    fun downloadFollowsAPageThatForwardsToTheFile() = runBlocking {
+        val target = File.createTempFile("opds", ".epub")
+        try {
+            client("secret").download(Acquisition("$root/f/2.epub", "epub"), target) {}
+            assertTrue(target.readText().endsWith("test book"))
         } finally {
             target.delete()
         }

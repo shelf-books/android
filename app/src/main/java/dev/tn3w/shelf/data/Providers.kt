@@ -18,6 +18,8 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.decodeFromJsonElement
+import okhttp3.HttpUrl
+import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -49,7 +51,24 @@ val downloadClient by lazy { http.forDownloads() }
 fun OkHttpClient.forDownloads() = newBuilder()
     .readTimeout(DOWNLOAD_MINUTES, TimeUnit.MINUTES)
     .callTimeout(0, TimeUnit.MINUTES)
+    .apply { interceptors().add(0, Interceptor(::followForwardingPage)) }
     .build()
+
+private fun followForwardingPage(chain: Interceptor.Chain): Response {
+    val response = chain.proceed(chain.request())
+    val target = forwardedTo(response) ?: return response
+    response.close()
+    return chain.proceed(chain.request().newBuilder().url(target).build())
+}
+
+private fun forwardedTo(response: Response): HttpUrl? {
+    if ("html" !in response.header("Content-Type").orEmpty()) return null
+    val page = Jsoup.parse(response.peekBody(MAX_PAGE_BYTES).string())
+    val refresh = page.selectFirst("meta[http-equiv=refresh]")?.attr("content")
+    val address = refresh?.substringAfter("url=", "")?.ifEmpty { null } ?: return null
+    return response.request.url.resolve(address)
+}
+
 private val FORM = "application/x-www-form-urlencoded".toMediaType()
 private const val MAX_PAGE_BYTES = 5L * 1024 * 1024
 private val REGEX_TIME = 2.seconds
