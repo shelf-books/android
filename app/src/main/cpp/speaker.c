@@ -741,9 +741,8 @@ static void multiply_tile(const Product *product, int first) {
     }
 }
 
-static void multiply_part(void *argument, int index, int count) {
+static void multiply_part(void *argument, int index) {
     (void)index;
-    (void)count;
     Product *product = argument;
     for (;;) {
         int begin = atomic_fetch_add(&product->next, CHUNK);
@@ -867,8 +866,7 @@ static void attend_head(const Attention *attention, int token, int head, float *
     }
 }
 
-static void attend_part(void *argument, int index, int count) {
-    (void)count;
+static void attend_part(void *argument, int index) {
     Attention *attention = argument;
     Speaker *speaker = attention->speaker;
     float *scores = speaker->scores + (size_t)index * speaker->context;
@@ -986,9 +984,8 @@ typedef struct {
     atomic_int next;
 } Packing;
 
-static void pack_part(void *argument, int index, int count) {
+static void pack_part(void *argument, int index) {
     (void)index;
-    (void)count;
     Packing *packing = argument;
     Tensor *tensor = packing->tensor;
     int blocks = (int)(tensor->columns / BLOCK);

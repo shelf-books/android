@@ -3,6 +3,7 @@ project(shelf C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_VISIBILITY_PRESET hidden)
+add_compile_definitions(_GNU_SOURCE)
 add_compile_options(-O2 -g0)
 
 add_library(shelf SHARED jni.c dispatch.c)

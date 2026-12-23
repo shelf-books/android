@@ -1,10 +1,12 @@
 package dev.tn3w.shelf
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import dev.tn3w.shelf.data.Settings
@@ -55,6 +57,7 @@ data class Narration(
 
     fun lacksVoice(naturalInstalled: Boolean) = active && !natural && naturalInstalled
     val heard get() = work.takeIf { playing }
+    val needsProcessor get() = playing && !failed
 }
 
 val SPEECH_ATTRIBUTES = AudioAttributes.Builder()
@@ -74,7 +77,14 @@ abstract class Playback(protected val app: ShelfApp) {
         .setOnAudioFocusChangeListener { if (it < 0) pause() }
         .build()
 
+    private val wakeLock = app.getSystemService(PowerManager::class.java)
+        .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "shelf:playback")
+        .apply { setReferenceCounted(false) }
+
     init {
+        app.scope.launch {
+            current.map { it.needsProcessor }.distinctUntilChanged().collect(::keepAwake)
+        }
         var heard: Int? = null
         app.scope.launch {
             current.map { it.heard }.distinctUntilChanged().collect {
@@ -84,9 +94,13 @@ abstract class Playback(protected val app: ShelfApp) {
         }
     }
 
+    @SuppressLint("WakelockTimeout")
+    private fun keepAwake(needed: Boolean) =
+        if (needed) wakeLock.acquire() else wakeLock.release()
+
     private val sleepLeftMillis get() = sleepEndsAt - SystemClock.elapsedRealtime()
 
-    protected val volume
+    val volume
         get() = fadeVolume(sleepLeftMillis).takeIf { current.value.sleep is Sleep.After }
             ?: 1f
 

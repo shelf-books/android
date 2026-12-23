@@ -4,6 +4,7 @@ import android.os.Process
 import java.io.File
 
 private const val ANSWER_TOKENS = 24
+private const val BATCH = 32
 private const val END = "<|im_end|>"
 
 fun <T> withPriority(priority: Int, block: () -> T): T {
@@ -25,11 +26,17 @@ internal fun sharedPrefix(first: IntArray, second: IntArray): Int {
 class SpeakerModel private constructor(
     private var handle: Long,
     private val context: Int,
+    private val beforeBatch: () -> Unit,
 ) : AutoCloseable {
     private var fed = IntArray(0)
 
-    fun feed(tokens: IntArray, position: Int) =
-        check(feed(handle, tokens, position)) { "context full at $position" }
+    fun feed(tokens: IntArray, position: Int) {
+        for (start in tokens.indices step BATCH) {
+            beforeBatch()
+            val batch = tokens.copyOfRange(start, minOf(start + BATCH, tokens.size))
+            check(feed(handle, batch, position + start)) { "context full at $position" }
+        }
+    }
 
     fun scores(allowed: IntArray): FloatArray = score(handle, allowed)
 
@@ -62,12 +69,17 @@ class SpeakerModel private constructor(
     companion object {
         val available by lazy { runCatching { System.loadLibrary("shelf") }.isSuccess }
 
-        fun open(file: File, context: Int, threads: Int): SpeakerModel? {
+        fun open(
+            file: File,
+            context: Int,
+            threads: Int,
+            beforeBatch: () -> Unit = {},
+        ): SpeakerModel? {
             if (!available) return null
             val handle = withPriority(Process.THREAD_PRIORITY_BACKGROUND) {
                 load(file.path, context, threads)
             }
-            return if (handle == 0L) null else SpeakerModel(handle, context)
+            return if (handle == 0L) null else SpeakerModel(handle, context, beforeBatch)
         }
 
         @JvmStatic

@@ -237,19 +237,6 @@ static void convolve(Whisper *whisper, const Linear *conv, const float *input, i
     gelu_all(output, (size_t)outputs * conv->rows);
 }
 
-static float fast_exp(float value) {
-    float scaled = (value < -80 ? -80 : value) * 1.44269504f;
-    int whole = (int)scaled - 1;
-    float part = (scaled - (float)whole) * 0.69314718f;
-    float curve = 1 + part * (1 + part * (0.5f + part * (0.16666667f + part * (0.04166667f +
-                  part * (0.00833333f + part * 0.00138889f)))));
-    union {
-        int32_t bits;
-        float number;
-    } power = {(whole + 127) << 23};
-    return curve * power.number;
-}
-
 typedef struct {
     const float *query, *keys, *values;
     float *output, *focus;
@@ -262,13 +249,11 @@ static void attend(void *context, int task) {
     int past = job->causal_from < 0 ? job->past : job->causal_from + token + 1;
     const float *query = job->query + (size_t)token * width + head * HEAD;
     const float *keys = job->keys + head * HEAD, *values = job->values + head * HEAD;
-    float scores[AUDIO], largest = -INFINITY, total = 0, output[HEAD] = {0};
+    float scores[AUDIO], output[HEAD] = {0};
     for (int at = 0; at < past; at++) {
         scores[at] = dot(query, keys + (size_t)at * width, HEAD) * 0.125f;
-        largest = fmaxf(largest, scores[at]);
     }
-    for (int at = 0; at < past; at++) scores[at] = fast_exp(scores[at] - largest);
-    for (int at = 0; at < past; at++) total += scores[at];
+    float total = softmax(scores, past);
     for (int at = 0; at < past; at++) {
         float weight = scores[at] / total;
         const float *value = values + (size_t)at * width;

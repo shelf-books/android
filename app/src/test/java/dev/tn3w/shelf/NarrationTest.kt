@@ -24,4 +24,11 @@ class NarrationTest {
         val loading = Narration(work = 1, loading = true)
         assertFalse(loading.lacksVoice(naturalInstalled = true))
     }
+
+    @Test
+    fun keepsTheProcessorAwakeOnlyWhilePlaying() {
+        assertTrue(system.copy(playing = true).needsProcessor)
+        assertFalse(system.needsProcessor)
+        assertFalse(system.copy(playing = true, failed = true).needsProcessor)
+    }
 }

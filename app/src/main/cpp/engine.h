@@ -16,7 +16,8 @@
 #endif
 
 enum { TYPE_F32 = 0, TYPE_F16 = 1, TYPE_Q8_0 = 8, TYPE_I8 = 24, TYPE_I32 = 26 };
-enum { QBLOCK = 32, Q8_BYTES = 34, CHUNK = 16, MAX_TENSORS = 4096 };
+enum { CHUNKS_PER_THREAD = 8, SMALL_PRODUCT = 1 << 15 };
+enum { QBLOCK = 32, Q8_BYTES = 34, LANES = 4, MAX_TENSORS = 4096 };
 
 typedef struct {
     const char *name;
@@ -242,51 +243,111 @@ static const float *vector(const Engine *engine, const char *format, int number)
     return tensor && tensor->type == TYPE_F32 ? (const float *)tensor->data : NULL;
 }
 
+typedef float Lanes __attribute__((vector_size(16)));
+
+static Lanes load_lanes(const float *values) {
+    Lanes lanes;
+    memcpy(&lanes, values, sizeof lanes);
+    return lanes;
+}
+
+static float sum_of(Lanes lanes) {
+    return (lanes[0] + lanes[1]) + (lanes[2] + lanes[3]);
+}
+
 static float dot(const float *first, const float *second, int size) {
+    Lanes sums[4] = {{0}};
     int index = 0;
-    float sum = 0;
-#if defined(__aarch64__)
-    float32x4_t sums[4] = {vdupq_n_f32(0), vdupq_n_f32(0), vdupq_n_f32(0), vdupq_n_f32(0)};
     for (; index + 16 <= size; index += 16) {
-        for (int lane = 0; lane < 4; lane++) {
-            float32x4_t left = vld1q_f32(first + index + lane * 4);
-            sums[lane] = vfmaq_f32(sums[lane], left, vld1q_f32(second + index + lane * 4));
+        for (int part = 0; part < 4; part++) {
+            int at = index + part * LANES;
+            sums[part] += load_lanes(first + at) * load_lanes(second + at);
         }
     }
-    sum = vaddvq_f32(vaddq_f32(vaddq_f32(sums[0], sums[1]), vaddq_f32(sums[2], sums[3])));
-#endif
+    float sum = sum_of(sums[0] + sums[1] + sums[2] + sums[3]);
     for (; index < size; index++) sum += first[index] * second[index];
     return sum;
 }
 
-static int dot_q8(const int8_t *first, const int8_t *second) {
+static float fast_exp(float value) {
+    const float round = 12582912.0f;
+    value = value < -87.0f ? -87.0f : value;
+    value = value > 88.0f ? 88.0f : value;
+    float whole = (value * 1.44269504f + round) - round;
+    float part = value - whole * 0.693145752f - whole * 1.42860677e-6f;
+    float tail = 0.041666667f + part * (0.0083333333f + part * 0.0013888889f);
+    float result = 1 + part * (1 + part * (0.5f + part * (0.16666667f + part * tail)));
+    int32_t bits = ((int32_t)whole + 127) * (1 << 23);
+    float power;
+    memcpy(&power, &bits, sizeof power);
+    return result * power;
+}
+
+static float softmax(float *scores, int count) {
+#pragma clang fp reassociate(on)
+    float largest = scores[0], total = 0;
+    for (int index = 1; index < count; index++) {
+        largest = scores[index] > largest ? scores[index] : largest;
+    }
+    for (int index = 0; index < count; index++) {
+        scores[index] = fast_exp(scores[index] - largest);
+        total += scores[index];
+    }
+    return total;
+}
+
+#if defined(__aarch64__)
+static int32x4_t block_dot(const uint8_t *row, int8x16_t low, int8x16_t high) {
+    int8x16_t row_low = vld1q_s8((const int8_t *)row + 2);
+    int8x16_t row_high = vld1q_s8((const int8_t *)row + 18);
 #if defined(__ARM_FEATURE_DOTPROD)
-    int32x4_t sum = vdotq_s32(vdupq_n_s32(0), vld1q_s8(first), vld1q_s8(second));
-    sum = vdotq_s32(sum, vld1q_s8(first + 16), vld1q_s8(second + 16));
-    return vaddvq_s32(sum);
-#elif defined(__aarch64__)
-    int8x16_t low = vld1q_s8(first), high = vld1q_s8(first + 16);
-    int8x16_t other_low = vld1q_s8(second), other_high = vld1q_s8(second + 16);
-    int16x8_t products = vmull_s8(vget_low_s8(low), vget_low_s8(other_low));
-    products = vmlal_high_s8(products, low, other_low);
-    int16x8_t more = vmull_s8(vget_low_s8(high), vget_low_s8(other_high));
-    more = vmlal_high_s8(more, high, other_high);
-    return vaddvq_s32(vpadalq_s16(vpaddlq_s16(products), more));
+    return vdotq_s32(vdotq_s32(vdupq_n_s32(0), row_low, low), row_high, high);
 #else
-    int sum = 0;
-    for (int index = 0; index < QBLOCK; index++) sum += first[index] * second[index];
-    return sum;
+    int16x8_t first = vmull_s8(vget_low_s8(row_low), vget_low_s8(low));
+    int16x8_t second = vmull_s8(vget_low_s8(row_high), vget_low_s8(high));
+    first = vmlal_high_s8(first, row_low, low);
+    second = vmlal_high_s8(second, row_high, high);
+    return vpadalq_s16(vpaddlq_s16(first), second);
 #endif
 }
 
-static float row_q8(const uint8_t *row, const Quant *input, int blocks) {
-    float sum = 0;
+static void rows_q8(const uint8_t *row, size_t stride, const Quant *input, int blocks,
+                    float *sums) {
+    float32x4_t total = vdupq_n_f32(0);
     for (int block = 0; block < blocks; block++, row += Q8_BYTES) {
-        int product = dot_q8((const int8_t *)(row + 2), input[block].values);
-        sum += half(row) * input[block].scale * (float)product;
+        int8x16_t low = vld1q_s8(input[block].values);
+        int8x16_t high = vld1q_s8(input[block].values + 16);
+        int32x4_t products[LANES];
+        uint16_t scales[LANES];
+        for (int lane = 0; lane < LANES; lane++) {
+            products[lane] = block_dot(row + lane * stride, low, high);
+            memcpy(&scales[lane], row + lane * stride, sizeof *scales);
+        }
+        int32x4_t product = vpaddq_s32(vpaddq_s32(products[0], products[1]),
+                                       vpaddq_s32(products[2], products[3]));
+        float32x4_t scale = vcvt_f32_f16(vreinterpret_f16_u16(vld1_u16(scales)));
+        scale = vmulq_n_f32(scale, input[block].scale);
+        total = vfmaq_f32(total, scale, vcvtq_f32_s32(product));
     }
-    return sum;
+    vst1q_f32(sums, total);
 }
+#else
+static void rows_q8(const uint8_t *row, size_t stride, const Quant *input, int blocks,
+                    float *sums) {
+    for (int lane = 0; lane < LANES; lane++) {
+        const uint8_t *at = row + lane * stride;
+        sums[lane] = 0;
+        for (int block = 0; block < blocks; block++, at += Q8_BYTES) {
+            const int8_t *values = (const int8_t *)at + 2;
+            int product = 0;
+            for (int index = 0; index < QBLOCK; index++) {
+                product += values[index] * input[block].values[index];
+            }
+            sums[lane] += half(at) * input[block].scale * (float)product;
+        }
+    }
+}
+#endif
 
 static void quantize(const float *input, Quant *output, int size) {
     for (int block = 0; block < size / QBLOCK; block++, input += QBLOCK) {
@@ -316,24 +377,24 @@ typedef void (*Body)(void *context, int index);
 typedef struct {
     Body body;
     void *context;
-    int count;
+    int count, chunk;
     atomic_int next;
 } Range;
 
-static void range_part(void *argument, int index, int count) {
+static void range_part(void *argument, int index) {
     (void)index;
-    (void)count;
     Range *range = argument;
     for (;;) {
-        int begin = atomic_fetch_add(&range->next, CHUNK);
+        int begin = atomic_fetch_add(&range->next, range->chunk);
         if (begin >= range->count) return;
-        int end = begin + CHUNK < range->count ? begin + CHUNK : range->count;
+        int end = begin + range->chunk < range->count ? begin + range->chunk : range->count;
         for (int item = begin; item < end; item++) range->body(range->context, item);
     }
 }
 
 static void parallel(Engine *engine, int count, Body body, void *context) {
-    Range range = {body, context, count, 0};
+    int chunks = (engine->pool.count + 1) * CHUNKS_PER_THREAD;
+    Range range = {body, context, count, (count + chunks - 1) / chunks, 0};
     run(&engine->pool, range_part, &range);
 }
 
@@ -345,18 +406,41 @@ typedef struct {
     int count;
 } Product;
 
-static void product_row(void *context, int row) {
-    const Product *product = context;
+static void product_dense(const Product *product, int first, int rows, int token) {
+    const Linear *linear = product->linear;
+    const float *input = product->input + (size_t)token * linear->columns;
+    float *output = product->output + (size_t)token * linear->rows;
+    for (int row = first; row < first + rows; row++) {
+        const float *weights = linear->dense + (size_t)row * linear->columns;
+        output[row] = dot(weights, input, linear->columns);
+    }
+}
+
+static void product_quantized(const Product *product, int first, int rows, int token) {
     const Linear *linear = product->linear;
     int blocks = linear->columns / QBLOCK;
-    float bias = linear->bias ? linear->bias[row] : 0;
+    size_t stride = (size_t)blocks * Q8_BYTES;
+    const Quant *input = product->quants + (size_t)token * blocks;
+    float *output = product->output + (size_t)token * linear->rows + first;
+    const uint8_t *weights = linear->quantized + first * stride;
+    if (rows == LANES) return rows_q8(weights, stride, input, blocks, output);
+    for (int row = 0; row < rows; row++) {
+        float sums[LANES];
+        rows_q8(weights + row * stride, 0, input, blocks, sums);
+        output[row] = sums[0];
+    }
+}
+
+static void product_tile(void *context, int tile) {
+    const Product *product = context;
+    const Linear *linear = product->linear;
+    int first = tile * LANES;
+    int rows = linear->rows - first < LANES ? linear->rows - first : LANES;
     for (int token = 0; token < product->count; token++) {
-        float sum = linear->quantized
-            ? row_q8(linear->quantized + (size_t)row * blocks * Q8_BYTES,
-                     product->quants + (size_t)token * blocks, blocks)
-            : dot(linear->dense + (size_t)row * linear->columns,
-                  product->input + (size_t)token * linear->columns, linear->columns);
-        product->output[(size_t)token * linear->rows + row] = sum + bias;
+        if (linear->quantized) product_quantized(product, first, rows, token);
+        else product_dense(product, first, rows, token);
+        float *output = product->output + (size_t)token * linear->rows + first;
+        for (int row = 0; linear->bias && row < rows; row++) output[row] += linear->bias[first + row];
     }
 }
 
@@ -369,11 +453,17 @@ static void apply(Engine *engine, const Linear *linear, const float *input, int 
         }
     }
     Product product = {linear, input, engine->quants, output, count};
-    parallel(engine, linear->rows, product_row, &product);
+    int tiles = (linear->rows + LANES - 1) / LANES;
+    if ((int64_t)linear->rows * linear->columns * count >= SMALL_PRODUCT) {
+        parallel(engine, tiles, product_tile, &product);
+        return;
+    }
+    for (int tile = 0; tile < tiles; tile++) product_tile(&product, tile);
 }
 
 static void layer_norm(const float *input, float *output, int size, const float *weight,
                        const float *bias, float epsilon) {
+#pragma clang fp reassociate(on)
     float mean = 0, variance = 0;
     for (int index = 0; index < size; index++) mean += input[index];
     mean /= size;

@@ -83,9 +83,9 @@ ids are comma separated.
 ```sh
 NDK=~/Android/Sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin
 C=app/src/main/cpp
-$NDK/aarch64-linux-android26-clang -O2 -I$C -DVARIANT= -march=armv8.2-a+dotprod \
+$NDK/aarch64-linux-android26-clang -O2 -D_GNU_SOURCE -I$C -DVARIANT= -march=armv8.2-a+dotprod \
   -o bench-dot scripts/voices/bench.c $C/speaker.c -lm
-$NDK/aarch64-linux-android26-clang -O2 -I$C -DVARIANT= \
+$NDK/aarch64-linux-android26-clang -O2 -D_GNU_SOURCE -I$C -DVARIANT= \
   -o bench-base scripts/voices/bench.c $C/speaker.c -lm
 adb push bench-dot bench-base speaker.gguf prompt.ids /data/local/tmp/
 adb shell 'cd /data/local/tmp && ./bench-dot speaker.gguf prompt.ids 32 4'
@@ -104,3 +104,20 @@ and x86 builds use the scalar path.
 
 `libshelf.so` is byte-identical when built from two different checkout paths (all
 four ABIs, NDK 30.0.16248370, CMake 3.31.6).
+
+## Native speech benchmark
+
+`bench_pocket.c` speaks one chunk with `app/src/main/cpp/pocket.c`, reports speed and
+processor time and writes the speech as 24 kHz mono float PCM. `taskset` shows how it
+copes with the few cores Android leaves an app in the background.
+
+```sh
+$NDK/aarch64-linux-android26-clang -O2 -D_GNU_SOURCE -I$C -DVARIANT= \
+  -march=armv8.2-a+dotprod -o bench-pocket scripts/voices/bench_pocket.c $C/pocket.c -lm
+adb push bench-pocket shelf-tts-de-q8_0.gguf speech.ids /data/local/tmp/
+adb shell 'cd /data/local/tmp && taskset 3 ./bench-pocket \
+  shelf-tts-de-q8_0.gguf speech.ids alba 4 speech.pcm 3'
+```
+
+In the app, `adb logcat -s PocketOutput` shows for every passage how long generating it
+took, how much speech is in reserve and how often playback ran dry.

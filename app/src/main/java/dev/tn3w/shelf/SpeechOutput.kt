@@ -7,25 +7,29 @@ import android.os.Bundle
 import android.os.Process
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.util.Log
 import dev.tn3w.shelf.data.Age
 import dev.tn3w.shelf.data.Cast
 import dev.tn3w.shelf.data.Casting
 import dev.tn3w.shelf.data.Character
 import dev.tn3w.shelf.data.Gender
 import dev.tn3w.shelf.data.POCKET_RATE
+import dev.tn3w.shelf.data.PocketChunk
 import dev.tn3w.shelf.data.PocketModel
 import dev.tn3w.shelf.data.PocketText
 import dev.tn3w.shelf.data.Spoken
 import dev.tn3w.shelf.data.Voice
 import dev.tn3w.shelf.data.castOf
 import java.util.concurrent.LinkedBlockingQueue
-import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import android.speech.tts.Voice as SystemVoice
 
 private const val BUFFER_SECONDS = 1
+private const val FULL_SECONDS = 30
+private const val REFILL_SECONDS = 20
+private const val LOW_SECONDS = 10
+private const val RECOVERY_SECONDS = 5
 private const val POLL_MILLIS = 40L
-private const val RETRY_MILLIS = 10L
 private const val PARAGRAPH_PAUSE = 0.25f
 
 data class SpeechVoice(
@@ -39,17 +43,25 @@ internal fun voiceLabel(id: String) =
     id.split('_').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
 
 interface SpeechEvents {
+    val volume: Float
+
     fun started(tag: Int, index: Int)
 
     fun done(tag: Int, index: Int)
 }
 
+class Line(val isReady: () -> Boolean, val segments: () -> List<Spoken>)
+
 interface SpeechOutput {
+    val ahead: Int
+
+    val starving: Boolean
+
     val voices: List<SpeechVoice>
 
     val narrator: String
 
-    fun speak(tag: Int, index: Int, segments: List<Spoken>, flush: Boolean, volume: Float)
+    fun speak(tag: Int, index: Int, line: Line)
 
     fun stop()
 
@@ -104,6 +116,10 @@ class TtsOutput(
             ?: Voice(engine.voice?.name.orEmpty(), Gender.Unknown, Age.Adult),
     )
 
+    override val ahead = 3
+
+    override val starving = false
+
     override val voices = system.mapIndexed { index, voice ->
         val country = voice.locale.displayCountry.ifBlank { voice.locale.displayName }
         SpeechVoice(voice.name, "${index + 1}", country)
@@ -131,26 +147,17 @@ class TtsOutput(
         )
     }
 
-    override fun speak(
-        tag: Int,
-        index: Int,
-        segments: List<Spoken>,
-        flush: Boolean,
-        volume: Float,
-    ) {
+    override fun speak(tag: Int, index: Int, line: Line) {
         val params = Bundle().apply {
-            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume)
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, events.volume)
         }
+        val segments = line.segments()
         segments.forEachIndexed { part, segment ->
             val casting = caster.castingOf(segment.speaker)
             system.firstOrNull { it.name == casting.voice.id }?.let { engine.voice = it }
             engine.setPitch(casting.pitch)
-            val mode = if (flush && part == 0) {
-                TextToSpeech.QUEUE_FLUSH
-            } else {
-                TextToSpeech.QUEUE_ADD
-            }
-            engine.speak(segment.text, mode, params, "$tag:$index:$part:${segments.size}")
+            val id = "$tag:$index:$part:${segments.size}"
+            engine.speak(segment.text, TextToSpeech.QUEUE_ADD, params, id)
         }
     }
 
@@ -173,14 +180,20 @@ class TtsOutput(
     }
 }
 
-private class Request(
-    val tag: Int,
-    val index: Int,
-    val segments: List<Spoken>,
-    val volume: Float,
-)
+private class Request(val tag: Int, val index: Int, val line: Line)
 
-private class Marker(val frame: Long, val tag: Int, val index: Int, val start: Boolean)
+private class Effort {
+    var frames = 0
+    private var nanos = 0L
+    val millis get() = nanos / 1_000_000
+
+    fun <T> measure(block: () -> T): T {
+        val started = System.nanoTime()
+        return block().also { nanos += System.nanoTime() - started }
+    }
+}
+
+private class Due(val frame: Long, val marker: Marker)
 
 class PocketOutput(
     private val model: PocketModel,
@@ -196,7 +209,9 @@ class PocketOutput(
             ?: pool.first(),
     )
     private val queue = LinkedBlockingQueue<Request>()
-    private val markers = ArrayDeque<Marker>()
+    private val reserve =
+        SpeechReserve(FULL_SECONDS * POCKET_RATE, REFILL_SECONDS * POCKET_RATE)
+    private val due = ArrayDeque<Due>()
     private val track = AudioTrack.Builder()
         .setAudioAttributes(SPEECH_ATTRIBUTES)
         .setAudioFormat(
@@ -212,11 +227,19 @@ class PocketOutput(
 
     @Volatile private var tag = 0
 
-    @Volatile private var closed = false
+    @Volatile private var generating = false
     private var written = 0L
     private var base = 0L
     private var seed = 1L
-    private val worker = thread(name = "pocket") { loop() }
+    private var gaps = 0
+    private val workers = listOf(
+        worker("pocket", Process.THREAD_PRIORITY_FOREGROUND) { generate(queue.take()) },
+        worker("pocket-player", Process.THREAD_PRIORITY_AUDIO) { play() },
+    )
+
+    override val ahead = 24
+
+    override val starving get() = generating && isLow()
 
     override val voices = pool.map {
         SpeechVoice(it.id, voiceLabel(it.id), credit = it.credit)
@@ -224,25 +247,29 @@ class PocketOutput(
 
     override val narrator get() = caster.narrator.id
 
-    override fun speak(
-        tag: Int,
-        index: Int,
-        segments: List<Spoken>,
-        flush: Boolean,
-        volume: Float,
-    ) {
-        if (flush) stop()
+    private fun worker(name: String, priority: Int, step: () -> Unit) =
+        thread(name = name) {
+            runCatching { Process.setThreadPriority(priority) }
+            try {
+                while (true) step()
+            } catch (_: InterruptedException) {
+                return@thread
+            }
+        }
+
+    override fun speak(tag: Int, index: Int, line: Line) {
         this.tag = tag
-        queue += Request(tag, index, segments, volume)
+        queue += Request(tag, index, line)
     }
 
     override fun stop() {
         queue.clear()
         tag = -1
+        reserve.clear()
         synchronized(track) {
             track.pause()
             track.flush()
-            markers.clear()
+            due.clear()
             written = 0
             base = head()
         }
@@ -257,47 +284,101 @@ class PocketOutput(
     override fun recast(characters: List<Character>) = caster.recast(characters)
 
     override fun close() {
-        closed = true
         stop()
-        worker.join()
+        workers.forEach(Thread::interrupt)
+        workers.forEach(Thread::join)
         track.release()
         model.close()
     }
 
-    private fun loop() {
-        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
-        while (!closed) {
-            val request = queue.poll(POLL_MILLIS, TimeUnit.MILLISECONDS)
-            fire()
-            if (request != null && request.tag == tag) render(request)
+    private fun holds(seconds: Int) = reserve.frames >= seconds * POCKET_RATE
+
+    private fun isLow() = !holds(LOW_SECONDS)
+
+    private fun generate(request: Request) {
+        if (request.tag != tag) return
+        generating = true
+        try {
+            render(request)
+        } finally {
+            generating = false
         }
     }
 
     private fun render(request: Request) {
-        mark(request, start = true)
-        track.setVolume(request.volume)
-        for (segment in request.segments) {
+        val isWanted = { request.tag == tag }
+        val canWait = { isWanted() && !isLow() }
+        while (canWait() && !request.line.isReady()) Thread.sleep(POLL_MILLIS)
+        val start = Marker(request.tag, request.index, start = true)
+        if (!reserve.put(start, isWanted)) return
+        val effort = Effort()
+        for (segment in request.line.segments()) {
             val voice = caster.castingOf(segment.speaker).voice.id
             for (chunk in text.chunks(segment.text)) {
-                if (request.tag != tag || !model.start(voice, chunk, seed++)) return
-                while (request.tag == tag) write(model.next() ?: break, request.tag)
+                if (!say(chunk, voice, request.tag, effort)) return
             }
         }
-        write(FloatArray((POCKET_RATE * PARAGRAPH_PAUSE).toInt()), request.tag)
-        mark(request, start = false)
+        val pause = FloatArray((POCKET_RATE * PARAGRAPH_PAUSE).toInt())
+        reserve.put(Sound(request.tag, pause), isWanted)
+        reserve.put(Marker(request.tag, request.index, start = false), isWanted)
+        report(effort)
     }
 
-    private fun mark(request: Request, start: Boolean) = synchronized(track) {
-        if (request.tag == tag) {
-            markers.addLast(Marker(written, request.tag, request.index, start))
+    private fun say(
+        chunk: PocketChunk,
+        voice: String,
+        owner: Int,
+        effort: Effort,
+    ): Boolean {
+        val isWanted = { owner == tag }
+        if (!isWanted() ||
+            !effort.measure { model.start(voice, chunk, seed++) }
+        ) {
+            return false
+        }
+        while (true) {
+            val samples = effort.measure { model.next() } ?: return true
+            effort.frames += samples.size
+            if (!reserve.put(Sound(owner, samples.copyOf()), isWanted)) return false
         }
     }
 
-    private fun write(samples: FloatArray, owner: Int) {
+    private fun report(effort: Effort) = Log.d(
+        "PocketOutput",
+        "${effort.frames * 1000L / POCKET_RATE} ms of speech in ${effort.millis} ms, " +
+            "${reserve.frames / POCKET_RATE} s in reserve, ${track.underrunCount} gaps",
+    )
+
+    private fun recoverFromGap() {
+        if (track.underrunCount == gaps) return
+        gaps = track.underrunCount
+        val owner = tag
+        val isStillWanted = { owner == tag && generating }
+        while (isStillWanted() && !holds(RECOVERY_SECONDS)) Thread.sleep(POLL_MILLIS)
+    }
+
+    private fun play() {
+        recoverFromGap()
+        val waiting = synchronized(track) { due.isNotEmpty() }
+        when (val piece = reserve.take(if (waiting) POLL_MILLIS else Long.MAX_VALUE)) {
+            is Sound -> write(piece)
+
+            is Marker -> synchronized(track) {
+                if (piece.tag == tag) due += Due(written, piece)
+            }
+
+            null -> Unit
+        }
+        fire()
+    }
+
+    private fun write(sound: Sound) {
+        val samples = sound.samples
         var offset = 0
-        while (offset < samples.size && owner == tag) {
+        while (offset < samples.size) {
             val count = synchronized(track) {
-                if (owner != tag) return
+                if (sound.tag != tag) return
+                track.setVolume(events.volume)
                 if (track.playState != AudioTrack.PLAYSTATE_PLAYING) track.play()
                 val mode = AudioTrack.WRITE_NON_BLOCKING
                 track.write(samples, offset, samples.size - offset, mode)
@@ -306,7 +387,7 @@ class PocketOutput(
             if (count < 0) return
             offset += count
             fire()
-            if (offset < samples.size) Thread.sleep(RETRY_MILLIS)
+            if (offset < samples.size) Thread.sleep(POLL_MILLIS)
         }
     }
 
@@ -315,11 +396,9 @@ class PocketOutput(
     private fun fire() {
         val reached = synchronized(track) {
             val head = head() - base
-            val due = mutableListOf<Marker>()
-            while (markers.firstOrNull()?.let { it.frame <= head } == true) {
-                due += markers.removeFirst()
-            }
-            due
+            val count =
+                due.indexOfFirst { it.frame > head }.takeIf { it >= 0 } ?: due.size
+            List(count) { due.removeFirst().marker }
         }
         for (marker in reached) {
             if (marker.start) {

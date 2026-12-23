@@ -23,12 +23,14 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.coroutineContext
 
 private const val STYLE_SAMPLE = 400
@@ -39,6 +41,7 @@ private const val READY_MILLIS = 30_000L
 private const val SAVE_EVERY = 8
 private const val SPEAKER_CONTEXT = 2048
 private const val SPEAKER_THREADS = 3
+private const val YIELD_MILLIS = 100L
 
 @Serializable
 private class VoiceCache(
@@ -53,13 +56,14 @@ class Voicing(
     work: Int,
     private val passages: List<Passage>,
     private val model: File,
+    private val isSpeechStarving: () -> Boolean,
 ) {
     private val paragraphs = paragraphsOf(passages)
     private val starts = IntArray(paragraphs.size).also { starts ->
         passages.asReversed().forEach { starts[it.paragraph] = it.offset }
     }
     private val style = quoteStyleOf(paragraphs.take(STYLE_SAMPLE))
-    private val parts = arrayOfNulls<List<Utterance>>(paragraphs.size)
+    private val parts = ConcurrentHashMap<Int, List<Utterance>>()
     private val speakers = ConcurrentHashMap<Int, List<String?>>()
     private val cacheFile = app.library.voiceCache(work)
     private val wanted = MutableStateFlow(0)
@@ -89,14 +93,16 @@ class Voicing(
     private fun withUnknown(characters: List<Character>) =
         listOf(Character(UNKNOWN_SPEAKER)) + characters
 
-    private fun utterances(paragraph: Int) = parts[paragraph]
-        ?: utterancesOf(paragraphs[paragraph], style).also { parts[paragraph] = it }
+    private fun utterances(paragraph: Int) =
+        parts.getOrPut(paragraph) { utterancesOf(paragraphs[paragraph], style) }
 
     private fun hasDialogue(paragraph: Int) =
         utterances(paragraph).any { it.kind == Utterance.Kind.Dialogue }
 
     private fun isReady(paragraph: Int) =
         speakers.containsKey(paragraph) || !hasDialogue(paragraph)
+
+    fun knowsSpeakers(passage: Int) = finished || isReady(passages[passage].paragraph)
 
     fun follow(passage: Int) {
         passages.getOrNull(passage)?.let { wanted.value = it.paragraph }
@@ -126,11 +132,16 @@ class Voicing(
         job.cancel()
     }
 
+    private fun yieldToSpeech(context: CoroutineContext) {
+        while (context.isActive && isSpeechStarving()) Thread.sleep(YIELD_MILLIS)
+    }
+
     private suspend fun direct() {
-        val speaker =
-            checkNotNull(SpeakerModel.open(model, SPEAKER_CONTEXT, SPEAKER_THREADS)) {
-                "cannot load ${model.name}"
-            }
+        val context = coroutineContext
+        val opened = SpeakerModel.open(model, SPEAKER_CONTEXT, SPEAKER_THREADS) {
+            yieldToSpeech(context)
+        }
+        val speaker = checkNotNull(opened) { "cannot load ${model.name}" }
         speaker.use {
             val tokenizer = Tokenizer.from(ggufMetadata(model))
             val attributor = Attributor(

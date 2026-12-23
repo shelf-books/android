@@ -10,7 +10,7 @@
 
 enum { LATENT = 32, HEAD = 64 };
 enum { UPSAMPLE = 16, MIMI_CONTEXT = 250, MIN_FRAMES = 6, MAX_LAYERS = 32, MAX_BLOCKS = 8 };
-enum { FADE = 120, SCRATCH = 1 << 18, SPAN = 64 };
+enum { FADE = 120, SCRATCH = 1 << 18, SPAN = 64, MAX_TOKENS = 512, GROWTH = 256 };
 
 typedef struct {
     Linear in_proj, out_proj, up, down;
@@ -21,6 +21,7 @@ typedef struct {
     Layer layers[MAX_LAYERS];
     int count, width, heads, hidden, context, capacity, length;
     float *keys, *values;
+    const Tensor *voice;
 } Stack;
 
 typedef struct {
@@ -69,7 +70,7 @@ struct Pocket {
     uint64_t random;
     float temperature;
 
-    float *x, *normed, *mixed, *attended, *hidden, *buffer, *left, *right;
+    float *x, *normed, *mixed, *attended, *hidden, *buffer, *left, *right, *rotations;
 };
 
 static int config_int(const Pocket *pocket, const char *section, const char *key) {
@@ -96,23 +97,33 @@ static int config_int(const Pocket *pocket, const char *section, const char *key
 }
 
 static float silu(float value) {
-    return value / (1.0f + expf(-value));
+    return value / (1.0f + fast_exp(-value));
 }
 
 static float gelu(float value) {
     float inner = 0.7978845608f * (value + 0.044715f * value * value * value);
-    return 0.5f * value * (1.0f + tanhf(inner));
+    return value / (1.0f + fast_exp(-2.0f * inner));
 }
 
 static float elu(float value) {
-    return value > 0 ? value : expf(value) - 1.0f;
+    float curve = fast_exp(value) - 1.0f;
+    return value > 0 ? value : curve;
 }
 
-static void rotate(float *head, int position) {
+static void prepare_rotations(float *rotations, int position, int count) {
     for (int pair = 0; pair < HEAD / 2; pair++) {
         float frequency = expf(-logf(10000.0f) * 2.0f * pair / HEAD);
-        float angle = (float)position * frequency;
-        float cosine = cosf(angle), sine = sinf(angle);
+        for (int token = 0; token < count; token++) {
+            float angle = (float)(position + token) * frequency;
+            rotations[token * HEAD + pair * 2] = cosf(angle);
+            rotations[token * HEAD + pair * 2 + 1] = sinf(angle);
+        }
+    }
+}
+
+static void rotate(float *restrict head, const float *restrict rotation) {
+    for (int pair = 0; pair < HEAD / 2; pair++) {
+        float cosine = rotation[pair * 2], sine = rotation[pair * 2 + 1];
         float real = head[pair * 2], imaginary = head[pair * 2 + 1];
         head[pair * 2] = real * cosine - imaginary * sine;
         head[pair * 2 + 1] = real * sine + imaginary * cosine;
@@ -136,17 +147,11 @@ static void attend(void *context, int task) {
     const float *query = attention->mixed + (size_t)token * 3 * stack->width + head * HEAD;
     size_t layer = (size_t)attention->layer * stack->capacity * stack->width;
     float scores[4096];
-    float largest = -INFINITY;
     for (int past = first; past <= position; past++) {
         size_t at = layer + (size_t)(past % stack->capacity) * stack->width + head * HEAD;
         scores[past - first] = dot(query, stack->keys + at, HEAD) * 0.125f;
-        largest = fmaxf(largest, scores[past - first]);
     }
-    float total = 0;
-    for (int past = first; past <= position; past++) {
-        scores[past - first] = expf(scores[past - first] - largest);
-        total += scores[past - first];
-    }
+    float total = softmax(scores, position - first + 1);
     float *output = attention->output + (size_t)token * stack->width + head * HEAD;
     memset(output, 0, HEAD * sizeof(float));
     for (int past = first; past <= position; past++) {
@@ -168,13 +173,13 @@ static void add_scaled(float *target, const float *update, const float *scale, i
     }
 }
 
-static void store(Stack *stack, int layer, const float *mixed, int count) {
+static void store(Stack *stack, int layer, float *mixed, const float *rotations, int count) {
     for (int token = 0; token < count; token++) {
         int position = stack->length + token;
-        float *row = (float *)mixed + (size_t)token * 3 * stack->width;
+        float *row = mixed + (size_t)token * 3 * stack->width;
         for (int head = 0; head < stack->heads; head++) {
-            rotate(row + head * HEAD, position);
-            rotate(row + stack->width + head * HEAD, position);
+            rotate(row + head * HEAD, rotations + token * HEAD);
+            rotate(row + stack->width + head * HEAD, rotations + token * HEAD);
         }
         size_t at = ((size_t)layer * stack->capacity + position % stack->capacity) * stack->width;
         memcpy(stack->keys + at, row + stack->width, stack->width * sizeof(float));
@@ -184,6 +189,7 @@ static void store(Stack *stack, int layer, const float *mixed, int count) {
 
 static void forward(Pocket *pocket, Stack *stack, float *x, int count) {
     int width = stack->width;
+    prepare_rotations(pocket->rotations, stack->length, count);
     for (int index = 0; index < stack->count; index++) {
         const Layer *layer = &stack->layers[index];
         for (int token = 0; token < count; token++) {
@@ -191,7 +197,7 @@ static void forward(Pocket *pocket, Stack *stack, float *x, int count) {
                        layer->norm1, layer->norm1_bias, 1e-5f);
         }
         apply(&pocket->engine, &layer->in_proj, pocket->normed, count, pocket->mixed);
-        store(stack, index, pocket->mixed, count);
+        store(stack, index, pocket->mixed, pocket->rotations, count);
         Attention attention = {stack, index, count, stack->length, pocket->mixed,
                                pocket->attended};
         parallel(&pocket->engine, count * stack->heads, attend, &attention);
@@ -244,12 +250,14 @@ static int load_stack(const Pocket *pocket, Stack *stack, const char *prefix, in
 
 static void reserve(Stack *stack, int capacity) {
     if (capacity <= stack->capacity) return;
+    capacity = (capacity + GROWTH - 1) / GROWTH * GROWTH;
     size_t size = (size_t)stack->count * capacity * stack->width * sizeof(float);
     free(stack->keys);
     free(stack->values);
     stack->keys = malloc(size);
     stack->values = malloc(size);
     stack->capacity = capacity;
+    stack->voice = NULL;
 }
 
 static void reorder_conv(const Tensor *tensor, Conv *conv) {
@@ -310,23 +318,44 @@ static int load_convt(const Pocket *pocket, ConvT *conv, int index, int stride) 
     return 1;
 }
 
-static void dot4(const float *weight, const float *input, size_t stride, int size,
-                 float *sums) {
-    int index = 0;
-#if defined(__aarch64__)
-    float32x4_t totals[4] = {vdupq_n_f32(0), vdupq_n_f32(0), vdupq_n_f32(0), vdupq_n_f32(0)};
-    for (; index + 4 <= size; index += 4) {
-        float32x4_t values = vld1q_f32(weight + index);
-        for (int row = 0; row < 4; row++) {
-            float32x4_t other = vld1q_f32(input + row * stride + index);
-            totals[row] = vfmaq_f32(totals[row], values, other);
+static void dot_tile(const float *weights, size_t weight_stride, const float *inputs,
+                     size_t input_stride, int size, float (*sums)[LANES]) {
+    Lanes totals[LANES][LANES] = {{{0}}};
+    for (int index = 0; index + LANES <= size; index += LANES) {
+        Lanes values[LANES];
+        for (int step = 0; step < LANES; step++) values[step] = load_lanes(inputs + step * input_stride + index);
+        for (int out = 0; out < LANES; out++) {
+            Lanes weight = load_lanes(weights + out * weight_stride + index);
+            for (int step = 0; step < LANES; step++) totals[out][step] += weight * values[step];
         }
     }
-    for (int row = 0; row < 4; row++) sums[row] += vaddvq_f32(totals[row]);
-#endif
-    for (; index < size; index++) {
-        for (int row = 0; row < 4; row++) sums[row] += weight[index] * input[row * stride + index];
+    for (int out = 0; out < LANES; out++) {
+        for (int step = 0; step < LANES; step++) sums[out][step] += sum_of(totals[out][step]);
     }
+}
+
+typedef struct {
+    const float *weights, *inputs;
+    size_t weight_stride, input_stride;
+    int size, outs, steps;
+} Patch;
+
+static void add_products(const Patch *patch, float (*sums)[LANES]) {
+    if (patch->outs == LANES && patch->steps == LANES && patch->size % LANES == 0) {
+        dot_tile(patch->weights, patch->weight_stride, patch->inputs, patch->input_stride,
+                 patch->size, sums);
+        return;
+    }
+    for (int out = 0; out < patch->outs; out++) {
+        for (int step = 0; step < patch->steps; step++) {
+            sums[out][step] += dot(patch->weights + out * patch->weight_stride,
+                                   patch->inputs + step * patch->input_stride, patch->size);
+        }
+    }
+}
+
+static int at_most_lanes(int left) {
+    return left < LANES ? left : LANES;
 }
 
 typedef struct {
@@ -339,26 +368,24 @@ typedef struct {
 static void conv_item(void *context, int item) {
     const ConvJob *job = context;
     const Conv *conv = job->conv;
-    int out = item / job->spans, first = item % job->spans * SPAN;
+    int first_out = item / job->spans * LANES, first = item % job->spans * SPAN;
     int last = first + SPAN < job->steps ? first + SPAN : job->steps;
-    size_t stride = (size_t)conv->stride * conv->in;
-    for (int step = first; step < last; step += 4) {
-        float sums[4] = {0, 0, 0, 0};
-        int rows = last - step < 4 ? last - step : 4;
+    size_t kernel_size = (size_t)conv->kernel * conv->in;
+    Patch patch = {.weight_stride = kernel_size, .input_stride = (size_t)conv->stride * conv->in,
+                   .size = conv->in, .outs = at_most_lanes(conv->out - first_out)};
+    for (int step = first; step < last; step += LANES) {
+        float sums[LANES][LANES] = {{0}};
+        patch.steps = at_most_lanes(last - step);
         for (int tap = 0; tap < conv->kernel; tap++) {
-            const float *weight = conv->weight + ((size_t)out * conv->kernel + tap) * conv->in;
-            const float *input =
+            patch.weights = conv->weight + first_out * kernel_size + (size_t)tap * conv->in;
+            patch.inputs =
                 job->input + (size_t)(step * conv->stride + tap * conv->dilation) * conv->in;
-            if (rows == 4) {
-                dot4(weight, input, stride, conv->in, sums);
-                continue;
-            }
-            for (int row = 0; row < rows; row++) {
-                sums[row] += dot(weight, input + row * stride, conv->in);
-            }
+            add_products(&patch, sums);
         }
-        for (int row = 0; row < rows; row++) {
-            job->output[(size_t)(step + row) * conv->out + out] = sums[row] + conv->bias[out];
+        for (int row = 0; row < patch.steps; row++) {
+            float *output = job->output + (size_t)(step + row) * conv->out + first_out;
+            const float *bias = conv->bias + first_out;
+            for (int out = 0; out < patch.outs; out++) output[out] = sums[out][row] + bias[out];
         }
     }
 }
@@ -370,7 +397,7 @@ static int conv_forward(Pocket *pocket, Conv *conv, const float *input, int step
     memcpy(pocket->buffer + history, input, (size_t)steps * conv->in * sizeof(float));
     int outputs = steps / conv->stride, spans = (outputs + SPAN - 1) / SPAN;
     ConvJob job = {conv, pocket->buffer, output, outputs, spans};
-    parallel(&pocket->engine, conv->out * spans, conv_item, &job);
+    parallel(&pocket->engine, (conv->out + LANES - 1) / LANES * spans, conv_item, &job);
     memcpy(conv->previous, pocket->buffer + (size_t)steps * conv->in, history * sizeof(float));
     return outputs;
 }
@@ -378,23 +405,19 @@ static int conv_forward(Pocket *pocket, Conv *conv, const float *input, int step
 static void convt_item(void *context, int item) {
     const ConvJob *job = context;
     const ConvT *conv = job->conv;
-    int out = item;
-    for (int step = 0; step < job->steps; step += 4) {
-        int rows = job->steps - step < 4 ? job->steps - step : 4;
-        const float *input = job->input + (size_t)step * conv->in;
+    int first_out = item * LANES;
+    Patch patch = {.weight_stride = conv->in, .input_stride = conv->in, .size = conv->in,
+                   .outs = at_most_lanes(conv->out - first_out)};
+    for (int step = 0; step < job->steps; step += LANES) {
+        patch.steps = at_most_lanes(job->steps - step);
+        patch.inputs = job->input + (size_t)step * conv->in;
         for (int tap = 0; tap < conv->kernel; tap++) {
-            const float *weight = conv->weight + ((size_t)tap * conv->out + out) * conv->in;
-            float sums[4] = {0, 0, 0, 0};
-            if (rows == 4) {
-                dot4(weight, input, conv->in, conv->in, sums);
-            } else {
-                for (int row = 0; row < rows; row++) {
-                    sums[row] = dot(weight, input + (size_t)row * conv->in, conv->in);
-                }
-            }
-            for (int row = 0; row < rows; row++) {
-                size_t at = (size_t)((step + row) * conv->stride + tap) * conv->out + out;
-                job->output[at] += sums[row];
+            float sums[LANES][LANES] = {{0}};
+            patch.weights = conv->weight + ((size_t)tap * conv->out + first_out) * conv->in;
+            add_products(&patch, sums);
+            for (int row = 0; row < patch.steps; row++) {
+                size_t at = (size_t)((step + row) * conv->stride + tap) * conv->out + first_out;
+                for (int out = 0; out < patch.outs; out++) job->output[at + out] += sums[out][row];
             }
         }
     }
@@ -407,7 +430,7 @@ static int convt_forward(Pocket *pocket, ConvT *conv, const float *input, int st
         memcpy(output + (size_t)at * conv->out, conv->bias, conv->out * sizeof(float));
     }
     ConvJob job = {conv, input, output, steps, 1};
-    parallel(&pocket->engine, conv->out, convt_item, &job);
+    parallel(&pocket->engine, (conv->out + LANES - 1) / LANES, convt_item, &job);
     for (int at = 0; at < tail * conv->out; at++) output[at] += conv->partial[at];
     for (int at = 0; at < tail; at++) {
         for (int out = 0; out < conv->out; out++) {
@@ -568,7 +591,8 @@ static int load_mimi(Pocket *pocket) {
 
 static size_t allocate(Pocket *pocket) {
     int width = pocket->flow.width > 1024 ? pocket->flow.width : 1024;
-    size_t tokens = 512;
+    size_t tokens = MAX_TOKENS;
+    pocket->rotations = calloc(tokens * HEAD, sizeof(float));
     pocket->x = calloc(tokens * width, sizeof(float));
     pocket->normed = calloc(tokens * width, sizeof(float));
     pocket->attended = calloc(tokens * width, sizeof(float));
@@ -639,7 +663,7 @@ void pocket_close(Pocket *pocket) {
     float *buffers[] = {pocket->upsample, pocket->upsample_partial, pocket->x,
                         pocket->normed,   pocket->attended,         pocket->mixed,
                         pocket->hidden,   pocket->buffer,           pocket->left,
-                        pocket->right};
+                        pocket->right,    pocket->rotations};
     for (size_t index = 0; index < sizeof buffers / sizeof *buffers; index++) free(buffers[index]);
     close_engine(&pocket->engine);
     free(pocket);
@@ -654,6 +678,9 @@ static int load_voice(Pocket *pocket, const char *voice, int extra) {
     int length;
     memcpy(&length, offset->data, 4);
     reserve(flow, length + extra);
+    flow->length = length;
+    if (flow->voice == offset) return 1;
+    flow->voice = NULL;
     for (int layer = 0; layer < flow->count; layer++) {
         snprintf(format, sizeof format, "voice.%s.%%d.cache", voice);
         const Tensor *cache = findf(&pocket->engine, format, layer);
@@ -665,7 +692,7 @@ static int load_voice(Pocket *pocket, const char *voice, int extra) {
             flow->values[at + index] = half(cache->data + (plane + index) * 2);
         }
     }
-    flow->length = length;
+    flow->voice = offset;
     return 1;
 }
 
@@ -692,7 +719,7 @@ static void reset_mimi(Pocket *pocket) {
 
 int pocket_start(Pocket *pocket, const char *voice, const int32_t *tokens, int count,
                  int frames_after_eos, float temperature, uint64_t seed) {
-    if (count < 1 || count > 512) return 0;
+    if (count < 1 || count > MAX_TOKENS) return 0;
     int frames = (int)ceilf(((float)count / 3.0f + 2.0f) * 12.5f);
     if (!load_voice(pocket, voice, count + frames + 1)) return 0;
     for (int token = 0; token < count; token++) {

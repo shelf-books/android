@@ -27,7 +27,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-private const val AHEAD = 3
 private const val POCKET_THREADS = 4
 private const val LOG_TAG = "Narrator"
 
@@ -73,13 +72,15 @@ class Narrator(app: ShelfApp) :
     private var source: Source? = null
     private var passages = emptyList<Passage>()
     private var chapters = emptyList<Pair<Chapter, Int>>()
-    private var output: SpeechOutput? = null
+
+    @Volatile private var output: SpeechOutput? = null
     private var voicing: Voicing? = null
     private var casting: Job? = null
     private var language = ""
 
     @Volatile private var generation = 0
     private var anchor = 0
+    private var queued = 0
     private var pending = false
 
     fun open(work: Int, title: String, loaded: Source) {
@@ -166,7 +167,9 @@ class Narrator(app: ShelfApp) :
 
     private fun startVoicing(work: Int) {
         val model = app.models.installed("speaker") ?: return
-        voicing = Voicing(app, work, passages, app.models.fileOf(model))
+        voicing = Voicing(app, work, passages, app.models.fileOf(model)) {
+            output?.starving == true
+        }
         watchCast()
     }
 
@@ -183,16 +186,16 @@ class Narrator(app: ShelfApp) :
     }
 
     override fun started(tag: Int, index: Int) {
-        if (tag == generation) app.scope.launch(Dispatchers.Main) { started(index) }
+        app.scope.launch(Dispatchers.Main) { if (tag == generation) started(index) }
     }
 
     override fun done(tag: Int, index: Int) {
-        if (tag == generation) app.scope.launch(Dispatchers.Main) { finished(index) }
+        app.scope.launch(Dispatchers.Main) { if (tag == generation) finished(index) }
     }
 
     private fun started(index: Int) {
         moveTo(index)
-        enqueue(index + AHEAD)
+        enqueueAhead()
         save()
     }
 
@@ -223,14 +226,22 @@ class Narrator(app: ShelfApp) :
         }
     }
 
-    private fun segments(index: Int) =
-        voicing?.segments(index) ?: listOf(Spoken(passages[index].text, null))
+    private fun lineAt(index: Int): Line {
+        val voices = voicing
+        val plain = listOf(Spoken(passages[index].text, null))
+        return Line(
+            isReady = { voices?.knowsSpeakers(index) ?: true },
+            segments = { voices?.segments(index) ?: plain },
+        )
+    }
 
-    private fun enqueue(index: Int, flush: Boolean = false) {
+    private fun enqueueAhead() {
         val speech = output ?: return
-        if (index >= passages.size) return
-        if (sleepsBefore(index)) return
-        speech.speak(generation, index, segments(index), flush, volume)
+        val last = (current.value.index + speech.ahead).coerceAtMost(passages.lastIndex)
+        while (queued <= last && !sleepsBefore(queued)) {
+            speech.speak(generation, queued, lineAt(queued))
+            queued++
+        }
     }
 
     private fun lacksVoice() =
@@ -274,7 +285,9 @@ class Narrator(app: ShelfApp) :
     private fun speakFrom(index: Int) {
         generation++
         anchor = index
-        for (offset in 0 until AHEAD) enqueue(index + offset, flush = offset == 0)
+        queued = index
+        output?.stop()
+        enqueueAhead()
     }
 
     override fun seek(index: Int) {
@@ -331,6 +344,7 @@ class Narrator(app: ShelfApp) :
     override fun setSleep(sleep: Sleep) {
         anchor = current.value.index
         super.setSleep(sleep)
+        if (current.value.playing && !current.value.preparing) enqueueAhead()
     }
 
     private fun save() {
