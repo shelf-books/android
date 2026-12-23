@@ -287,6 +287,8 @@
     <string name="scroll_slower">Derulează mai încet</string>
     <string name="scroll_faster">Derulează mai repede</string>
     <string name="two_pages">Două pagini pe ecrane late</string>
+    <string name="pdf_text">Afișează ca text</string>
+    <string name="pdf_text_hint">Text continuu cu fontul și mărimea alese de tine în locul paginilor originale.</string>
     <string name="rtl_pages">Ordinea paginilor de la dreapta la stânga</string>
     <string name="rtl_pages_hint">Întoarce paginile de la dreapta la stânga, ca în manga și în cărțile în arabă sau ebraică.</string>
     <string name="brightness_swipe">Glisează pentru luminozitate</string>

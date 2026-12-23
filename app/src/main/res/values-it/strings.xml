@@ -287,6 +287,8 @@
     <string name="scroll_slower">Scorri più lentamente</string>
     <string name="scroll_faster">Scorri più velocemente</string>
     <string name="two_pages">Due pagine sugli schermi larghi</string>
+    <string name="pdf_text">Mostra come testo</string>
+    <string name="pdf_text_hint">Testo scorrevole con il tuo carattere e la tua dimensione al posto delle pagine originali.</string>
     <string name="rtl_pages">Pagine da destra a sinistra</string>
     <string name="rtl_pages_hint">Gira le pagine da destra a sinistra, come nei manga o nei libri in arabo o ebraico.</string>
     <string name="brightness_swipe">Scorri per la luminosità</string>

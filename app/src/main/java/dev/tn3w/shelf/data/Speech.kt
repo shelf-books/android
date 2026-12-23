@@ -250,8 +250,6 @@ private fun piecesOf(document: TextDocument) =
 
 fun speechOf(document: TextDocument) = passagesOf(spokenPieces(piecesOf(document)))
 
-fun speechOf(pages: List<String>) = passagesOf(spokenPieces(pagePieces(pages)))
-
 fun allPassages(document: TextDocument) = passagesOf(piecesOf(document))
 
 fun textOf(document: Document): TextDocument? = when (document) {
@@ -263,6 +261,7 @@ fun textOf(document: Document): TextDocument? = when (document) {
 fun textOf(pages: List<String>) = TextDocument(
     pageParagraphs(pages).map { page -> page.map { Block(it) } },
     emptyList(),
+    paged = true,
 )
 
 internal val ABBREVIATION = Regex(
@@ -316,11 +315,6 @@ fun paragraphsOf(passages: List<Passage>): List<String> {
     }
     return paragraphs.map(StringBuilder::toString)
 }
-
-private fun pagePieces(pages: List<String>) =
-    pageParagraphs(pages).flatMapIndexed { index, page ->
-        page.mapIndexed { line, text -> Piece(text, section = index, opens = line == 0) }
-    }
 
 private fun pageParagraphs(pages: List<String>): List<List<String>> {
     val linesPerPage = pages.map { page ->

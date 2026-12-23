@@ -32,7 +32,7 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 - 🎧 **Listen**: play your own audiobooks with chapters and the spoken sentence highlighted
   in your ebook, or let your phone read any ebook aloud, also in Android Auto.
 - 📖 **Read your files**: EPUB, Kindle, PDF, comics, Word and more, with highlights, notes
-  and night pages.
+  and night pages. PDFs lose their empty margins and can be read as flowing text.
 - 🔎 **Find any book**: search forgives typos and finds titles, authors, series and ISBNs
   in airplane mode.
 - 🔥 **Your reading year**: daily and yearly goals, streaks, monthly stats and a yearly

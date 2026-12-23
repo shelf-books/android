@@ -277,6 +277,8 @@
     <string name="scroll_slower">Πιο αργή κύλιση</string>
     <string name="scroll_faster">Πιο γρήγορη κύλιση</string>
     <string name="two_pages">Δύο σελίδες σε πλατιές οθόνες</string>
+    <string name="pdf_text">Εμφάνιση ως κείμενο</string>
+    <string name="pdf_text_hint">Συνεχές κείμενο με τη δική σας γραμματοσειρά και μέγεθος αντί για τις αρχικές σελίδες.</string>
     <string name="rtl_pages">Σελίδες από δεξιά προς αριστερά</string>
     <string name="rtl_pages_hint">Γύρισμα σελίδων από δεξιά προς αριστερά, όπως στα manga και στα αραβικά ή εβραϊκά βιβλία.</string>
     <string name="brightness_swipe">Σάρωση για φωτεινότητα</string>

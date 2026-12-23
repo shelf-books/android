@@ -264,6 +264,8 @@
     <string name="scroll_slower">Langsamer scrollen</string>
     <string name="scroll_faster">Schneller scrollen</string>
     <string name="two_pages">Zwei Seiten auf breiten Bildschirmen</string>
+    <string name="pdf_text">Als Text anzeigen</string>
+    <string name="pdf_text_hint">Fließtext in deiner eigenen Schrift und Größe statt der Originalseiten.</string>
     <string name="rtl_pages">Seiten von rechts nach links</string>
     <string name="rtl_pages_hint">Blättert von rechts nach links wie bei Manga oder arabischen und hebräischen Büchern.</string>
     <string name="brightness_swipe">Wischen für Helligkeit</string>

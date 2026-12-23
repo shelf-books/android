@@ -267,6 +267,8 @@
     <string name="scroll_slower">Cuộn chậm hơn</string>
     <string name="scroll_faster">Cuộn nhanh hơn</string>
     <string name="two_pages">Hai trang trên màn hình rộng</string>
+    <string name="pdf_text">Hiển thị dạng văn bản</string>
+    <string name="pdf_text_hint">Văn bản liền mạch với phông chữ và cỡ chữ của bạn thay cho các trang gốc.</string>
     <string name="rtl_pages">Thứ tự trang từ phải sang trái</string>
     <string name="rtl_pages_hint">Lật trang từ phải sang trái, như trong manga và sách tiếng Ả Rập hoặc tiếng Do Thái.</string>
     <string name="brightness_swipe">Vuốt để chỉnh độ sáng</string>

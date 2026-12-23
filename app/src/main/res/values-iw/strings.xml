@@ -287,6 +287,8 @@
     <string name="scroll_slower">גלילה איטית יותר</string>
     <string name="scroll_faster">גלילה מהירה יותר</string>
     <string name="two_pages">שני עמודים במסכים רחבים</string>
+    <string name="pdf_text">הצגה כטקסט</string>
+    <string name="pdf_text_hint">טקסט רציף בגופן ובגודל שבחרת במקום העמודים המקוריים.</string>
     <string name="rtl_pages">סדר עמודים מימין לשמאל</string>
     <string name="rtl_pages_hint">דפדוף מימין לשמאל, כמו במנגה ובספרים בערבית או בעברית.</string>
     <string name="brightness_swipe">החלקה לבהירות</string>

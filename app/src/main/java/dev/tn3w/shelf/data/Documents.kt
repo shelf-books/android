@@ -6,10 +6,12 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import androidx.annotation.ChecksSdkIntAtLeast
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry
 import org.apache.commons.compress.archivers.sevenz.SevenZFile
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
@@ -74,6 +76,8 @@ internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
 private val PAGED_FORMATS = setOf("pdf", "7z", "tar")
 private val COVER_IMAGES = setOf("jpg", "jpeg", "png", "gif", "webp")
 private const val COVER_WIDTH = 600
+private const val CROP_WIDTH = 200
+private const val CROP_SAMPLES = 12
 private val PLAIN_TEXT = setOf("txt", "text", "md", "markdown")
 private val HTML = setOf("html", "htm", "xhtml")
 private val SIGNATURES = mapOf(
@@ -150,6 +154,7 @@ class TextDocument(
     val chapters: List<Chapter>,
     private val resources: Resources = Resources { null },
     val rightToLeft: Boolean = false,
+    val paged: Boolean = false,
 ) : Document {
     fun image(path: String) = runCatching { resources.bytes(path) }.getOrNull()
 
@@ -161,7 +166,7 @@ interface PagedDocument : Document {
     val rightToLeft: Boolean
         get() = false
 
-    fun page(index: Int, width: Int, height: Int): Any
+    fun page(index: Int, width: Int, height: Int, whole: Boolean = false): Any
 
     fun isWide(index: Int): Boolean
 }
@@ -174,13 +179,51 @@ class PdfDocument(file: File) : PagedDocument {
         .getOrThrow()
     override val pageCount = renderer.pageCount
 
-    override fun page(index: Int, width: Int, height: Int): Bitmap =
+    @get:ChecksSdkIntAtLeast(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    val hasTexts get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+
+    private val areas = mutableMapOf<Int, Area?>()
+    private val commonArea by lazy {
+        val count = minOf(pageCount, CROP_SAMPLES)
+        val samples = List(count) { (2 * it + 1) * pageCount / (2 * count) }
+        commonArea(samples.mapNotNull { runCatching { printed(it) }.getOrNull() })
+    }
+
+    private fun printed(index: Int) = areas.getOrPut(index) {
+        renderer.openPage(index).use { page ->
+            val height = CROP_WIDTH * page.height / page.width
+            val bitmap = blankPage(CROP_WIDTH, height.coerceIn(1, 4 * CROP_WIDTH))
+            page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+            val pixels = IntArray(bitmap.width * bitmap.height)
+            bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+            printedArea(pixels, bitmap.width)?.padded()
+        }
+    }
+
+    private fun cropped(index: Int) = printed(index)?.union(commonArea) ?: commonArea
+
+    private fun PdfRenderer.Page.rect(area: Area) = RectF(
+        area.left * width, area.top * height, area.right * width, area.bottom * height,
+    )
+
+    private fun blankPage(width: Int, height: Int) =
+        Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+            .apply { eraseColor(Color.WHITE) }
+
+    override fun page(index: Int, width: Int, height: Int, whole: Boolean): Bitmap =
         synchronized(renderer) {
+            val area = if (whole) Area() else cropped(index)
             renderer.openPage(index).use { page ->
-                val (fitWidth, fitHeight) = fit(page.width, page.height, width, height)
-                Bitmap.createBitmap(fitWidth, fitHeight, Bitmap.Config.ARGB_8888).also {
-                    it.eraseColor(Color.WHITE)
-                    page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                val source = page.rect(area)
+                val (fitWidth, fitHeight) =
+                    fit(source.width(), source.height(), width, height)
+                val target = RectF(0f, 0f, fitWidth.toFloat(), fitHeight.toFloat())
+                val matrix = Matrix().apply {
+                    setRectToRect(source, target, Matrix.ScaleToFit.FILL)
+                }
+                val mode = PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                blankPage(fitWidth, fitHeight).also {
+                    page.render(it, null, matrix, mode)
                 }
             }
         }
@@ -198,27 +241,32 @@ class PdfDocument(file: File) : PagedDocument {
         left: Float,
         top: Float,
     ) = synchronized(renderer) {
+        val area = cropped(index)
         renderer.openPage(index).use { page ->
             val slot = if (spine == 0f) width else width / 2
-            val (fitWidth, fitHeight) = fit(page.width, page.height, slot, height)
+            val source = page.rect(area)
+            val (fitWidth, fitHeight) = fit(source.width(), source.height(), slot, height)
             val x = (width - fitWidth - spine * fitWidth) / 2
-            val area = RectF(0f, 0f, page.width.toFloat(), page.height.toFloat())
+            val y = (height - fitHeight) / 2f
+            val target = RectF(x, y, x + fitWidth, y + fitHeight)
             val matrix = Matrix().apply {
-                setScale(fitWidth / area.width(), fitHeight / area.height())
-                postTranslate(x, (height - fitHeight) / 2f)
+                setRectToRect(source, target, Matrix.ScaleToFit.FILL)
                 postScale(scale, scale)
                 postTranslate(left, top)
-                mapRect(area)
             }
+            val visible = Rect()
+            matrix.mapRect(source)
+            source.round(visible)
             Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
-                Canvas(it).drawRect(area, Paint().apply { color = Color.WHITE })
-                page.render(it, null, matrix, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                if (!visible.intersect(0, 0, width, height)) return@also
+                Canvas(it).drawRect(visible, Paint().apply { color = Color.WHITE })
+                page.render(it, visible, matrix, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
             }
         }
     }
 
     fun texts(): List<String>? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return null
+        if (!hasTexts) return null
         return synchronized(renderer) {
             List(pageCount) { index ->
                 renderer.openPage(index).use { page ->
@@ -287,7 +335,7 @@ class ComicDocument(names: List<String>, private val resources: Resources) :
             ?.let { runCatching { resources.bytes(it) }.getOrNull() }
             ?.let(::readsRightToLeft) == true
 
-    override fun page(index: Int, width: Int, height: Int) =
+    override fun page(index: Int, width: Int, height: Int, whole: Boolean) =
         checkNotNull(resources.image(pages[index])) { "missing page" }
 
     override fun isWide(index: Int): Boolean {
@@ -386,9 +434,14 @@ internal fun readsRightToLeft(comicInfo: ByteArray) =
 internal fun naturalSortKey(name: String) =
     name.lowercase().replace(DIGITS) { it.value.padStart(20, '0') }
 
-private fun fit(width: Int, height: Int, maxWidth: Int, maxHeight: Int): Pair<Int, Int> {
+private fun fit(
+    width: Float,
+    height: Float,
+    maxWidth: Int,
+    maxHeight: Int,
+): Pair<Int, Int> {
     require(width > 0 && height > 0) { "Empty page" }
-    val scale = minOf(maxWidth.toFloat() / width, maxHeight.toFloat() / height)
+    val scale = minOf(maxWidth / width, maxHeight / height)
     return (width * scale).roundToInt().coerceAtLeast(1) to
         (height * scale).roundToInt().coerceAtLeast(1)
 }
@@ -473,7 +526,7 @@ fun writeCover(book: File, target: File): Boolean = runCatching {
     if (!comic && format !in PAGED_FORMATS) return false
     (openDocument(book) as PagedDocument).use { document ->
         if (document.pageCount == 0) return false
-        when (val page = document.page(0, COVER_WIDTH, COVER_WIDTH * 3 / 2)) {
+        when (val page = document.page(0, COVER_WIDTH, COVER_WIDTH * 3 / 2, true)) {
             is Bitmap -> target.outputStream().use {
                 page.compress(Bitmap.CompressFormat.JPEG, 90, it)
             }

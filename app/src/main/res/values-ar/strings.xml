@@ -316,6 +316,8 @@
     <string name="scroll_slower">تمرير أبطأ</string>
     <string name="scroll_faster">تمرير أسرع</string>
     <string name="two_pages">صفحتان على الشاشات العريضة</string>
+    <string name="pdf_text">عرض كنص</string>
+    <string name="pdf_text_hint">نص متدفق بالخط والحجم اللذين تختارهما بدلًا من الصفحات الأصلية.</string>
     <string name="rtl_pages">ترتيب الصفحات من اليمين إلى اليسار</string>
     <string name="rtl_pages_hint">تقليب الصفحات من اليمين إلى اليسار، كما في المانغا والكتب العربية أو العبرية.</string>
     <string name="brightness_swipe">السحب لضبط السطوع</string>

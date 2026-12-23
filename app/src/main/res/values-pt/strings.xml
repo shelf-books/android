@@ -287,6 +287,8 @@
     <string name="scroll_slower">Rolar mais devagar</string>
     <string name="scroll_faster">Rolar mais rápido</string>
     <string name="two_pages">Duas páginas em telas largas</string>
+    <string name="pdf_text">Mostrar como texto</string>
+    <string name="pdf_text_hint">Texto corrido com sua própria fonte e tamanho em vez das páginas originais.</string>
     <string name="rtl_pages">Páginas da direita para a esquerda</string>
     <string name="rtl_pages_hint">Vire as páginas da direita para a esquerda, como em mangás ou livros em árabe e hebraico.</string>
     <string name="brightness_swipe">Deslizar para o brilho</string>

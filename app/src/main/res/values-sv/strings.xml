@@ -264,6 +264,8 @@
     <string name="scroll_slower">Rulla långsammare</string>
     <string name="scroll_faster">Rulla snabbare</string>
     <string name="two_pages">Två sidor på breda skärmar</string>
+    <string name="pdf_text">Visa som text</string>
+    <string name="pdf_text_hint">Flytande text i ditt eget typsnitt och din egen storlek i stället för originalsidorna.</string>
     <string name="rtl_pages">Sidor från höger till vänster</string>
     <string name="rtl_pages_hint">Bläddra från höger till vänster som i manga eller arabiska och hebreiska böcker.</string>
     <string name="brightness_swipe">Svep för ljusstyrka</string>

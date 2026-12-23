@@ -98,7 +98,7 @@ class SpeechTest {
         )
         for ((before, line) in lines) {
             val page = listOf(prose("Ann").trim(), "${prose("Ann").trim()} $before", line)
-            val text = speechOf(listOf(page.joinToString("\n"))).map { it.text }
+            val text = speechOf(textOf(listOf(page.joinToString("\n")))).map { it.text }
             val joined = "$before ${line.substringBefore(',').substringBefore(')')}"
             assertTrue(text.toString(), text.any { it.contains(joined) })
         }
@@ -208,7 +208,7 @@ class SpeechTest {
         val pages = (1..8).map { page ->
             "BOOK TITLE\n${prose("Hal${'a' + page}").trim()}\n$page"
         }
-        val text = speechOf(pages).map { it.text }
+        val text = speechOf(textOf(pages)).map { it.text }
         assertFalse(text.any { it.contains("BOOK TITLE") })
         assertTrue(text.none { it.trim().all(Char::isDigit) })
         assertTrue(text.toString(), text.isNotEmpty())

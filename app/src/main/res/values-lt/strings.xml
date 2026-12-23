@@ -297,6 +297,8 @@
     <string name="scroll_slower">Slinkti lėčiau</string>
     <string name="scroll_faster">Slinkti greičiau</string>
     <string name="two_pages">Du puslapiai plačiuose ekranuose</string>
+    <string name="pdf_text">Rodyti kaip tekstą</string>
+    <string name="pdf_text_hint">Ištisinis tekstas jūsų pasirinktu šriftu ir dydžiu vietoj originalių puslapių.</string>
     <string name="rtl_pages">Puslapiai iš dešinės į kairę</string>
     <string name="rtl_pages_hint">Verskite puslapius iš dešinės į kairę, kaip mangoje ir arabų ar hebrajų knygose.</string>
     <string name="brightness_swipe">Ryškumas braukiant</string>

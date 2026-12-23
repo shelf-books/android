@@ -282,6 +282,8 @@
     <string name="scroll_slower">Прокручивать медленнее</string>
     <string name="scroll_faster">Прокручивать быстрее</string>
     <string name="two_pages">Две страницы на широких экранах</string>
+    <string name="pdf_text">Показывать как текст</string>
+    <string name="pdf_text_hint">Сплошной текст с вашим шрифтом и размером вместо исходных страниц.</string>
     <string name="rtl_pages">Страницы справа налево</string>
     <string name="rtl_pages_hint">Листать страницы справа налево, как в манге или книгах на арабском и иврите.</string>
     <string name="brightness_swipe">Яркость свайпом</string>

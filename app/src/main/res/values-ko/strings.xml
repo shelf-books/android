@@ -255,6 +255,8 @@
     <string name="scroll_slower">스크롤 느리게</string>
     <string name="scroll_faster">스크롤 빠르게</string>
     <string name="two_pages">넓은 화면에서 두 페이지 보기</string>
+    <string name="pdf_text">텍스트로 보기</string>
+    <string name="pdf_text_hint">원본 페이지 대신 원하는 글꼴과 크기로 이어지는 텍스트를 표시합니다.</string>
     <string name="rtl_pages">오른쪽에서 왼쪽으로 넘기기</string>
     <string name="rtl_pages_hint">만화나 아랍어·히브리어 책처럼 페이지를 오른쪽에서 왼쪽으로 넘깁니다.</string>
     <string name="brightness_swipe">밝기 스와이프</string>

@@ -240,6 +240,7 @@ data class Progress(
     val listened: Boolean = false,
     val spoken: Int = 0,
     val read: Float? = null,
+    val asText: Boolean = false,
 ) {
     val fraction
         get() = read ?: if (pages > 0) (page + 1f) / pages else null
@@ -260,6 +261,19 @@ data class Progress(
 
     fun pageIn(count: Int) = (page.toLong() * count / pages.coerceAtLeast(1)).toInt()
         .coerceIn(0, (count - 1).coerceAtLeast(0))
+
+    fun onPage() = if (section == page) {
+        copy(listened = false)
+    } else {
+        copy(section = page, offset = 0, listened = false, spoken = 0)
+    }
+
+    fun placedIn(document: TextDocument) = if (document.paged) onPage() else this
+
+    fun viewedLike(other: Progress?): Progress {
+        if (other == null) return this
+        return copy(rightToLeft = other.rightToLeft, asText = other.asText)
+    }
 }
 
 fun Audiobook.readTo(progress: Progress, timeline: Timeline? = null): Audiobook {
@@ -274,7 +288,10 @@ data class Bookmark(
     val offset: Int = 0,
     val page: Int = 0,
     val excerpt: String = "",
-)
+) {
+    fun placedIn(document: TextDocument) =
+        if (document.paged && section != page) copy(section = page, offset = 0) else this
+}
 
 enum class ThemeMode(@StringRes val label: Int) {
     System(R.string.theme_system),
@@ -1220,7 +1237,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun saveListened(work: Int, progress: Progress) = readingStore.change {
-        it.withProgress(work, progress, listenedPages(it.progress[work], progress))
+        val before = it.progress[work]
+        val pagesRead = listenedPages(before, progress)
+        it.withProgress(work, progress.viewedLike(before), pagesRead)
     }
 
     suspend fun changeBookmarks(work: Int, change: (List<Bookmark>) -> List<Bookmark>) =

@@ -276,6 +276,8 @@
     <string name="scroll_slower">నెమ్మదిగా స్క్రోల్ చేయండి</string>
     <string name="scroll_faster">వేగంగా స్క్రోల్ చేయండి</string>
     <string name="two_pages">వెడల్పైన స్క్రీన్‌లపై రెండు పేజీలు</string>
+    <string name="pdf_text">వచనంగా చూపించు</string>
+    <string name="pdf_text_hint">అసలు పేజీలకు బదులుగా మీరు ఎంచుకున్న ఫాంట్, పరిమాణంలో ప్రవహించే వచనం.</string>
     <string name="rtl_pages">కుడి నుండి ఎడమకు పేజీ క్రమం</string>
     <string name="rtl_pages_hint">మాంగా లేదా అరబిక్, హీబ్రూ పుస్తకాల్లాగా పేజీలను కుడి నుండి ఎడమకు తిప్పండి.</string>
     <string name="brightness_swipe">ప్రకాశం కోసం స్వైప్ చేయండి</string>

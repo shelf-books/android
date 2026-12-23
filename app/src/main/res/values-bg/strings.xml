@@ -277,6 +277,8 @@
     <string name="scroll_slower">По-бавно превъртане</string>
     <string name="scroll_faster">По-бързо превъртане</string>
     <string name="two_pages">Две страници на широки екрани</string>
+    <string name="pdf_text">Показване като текст</string>
+    <string name="pdf_text_hint">Преливащ се текст с избран от вас шрифт и размер вместо оригиналните страници.</string>
     <string name="rtl_pages">Ред на страниците отдясно наляво</string>
     <string name="rtl_pages_hint">Прелистване отдясно наляво, както в мангата и в арабските или еврейските книги.</string>
     <string name="brightness_swipe">Плъзгане за яркост</string>

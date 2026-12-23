@@ -277,6 +277,8 @@
     <string name="scroll_slower">Daha yavaş kaydır</string>
     <string name="scroll_faster">Daha hızlı kaydır</string>
     <string name="two_pages">Geniş ekranlarda iki sayfa</string>
+    <string name="pdf_text">Metin olarak göster</string>
+    <string name="pdf_text_hint">Özgün sayfalar yerine kendi yazı tipiniz ve boyutunuzla akan metin.</string>
     <string name="rtl_pages">Sağdan sola sayfa sırası</string>
     <string name="rtl_pages_hint">Mangada ve Arapça ya da İbranice kitaplarda olduğu gibi sayfaları sağdan sola çevir.</string>
     <string name="brightness_swipe">Parlaklık için kaydır</string>

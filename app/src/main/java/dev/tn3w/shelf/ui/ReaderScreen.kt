@@ -145,7 +145,19 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
             Opened.Ready(progress, openDocument(library.bookFile(progress.file)))
         }.getOrDefault(Opened.Failed)
     }
-    val opened = flow { emit(opening.await()) }
+    private val text = viewModelScope.async(Dispatchers.IO, CoroutineStart.LAZY) {
+        val ready = opening.await() as? Opened.Ready ?: return@async null
+        runSuspendCatching { textOf(ready.document) }.getOrNull()
+            ?.takeIf { it.sections.any(List<Block>::isNotEmpty) }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val opened = library.progress.map { it[work]?.asText == true }
+        .distinctUntilChanged()
+        .transformLatest {
+            emit(null)
+            emit(openedAs(it))
+        }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
     var chrome by mutableStateOf(false)
     var showChapters by mutableStateOf(false)
@@ -171,8 +183,8 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
         .debounce { if (it.length < MIN_QUERY) 0 else SEARCH_DELAY }
         .distinctUntilChanged()
         .mapLatest { needle ->
-            val document = (opening.await() as? Opened.Ready)?.document
-            Hits(needle, (document as? TextDocument)?.find(needle).orEmpty())
+            if (needle.length < MIN_QUERY) return@mapLatest Hits(needle)
+            Hits(needle, text.await()?.find(needle).orEmpty())
         }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Eagerly, Hits())
@@ -185,6 +197,24 @@ private class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
 
     val synced = library.synced.map { it?.takeIf { (synced) -> synced == work }?.second }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private suspend fun openedAs(asText: Boolean): Opened {
+        val ready = opening.await() as? Opened.Ready ?: return Opened.Failed
+        val document = if (asText) text.await() else null
+        val progress = library.progressOf(work) ?: ready.progress
+        return Opened.Ready(progress, document ?: ready.document)
+    }
+
+    fun showText(progress: Progress) {
+        detached {
+            library.saveProgress(work, progress.copy(asText = true))
+            if (text.await() != null) return@detached
+            library.saveProgress(work, progress)
+            withContext(Dispatchers.Main) { toast(R.string.no_text) }
+        }
+    }
+
+    fun showPages(progress: Progress) = save(progress.copy(asText = false), pagesRead = 0)
 
     fun sync() = app.syncWithKoreader(work)
 
@@ -935,11 +965,19 @@ private class PageMarks(
     fun on(pages: IntRange) = placed.filter { it.second in pages }.map { it.first }
 }
 
-private fun textMarks(bookmarks: List<Bookmark>, pages: List<TextPage>) = PageMarks(
-    bookmarks.map { it to pages.indexAt(it.section, it.offset) },
+private fun textMarks(
+    bookmarks: List<Bookmark>,
+    pages: List<TextPage>,
+    document: TextDocument,
+) = PageMarks(
+    bookmarks.map {
+        val place = it.placedIn(document)
+        it to pages.indexAt(place.section, place.offset)
+    },
 ) { index ->
     val page = pages[index]
-    Bookmark(page.section, page.start, index, pageExcerpt(page.text))
+    val number = if (document.paged) page.section else index
+    Bookmark(page.section, page.start, number, pageExcerpt(page.text))
 }
 
 @Composable
@@ -957,7 +995,9 @@ private fun TextReader(
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val hits by viewModel.hits.collectAsStateWithLifecycle()
-    var position by remember { mutableStateOf(viewModel.stored.value ?: progress) }
+    var position by remember {
+        mutableStateOf((viewModel.stored.value ?: progress).placedIn(document))
+    }
     val docked = if (viewModel.listening()) READER_BAR else 0.dp
     val bottom = maxOf(margin, docked)
     val before = remember(document) { charactersBefore(document.sections) }
@@ -1008,10 +1048,10 @@ private fun TextReader(
             }
             return@BoxWithConstraints
         }
-        fun pageOf(progress: Progress) = if (progress.listened) {
-            progress.pageIn(current.size)
-        } else {
-            current.indexAt(progress.section, progress.offset)
+        fun pageOf(progress: Progress): Int {
+            val place = progress.placedIn(document)
+            if (place.listened) return place.pageIn(current.size)
+            return current.indexAt(place.section, place.offset)
         }
         val initial = remember(current) { pageOf(position) }
         val chapters = remember(document, current) {
@@ -1019,7 +1059,8 @@ private fun TextReader(
                 chapter.title to current.indexOfFirst { it.section >= chapter.section }
             }
         }
-        val marks = remember(bookmarks, current) { textMarks(bookmarks, current) }
+        val marks =
+            remember(bookmarks, current) { textMarks(bookmarks, current, document) }
         val origin = Offset(horizontal.toFloat(), if (scroll) 0f else topPixels.toFloat())
         val scrolled = rememberScrolledPages(initial, current.size)
         val spreads = remember(current.size, twoPages) {
@@ -1080,18 +1121,20 @@ private fun TextReader(
         fun pageProgress(index: Int): Progress {
             val page = current[index]
             val following = current.getOrNull(pager.pagesWith(index).last + 1)
-            val start = Progress(
-                progress.file,
-                page.section,
-                page.start,
-                index,
-                current.size,
+            val start = progress.copy(
+                section = page.section,
+                offset = page.start,
+                page = if (document.paged) page.section else index,
+                pages = if (document.paged) document.sections.size else current.size,
+                listened = false,
+                spoken = 0,
                 read = shareRead(before, following),
             )
             val top = if (restored) topOffset(index) else null
             if (top != null) return start.copy(offset = page.start + top)
             val next = following?.let { Progress(progress.file, it.section, it.start) }
-            return keptPosition(viewModel.stored.value, start, next)
+            val stored = viewModel.stored.value?.placedIn(document)
+            return keptPosition(stored, start, next)
         }
         LaunchedEffect(current, scroll) {
             if (!scroll) return@LaunchedEffect
@@ -1145,6 +1188,8 @@ private fun TextReader(
                 position = pageProgress(pager.currentPage)
                 viewModel.listen(state.title) { sourceOf(document, position) }
             },
+            onTextView = { viewModel.showPages(pageProgress(pager.currentPage)) }
+                .takeIf { document.paged },
             highlightsSpoken = true,
             zoom = zoom,
             doubleTapZoom = false,
@@ -1770,7 +1815,7 @@ private fun PagedReader(
             pages = count,
             rightToLeft = rightToLeft,
             read = ((pager.pagesWith(page).last + 1f) / count).takeIf { count > 0 },
-        )
+        ).onPage()
         val width = constraints.maxWidth
         val height = constraints.maxHeight
         val docked = if (listening) READER_BAR else 0.dp
@@ -1785,10 +1830,11 @@ private fun PagedReader(
             pageOf = { shown(it.page) },
             onListen = {
                 state.viewModel.listen(state.title) {
-                    val pdf = document as? PdfDocument
-                    pdf?.let { sourceOf(it, progressAt(pager.currentPage)) }
+                    sourceOf(document, progressAt(pager.currentPage))
                 }
             }.takeIf { document is PdfDocument || hasAudio },
+            onTextView = { state.viewModel.showText(progressAt(pager.currentPage)) }
+                .takeIf { document is PdfDocument && document.hasTexts },
             zoom = zoom,
             rightToLeft = rightToLeft,
             onDirection = {
@@ -2189,6 +2235,7 @@ private fun Pages(
     doubleTapZoom: Boolean = true,
     rightToLeft: Boolean = false,
     onDirection: (() -> Unit)? = null,
+    onTextView: (() -> Unit)? = null,
     spoken: Int? = null,
     scrollPage: ScrollPage = ScrollPage(),
     percentAt: (Int) -> Int = { (it + 1) * 100 / maxOf(1, pager.pageCount) },
@@ -2418,7 +2465,8 @@ private fun Pages(
                         timeLeft(
                             viewModel.pace, chapters, pager.shown.last, pager.pageCount,
                         ),
-                        state.onFontScale?.let { { showText = true } },
+                        { showText = true }
+                            .takeIf { state.onFontScale != null || onTextView != null },
                         onAutoScroll = {
                             chrome = false
                             autoScroll = AutoScroll.Moving
@@ -2451,8 +2499,8 @@ private fun Pages(
                     )
                 }
             }
-            state.onFontScale?.let { scale ->
-                if (showText) TextSheet(scale) { showText = false }
+            if (showText) {
+                TextSheet(state.onFontScale, onTextView) { showText = false }
             }
             if (showChapters) {
                 ContentsSheet(
@@ -2698,9 +2746,20 @@ private fun ReaderBottomBar(
 }
 
 @Composable
-private fun TextSheet(onFontScale: (Float) -> Unit, onDismiss: () -> Unit) {
+private fun TextSheet(
+    onFontScale: ((Float) -> Unit)?,
+    onTextView: (() -> Unit)?,
+    onDismiss: () -> Unit,
+) {
     val (settings, update) = rememberSettings() ?: return
-    Sheet(onDismiss, stringResource(R.string.text_size), padded = false) {
+    val title = stringResource(R.string.text_size).takeIf { onFontScale != null }
+    Sheet(onDismiss, title, padded = false) {
+        onTextView?.let { toggle ->
+            SwitchRow(R.string.pdf_text, R.string.pdf_text_hint, onFontScale != null) {
+                toggle()
+            }
+        }
+        if (onFontScale == null) return@Sheet
         Row(
             Modifier.fillMaxWidth().padding(horizontal = ScreenPadding - 12.dp),
             verticalAlignment = Alignment.CenterVertically,

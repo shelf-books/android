@@ -1,5 +1,6 @@
 package dev.tn3w.shelf.data
 
+import dev.tn3w.shelf.sourceOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -263,5 +264,35 @@ class ReadAlongTest {
         val progress = Progress("1.pdf", page = 0, pages = 2)
         assertEquals(1, progress.following(line(0, 0, section = 1), paged = true).page)
         assertEquals(listOf(0, 1), allPassages(document).map(Passage::section))
+    }
+
+    @Test
+    fun pdfPositionsStayOnTheirPageInTheTextView() {
+        val document = textOf(listOf(SENTENCES[0], SENTENCES[1]))
+        val turned = Progress("1.pdf", section = 0, offset = 7, page = 1, spoken = 3)
+        val expected = turned.copy(section = 1, offset = 0, spoken = 0)
+
+        assertEquals(expected, turned.placedIn(document))
+        assertEquals(expected.copy(offset = 5), expected.copy(offset = 5).onPage())
+        assertEquals(turned, turned.placedIn(TextDocument(emptyList(), emptyList())))
+        assertEquals(Bookmark(1, 0, 1), Bookmark(page = 1).placedIn(document))
+    }
+
+    @Test
+    fun readingAPdfAloudKeepsPageAndSentence() {
+        val document = textOf(listOf(SENTENCES[0], SENTENCES[1]))
+        val source = sourceOf(document, Progress("1.pdf", page = 1, pages = 2))!!
+        val spoken = source.progressAt(source.start)
+
+        assertEquals(1, source.passages[source.start].section)
+        assertEquals(1 to 1, spoken.section to spoken.page)
+    }
+
+    @Test
+    fun listeningKeepsTheChosenView() {
+        val viewed = Progress("1.pdf", rightToLeft = true, asText = true)
+        val heard = Progress("1.pdf", page = 4).viewedLike(viewed)
+
+        assertEquals(viewed.copy(page = 4), heard)
     }
 }

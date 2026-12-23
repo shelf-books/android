@@ -287,6 +287,8 @@
     <string name="scroll_slower">Ritināt lēnāk</string>
     <string name="scroll_faster">Ritināt ātrāk</string>
     <string name="two_pages">Divas lappuses platos ekrānos</string>
+    <string name="pdf_text">Rādīt kā tekstu</string>
+    <string name="pdf_text_hint">Plūstošs teksts ar jūsu izvēlēto fontu un izmēru oriģinālo lappušu vietā.</string>
     <string name="rtl_pages">Lapas no labās uz kreiso</string>
     <string name="rtl_pages_hint">Šķirt lapas no labās uz kreiso kā mangā vai arābu un ivrita grāmatās.</string>
     <string name="brightness_swipe">Vilkt, lai mainītu spilgtumu</string>

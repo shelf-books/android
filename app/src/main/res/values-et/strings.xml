@@ -264,6 +264,8 @@
     <string name="scroll_slower">Keri aeglasemalt</string>
     <string name="scroll_faster">Keri kiiremini</string>
     <string name="two_pages">Kaks lehekülge laial ekraanil</string>
+    <string name="pdf_text">Kuva tekstina</string>
+    <string name="pdf_text_hint">Voolav tekst sinu valitud kirjatüübi ja suurusega algsete lehekülgede asemel.</string>
     <string name="rtl_pages">Lehed paremalt vasakule</string>
     <string name="rtl_pages_hint">Pööra lehti paremalt vasakule nagu mangas või araabia- ja heebreakeelsetes raamatutes.</string>
     <string name="brightness_swipe">Heledus pühkimisega</string>

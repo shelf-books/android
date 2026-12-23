@@ -5,20 +5,19 @@ import android.util.Log
 import dev.tn3w.shelf.data.Chapter
 import dev.tn3w.shelf.data.Document
 import dev.tn3w.shelf.data.Passage
-import dev.tn3w.shelf.data.PdfDocument
 import dev.tn3w.shelf.data.PocketModel
 import dev.tn3w.shelf.data.PocketText
 import dev.tn3w.shelf.data.Progress
 import dev.tn3w.shelf.data.Settings
 import dev.tn3w.shelf.data.Sleep
 import dev.tn3w.shelf.data.Spoken
-import dev.tn3w.shelf.data.TextDocument
 import dev.tn3w.shelf.data.chapterStarts
 import dev.tn3w.shelf.data.ggufMetadata
 import dev.tn3w.shelf.data.languageOf
 import dev.tn3w.shelf.data.pocketVoices
 import dev.tn3w.shelf.data.secondsLeft
 import dev.tn3w.shelf.data.speechOf
+import dev.tn3w.shelf.data.textOf
 import dev.tn3w.shelf.data.voicePool
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,33 +47,25 @@ private fun startOf(passages: List<Passage>, progress: Progress) = passages
     }
     .coerceAtLeast(0)
 
-fun sourceOf(document: Document, progress: Progress): Source? = when (document) {
-    is TextDocument -> {
-        val passages = speechOf(document)
-        val start = startOf(passages, progress)
-        Source(passages, document.chapters, progress) { index ->
-            val passage = passages[index]
-            progress.copy(
-                section = passage.section,
-                offset = passage.offset,
-                page = progress.pageAt(index, start, passages.size),
-                listened = false,
-                spoken = passage.text.length,
-                read = null,
-            )
-        }
+fun sourceOf(document: Document, progress: Progress): Source? {
+    val text = textOf(document) ?: return null
+    val passages = speechOf(text)
+    if (passages.isEmpty()) return null
+    val opened = progress.placedIn(text)
+    val start = startOf(passages, opened)
+    return Source(passages, text.chapters, opened) { index ->
+        val passage = passages[index]
+        val page = opened.pageAt(index, start, passages.size)
+        opened.copy(
+            section = passage.section,
+            offset = passage.offset,
+            page = if (text.paged) passage.section else page,
+            listened = false,
+            spoken = passage.text.length,
+            read = null,
+        )
     }
-
-    is PdfDocument -> {
-        val start = progress.copy(section = progress.page)
-        val passages = speechOf(document.texts().orEmpty())
-        Source(passages, emptyList(), start) { index ->
-            progress.copy(page = passages[index].section, read = null)
-        }
-    }
-
-    else -> null
-}?.takeIf { it.passages.isNotEmpty() }
+}
 
 class Narrator(app: ShelfApp) :
     Playback(app),

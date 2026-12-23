@@ -287,6 +287,8 @@
     <string name="scroll_slower">Спорије скроловање</string>
     <string name="scroll_faster">Брже скроловање</string>
     <string name="two_pages">Две странице на широким екранима</string>
+    <string name="pdf_text">Прикажи као текст</string>
+    <string name="pdf_text_hint">Текући текст у вашем фонту и величини уместо оригиналних страница.</string>
     <string name="rtl_pages">Редослед страница здесна налево</string>
     <string name="rtl_pages_hint">Окрећи странице здесна налево, као у манги и арапским или хебрејским књигама.</string>
     <string name="brightness_swipe">Превлачење за осветљеност</string>

@@ -266,6 +266,8 @@
     <string name="scroll_slower">滚动更慢</string>
     <string name="scroll_faster">滚动更快</string>
     <string name="two_pages">宽屏双页显示</string>
+    <string name="pdf_text">以文本显示</string>
+    <string name="pdf_text_hint">用你选择的字体和字号显示连续文本，代替原始页面。</string>
     <string name="rtl_pages">从右到左翻页</string>
     <string name="rtl_pages_hint">像漫画或阿拉伯语、希伯来语书籍一样从右向左翻页。</string>
     <string name="brightness_swipe">滑动调节亮度</string>

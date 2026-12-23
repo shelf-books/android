@@ -51,10 +51,10 @@ data class Timeline(
 
     fun lineOf(progress: Progress): Line? {
         if (progress.listened) return null
+        val place = if (paged) progress.onPage() else progress
         val index = lines.indexOfFirst {
-            if (paged) return@indexOfFirst it.section >= progress.page
-            it.section > progress.section ||
-                (it.section == progress.section && it.until > progress.offset)
+            it.section > place.section ||
+                (it.section == place.section && it.until > place.offset)
         }
         val fromStart = heard.firstOrNull()?.from == 0L
         return lines.getOrNull(index)?.takeIf { index > 0 || fromStart }
@@ -103,14 +103,14 @@ fun Progress.listenedTo(audiobook: Audiobook, timeline: Timeline?): Progress {
 }
 
 fun Progress.following(line: Line, paged: Boolean): Progress {
-    if (paged) return copy(page = line.section, listened = false, read = null)
+    val page = (line.share * pages).toInt().coerceIn(0, maxOf(0, pages - 1))
     return copy(
         section = line.section,
         offset = line.offset,
-        page = (line.share * pages).toInt().coerceIn(0, maxOf(0, pages - 1)),
+        page = if (paged) line.section else page,
         listened = false,
         spoken = line.text.length,
-        read = line.share,
+        read = line.share.takeUnless { paged },
     )
 }
 

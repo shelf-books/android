@@ -277,6 +277,8 @@
     <string name="scroll_slower">Scroll slower</string>
     <string name="scroll_faster">Scroll faster</string>
     <string name="two_pages">Two pages on wide screens</string>
+    <string name="pdf_text">Show as text</string>
+    <string name="pdf_text_hint">Flowing text in your own font and size instead of the original pages.</string>
     <string name="rtl_pages">Right-to-left page order</string>
     <string name="rtl_pages_hint">Turn pages from right to left, as in manga and Arabic or Hebrew books.</string>
     <string name="brightness_swipe">Swipe for brightness</string>

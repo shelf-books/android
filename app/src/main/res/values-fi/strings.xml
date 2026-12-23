@@ -264,6 +264,8 @@
     <string name="scroll_slower">Vieritä hitaammin</string>
     <string name="scroll_faster">Vieritä nopeammin</string>
     <string name="two_pages">Kaksi sivua leveillä näytöillä</string>
+    <string name="pdf_text">Näytä tekstinä</string>
+    <string name="pdf_text_hint">Juokseva teksti omalla fontilla ja koolla alkuperäisten sivujen sijaan.</string>
     <string name="rtl_pages">Sivut oikealta vasemmalle</string>
     <string name="rtl_pages_hint">Käännä sivuja oikealta vasemmalle kuten mangassa tai arabian- ja hepreankielisissä kirjoissa.</string>
     <string name="brightness_swipe">Kirkkaus pyyhkäisemällä</string>

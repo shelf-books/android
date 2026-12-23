@@ -266,6 +266,8 @@
     <string name="scroll_slower">スクロールを遅く</string>
     <string name="scroll_faster">スクロールを速く</string>
     <string name="two_pages">広い画面で見開き表示</string>
+    <string name="pdf_text">テキストで表示</string>
+    <string name="pdf_text_hint">元のページの代わりに、好みのフォントとサイズで文章を表示します。</string>
     <string name="rtl_pages">右から左へページをめくる</string>
     <string name="rtl_pages_hint">マンガやアラビア語・ヘブライ語の本のように右から左へページをめくります。</string>
     <string name="brightness_swipe">スワイプで明るさを調整</string>
