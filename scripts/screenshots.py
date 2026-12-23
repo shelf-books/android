@@ -49,9 +49,8 @@ OUTPUT = f"/sdcard/Android/data/{PACKAGE}/cache"
 SCREENS = ("1_home", "2_reader", "3_search", "4_book", "5_wrapped", "6_library",
            "7_explore", "8_scan")
 SCREEN = (1080, 2400)
-YEAR_AREA = (0, 270, 1080, 2262)
-YEAR_SIZE = (434, 800)
 WIDGET_TOP, WIDGET_HEIGHT = 300, 588
+WIDGET_GAP, WIDGET_RADIUS = 32, 73
 WIDGET_WIDTHS = (451, 945, 451, 945, 695)
 STATUS_BAR = 137
 VISIBLE_HEIGHT = 2040
@@ -595,29 +594,17 @@ def plain(source, page, theme):
         target / f"{page}.jpg", quality=90, optimize=True)
 
 
-def strip(images, gap, radius, target):
-    """Rounded pictures side by side."""
-    width = sum(image.width for image in images) + gap * (len(images) - 1)
-    canvas, left = Image.new("RGBA", (width, images[0].height)), 0
-    for image in images:
-        canvas.paste(image, (left, 0), tiles.rounded_mask(image.size, radius))
-        left += image.width + gap
-    canvas.save(target, optimize=True)
-
-
-def draw_strips():
-    """The year in books and the widgets, for the README and the website."""
-    def shot(name):
-        pixels = (CACHE / "raw/en-Light" / f"{name}.rgba").read_bytes()
-        return Image.frombytes("RGBA", SCREEN, pixels).convert("RGB")
-
-    slides = [shot(f"year_{index}").crop(YEAR_AREA).resize(YEAR_SIZE, Image.LANCZOS)
-              for index in range(10)]
-    strip(slides, 24, 40, ASSETS.parent / "wrapped.png")
-    widgets = [shot(f"widget_{index}").crop(
-        (0, WIDGET_TOP, width, WIDGET_TOP + WIDGET_HEIGHT))
-        for index, width in enumerate(WIDGET_WIDTHS)]
-    strip(widgets, 32, 73, ASSETS.parent / "widgets.png")
+def draw_widgets():
+    """Rounded widgets side by side, for the README and the website."""
+    width = sum(WIDGET_WIDTHS) + WIDGET_GAP * (len(WIDGET_WIDTHS) - 1)
+    canvas, left = Image.new("RGBA", (width, WIDGET_HEIGHT)), 0
+    for index, width in enumerate(WIDGET_WIDTHS):
+        pixels = (CACHE / "raw/en-Light" / f"widget_{index}.rgba").read_bytes()
+        widget = Image.frombytes("RGBA", SCREEN, pixels).convert("RGB").crop(
+            (0, WIDGET_TOP, width, WIDGET_TOP + WIDGET_HEIGHT))
+        canvas.paste(widget, (left, 0), tiles.rounded_mask(widget.size, WIDGET_RADIUS))
+        left += width + WIDGET_GAP
+    canvas.save(ASSETS.parent / "widgets.png", optimize=True)
 
 
 def draw(name, index):
@@ -658,7 +645,7 @@ def run(sets, packs, workers, keep):
                 drawing.extend(painters.submit(draw, folder.name, index)
                                for index in range(len(SCREENS)))
                 if folder.name == "en-Light":
-                    drawing.append(painters.submit(draw_strips))
+                    drawing.append(painters.submit(draw_widgets))
         except Empty:
             if started and not keep:
                 adb("emu", "kill", serial=serial)

@@ -88,7 +88,6 @@ private const val SWIPE_START = 1900f
 private const val SWIPE_STEPS = 20
 private const val HOLD_MILLIS = 100L
 private const val MOST_SWIPES = 5
-private const val SLIDES = 10
 private const val WIDGET_TOP = 300
 private const val WIDGET_HEIGHT = 224
 private val WIDGET_WIDTHS = listOf(0 to 172, 0 to 360, 1 to 172, 1 to 360, 2 to 265)
@@ -252,22 +251,7 @@ class Screenshots : Instrumentation() {
         val close = strings.getString(R.string.close)
         shootLow("5_wrapped", close) { WrappedScreen(plan.year, it) }
         shootScan()
-        if (plan.whole) {
-            shootYear()
-            shootWidgets()
-        }
-    }
-
-    private fun shootYear() {
-        show { WrappedScreen(plan.year, it) }
-        val next = strings.getString(R.string.next_slide)
-        repeat(SLIDES) { index ->
-            val story = await(next) {
-                nodes().firstOrNull { node -> node.actionList.any { it.label == next } }
-            }
-            shoot("year_$index")
-            story.performAction(ACTION_CLICK)
-        }
+        if (plan.whole) shootWidgets()
     }
 
     private fun shootWidgets() {
