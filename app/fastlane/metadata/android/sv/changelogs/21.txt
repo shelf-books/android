@@ -1,9 +1,10 @@
+• Läs med i ljudböcker, även fria från LibriVox
+• PDF: markera, sök eller visa som text
+• Automatisk och löpande rullning, två sidor på breda skärmar
+• Synka läspositionen med KOReader
+• Valfri onlinekatalog, bokdetaljer och karaktärer
+• Uppläsning utan avbrott: tryck på en mening för att börja
 • Öppna böcker från din egen server
-• Fria ljudböcker från LibriVox, även offline
-• Spara ord du slår upp och repetera dem
-• Sök: serier, genre och år, initialer som J. K.
-• Löpande rullning i läsaren, styckeavstånd, hela rader i slutet av sidan
-• Lyssna i läsaren: tryck på en mening för att börja, fortsätt där du slutade
 • Årsmål, daglig påminnelse, värmekarta över dina läsdagar
 • Låna ut böcker och se vem som har dem
 • Kataloger på 33 språk, appen på 37

@@ -1,9 +1,10 @@
+• Čtení při poslechu audioknih, i volných z LibriVoxu
+• PDF: zvýrazňování, hledání, zobrazení jako text
+• Automatické i plynulé posouvání, dvě stránky na širokých obrazovkách
+• Synchronizace pozice s KOReaderem
+• Volitelný online katalog, údaje o knihách a postavy
+• Předčítání bez mezer: začněte klepnutím na větu
 • Otevírejte knihy z vlastního serveru
-• Volné audioknihy z LibriVoxu, i offline
-• Ukládejte vyhledaná slova a opakujte si je
-• Hledání: série, žánr a rok, iniciály jako J. K.
-• Plynulé posouvání ve čtečce, mezery mezi odstavci, celé řádky na konci stránky
-• Poslech přímo ve čtečce: začněte klepnutím na větu, pokračujte, kde jste skončili
 • Roční cíl, denní připomenutí, teplotní mapa dnů čtení
 • Půjčujte knihy a sledujte, kdo je má
 • Katalogy ve 33 jazycích, aplikace ve 37

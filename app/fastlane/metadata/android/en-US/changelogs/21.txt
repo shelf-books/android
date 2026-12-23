@@ -1,9 +1,10 @@
+• Read along with audiobooks, even free LibriVox ones
+• Highlight and search PDFs or show them as text
+• Automatic and continuous scrolling, two pages on wide screens
+• Sync your reading position with KOReader
+• Optional online catalogue, book details and characters
+• Read aloud without gaps: tap a sentence to start
 • Open books from your own server
-• Free LibriVox audiobooks, offline too
-• Save words you look up and review them later
-• Search: series with their books, genre and year menus, initials like J. K.
-• Continuous scrolling in the reader, paragraph spacing, whole lines at page ends
-• Listen inside the reader: tap a sentence to start, reopen where you stopped
 • Yearly goal, daily reminder, a heatmap of your reading days
 • Lend books and see who has them
 • Catalogues in 33 languages, the app in 37

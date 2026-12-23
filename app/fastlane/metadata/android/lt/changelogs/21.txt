@@ -1,9 +1,10 @@
+• Skaitykite klausydamiesi, ir nemokamų LibriVox knygų
+• PDF: žymėjimas, paieška, teksto rodinys
+• Automatinis ir ištisinis slinkimas, du puslapiai plačiame ekrane
+• Sinchronizavimas su KOReader
+• Pasirenkamas internetinis katalogas, knygų duomenys, veikėjai
+• Skaitymas balsu be pauzių: bakstelėkite sakinį
 • Atverkite knygas iš savo serverio
-• Nemokamos LibriVox garsinės knygos, ir neprisijungus
-• Išsaugokite ieškotus žodžius ir kartokite
-• Paieška: serijos, žanras ir metai, inicialai kaip J. K.
-• Ištisinis slinkimas, tarpai tarp pastraipų, ištisos eilutės puslapio gale
-• Klausykitės skaityklėje: bakstelėkite sakinį ir tęskite ten, kur baigėte
 • Metų tikslas, dienos priminimas, skaitymo dienų šilumos žemėlapis
 • Skolinkite knygas ir matykite, kas jas turi
 • Katalogai 33 kalbomis, programėlė – 37

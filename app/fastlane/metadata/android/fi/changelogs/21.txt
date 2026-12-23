@@ -1,9 +1,10 @@
+• Lue mukana äänikirjoissa, myös LibriVoxin vapaissa
+• PDF: korosta, hae tai näytä tekstinä
+• Automaattinen ja jatkuva vieritys, kaksi sivua leveillä näytöillä
+• Synkronoi lukukohta KOReaderin kanssa
+• Valinnainen verkkoluettelo, kirjan tiedot ja henkilöt
+• Ääneen luku ilman katkoja: napauta virkettä
 • Avaa kirjoja omalta palvelimeltasi
-• Vapaat LibriVox-äänikirjat, myös offline
-• Tallenna haetut sanat ja kertaa ne
-• Haku: sarjat, lajityyppi ja vuosi, nimikirjaimet kuten J. K.
-• Jatkuva vieritys lukunäkymässä, kappaleväli, kokonaiset rivit sivun lopussa
-• Kuuntele lukiessa: napauta virkettä, jatka siitä mihin jäit
 • Vuositavoite, päivittäinen muistutus, lukupäivien lämpökartta
 • Lainaa kirjoja ja näe, kenellä ne ovat
 • Luettelot 33 kielellä, sovellus 37 kielellä

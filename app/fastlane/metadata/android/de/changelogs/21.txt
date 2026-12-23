@@ -1,9 +1,10 @@
+• Bei Hörbüchern mitlesen, auch freien von LibriVox
+• PDFs markieren, durchsuchen oder als Text anzeigen
+• Automatisch oder durchgehend scrollen, zwei Seiten auf breiten Bildschirmen
+• Position mit KOReader abgleichen
+• Optionaler Online-Katalog, Buchdetails und Figuren
+• Vorlesen ohne Lücken: Satz antippen und starten
 • Bücher vom eigenen Server öffnen
-• Freie Hörbücher von LibriVox, auch offline
-• Nachgeschlagene Wörter speichern und wiederholen
-• Suche: Reihen, Genre und Jahr, Initialen wie J. K.
-• Durchgehendes Scrollen im Reader, Absatzabstand, ganze Zeilen am Seitenende
-• Im Reader anhören: Satz antippen und starten, später dort weitermachen
 • Jahresziel, tägliche Erinnerung, Heatmap deiner Lesetage
 • Bücher verleihen und sehen, wer sie hat
 • Kataloge in 33 Sprachen, die App in 37

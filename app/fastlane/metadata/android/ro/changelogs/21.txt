@@ -1,9 +1,10 @@
+• Citește ascultând cărți audio, și gratuite de la LibriVox
+• PDF: evidențiază, caută sau afișează ca text
+• Derulare automată și continuă, două pagini pe ecrane late
+• Sincronizează poziția cu KOReader
+• Catalog online opțional, detalii și personaje
+• Citire cu voce tare fără pauze: atinge o propoziție
 • Deschide cărți de pe serverul tău
-• Cărți audio gratuite LibriVox, și offline
-• Salvează cuvintele căutate și repetă-le
-• Căutare: serii, gen și an, inițiale precum J. K.
-• Derulare continuă, spațiere între paragrafe, rânduri întregi la finalul paginii
-• Ascultă în cititor: atinge o propoziție ca să începi, reia de unde ai rămas
 • Obiectiv anual, memento zilnic, hartă termică a zilelor de lectură
 • Împrumută cărți și vezi la cine sunt
 • Cataloage în 33 de limbi, aplicația în 37

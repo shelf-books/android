@@ -1,9 +1,10 @@
+• Sesli kitapları dinlerken oku, ücretsiz LibriVox kitapları da
+• PDF: vurgula, ara veya metin olarak göster
+• Otomatik ve kesintisiz kaydırma, geniş ekranlarda iki sayfa
+• Okuma konumunu KOReader ile eşitle
+• İsteğe bağlı çevrimiçi katalog, kitap ayrıntıları, karakterler
+• Aralıksız sesli okuma: bir cümleye dokun
 • Kitapları kendi sunucundan aç
-• Ücretsiz LibriVox sesli kitapları, çevrimdışı da
-• Baktığın sözcükleri kaydet ve tekrar et
-• Arama: seriler, tür ve yıl, J. K. gibi baş harfler
-• Okuyucuda kesintisiz kaydırma, paragraf aralığı, sayfa sonunda tam satırlar
-• Okuyucuda dinle: başlamak için bir cümleye dokun, kaldığın yerden devam et
 • Yıllık hedef, günlük hatırlatıcı, okuma günlerinin ısı haritası
 • Kitaplarını ödünç ver, kimde olduklarını gör
 • 33 dilde katalog, 37 dilde uygulama

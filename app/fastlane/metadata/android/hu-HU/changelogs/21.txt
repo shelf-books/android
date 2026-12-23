@@ -1,9 +1,10 @@
+• Olvasás hangoskönyv hallgatása közben, LibriVoxszal is
+• PDF: kiemelés, keresés, szövegnézet
+• Automatikus és folyamatos görgetés, két oldal széles képernyőn
+• Szinkronizálás a KOReaderrel
+• Választható online katalógus, könyvadatok, szereplők
+• Szünetmentes felolvasás: koppints egy mondatra
 • Könyvek megnyitása saját szerverről
-• Ingyenes LibriVox-hangoskönyvek, offline is
-• Mentsd el a kikeresett szavakat, és ismételd őket
-• Keresés: sorozatok, műfaj és év, kezdőbetűk, pl. J. K.
-• Folyamatos görgetés, bekezdéstávolság, egész sorok az oldal alján
-• Hallgasd az olvasóban: koppints egy mondatra, és folytasd, ahol abbahagytad
 • Éves cél, napi emlékeztető, hőtérkép az olvasási napjaidról
 • Adj kölcsön könyveket, és lásd, kinél vannak
 • Katalógusok 33 nyelven, az alkalmazás 37 nyelven

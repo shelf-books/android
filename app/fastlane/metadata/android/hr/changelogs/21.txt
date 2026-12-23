@@ -1,9 +1,10 @@
+• Čitaj uz slušanje zvučnih knjiga, i besplatnih s LibriVoxa
+• PDF: isticanje, pretraga, prikaz kao tekst
+• Automatsko i neprekidno pomicanje, dvije stranice na širokim zaslonima
+• Sinkronizacija mjesta s KOReaderom
+• Neobavezan mrežni katalog, podaci o knjizi i likovi
+• Čitanje naglas bez prekida: dodirni rečenicu
 • Otvaraj knjige s vlastitog poslužitelja
-• Besplatne zvučne knjige s LibriVoxa, i izvan mreže
-• Spremi potražene riječi i ponavljaj ih
-• Pretraga: serijali, žanr i godina, inicijali poput J. K.
-• Neprekidno pomicanje u čitaču, razmak između odlomaka, cijeli redci na kraju stranice
-• Slušaj u čitaču: dodirni rečenicu, nastavi gdje je stalo
 • Godišnji cilj, dnevni podsjetnik, toplinska karta dana čitanja
 • Posudi knjige i vidi tko ih ima
 • Katalozi na 33 jezika, aplikacija na 37

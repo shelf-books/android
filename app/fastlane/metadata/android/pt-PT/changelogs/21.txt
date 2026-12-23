@@ -1,9 +1,10 @@
+• Leia a ouvir audiolivros, também gratuitos do LibriVox
+• PDF: destaque, pesquise ou mostre como texto
+• Deslocamento automático e contínuo, duas páginas em ecrãs largos
+• Sincronize a posição com o KOReader
+• Catálogo online opcional, detalhes e personagens
+• Leitura em voz alta sem pausas: toque numa frase
 • Abra livros do seu próprio servidor
-• Audiolivros gratuitos do LibriVox, também offline
-• Guarde palavras consultadas e reveja-as
-• Pesquisa: séries, género e ano, iniciais como J. K.
-• Deslocamento contínuo, espaçamento entre parágrafos, linhas inteiras no fim da página
-• Ouça no leitor: toque numa frase para começar e retome onde parou
 • Objetivo anual, lembrete diário, mapa de calor dos dias de leitura
 • Empreste livros e veja quem os tem
 • Catálogos em 33 línguas, a app em 37

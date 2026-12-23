@@ -1,9 +1,10 @@
+• Loe audioraamatutega kaasa, ka LibriVoxi omadega
+• PDF: märgi esile, otsi või kuva tekstina
+• Automaatne ja pidev kerimine, kaks lehekülge laial ekraanil
+• Sünkrooni lugemiskoht KOReaderiga
+• Valikuline võrgukataloog, raamatu andmed ja tegelased
+• Ettelugemine pausideta: alusta lauset puudutades
 • Ava raamatuid oma serverist
-• Tasuta LibriVoxi audioraamatud, ka võrguta
-• Salvesta otsitud sõnad ja korda neid
-• Otsing: sarjad, žanr ja aasta, initsiaalid nagu J. K.
-• Pidev kerimine lugejas, lõikude vahe, terved read lehekülje lõpus
-• Kuula lugejas: alusta lauset puudutades, jätka poolelijäänud kohast
 • Aasta eesmärk, igapäevane meeldetuletus, lugemispäevade soojuskaart
 • Laena raamatuid välja ja vaata, kelle käes need on
 • Kataloogid 33 keeles, rakendus 37 keeles

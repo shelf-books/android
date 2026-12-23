@@ -1,9 +1,10 @@
+• Lasiet līdzi audiogrāmatām, arī bezmaksas no LibriVox
+• PDF: izceliet, meklējiet, rādiet kā tekstu
+• Automātiska un nepārtraukta ritināšana, divas lappuses platos ekrānos
+• Vietas sinhronizācija ar KOReader
+• Izvēles tiešsaistes katalogs, grāmatu dati, varoņi
+• Lasīšana balsī bez pauzēm: pieskarieties teikumam
 • Atveriet grāmatas no sava servera
-• Bezmaksas LibriVox audiogrāmatas, arī bezsaistē
-• Saglabājiet meklētos vārdus un atkārtojiet tos
-• Meklēšana: sērijas, žanrs un gads, iniciāļi kā J. K.
-• Nepārtraukta ritināšana lasītājā, atstarpe starp rindkopām, veselas rindas lapas beigās
-• Klausieties lasītājā: pieskarieties teikumam, turpiniet, kur beidzāt
 • Gada mērķis, ikdienas atgādinājums, lasīšanas dienu siltumkarte
 • Aizdodiet grāmatas un redziet, pie kā tās ir
 • Katalogi 33 valodās, lietotne 37
