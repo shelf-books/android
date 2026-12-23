@@ -144,10 +144,4 @@ class NotesTest {
         val moved = merged.redirect(mapOf(2 to 7)::get)
         assertEquals(mapOf(7 to listOf(quote, other)), moved.highlights)
     }
-
-    @Test
-    fun oldReadingStateWithoutHighlightsStillDecodes() {
-        val state = json.decodeFromString<ReadingState>("""{"progress":{}}""")
-        assertEquals(emptyMap<Int, List<Highlight>>(), state.highlights)
-    }
 }

@@ -9,7 +9,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
-import java.util.zip.ZipOutputStream
 
 private const val CONTAINER =
     """<container><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>"""
@@ -70,14 +69,7 @@ class OverlaysTest {
             "OPS/smil/one.smil" to FIRST_SMIL, "OPS/smil/two.smil" to SECOND_SMIL,
             "OPS/audio/a.mp3" to "first", "OPS/audio/b.mp3" to "second",
         ) + changes
-        val file = folder.newFile("book.epub")
-        ZipOutputStream(file.outputStream()).use { zip ->
-            files.forEach { (name, content) ->
-                zip.putNextEntry(ZipEntry(name))
-                zip.write(content.encodeToByteArray())
-            }
-        }
-        return file
+        return zip(folder.newFile(), files.mapValues { it.value.toByteArray() })
     }
 
     private val audio = listOf(

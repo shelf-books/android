@@ -6,7 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class KeywordsTest {
-
     @Test
     fun removingOneKeywordLeavesTheOthersAsTheyWere() {
         val keywords = Keywords().include(1).include(2).include(3)
@@ -51,18 +50,5 @@ class KeywordsTest {
 
         assertEquals(listOf(1), wish.tags.map { it.id })
         assertEquals(listOf(3), wish.excluded.map { it.id })
-    }
-
-    @Test
-    fun resultFilterKeepsGenreAndEra() {
-        val books = listOf(
-            Book(1, "Old", year = 1850, tags = listOf(5)),
-            Book(2, "New", year = 2021, tags = listOf(5)),
-            Book(3, "Other", year = 2022),
-        )
-
-        val shown = books.filtered(SearchFilter(5, 2020..9999))
-
-        assertEquals(listOf(2), shown.map { it.work })
     }
 }

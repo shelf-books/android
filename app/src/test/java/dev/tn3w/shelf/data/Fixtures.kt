@@ -1,10 +1,18 @@
 package dev.tn3w.shelf.data
 
+import com.sun.net.httpserver.HttpExchange
+import com.sun.net.httpserver.HttpHandler
+import com.sun.net.httpserver.HttpServer
+import org.junit.rules.ExternalResource
 import java.io.ByteArrayOutputStream
+import java.io.File
+import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 val TAGS = listOf(
     "fiction", "nonfiction", "fantasy", "magic", "dragons", "space", "crime", "childrens",
@@ -351,3 +359,45 @@ fun ranksBuffer(
 
 fun catalogue(books: List<Fixture>) =
     Catalogue("en", listOf(segment(books)), Ranks(ranksBuffer(books)))
+
+fun zip(file: File, entries: Map<String, ByteArray>) = file.apply {
+    ZipOutputStream(outputStream()).use { archive ->
+        entries.forEach { (name, bytes) ->
+            archive.putNextEntry(ZipEntry(name))
+            archive.write(bytes)
+            archive.closeEntry()
+        }
+    }
+}
+
+fun HttpExchange.reply(
+    code: Int,
+    body: String = "",
+    vararg headers: Pair<String, String>,
+) {
+    headers.forEach { (name, value) -> responseHeaders.add(name, value) }
+    val bytes = body.toByteArray()
+    sendResponseHeaders(code, if (bytes.isEmpty()) -1 else bytes.size.toLong())
+    if (bytes.isNotEmpty()) responseBody.use { it.write(bytes) }
+    close()
+}
+
+class LocalServer : ExternalResource() {
+    private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+    val port = server.address.port
+    val url = "http://127.0.0.1:$port"
+
+    override fun before() {
+        networkAllowed = true
+        server.start()
+    }
+
+    override fun after() {
+        server.stop(0)
+        networkAllowed = false
+    }
+
+    fun on(path: String, handler: HttpHandler) {
+        server.createContext(path, handler)
+    }
+}

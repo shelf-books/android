@@ -134,30 +134,25 @@ class ReaderTest {
     }
 
     @Test
-    fun countsSinglePageTurnPastFurthest() {
+    fun countsPagesTurnedPastTheFurthest() {
         assertEquals(1, newPagesRead(previous = 4, settled = 5, furthest = 4))
-    }
-
-    @Test
-    fun countsQuickTurnsSettlingTogether() {
         assertEquals(2, newPagesRead(previous = 4, settled = 6, furthest = 4))
         assertEquals(1, newPagesRead(previous = 8, settled = 10, furthest = 9))
-    }
-
-    @Test
-    fun ignoresJumps() {
-        assertEquals(0, newPagesRead(previous = 4, settled = 40, furthest = 4))
-    }
-
-    @Test
-    fun countsReadingOnAfterJump() {
         assertEquals(1, newPagesRead(previous = 40, settled = 41, furthest = 40))
     }
 
     @Test
-    fun ignoresRereadAndBackwardTurns() {
+    fun ignoresJumpsRereadingAndBackwardTurns() {
+        assertEquals(0, newPagesRead(previous = 4, settled = 40, furthest = 4))
         assertEquals(0, newPagesRead(previous = 4, settled = 5, furthest = 9))
         assertEquals(0, newPagesRead(previous = 5, settled = 4, furthest = 5))
+    }
+
+    @Test
+    fun countsOnlyPagesTurnedByHandDuringNarration() {
+        assertEquals(1, handPagesRead(4, settled = 5, furthest = 4, spoken = 4))
+        assertNull(handPagesRead(4, settled = 5, furthest = 4, spoken = 5))
+        assertEquals(1, handPagesRead(4, settled = 5, furthest = 4, spoken = null))
     }
 
     @Test
@@ -320,12 +315,6 @@ class ReaderTest {
         val side = sideMargin(width, margin = 28.dp)
         assertTrue(side > 28.dp)
         assertEquals(sideMargin(width + 200.dp, 28.dp) - 100.dp, side)
-    }
-
-    @Test
-    fun swipeUpBrightens() {
-        val brightness = swipedBrightness(0.5f, dragged = -250f, height = 1000)
-        assertEquals(0.75f, brightness, 0.001f)
     }
 
     @Test

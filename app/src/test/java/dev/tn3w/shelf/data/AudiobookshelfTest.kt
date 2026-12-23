@@ -1,14 +1,12 @@
 package dev.tn3w.shelf.data
 
-import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
-import java.net.InetSocketAddress
 
 private const val BASE = "https://audio.example/abs"
 
@@ -42,15 +40,15 @@ private val ITEM = """{"id": "i1", "media": {
 }}"""
 
 class AudiobookshelfTest {
+    @get:Rule
+    val server = LocalServer()
+
     private val shelf = Audiobookshelf("$BASE/")
-    private lateinit var server: HttpServer
-    private val root get() = "http://127.0.0.1:${server.address.port}"
+    private val root = server.url
 
     @Before
     fun start() {
-        networkAllowed = true
-        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { exchange ->
+        server.on("/") { exchange ->
             val (code, body) = when {
                 exchange.requestURI.path == "/login" -> {
                     val sent = exchange.requestBody.readBytes().decodeToString()
@@ -66,17 +64,9 @@ class AudiobookshelfTest {
 
                 else -> 200 to LIBRARIES
             }
-            val bytes = body.toByteArray()
-            val length = if (bytes.isEmpty()) -1 else bytes.size.toLong()
-            exchange.sendResponseHeaders(code, length)
-            if (bytes.isNotEmpty()) exchange.responseBody.use { it.write(bytes) }
-            exchange.close()
+            exchange.reply(code, body)
         }
-        server.start()
     }
-
-    @After
-    fun stop() = server.stop(0)
 
     @Test
     fun listsOnlyBookLibraries() {

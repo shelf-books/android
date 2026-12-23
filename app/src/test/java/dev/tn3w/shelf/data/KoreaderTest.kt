@@ -1,6 +1,5 @@
 package dev.tn3w.shelf.data
 
-import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
@@ -13,9 +12,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.net.InetSocketAddress
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 
 private const val CONTAINER =
     """<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>"""
@@ -30,7 +26,11 @@ private const val TWO = "<html><body><p>Morning came.</p><p>It rained.</p></body
 private const val WATER = "/body/DocFragment[2]/body/div[2]/p[2]/text()[2]"
 
 class KoreaderTest {
-    @get:Rule val folder = TemporaryFolder()
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    @get:Rule
+    val server = LocalServer()
 
     private val book by lazy {
         val files = mapOf(
@@ -38,14 +38,7 @@ class KoreaderTest {
             "copyright.xhtml" to "<html><body><p>All rights kept.</p></body></html>",
             "one.xhtml" to ONE, "two.xhtml" to TWO,
         )
-        folder.newFile("1.epub").also { file ->
-            ZipOutputStream(file.outputStream()).use { zip ->
-                files.forEach { (name, content) ->
-                    zip.putNextEntry(ZipEntry(name))
-                    zip.write(content.encodeToByteArray())
-                }
-            }
-        }
+        zip(folder.newFile("1.epub"), files.mapValues { it.value.toByteArray() })
     }
 
     private val runs by lazy { checkNotNull(textRunsOf(book)) }
@@ -206,39 +199,29 @@ class KoreaderTest {
 
     @Test
     fun speaksTheProtocolOfTheSyncServer() = runBlocking {
-        networkAllowed = true
         val stored = mutableMapOf<String, String>()
-        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { exchange ->
+        server.on("/") { exchange ->
             val document = exchange.requestURI.path.substringAfterLast('/')
             val allowed = exchange.requestHeaders.getFirst("x-auth-key") == md5("oars")
             if (exchange.requestMethod == "PUT") {
                 val body = exchange.requestBody.readBytes().decodeToString()
                 stored[json.decodeFromString<KoreaderPosition>(body).document] = body
             }
-            val bytes = stored.getOrDefault(document, "{}").toByteArray()
-            exchange.sendResponseHeaders(if (allowed) 200 else 401, bytes.size.toLong())
-            exchange.responseBody.use { it.write(bytes) }
+            exchange.reply(if (allowed) 200 else 401, stored[document] ?: "{}")
         }
-        server.start()
-        try {
-            val address = "http://127.0.0.1:${server.address.port}"
-            val account = koreaderAccount(address, "ida", "oars")
-            val phone = Koreader(account)
-            phone.signIn()
-            assertNull(phone.pull("abc"))
-            phone.push("abc", "$WATER.7", 0.25f)
-            assertNull(phone.pull("abc"))
-            val seen = Koreader(account.copy(device = "reader")).pull("abc")
-            assertEquals("$WATER.7", seen?.progress)
-            assertEquals(0.25f, seen?.percentage)
-            val wrong = Koreader(koreaderAccount(address, "ida", "wrong"))
-            val denied = assertThrows(HttpException::class.java) {
-                runBlocking { wrong.signIn() }
-            }
-            assertEquals(401, denied.code)
-        } finally {
-            server.stop(0)
+        val account = koreaderAccount(server.url, "ida", "oars")
+        val phone = Koreader(account)
+        phone.signIn()
+        assertNull(phone.pull("abc"))
+        phone.push("abc", "$WATER.7", 0.25f)
+        assertNull(phone.pull("abc"))
+        val seen = Koreader(account.copy(device = "reader")).pull("abc")
+        assertEquals("$WATER.7", seen?.progress)
+        assertEquals(0.25f, seen?.percentage)
+        val wrong = Koreader(koreaderAccount(server.url, "ida", "wrong"))
+        val denied = assertThrows(HttpException::class.java) {
+            runBlocking { wrong.signIn() }
         }
+        assertEquals(401, denied.code)
     }
 }

@@ -9,21 +9,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 
 private val FIRST_IMAGE = byteArrayOf(1, 2, 3)
 private val SECOND_IMAGE = byteArrayOf(4, 5, 6)
-
-internal fun zip(file: File, entries: Map<String, ByteArray>) = file.apply {
-    ZipOutputStream(outputStream()).use { archive ->
-        entries.forEach { (name, bytes) ->
-            archive.putNextEntry(ZipEntry(name))
-            archive.write(bytes)
-            archive.closeEntry()
-        }
-    }
-}
 
 private fun epubOf(file: File, opf: String, files: Map<String, ByteArray>) = zip(
     file,

@@ -1,19 +1,18 @@
 package dev.tn3w.shelf.data
 
 import com.sun.net.httpserver.HttpExchange
-import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.IOException
-import java.net.InetSocketAddress
 import java.net.URLDecoder
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -30,14 +29,6 @@ private val BOOKS = listOf(
     Triple("Emma", "Jane Austen", "c".repeat(32)),
 )
 private val SOURCES = File("src/main/assets/sources")
-
-private fun HttpExchange.reply(code: Int, body: String = "", location: String? = null) {
-    location?.let { responseHeaders.add("Location", it) }
-    val bytes = body.toByteArray()
-    sendResponseHeaders(code, if (bytes.isEmpty()) -1 else bytes.size.toLong())
-    if (bytes.isNotEmpty()) responseBody.use { it.write(bytes) }
-    close()
-}
 
 private fun HttpExchange.parameters() = requestURI.rawQuery.orEmpty().split("&")
     .filter { "=" in it }
@@ -61,23 +52,26 @@ private fun offer(title: String, author: String = "", link: String = title) =
     Offer(Provider(STARTER_RECIPE), title, author, link)
 
 class ProvidersTest {
-    private lateinit var server: HttpServer
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    @get:Rule
+    val server = LocalServer()
+
     private val fileHeaders = mutableListOf<String?>()
     private val pages = mutableMapOf<String, String>()
     private val requests = CopyOnWriteArrayList<String>()
     private val port
-        get() = server.address.port
+        get() = server.port
 
     @Before
     fun start() {
-        networkAllowed = true
-        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { exchange ->
+        server.on("/") { exchange ->
             requests += URLDecoder.decode(exchange.requestURI.rawQuery.orEmpty(), "UTF-8")
             val page = pages[exchange.requestURI.path]
             exchange.reply(if (page == null) 404 else 200, page.orEmpty())
         }
-        server.createContext("/search") { exchange ->
+        server.on("/search") { exchange ->
             val items = matching(exchange.parameters()["q"].orEmpty()).joinToString("") {
                 """<li class="book"><a href="/details?md5=${it.third}">
                 <span class="title">${it.first}</span></a>
@@ -85,33 +79,33 @@ class ProvidersTest {
             }
             exchange.reply(200, "<html><ul>$items</ul></html>")
         }
-        server.createContext("/details") { exchange ->
+        server.on("/details") { exchange ->
             if (exchange.requestHeaders.getFirst("Authorization") != TOKEN) {
-                return@createContext exchange.reply(401)
+                return@on exchange.reply(401)
             }
             val md5 = exchange.parameters()["md5"]
             exchange.reply(200, """<a href="/download?md5=$md5&amp;key=$KEY">Get</a>""")
         }
-        server.createContext("/download") { exchange ->
+        server.on("/download") { exchange ->
             val parameters = exchange.parameters()
-            if (parameters["key"] != KEY) return@createContext exchange.reply(403)
+            if (parameters["key"] != KEY) return@on exchange.reply(403)
             val file = "http://localhost:$port/files/${parameters["md5"]}.epub"
-            exchange.reply(307, location = file)
+            exchange.reply(307, "", "Location" to file)
         }
-        server.createContext("/files") { exchange ->
+        server.on("/files") { exchange ->
             fileHeaders += exchange.requestHeaders.getFirst("Authorization")
             exchange.reply(200, "PK\u0003\u0004 ${exchange.requestURI.path}")
         }
-        server.createContext("/isbn") { exchange ->
+        server.on("/isbn") { exchange ->
             val found = exchange.parameters()["q"] == "9780306406157"
             val item = """<li class="book"><span class="title">Other Edition</span>
                 <a href="/details?md5=${"a".repeat(32)}">x</a></li>"""
             exchange.reply(200, if (found) "<ul>$item</ul>" else "<ul></ul>")
         }
-        server.createContext("/slow") { exchange ->
+        server.on("/slow") { exchange ->
             exchange.reply(200, "a".repeat(40) + "!")
         }
-        server.createContext("/api/search") { exchange ->
+        server.on("/api/search") { exchange ->
             val body = exchange.requestBody.readBytes().decodeToString()
             val request = json.parseToJsonElement(body).jsonObject
             val query = request.getValue("q").jsonPrimitive.content
@@ -120,11 +114,7 @@ class ProvidersTest {
             }
             exchange.reply(200, """{"data":{"results":[$results]}}""")
         }
-        server.start()
     }
-
-    @After
-    fun stop() = server.stop(0)
 
     private fun local(id: String, origin: String): Provider {
         val text = bundled(id).toText().replace(origin, "http://127.0.0.1:$port")
@@ -334,18 +324,14 @@ class ProvidersTest {
 
     @Test
     fun downloadsMustMatchTheirFormat() {
-        val file = File.createTempFile("book", ".bin")
-        try {
-            file.writeText("<html>Not found</html>")
-            assertFalse(isFormat(file, "epub"))
-            assertTrue(isFormat(file, "txt"))
-            file.writeBytes(byteArrayOf('P'.code.toByte(), 'K'.code.toByte(), 3, 4))
-            assertTrue(isFormat(file, "epub"))
-            file.writeBytes(ByteArray(0))
-            assertFalse(isFormat(file, "pdf"))
-        } finally {
-            file.delete()
-        }
+        val file = folder.newFile()
+        file.writeText("<html>Not found</html>")
+        assertFalse(isFormat(file, "epub"))
+        assertTrue(isFormat(file, "txt"))
+        file.writeText("PK\u0003\u0004")
+        assertTrue(isFormat(file, "epub"))
+        file.writeText("")
+        assertFalse(isFormat(file, "pdf"))
     }
 
     @Test
@@ -362,15 +348,11 @@ class ProvidersTest {
     @Test
     fun stepsExtractKeyAndRedirectToFileWithoutLeakingHeaders() = runBlocking<Unit> {
         val offer = Provider(htmlRecipe()).offers(Query("Emma", "", "en")).single()
-        val target = File.createTempFile("book", ".epub")
-        try {
-            fetchBook(offer, target) {}
-            val expected = "PK\u0003\u0004 /files/${"c".repeat(32)}.epub"
-            assertEquals(expected, target.readText())
-            assertEquals(listOf<String?>(null), fileHeaders)
-        } finally {
-            target.delete()
-        }
+        val target = folder.newFile()
+        fetchBook(offer, target) {}
+        val expected = "PK\u0003\u0004 /files/${"c".repeat(32)}.epub"
+        assertEquals(expected, target.readText())
+        assertEquals(listOf<String?>(null), fileHeaders)
     }
 
     @Test

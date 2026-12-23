@@ -2,12 +2,11 @@ package dev.tn3w.shelf.data
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 
 class EpubCoverTest {
     @get:Rule
@@ -22,14 +21,7 @@ class EpubCoverTest {
             "META-INF/container.xml" to container.toByteArray(),
             "OEBPS/content.opf" to "<package>$opf</package>".toByteArray(),
         ) + files
-        val file = folder.newFile()
-        ZipOutputStream(file.outputStream()).use { zip ->
-            entries.forEach { (name, bytes) ->
-                zip.putNextEntry(ZipEntry(name))
-                zip.write(bytes)
-            }
-        }
-        return file
+        return zip(folder.newFile(), entries)
     }
 
     @Test
@@ -67,5 +59,11 @@ class EpubCoverTest {
     fun noCoverWithoutReference() {
         val file = epub("<manifest><item id=\"a\" href=\"text.xhtml\"/></manifest>")
         assertNull(epubCover(file))
+    }
+
+    @Test
+    fun sampleEpubHasOwnCover() {
+        val cover = epubCover(File("src/test/samples/pride-and-prejudice.epub"))
+        assertTrue(cover != null && cover.isNotEmpty())
     }
 }

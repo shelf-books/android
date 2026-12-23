@@ -114,3 +114,90 @@ class FictionRuleTest {
         assertTrue(!isFiction(setOf("nonfiction", "history")))
     }
 }
+
+class GenreWorksTest {
+    private val fantasy = TAGS.indexOf("fantasy")
+    private val dragons = TAGS.indexOf("dragons")
+
+    private val books = (1..12).map { work ->
+        val tags = listOf("fantasy")
+        Fixture(work, "Tale $work", "Ann $work", tags, year = 1850, score = 100 - work)
+    } + listOf(
+        Fixture(50, "New Wings", tags = TAGS.slice(2..4), year = 2021, score = 1),
+        Fixture(60, "Scale Song", tags = listOf("dragons"), year = 2022, score = 2),
+    )
+
+    private val recommender = Recommender(catalogue(books))
+
+    @Test
+    fun periodFilterReachesBeyondTheLoadedSlice() {
+        val recent = recommender.popular(3, fantasy, era = ERAS.last())
+
+        assertEquals(listOf(50), recent.map { it.work })
+    }
+
+    @Test
+    fun parentGenreIncludesSubGenresOnce() {
+        val catalogue = catalogue(books)
+        val parts = listOf(dragons)
+
+        val recent = recommender.popular(20, fantasy, parts = parts, era = ERAS.last())
+
+        assertEquals(listOf(60, 50), recent.map { it.work })
+        assertEquals(14, catalogue.genreWorks(listOf(fantasy, dragons)).size)
+    }
+
+    @Test
+    fun ratedSortKeepsThePeriodFilter() {
+        val recent = recommender.popular(20, fantasy, TagSort.Rated, era = 1800..1899)
+
+        assertEquals(12, recent.size)
+        assertTrue(recent.all { it.year in 1800..1899 })
+    }
+
+    @Test
+    fun popularPrefersTitlesInTheCatalogueLanguage() {
+        val tags = listOf("fantasy")
+        val mixed = listOf(
+            Fixture(1, "Um casamento arranjado", "Ana Autora", tags, score = 9),
+            Fixture(2, "The Arranged Marriage", "Bea Writer", tags, score = 1),
+        )
+
+        val popular = Recommender(catalogue(mixed)).popular(2, fantasy)
+
+        assertEquals(listOf(2, 1), popular.map { it.work })
+    }
+}
+
+private const val ROW_SIZE = 6
+
+private fun story(work: Int, vararg tags: String) =
+    Fixture(work, "Story $work", "Writer $work", tags.toList(), score = 200 - work)
+
+private val STORIES = (1..60).map { story(it, "fiction", "fantasy") } +
+    (61..100).map { story(it, "fiction", "space") }
+
+class HomeRowRepeatsTest {
+    private val recommender = Recommender(catalogue(STORIES))
+
+    private fun assertFullDistinctRows(rows: List<HomeRow>) {
+        val works = rows.flatMap { row -> row.books.map { it.work } }
+        assertEquals(works.distinct(), works)
+        assertTrue(rows.count { it.kind == RowKind.Genre } >= 2)
+        assertTrue(rows.all { it.books.size == ROW_SIZE })
+    }
+
+    @Test
+    fun rowsForNewReadersStayFullWithoutRepeats() {
+        assertFullDistinctRows(recommender.rows(emptyList(), size = ROW_SIZE))
+    }
+
+    @Test
+    fun rowsForReadersStayFullWithoutRepeatsOrSavedBooks() {
+        val saved = (1..40).map { Saved(it, Shelf.Want, 0) } + Saved(41, Shelf.Read, 0)
+        val rows = recommender.rows(saved, seed = 7, size = ROW_SIZE)
+
+        assertFullDistinctRows(rows)
+        assertTrue(rows.flatMap { it.books }.none { it.work <= 41 })
+    }
+}

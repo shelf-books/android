@@ -28,10 +28,4 @@ class ChapterLabelTest {
         assertTrue(headed.size > 1)
         assertTrue(headed.all { it.startsWith("chapter", ignoreCase = true) })
     }
-
-    @Test
-    fun sampleEpubHasOwnCover() {
-        val cover = epubCover(File("src/test/samples/pride-and-prejudice.epub"))
-        assertTrue(cover != null && cover.isNotEmpty())
-    }
 }

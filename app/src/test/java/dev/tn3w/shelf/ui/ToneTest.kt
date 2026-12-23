@@ -34,14 +34,9 @@ class ToneTest {
     }
 
     @Test
-    fun takesTheLargestAreaAsPrimary() {
+    fun takesTheLargestAreaAsPrimaryAndADistinctAccent() {
         val tone = coverTone(cover(red to 80, blue to 20))!!
         assertTrue(hueDistance(tone.primary, red) < 10f)
-    }
-
-    @Test
-    fun takesADistinctColourAsAccent() {
-        val tone = coverTone(cover(red to 80, blue to 20))!!
         assertTrue(hueDistance(tone.accent, blue) < 10f)
     }
 
@@ -105,5 +100,17 @@ class ToneTest {
         val tint = tintOf(CoverTone(red, blue), dark = true, black = true)
         assertEquals(0xFF000000.toInt(), tint.paper)
         assertTrue(contrast(tint.accent, tint.paper) >= 4.5f)
+    }
+
+    @Test
+    fun neighbouringTilesAvoidTheSameHue() {
+        fun tone(hue: Float) = hsl(hue, 0.6f, 0.4f).let { CoverTone(it, it) }
+        val (first, second) = tone(220f) to tone(215f)
+        val (orange, green) = tone(30f) to tone(120f)
+        val tiles = listOf(listOf(first), listOf(second, orange), listOf(first, green))
+
+        val chosen = distinctTones(tiles + listOf(emptyList()))
+
+        assertEquals(listOf(first, orange, green, null), chosen)
     }
 }

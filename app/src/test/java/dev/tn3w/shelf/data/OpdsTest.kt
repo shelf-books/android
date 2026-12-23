@@ -1,19 +1,17 @@
 package dev.tn3w.shelf.data
 
 import com.sun.net.httpserver.HttpExchange
-import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import okhttp3.Challenge
 import okhttp3.Credentials
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
-import java.io.File
-import java.net.InetSocketAddress
+import org.junit.rules.TemporaryFolder
 
 private const val BASE = "https://books.example/opds/"
 
@@ -60,14 +58,6 @@ private val JSON_FEED = """{
   }]}]
 }"""
 
-private fun HttpExchange.reply(code: Int, body: String = "", challenge: String? = null) {
-    challenge?.let { responseHeaders.add("WWW-Authenticate", it) }
-    val bytes = body.toByteArray()
-    sendResponseHeaders(code, if (bytes.isEmpty()) -1 else bytes.size.toLong())
-    if (bytes.isNotEmpty()) responseBody.use { it.write(bytes) }
-    close()
-}
-
 private fun HttpExchange.replyForwarding(target: String) {
     responseHeaders.add("Content-Type", "application/xhtml+xml")
     reply(200, """<html><meta http-equiv="refresh" content="0; url=$target"/></html>""")
@@ -96,19 +86,21 @@ private fun results(query: String) = """<feed xmlns="http://www.w3.org/2005/Atom
     </entry></feed>"""
 
 class OpdsTest {
-    private lateinit var server: HttpServer
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    @get:Rule
+    val server = LocalServer()
+
     private val basic = Credentials.basic("reader", "secret")
-    private val root
-        get() = "http://127.0.0.1:${server.address.port}"
+    private val root = server.url
 
     @Before
     fun start() {
-        networkAllowed = true
-        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") { exchange ->
+        server.on("/") { exchange ->
             if (exchange.requestHeaders.getFirst("Authorization") != basic) {
                 val challenge = "Basic realm=\"Home\""
-                return@createContext exchange.reply(401, challenge = challenge)
+                return@on exchange.reply(401, "", "WWW-Authenticate" to challenge)
             }
             when (exchange.requestURI.path) {
                 "/opds" -> exchange.reply(200, ATOM)
@@ -121,11 +113,7 @@ class OpdsTest {
                 else -> exchange.reply(404)
             }
         }
-        server.start()
     }
-
-    @After
-    fun stop() = server.stop(0)
 
     private fun client(password: String? = null): CatalogClient {
         val logins = password?.let { mapOf("127.0.0.1" to Login("reader", it)) }
@@ -269,25 +257,17 @@ class OpdsTest {
         val client = client("secret")
         val book = client.feed().entries[1]
         assertEquals(basic, client.authorization("127.0.0.1"))
-        val target = File.createTempFile("opds", ".epub")
-        try {
-            client.download(book.files.first(), target) {}
-            assertTrue(target.readText().endsWith("test book"))
-            val page = runCatching { client.download(book.files[1], target) {} }
-            assertTrue(page.isFailure)
-        } finally {
-            target.delete()
-        }
+        val target = folder.newFile()
+        client.download(book.files.first(), target) {}
+        assertTrue(target.readText().endsWith("test book"))
+        val page = runCatching { client.download(book.files[1], target) {} }
+        assertTrue(page.isFailure)
     }
 
     @Test
     fun downloadFollowsAPageThatForwardsToTheFile() = runBlocking {
-        val target = File.createTempFile("opds", ".epub")
-        try {
-            client("secret").download(Acquisition("$root/f/2.epub", "epub"), target) {}
-            assertTrue(target.readText().endsWith("test book"))
-        } finally {
-            target.delete()
-        }
+        val target = folder.newFile()
+        client("secret").download(Acquisition("$root/f/2.epub", "epub"), target) {}
+        assertTrue(target.readText().endsWith("test book"))
     }
 }

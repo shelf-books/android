@@ -3,37 +3,29 @@ package dev.tn3w.shelf.data
 import androidx.datastore.core.CorruptionException
 import dev.tn3w.shelf.Narration
 import dev.tn3w.shelf.R
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.nio.file.Files
 import java.time.LocalDate
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 import kotlin.time.Duration
 
-private fun archive(vararg entries: Pair<String, String>): ByteArray {
-    val bytes = ByteArrayOutputStream()
-    ZipOutputStream(bytes).use { zip ->
-        entries.forEach { (name, text) ->
-            zip.putNextEntry(ZipEntry(name))
-            zip.write(text.toByteArray())
-            zip.closeEntry()
-        }
-    }
-    return bytes.toByteArray()
-}
-
 class LibraryTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private fun archive(vararg entries: Pair<String, String>) =
+        zip(folder.newFile(), entries.associate { it.first to it.second.toByteArray() })
+            .inputStream()
+
     @Test
     fun fontScaleStepsDoNotDrift() {
         val scale = (1..3).fold(1f) { scale, _ -> steppedFontScale(scale, -0.1f) }
@@ -62,9 +54,9 @@ class LibraryTest {
     }
 
     @Test
-    fun savedIsbnStaysOptionalBothWays() {
+    fun savedDetailsStayOptionalBothWays() {
         val old = """{"work":1,"shelf":"Read","updated":2}"""
-        assertEquals("", json.decodeFromString<Saved>(old).isbn)
+        assertEquals(Saved(1, Shelf.Read, 2), json.decodeFromString<Saved>(old))
         assertEquals(old, json.encodeToString(Saved(1, Shelf.Read, 2)))
         val future = old.dropLast(1) + ""","isbn":"9780441013593","x":0}"""
         assertEquals("9780441013593", json.decodeFromString<Saved>(future).isbn)
@@ -89,14 +81,7 @@ class LibraryTest {
         runBlocking { serializer.writeTo(state, output) }
         assertEquals(state, decode(output.toString()))
         assertEquals(LibraryState(), decode("{}"))
-    }
-
-    @Test
-    fun suspendCatchingRethrowsCancellation() {
-        assertThrows(CancellationException::class.java) {
-            runSuspendCatching { throw CancellationException("stopped") }
-        }
-        assertEquals("x", runSuspendCatching { error("x") }.exceptionOrNull()?.message)
+        assertEquals(ReadingState(), json.decodeFromString<ReadingState>("{}"))
     }
 
     @Test
@@ -158,32 +143,19 @@ class LibraryTest {
     }
 
     @Test
-    fun redirectMovesBookmarks() {
-        val (first, second) = Bookmark(page = 2) to Bookmark(page = 9)
-        val stored = mapOf(5 to listOf(first), 42 to listOf(second))
-        val alias = mapOf(5 to 42)
-        val moved = ReadingState(bookmarks = stored).redirect(alias::get)
-        assertEquals(mapOf(42 to listOf(first, second)), moved.bookmarks)
-    }
-
-    @Test
-    fun redirectMovesListening() {
-        val moved = ReadingState(listening = setOf(5, 9)).redirect(mapOf(5 to 42)::get)
-        assertEquals(setOf(42, 9), moved.listening)
-    }
-
-    @Test
     fun mergeKeepsNetworkAndPrivacySettings() {
         val current = Settings(
             offline = true,
             onlineCovers = false,
             checkUpdates = false,
             catalogueSource = "owner/repo",
+            watchFolder = "content://tree/books",
         )
         val imported = Settings(
             catalogueSource = "https://evil.example/manifest.json",
             providers = setOf("gutenberg"),
             backupFolder = "content://other",
+            watchFolder = "content://x",
         )
         val merged = LibraryState(settings = current)
             .merge(Backup(settings = imported.copy(margin = 44)))
@@ -221,17 +193,8 @@ class LibraryTest {
     }
 
     @Test
-    fun restoredBackupKeepsTheWatchedFolder() {
-        val current =
-            LibraryState(settings = Settings(watchFolder = "content://tree/books"))
-        val imported = Backup(settings = Settings(watchFolder = "content://x"))
-        val restored = current.merge(imported)
-        assertEquals("content://tree/books", restored.settings.watchFolder)
-    }
-
-    @Test
     fun failedBookExtractionLeavesNoFileAndRetries() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         val broken = object : InputStream() {
             private var sent = 0
 
@@ -241,7 +204,6 @@ class LibraryTest {
         assertEquals(emptyList<String>(), directory.list()!!.toList())
         extractBook(directory, "books/-2.epub", "book".byteInputStream())
         assertEquals("book", directory.resolve("-2.epub").readText())
-        directory.deleteRecursively()
     }
 
     @Test
@@ -265,7 +227,7 @@ class LibraryTest {
 
     @Test
     fun redirectMovesBookFilesAndCovers() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         listOf("5-cover-100", "5.epub", "6-cover-200").forEach {
             directory.resolve(it).writeText("x")
         }
@@ -274,34 +236,39 @@ class LibraryTest {
             listOf("-9-cover-100", "-9.epub", "6-cover-200"),
             directory.list()!!.sorted(),
         )
-        directory.deleteRecursively()
     }
 
     @Test
-    fun redirectPointsProgressAtMovedFile() {
-        val stored = mapOf(5 to Progress("5.epub", page = 3), 6 to Progress("6.pdf"))
-        val moved = ReadingState(stored).redirect { if (it == 5) 42 else null }
+    fun redirectMovesProgressBookmarksAndListening() {
+        val (first, second) = Bookmark(page = 2) to Bookmark(page = 9)
+        val state = ReadingState(
+            mapOf(5 to Progress("5.epub", page = 3), 6 to Progress("6.pdf")),
+            bookmarks = mapOf(5 to listOf(first), 42 to listOf(second)),
+            listening = setOf(5, 9),
+        )
+        val moved = state.redirect(mapOf(5 to 42)::get)
         val expected = mapOf(42 to Progress("42.epub", page = 3), 6 to Progress("6.pdf"))
         assertEquals(expected, moved.progress)
+        assertEquals(mapOf(42 to listOf(first, second)), moved.bookmarks)
+        assertEquals(setOf(42, 9), moved.listening)
     }
 
     @Test
     fun restoreWithoutLibraryJsonExtractsNothing() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         val missing = archive("books/1.epub" to "book")
-        assertEquals(null, readArchive(missing.inputStream(), directory))
+        assertEquals(null, readArchive(missing, directory))
         val broken = archive("library.json" to "{", "books/1.epub" to "book")
-        runCatching { readArchive(broken.inputStream(), directory) }
+        runCatching { readArchive(broken, directory) }
         assertEquals(emptyList<String>(), directory.list()!!.toList())
         val valid = archive("library.json" to "{}", "books/1.epub" to "book")
-        assertEquals(Backup(), readArchive(valid.inputStream(), directory))
+        assertEquals(Backup(), readArchive(valid, directory))
         assertEquals(listOf("1.epub"), directory.list()!!.toList())
-        directory.deleteRecursively()
     }
 
     @Test
     fun oversizedBookExtractionStops() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         val endless = object : InputStream() {
             override fun read() = 1
 
@@ -309,19 +276,12 @@ class LibraryTest {
         }
         runCatching { extractBook(directory, "books/3.epub", endless, limit = 1024) }
         assertEquals(emptyList<String>(), directory.list()!!.toList())
-        directory.deleteRecursively()
-    }
-
-    @Test
-    fun unknownEnumFallsBackToDefault() {
-        val decoded = json.decodeFromString<Settings>("""{"theme":"Sepia","margin":12}""")
-        assertEquals(Settings(margin = 12), decoded)
     }
 
     @Test
     fun settingsSurviveUnknownValues() {
-        val decoded = decode("""{"settings":{"theme":"Sepia","serif":false}}""")
-        assertEquals(Settings(), decoded.settings)
+        val decoded = decode("""{"settings":{"theme":"Sepia","margin":12}}""")
+        assertEquals(Settings(margin = 12), decoded.settings)
     }
 
     @Test
@@ -447,21 +407,14 @@ class LibraryTest {
     }
 
     @Test
-    fun remembersOnlyBooksLeftWhilePlaying() {
-        val started = ReadingState().listeningSwitched(from = null, to = 7)
-        assertEquals(setOf(7), started.listening)
-        assertEquals(setOf(8), started.listeningSwitched(from = 7, to = 8).listening)
-        val stopped = started.listeningSwitched(from = 7, to = null)
-        assertEquals(emptySet<Int>(), stopped.listening)
-    }
-
-    @Test
     fun pausingForgetsTheBookSoOpeningItDoesNotReadAloud() {
         val playing = Narration(work = 7, playing = true)
         val paused = playing.copy(playing = false)
         val started = ReadingState().listeningSwitched(from = null, to = playing.heard)
         val left = started.listeningSwitched(from = playing.heard, to = paused.heard)
+        val switched = started.listeningSwitched(from = playing.heard, to = 8)
         assertEquals(setOf(7), started.listening)
+        assertEquals(setOf(8), switched.listening)
         assertEquals(emptySet<Int>(), left.listening)
     }
 
@@ -477,7 +430,7 @@ class LibraryTest {
 
     @Test
     fun deleteOtherFormatsKeepsOnlyNewFileAndOtherWorks() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         val names = listOf("7.epub", "7.pdf", "70.epub", "7-cover-5")
         names.forEach { directory.resolve(it).writeText("x") }
 
@@ -501,8 +454,6 @@ class LibraryTest {
         val cover = LibraryCover(DNB, "9783833911316")
         val book = Book(SYNTHETIC + 1, "T", libraryCover = cover)
         assertEquals(cover, book.toSaved(Shelf.Want).toBook().libraryCover)
-        val stored = """{"work":1,"shelf":"Read","updated":0}"""
-        assertEquals(null, json.decodeFromString<Saved>(stored).libraryCover)
     }
 
     @Test
@@ -541,17 +492,6 @@ class LibraryTest {
         assertEquals(listOf(PastRead(2, 5)), placed(book, Shelf.Want, done, 30).pastReads)
         val paused = placed(book, Shelf.Reading, placed(book, Shelf.Want, again, 30), 40)
         assertEquals(1, paused.pastReads.size)
-        val stored = """{"work":1,"shelf":"Read","updated":0}"""
-        assertTrue(json.decodeFromString<Saved>(stored).pastReads.isEmpty())
-    }
-
-    @Test
-    fun placingKeepsFormatAndPage() {
-        val book = Book(SYNTHETIC + 1, "T")
-        val paper = placed(book, Shelf.Want, null, now = 1)
-            .copy(formats = listOf(BookFormat.Paper), page = 42)
-        val read = placed(book, Shelf.Read, paper, now = 2)
-        assertEquals(listOf(BookFormat.Paper) to 42, read.formats to read.page)
     }
 
     @Test
@@ -561,8 +501,6 @@ class LibraryTest {
         val read = placed(book, Shelf.Read, lent, now = 3)
         assertEquals("Anna" to 2L, read.lentTo to read.lentOn)
         assertEquals("" to 0L, read.returned().run { lentTo to lentOn })
-        val stored = """{"work":1,"shelf":"Read","updated":0}"""
-        assertTrue(!json.decodeFromString<Saved>(stored).isLent)
     }
 
     @Test
@@ -583,15 +521,19 @@ class LibraryTest {
     }
 
     @Test
-    fun placingKeepsReviewNotesAndLists() {
+    fun placingKeepsPersonalDetails() {
         val book = Book(SYNTHETIC + 1, "T")
         val previous = placed(book, Shelf.Want, null, now = 10)
-            .copy(review = "Loved it", notes = "Lent to Anna", lists = listOf("Lent"))
+            .copy(
+                review = "Loved it",
+                notes = "Lent to Anna",
+                lists = listOf("Lent"),
+                formats = listOf(BookFormat.Paper),
+                page = 42,
+            )
         val read = placed(book, Shelf.Read, previous, now = 20)
-        assertEquals(
-            Triple("Loved it", "Lent to Anna", listOf("Lent")),
-            Triple(read.review, read.notes, read.lists),
-        )
+        val expected = previous.copy(shelf = Shelf.Read, updated = 20, finished = 20)
+        assertEquals(expected, read)
     }
 
     @Test
@@ -616,17 +558,13 @@ class LibraryTest {
         val renamed = entries.renamedList("LENT", "Gift")
         assertEquals(
             listOf(listOf("Gift"), listOf("Gift"), emptyList()),
-            renamed.map {
-                it.lists
-            },
+            renamed.map { it.lists },
         )
         assertEquals(entries[2], renamed[2])
         val deleted = entries.renamedList("gift", null)
         assertEquals(
             listOf(listOf("lent"), emptyList(), emptyList()),
-            deleted.map {
-                it.lists
-            },
+            deleted.map { it.lists },
         )
         assertEquals(3, deleted.size)
     }
@@ -641,9 +579,7 @@ class LibraryTest {
         assertEquals(listOf("Gift", "Lent"), lists.map { it.name })
         assertEquals(
             listOf(listOf(1, 2), listOf(2)),
-            lists.map { list ->
-                list.books.map { it.work }
-            },
+            lists.map { list -> list.books.map { it.work } },
         )
         assertEquals(listOf("Gift"), entries.commonLists())
         assertEquals(emptyList<String>(), emptyList<Saved>().commonLists())
@@ -659,9 +595,7 @@ class LibraryTest {
         val added = entries.toggledList(listOf(1, 2), "gift")
         assertEquals(
             listOf(listOf("Gift"), listOf("gift"), emptyList()),
-            added.map {
-                it.lists
-            },
+            added.map { it.lists },
         )
         val removed = added.toggledList(listOf(1, 2), "GIFT")
         assertEquals(List(3) { emptyList<String>() }, removed.map { it.lists })
@@ -788,16 +722,14 @@ class LibraryTest {
         val there = peer.synced(backupOf(linked, ReadingState()))
         assertEquals(
             listOf(42 to Shelf.Reading),
-            there.entries.map {
-                it.work to it.shelf
-            },
+            there.entries.map { it.work to it.shelf },
         )
         assertEquals(mapOf(-5 to 42), there.linked)
     }
 
     @Test
     fun movingKeepsAnExistingFileAndDropsOnlyIdenticalImports() {
-        val directory = Files.createTempDirectory("books").toFile()
+        val directory = folder.newFolder()
         directory.resolve("42.epub").writeText("catalogue")
         directory.resolve("-5.epub").writeText("other")
         directory.resolve("43.epub").writeText("same")
@@ -807,7 +739,6 @@ class LibraryTest {
         val names = directory.list().orEmpty().toSet()
         assertEquals(setOf("42.epub", "-5.epub", "43.epub"), names)
         assertEquals("catalogue", directory.resolve("42.epub").readText())
-        directory.deleteRecursively()
     }
 
     @Test
@@ -826,12 +757,18 @@ class LibraryTest {
 
     @Test
     fun coverCheckKeyChangesWhenTheFileIsReplaced() {
-        val file = Files.createTempFile("book", ".epub").toFile()
+        val file = folder.newFile()
         file.writeText("first")
         val before = coverCheckKey(file)
         assertEquals(before, coverCheckKey(file))
         file.writeText("second, longer")
         assertNotEquals(before, coverCheckKey(file))
-        file.delete()
+    }
+
+    @Test
+    fun readingABookMovesItOnlyFromTheWantShelf() {
+        val shelves = Shelf.entries.associateWith(::shelfOnRead)
+        val expected = Shelf.entries.associateWith { it } + (Shelf.Want to Shelf.Reading)
+        assertEquals(expected, shelves)
     }
 }

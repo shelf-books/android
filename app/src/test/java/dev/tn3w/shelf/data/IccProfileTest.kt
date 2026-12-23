@@ -3,12 +3,16 @@ package dev.tn3w.shelf.data
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
-import java.nio.file.Files
 
 class IccProfileTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
     private val signature =
         "\u0000\u0000\u0000\u000CjP  \r\n\u0087\n".toByteArray(Charsets.ISO_8859_1)
 
@@ -32,7 +36,7 @@ class IccProfileTest {
 
     @Test
     fun iccProfileIsReplacedInPlace() {
-        val file = Files.createTempFile("icc", ".pdf").toFile()
+        val file = folder.newFile()
         val original = jpeg2000WithIccProfile()
         file.writeBytes(original)
 
@@ -41,18 +45,16 @@ class IccProfileTest {
         val stored = file.readBytes()
         assertEquals(original.size, stored.size)
         assertFalse(original.contentEquals(stored))
-        file.delete()
     }
 
     @Test
     fun fileWithoutJpeg2000IsLeftUntouched() {
-        val file = Files.createTempFile("icc", ".pdf").toFile()
+        val file = folder.newFile()
         val original = "%PDF-1.7 no images".toByteArray()
         file.writeBytes(original)
 
         replaceJpegIccProfiles(file)
 
         assertArrayEquals(original, file.readBytes())
-        file.delete()
     }
 }

@@ -145,4 +145,17 @@ class FilterTest {
         assertEquals(listOf(2), french)
         assertEquals(listOf(3), german.works())
     }
+
+    @Test
+    fun resultFilterKeepsGenreAndEra() {
+        val books = listOf(
+            Book(1, "Old", year = 1850, tags = listOf(5)),
+            Book(2, "New", year = 2021, tags = listOf(5)),
+            Book(3, "Other", year = 2022),
+        )
+
+        val shown = books.filtered(SearchFilter(5, 2020..9999))
+
+        assertEquals(listOf(2), shown.map { it.work })
+    }
 }
