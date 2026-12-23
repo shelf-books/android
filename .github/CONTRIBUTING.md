@@ -79,6 +79,9 @@ python3 scripts/screenshots.py --locales en de
 python3 scripts/thumbnail.py
 ```
 
+`scripts/details.py <folder>` draws the README cards from your own screenshots in
+`<folder>/light` and `<folder>/dark`.
+
 **Voices** have their own [README](../scripts/voices/README.md).
 
 ## Translate
