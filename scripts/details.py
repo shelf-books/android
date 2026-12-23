@@ -11,12 +11,12 @@ SIZE = (1200, 800)
 SCREEN = (1060, 600)
 LEFT, TOP, RADIUS = 70, 200, 44
 CARDS = [
-    ("series", "Find whole series", "#0F766E", "#134E4A", 690),
-    ("notes", "Highlight and take notes", "#D97706", "#92400E", 1350),
-    ("words", "Keep the words you look up", "#7C3AED", "#4C1D95", 810),
-    ("stats", "See every reading day", "#E11D48", "#881337", 140),
-    ("page", "Set the page your way", "#2563EB", "#1E3A8A", 1655),
-    ("author", "Meet the author", "#475569", "#1E293B", 265),
+    ("series", "Find whole series", "#5C6636", "#363D1E", 690),
+    ("notes", "Highlight and take notes", "#C8622A", "#7C3414", 1350),
+    ("words", "Keep the words you look up", "#55359C", "#2F1B5E", 810),
+    ("stats", "See every reading day", "#856832", "#4C3A19", 140),
+    ("page", "Set the page your way", "#6B4430", "#3A2A22", 1655),
+    ("author", "Meet the author", "#7E3A5C", "#451D32", 265),
 ]
 
 

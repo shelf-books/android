@@ -62,6 +62,7 @@ import dev.tn3w.shelf.ui.WrappedScreen
 import dev.tn3w.shelf.widget.WIDGETS
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
@@ -367,11 +368,13 @@ class Screenshots : Instrumentation() {
             val marks = Marks(
                 step.dots, frame.width.toFloat(), frame.height.toFloat(),
             )
+            val factory = viewModelFactory { initializer { ScanViewModel(app) } }
+            lateinit var viewModel: ScanViewModel
             runOnMainSync {
-                val factory = viewModelFactory { initializer { ScanViewModel(app) } }
-                val viewModel = ViewModelProvider(activity, factory)[ScanViewModel::class]
-                viewModel.show(scene.work, photo, marks)
+                viewModel = ViewModelProvider(activity, factory)[ScanViewModel::class]
             }
+            runBlocking { viewModel.scanner.filterNotNull().first() }
+            runOnMainSync { viewModel.show(scene.work, photo, marks) }
             show { ScanScreen(it) }
             awaitNode(strings.getString(R.string.scan_again))
             shoot("8_scan")
