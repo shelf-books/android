@@ -181,7 +181,7 @@ private fun CatalogueCheck(language: String) {
 }
 
 @Composable
-fun SourceRows(language: String, settings: Settings) {
+private fun SourceRows(language: String, settings: Settings) {
     val viewModel = settingsViewModel()
     val (_, importStatus) = actionStatus(SettingsAction.CatalogueImport)
     var editing by rememberSaveable { mutableStateOf(false) }

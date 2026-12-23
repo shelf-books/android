@@ -342,6 +342,8 @@ private fun isChapterLine(line: String): Boolean {
         (BODY.matches(text) && !PROSE_START.containsMatchIn(text))
 }
 
+private val LINE_HYPHEN = Regex("-\\s+(?=\\p{Ll})")
+
 private fun paragraphs(lines: List<String>): List<String> {
     if (lines.isEmpty()) return emptyList()
     val full = lines.map { it.length }.sorted()[(lines.size * 0.8).toInt()]
@@ -357,7 +359,7 @@ private fun paragraphs(lines: List<String>): List<String> {
         }
         blocks.last() += line
     }
-    return blocks.map { it.joinToString(" ").replace(Regex("-\\s+(?=\\p{Ll})"), "") }
+    return blocks.map { it.joinToString(" ").replace(LINE_HYPHEN, "") }
 }
 
 private val STOPWORDS = mapOf(

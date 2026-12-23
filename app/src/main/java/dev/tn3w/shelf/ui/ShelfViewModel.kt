@@ -2,6 +2,7 @@ package dev.tn3w.shelf.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.Saver
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
@@ -148,6 +149,9 @@ open class ShelfViewModel(protected val app: ShelfApp) : ViewModel() {
         }
     }
 }
+
+@Composable
+fun shelfApp() = LocalContext.current.applicationContext as ShelfApp
 
 @Composable
 inline fun <reified T : ViewModel> shelfViewModel(

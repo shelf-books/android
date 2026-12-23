@@ -208,8 +208,10 @@ fun movedEdge(range: TextRange, start: Boolean, word: TextRange) = if (start) {
     TextRange(range.min, maxOf(word.max, range.min + 1))
 }
 
+private val WORD = Regex("\\S+")
+
 fun edgeWord(text: String, first: Boolean): TextRange? {
-    val words = Regex("\\S+").findAll(text)
+    val words = WORD.findAll(text)
     val word = if (first) words.firstOrNull() else words.lastOrNull()
     return word?.range?.let { TextRange(it.first, it.last + 1) }
 }

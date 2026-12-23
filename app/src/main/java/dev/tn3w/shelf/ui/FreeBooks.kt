@@ -276,8 +276,10 @@ private fun Offers(
         val failed = results[provider]?.isFailure == true
         SideEffect { failures[provider.id] = failed }
         SettingsGroup(provider.name) {
-            ProviderResult(results[provider], downloads, covers, { retry(provider) }) {
-                viewModel.download(book, it)
+            SourceResult(results[provider], { retry(provider) }) { offer ->
+                OfferRow(offer, downloads[offer], covers) {
+                    viewModel.download(book, offer)
+                }
             }
         }
     }
@@ -319,32 +321,24 @@ private fun CatalogOffers(
             if (openOnly && only != null) viewModel.download(book, catalog, only)
         }
         val result = results[catalog.id]
-        val entries = result?.getOrNull()
+        fun retry() {
+            results.remove(catalog.id)
+            attempts[catalog.id] = (attempts[catalog.id] ?: 0) + 1
+        }
         SideEffect { failures[catalog.id] = result?.isFailure == true }
         SettingsGroup(catalog.name) {
-            when {
-                result == null -> LoadingBar()
-
-                entries == null -> RetryRow(result.exceptionOrNull()) {
-                    results.remove(catalog.id)
-                    attempts[catalog.id] = (attempts[catalog.id] ?: 0) + 1
-                }
-
-                entries.isEmpty() -> SettingRow(stringResource(R.string.free_books_none))
-
-                else -> entries.forEach { entry ->
-                    val file = entry.files.first()
-                    val cover = entry.cover?.takeIf { covers }
-                    val host = cover?.let { URI(it).host }
-                    val details = listOf(entry.author, file.format.uppercase())
-                    DownloadRow(
-                        entry.title,
-                        details + fileSize(file.bytes),
-                        cover,
-                        host?.let(client::authorization),
-                        downloads[file],
-                    ) { viewModel.download(book, catalog, file) }
-                }
+            SourceResult(result, ::retry) { entry ->
+                val file = entry.files.first()
+                val cover = entry.cover?.takeIf { covers }
+                val host = cover?.let { URI(it).host }
+                val details = listOf(entry.author, file.format.uppercase())
+                DownloadRow(
+                    entry.title,
+                    details + fileSize(file.bytes),
+                    cover,
+                    host?.let(client::authorization),
+                    downloads[file],
+                ) { viewModel.download(book, catalog, file) }
             }
         }
     }
@@ -365,19 +359,17 @@ private fun OtherSources(names: List<String>, onSearch: () -> Unit) = Column(
 fun fileSize(bytes: Long) = listOfNotNull(bytes.takeIf { it > 0 }?.let { bytes(it) })
 
 @Composable
-private fun ProviderResult(
-    result: Result<List<Offer>>?,
-    downloads: Map<Any, Download>,
-    covers: Boolean,
+private fun <T> SourceResult(
+    result: Result<List<T>>?,
     onRetry: () -> Unit,
-    onDownload: (Offer) -> Unit,
+    row: @Composable (T) -> Unit,
 ) {
-    val offers = result?.getOrNull()
+    val found = result?.getOrNull()
     when {
         result == null -> LoadingBar()
-        offers == null -> RetryRow(result.exceptionOrNull(), onRetry)
-        offers.isEmpty() -> SettingRow(stringResource(R.string.free_books_none))
-        else -> offers.forEach { OfferRow(it, downloads[it], covers) { onDownload(it) } }
+        found == null -> RetryRow(result.exceptionOrNull(), onRetry)
+        found.isEmpty() -> SettingRow(stringResource(R.string.free_books_none))
+        else -> found.forEach { row(it) }
     }
 }
 
@@ -497,7 +489,7 @@ fun RemoteCover(
 }
 
 @Composable
-fun DownloadProgress(value: Float) {
+private fun DownloadProgress(value: Float) {
     val progress by animateFloatAsState(value)
     Ring(progress.takeIf { value > 0f })
 }

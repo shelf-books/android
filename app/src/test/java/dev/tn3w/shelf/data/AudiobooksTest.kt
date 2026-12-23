@@ -7,7 +7,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayOutputStream
-import java.io.File
 import java.nio.ByteBuffer
 
 private fun file(name: String, track: Int = 0, disc: Int = 0, album: String = "") =

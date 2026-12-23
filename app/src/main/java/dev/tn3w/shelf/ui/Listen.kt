@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -79,7 +78,7 @@ class Heard(val state: Narration, val playback: Playback) {
 
 @Composable
 fun heardOf(work: Int): Heard? {
-    val app = LocalContext.current.applicationContext as ShelfApp
+    val app = shelfApp()
     val speech by app.narrator.state.collectAsStateWithLifecycle()
     val audio by app.audiobooks.state.collectAsStateWithLifecycle()
     return listOf(audio to app.audiobooks, speech to app.narrator)
@@ -431,7 +430,7 @@ private fun ListenMenu(
     onRemoved: () -> Unit = {},
     onImport: (() -> Unit)? = null,
 ) {
-    val audiobooks = (LocalContext.current.applicationContext as ShelfApp).audiobooks
+    val audiobooks = shelfApp().audiobooks
     var open by rememberSaveable { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) audiobooks.attach(work, title, uris)
@@ -470,7 +469,7 @@ private fun ListenMenu(
 
 @Composable
 private fun ReadAlongRow(work: Int, title: String, choose: (() -> Unit) -> Unit) {
-    val app = LocalContext.current.applicationContext as ShelfApp
+    val app = shelfApp()
     val hasText by produceState(false, work) { value = app.library.hasText(work) }
     val timeline by produceState<Timeline?>(null, work) {
         app.library.watchTimeline(work).collect { value = it }
@@ -500,7 +499,7 @@ private fun ReadAlongRow(work: Int, title: String, choose: (() -> Unit) -> Unit)
 
 @Composable
 private fun readAlongStatus(work: Int): String? {
-    val app = LocalContext.current.applicationContext as ShelfApp
+    val app = shelfApp()
     val state by app.aligner.state.collectAsStateWithLifecycle()
     val aligning = state?.takeIf { it.work == work } ?: return null
     val percent = aligning.share?.let { " ${(it * 100).toInt()} %" }.orEmpty()

@@ -203,7 +203,7 @@ fun castOf(
     return Cast(Casting(narrator), speakers)
 }
 
-val TITLES = setOf(
+private val TITLES = setOf(
     "Mr", "Mrs", "Ms", "Miss", "Dr", "Herr", "Frau", "Sir", "Lady", "Lord", "Madame",
     "Monsieur", "Mademoiselle", "Señor", "Señora", "Signor", "Signora", "Professor",
 )

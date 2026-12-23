@@ -34,7 +34,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.random.Random
 
-const val CATALOGS_FILE = "shelf-catalogs.json"
+private const val CATALOGS_FILE = "shelf-catalogs.json"
 private const val MAX_FEED_BYTES = 8L * 1024 * 1024
 private const val ACCEPT = "application/atom+xml, application/opds+json;q=0.9, */*;q=0.8"
 private const val ACQUISITION = "http://opds-spec.org/acquisition"

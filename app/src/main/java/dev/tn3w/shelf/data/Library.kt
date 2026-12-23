@@ -22,7 +22,6 @@ import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStore
-import androidx.datastore.dataStoreFile
 import dev.tn3w.shelf.R
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -519,7 +518,7 @@ private const val SHARED_COVER_PREFIX = "shelf-cover-"
 
 private fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
 
-internal fun newestCovers(first: Map<Int, ChosenCover>, second: Map<Int, ChosenCover>) =
+private fun newestCovers(first: Map<Int, ChosenCover>, second: Map<Int, ChosenCover>) =
     (first.keys + second.keys).associateWith { work ->
         listOfNotNull(first[work], second[work]).maxBy { it.time }
     }
@@ -696,6 +695,13 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     fun bookFile(name: String) = booksDir.resolve(name)
 
+    private fun newBookFile(name: String) = bookFile(name).apply { parentFile?.mkdirs() }
+
+    private suspend fun entryOf(work: Int) = saved.first().firstOrNull { it.work == work }
+
+    private suspend fun backupTree() =
+        settings.first().backupFolder.ifEmpty { null }?.toUri()
+
     suspend fun deleteTemporaryFiles() = withContext(Dispatchers.IO) {
         val unfinished = listOf(booksDir, audioDir)
             .flatMap { it.listFiles(File::isTemporary).orEmpty().toList() }
@@ -771,7 +777,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         write: suspend (File) -> Unit,
     ): Boolean {
         val written = withContext(Dispatchers.IO) {
-            val target = bookFile(name).apply { parentFile?.mkdirs() }
+            val target = newBookFile(name)
             val checked = bookFile("checking-$name")
             try {
                 runSuspendCatching {
@@ -950,7 +956,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             val audio = context.audioFile(Uri.fromFile(target))
             lengths += checkNotNull(audio) { "no audio" }.millis
         }
-        val book = saved.first().firstOrNull { it.work == work }?.title.orEmpty()
+        val book = entryOf(work)?.title.orEmpty()
         val files = copies.mapIndexed { index, copy ->
             val chapters = overlay.chaptersIn(overlay.audio[index])
             val title = chapters.firstOrNull()?.title ?: book
@@ -1101,7 +1107,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun saveCover(work: Int, uri: Uri): Int? = withContext(Dispatchers.IO) {
         val cover = Random.nextInt(1, Int.MAX_VALUE)
         val name = coverName(work, cover)
-        val target = bookFile(name).apply { parentFile?.mkdirs() }
+        val target = newBookFile(name)
         if (copy(uri, target) == null) {
             target.delete()
             return@withContext null
@@ -1167,7 +1173,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun logPage(work: Int, page: Int) {
-        val before = saved.first().firstOrNull { it.work == work }?.page ?: return
+        val before = entryOf(work)?.page ?: return
         edit(work) { it.copy(page = page) }
         val turned = pagesTurned(before, page)
         if (turned > 0) addPagesRead(turned)
@@ -1227,7 +1233,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun startReading(work: Int) {
-        val entry = saved.first().firstOrNull { it.work == work } ?: return
+        val entry = entryOf(work) ?: return
         val shelf = shelfOnRead(entry.shelf)
         if (shelf != entry.shelf) place(entry.toBook(), shelf)
     }
@@ -1337,8 +1343,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun backUpToFolder() = withContext(Dispatchers.IO) {
-        val folder = settings.first().backupFolder.ifEmpty { return@withContext }
-        val tree = folder.toUri()
+        val tree = backupTree() ?: return@withContext
         val resolver = context.contentResolver
         val backups = context.documentsIn(tree)
         val name = automaticBackupName(LocalDate.now())
@@ -1355,9 +1360,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun syncFromFolder() = withContext(Dispatchers.IO) {
-        val folder = settings.first().backupFolder.ifEmpty { return@withContext }
+        val tree = backupTree() ?: return@withContext
         val own = syncFileName(context.deviceId())
-        val peers = context.documentsIn(folder.toUri())
+        val peers = context.documentsIn(tree)
             .filterKeys { SYNC_FILE.matches(it) && it != own }
             .values
             .mapNotNull { uri -> context.readFrom(uri, ::readSyncFile) }
@@ -1365,7 +1370,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         libraryStore.change { peers.fold(it, LibraryState::synced) }
         readingStore.change { peers.fold(it, ReadingState::synced) }
         redirect(state.first().linked::get)
-        fetchSharedCovers(folder.toUri())
+        fetchSharedCovers(tree)
     }
 
     private suspend fun fetchSharedCovers(tree: Uri) {
@@ -1375,7 +1380,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         }
         missing.forEach { name ->
             val source = documents["$SHARED_COVER_PREFIX$name"] ?: return@forEach
-            val target = bookFile(name).apply { parentFile?.mkdirs() }
+            val target = newBookFile(name)
             copy(source, target)
         }
     }
@@ -1404,8 +1409,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun syncToFolder() = withContext(Dispatchers.IO) {
-        val folder = settings.first().backupFolder.ifEmpty { return@withContext }
-        val tree = folder.toUri()
+        val tree = backupTree() ?: return@withContext
         val resolver = context.contentResolver
         val name = syncFileName(context.deviceId())
         val file = context.documentsIn(tree)[name]
@@ -1538,7 +1542,7 @@ private fun Context.deviceId() =
 private fun readSyncFile(input: InputStream) =
     json.decodeFromString<Backup>(input.readAtMost(MAX_ENTRY_BYTES).decodeToString())
 
-internal fun syncFileName(device: String) = "shelf-sync-$device.json"
+private fun syncFileName(device: String) = "shelf-sync-$device.json"
 
 internal fun automaticBackupName(day: LocalDate) = "shelf-$day.zip"
 
@@ -1575,7 +1579,7 @@ internal fun extractBook(
     }
 }
 
-internal fun movedFile(name: String, alias: (Int) -> Int?): String {
+private fun movedFile(name: String, alias: (Int) -> Int?): String {
     val (work, rest) = BOOK_FILE.matchEntire(name)?.destructured ?: return name
     val target = work.toIntOrNull()?.let(alias) ?: return name
     return "$target$rest"
@@ -1589,14 +1593,18 @@ internal fun moveBookFiles(directory: File, alias: (Int) -> Int?) =
         if (file.exists() && sameContent(file, target)) file.delete()
     }
 
-internal fun sameContent(first: File, second: File): Boolean {
+private fun sameContent(first: File, second: File): Boolean {
     if (!first.exists() || first.length() != second.length()) return false
     return first.inputStream().buffered().use { left ->
-        second.inputStream().buffered().use { right ->
-            generateSequence { left.read() }
-                .takeWhile { it >= 0 }
-                .all { it == right.read() }
-        }
+        second.inputStream().buffered().use { right -> sameBytes(left, right) }
+    }
+}
+
+private fun sameBytes(left: InputStream, right: InputStream): Boolean {
+    while (true) {
+        val byte = left.read()
+        if (byte != right.read()) return false
+        if (byte < 0) return true
     }
 }
 

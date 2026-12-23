@@ -1,7 +1,6 @@
 package dev.tn3w.shelf.data
 
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.geometry.Size
 import dev.tn3w.shelf.ui.frontCover
 import org.junit.Assert.assertArrayEquals

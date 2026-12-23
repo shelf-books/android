@@ -27,7 +27,7 @@ enum class ReaderFont(@StringRes val label: Int) {
     Own(R.string.typeface_own),
 }
 
-fun fontFamilyOf(files: List<File>) =
+private fun fontFamilyOf(files: List<File>) =
     FontFamily(files.zip(FACES) { file, (weight, style) -> Font(file, weight, style) })
 
 class Fonts(private val context: Context, private val models: Models) {

@@ -143,9 +143,8 @@ private class Taste(
     val seedAuthors: Set<Int> = emptySet(),
     val works: Map<Int, Double> = emptyMap(),
     val dislikes: Dislikes = Dislikes(),
-) {
-    var sparse = false
-}
+    val sparse: Boolean = false,
+)
 
 private class Bounds(
     val works: Set<Int> = emptySet(),
@@ -256,7 +255,7 @@ internal fun isLocalTitle(title: String, language: String): Boolean {
     return foreign.none { stopwords -> words.any(stopwords::contains) }
 }
 
-internal fun smoothedRating(popularity: Popularity) =
+private fun smoothedRating(popularity: Popularity) =
     (RATING_PRIOR * RATING_PRIOR_MEAN + popularity.rating * popularity.ratings) /
         (RATING_PRIOR + popularity.ratings)
 
@@ -349,6 +348,8 @@ class Recommender(
         return Source(book, vector, weight, audienceOf(slugs), isFiction(slugs), read)
     }
 
+    private fun knownBook(work: Int) = catalogue.book(work) ?: resolve(work)
+
     private fun librarySources(entries: List<Saved>): List<Source> = entries
         .filter { it.rating !in 1..DISLIKED_STARS }
         .groupBy { it.work }
@@ -356,8 +357,7 @@ class Recommender(
         .sortedByDescending { (entry, _) -> max(entry.updated, entry.added) }
         .take(MAX_SOURCES)
         .mapIndexedNotNull { rank, (entry, repeats) ->
-            val book = catalogue.book(entry.work) ?: resolve(entry.work)
-                ?: return@mapIndexedNotNull null
+            val book = knownBook(entry.work) ?: return@mapIndexedNotNull null
             val recency = RECENCY_FLOOR +
                 (1 - RECENCY_FLOOR) * 0.5.pow(rank / RECENCY_HALF_LIFE)
             val rating = if (entry.rating > 0) 0.5 + entry.rating / 5.0 else 1.0
@@ -383,7 +383,7 @@ class Recommender(
     private fun dislikesOf(entries: List<Saved>): Dislikes {
         val books = entries
             .filter { it.rating in 1..DISLIKED_STARS }
-            .mapNotNull { catalogue.book(it.work) ?: resolve(it.work) }
+            .mapNotNull { knownBook(it.work) }
         val sources = books.mapNotNull { sourceOf(it, 1.0) }
         val liked = entries.filter { it.rating == 0 || it.rating > DISLIKED_STARS }
             .mapNotNull { catalogue.firstAuthor(it.work)?.number }
@@ -461,18 +461,16 @@ class Recommender(
         val weight = sources.sumOf { it.weight }
         val dated = sources.filter { it.book.year > 0 }
         val datedWeight = dated.sumOf { it.weight }
-        val year = if (datedWeight > 0) {
-            dated.sumOf { it.weight * it.book.year } / datedWeight
-        } else {
-            0.0
+        fun average(value: (Source) -> Double): Double {
+            if (datedWeight <= 0) return 0.0
+            return dated.sumOf { it.weight * value(it) } / datedWeight
         }
-        val spread = if (datedWeight > 0) {
-            sqrt(dated.sumOf { it.weight * (it.book.year - year).pow(2) } / datedWeight)
-        } else {
-            0.0
-        }
+
+        val year = average { it.book.year.toDouble() }
+        val spread = sqrt(average { (it.book.year - year).pow(2) })
+        val vector = blend(sources)
         return Taste(
-            vector = blend(sources),
+            vector = vector,
             year = year,
             spread = spread,
             audience = sources.sumOf { it.weight * it.audience } / weight,
@@ -482,7 +480,8 @@ class Recommender(
             works = sources.groupBy { it.book.work }
                 .mapValues { (_, all) -> all.sumOf { it.weight } },
             dislikes = dislikes,
-        ).also { taste -> taste.sparse = specificShare(taste.vector) < SPARSE_SHARE }
+            sparse = specificShare(vector) < SPARSE_SHARE,
+        )
     }
 
     private fun retrieve(taste: Taste, extra: Collection<Int>, size: Int): Set<Int> {

@@ -39,7 +39,7 @@ data class SpeechVoice(
     val credit: String = "",
 )
 
-internal fun voiceLabel(id: String) =
+private fun voiceLabel(id: String) =
     id.split('_').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
 
 interface SpeechEvents {

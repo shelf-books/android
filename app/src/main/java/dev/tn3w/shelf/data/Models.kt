@@ -18,7 +18,7 @@ import java.security.MessageDigest
 private const val MODELS_FORMAT = 1
 private const val FREE_SPACE_MARGIN = 100L * 1024 * 1024
 private const val PART = ".part"
-val OPEN_LICENCES = setOf(
+private val OPEN_LICENCES = setOf(
     "Apache-2.0", "MIT", "BSD-3-Clause", "CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0",
     "MPL-2.0", "OFL-1.1",
 )

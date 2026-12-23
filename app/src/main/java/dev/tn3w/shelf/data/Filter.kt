@@ -65,7 +65,8 @@ fun List<Book>.filtered(filter: SearchFilter) = filter { book ->
         (filter.era == null || book.year in filter.era)
 }.sorted(filter.sort)
 
-fun sortableTitle(title: String) = withoutArticle(tokenize(title).joinToString(" "))
+private fun sortableTitle(title: String) =
+    withoutArticle(tokenize(title).joinToString(" "))
 
 fun surname(author: String) = tokenize(author).lastOrNull().orEmpty()
 

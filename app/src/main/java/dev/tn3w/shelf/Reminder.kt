@@ -99,7 +99,7 @@ private fun Context.showReminder(habit: Habit, work: Int?) {
     getSystemService(NotificationManager::class.java).notify(NOTIFICATION, notification)
 }
 
-suspend fun ShelfApp.remind() {
+private suspend fun ShelfApp.remind() {
     val settings = library.settings.first()
     scheduleReminder(this, settings)
     val habit = library.habit.first()

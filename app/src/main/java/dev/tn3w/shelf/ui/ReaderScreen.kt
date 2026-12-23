@@ -20,7 +20,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
-import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.annotation.StringRes
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
@@ -92,7 +91,6 @@ import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import dev.tn3w.shelf.Narration
 import dev.tn3w.shelf.Navigator
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.ShelfApp
@@ -425,7 +423,7 @@ private fun ReaderState.language(settings: Settings) =
 
 @Composable
 fun readerFontFamily(font: ReaderFont): FontFamily {
-    val app = LocalContext.current.applicationContext as ShelfApp
+    val app = shelfApp()
     val installed by app.models.installed.collectAsStateWithLifecycle()
     val own by app.fonts.own.collectAsStateWithLifecycle()
     return remember(font, installed, own) { app.fonts.familyOf(font) }
@@ -450,6 +448,10 @@ fun readerStyle(
     hyphens = if (settings.hyphenate) Hyphens.Auto else Hyphens.None,
     localeList = language.ifEmpty { null }?.let(::LocaleList),
 )
+
+@Composable
+private fun paragraphGap(style: TextStyle, settings: Settings) =
+    with(LocalDensity.current) { (style.fontSize * settings.paragraphSpacing).toDp() }
 
 private fun pageStep(key: Key, volumeKeys: Boolean, rightToLeft: Boolean) = when (key) {
     Key.PageDown -> 1
@@ -513,7 +515,7 @@ internal fun newPagesRead(previous: Int, settled: Int, furthest: Int) =
 internal fun handPagesRead(previous: Int, settled: Int, furthest: Int, spoken: Int?) =
     if (settled == spoken) null else newPagesRead(previous, settled, furthest)
 
-internal val SCROLL_SPEEDS = 1..20
+private val SCROLL_SPEEDS = 1..20
 private val SCROLL_SPEED_STEP = 3.dp
 private const val LONGEST_FRAME = 100_000_000L
 
@@ -1050,7 +1052,7 @@ private fun TextReader(
     var position by remember {
         mutableStateOf((viewModel.stored.value ?: progress).placedIn(document))
     }
-    val docked = if (viewModel.listening()) READER_BAR else 0.dp
+    val docked = viewModel.dockHeight()
     val bottom = maxOf(margin, docked)
     val before = remember(document) { charactersBefore(document.sections) }
 
@@ -1073,7 +1075,7 @@ private fun TextReader(
         val padding = if (scroll) PaddingValues(horizontal = side) else framed
         val pageHeight = with(density) { height.toDp() }
         val noteColor = Look.colors.accent
-        val gap = with(density) { (style.fontSize * settings.paragraphSpacing).toDp() }
+        val gap = paragraphGap(style, settings)
         val gapPixels = with(density) { gap.roundToPx() }
         val layout = remember(style, noteColor, width, height, gapPixels, scroll) {
             PageLayout(measurer, style, noteColor, width, height, gapPixels, scroll)
@@ -1666,6 +1668,9 @@ private fun Modifier.annotating(
     )
 }
 
+private fun Context.shareQuote(state: ReaderState, highlight: Highlight) =
+    shareText(quoteText(highlight, state.title, state.author), state.title)
+
 @Composable
 private fun SelectionActions(state: ReaderState, annotator: Annotator) {
     val chosen = annotator.selection ?: return
@@ -1698,9 +1703,7 @@ private fun SelectionActions(state: ReaderState, annotator: Annotator) {
             annotator.clear()
         },
         onShare = {
-            val quote =
-                quoteText(annotator.highlightOf(chosen), state.title, state.author)
-            context.shareText(quote, state.title)
+            context.shareQuote(state, annotator.highlightOf(chosen))
             annotator.clear()
         },
         onDefine = {
@@ -1777,9 +1780,7 @@ private fun TranslatedPage(
 
     val family = readerFontFamily(settings.font)
     val style = readerStyle(settings, Look.colors.ink, family, route.last().target)
-    val gap = with(LocalDensity.current) {
-        (style.fontSize * settings.paragraphSpacing).toDp()
-    }
+    val gap = paragraphGap(style, settings)
     val paragraphs = remember(translated) {
         val indented = ParagraphStyle(textIndent = TextIndent(PARAGRAPH_INDENT))
         buildAnnotatedString {
@@ -1787,7 +1788,7 @@ private fun TranslatedPage(
         }
     }
     val margin = settings.margin.dp
-    val docked = if (viewModel.listening()) READER_BAR else 0.dp
+    val docked = viewModel.dockHeight()
     val scroll = rememberScrollState()
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val side = sideMargin(maxWidth, margin)
@@ -1973,9 +1974,7 @@ private fun HighlightEditor(state: ReaderState) {
         editing.writing,
         onSave = viewModel::updateHighlight,
         onDelete = { viewModel.removeHighlight(highlight) },
-        onShare = {
-            context.shareText(quoteText(it, state.title, state.author), state.title)
-        },
+        onShare = { context.shareQuote(state, it) },
         onDismiss = { viewModel.editing = null },
     )
 }
@@ -2000,23 +1999,24 @@ private fun PagedReader(
     progress: Progress,
     settings: Settings,
 ) {
+    val viewModel = state.viewModel
     val count = document.pageCount
     fun shown(page: Int) = page.coerceIn(0, maxOf(0, count - 1))
-    val stored = state.viewModel.stored
-    val bookmarks by state.viewModel.bookmarks.collectAsStateWithLifecycle()
+    val stored = viewModel.stored
+    val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val marks = remember(bookmarks, count) {
         PageMarks(bookmarks.map { it to shown(it.page) }) { Bookmark(page = it) }
     }
-    val narration by state.viewModel.narration.collectAsStateWithLifecycle()
+    val narration by viewModel.narration.collectAsStateWithLifecycle()
     val spoken = narration.section.takeIf {
-        narration.playing && narration.work == state.viewModel.work
+        narration.playing && narration.work == viewModel.work
     }
-    val hasAudio by state.viewModel.hasAudio.collectAsStateWithLifecycle()
-    val listening = state.viewModel.listening()
-    val text by produceState<TextDocument?>(null) { value = state.viewModel.text.await() }
+    val hasAudio by viewModel.hasAudio.collectAsStateWithLifecycle()
+    val docked = viewModel.dockHeight()
+    val text by produceState<TextDocument?>(null) { value = viewModel.text.await() }
     val textPages = remember(text) { text?.sections.orEmpty().mapIndexed(::sectionPage) }
-    val highlights by state.viewModel.highlights.collectAsStateWithLifecycle()
-    val hits by state.viewModel.hits.collectAsStateWithLifecycle()
+    val highlights by viewModel.highlights.collectAsStateWithLifecycle()
+    val hits by viewModel.hits.collectAsStateWithLifecycle()
     val export = rememberNotesExport(state)
     val zoom = remember { mutableStateOf(Zoom()) }
     var rightToLeft by rememberSaveable {
@@ -2046,7 +2046,6 @@ private fun PagedReader(
         ).onPage()
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val docked = if (listening) READER_BAR else 0.dp
         val dockPixels = with(LocalDensity.current) { docked.roundToPx() }
         val pageSize = IntSize(width, height - dockPixels)
         val annotator = rememberAnnotator(textPages, emptyList(), Offset.Zero, pager) {
@@ -2067,7 +2066,6 @@ private fun PagedReader(
             },
             search = text?.let {
                 { onSelect ->
-                    val viewModel = state.viewModel
                     SearchPanel(viewModel, hits, emptyList(), Match::section, onSelect)
                 }
             },
@@ -2077,22 +2075,22 @@ private fun PagedReader(
                 val slot = width / spread.count()
                 val (index, place) = placeIn(spread, point, slot, rightToLeft)
                 annotator.tap(index, place, highlights, onNote = {}) {
-                    state.viewModel.editing = Editing(it.created)
+                    viewModel.editing = Editing(it.created)
                 }
             },
             onListen = {
-                state.viewModel.listen(state.title) {
+                viewModel.listen(state.title) {
                     sourceOf(text ?: document, progressAt(pager.currentPage))
                 }
             }.takeIf { document is PdfDocument || hasAudio },
-            onTextView = { state.viewModel.showText(progressAt(pager.currentPage)) }
+            onTextView = { viewModel.showText(progressAt(pager.currentPage)) }
                 .takeIf { document is PdfDocument && document.hasTexts },
             textOf = text?.let { { shown -> pageText(textPages, shown) } },
             zoom = zoom,
             rightToLeft = rightToLeft,
             onDirection = {
                 rightToLeft = !rightToLeft
-                state.viewModel.save(progressAt(pager.currentPage), pagesRead = 0)
+                viewModel.save(progressAt(pager.currentPage), pagesRead = 0)
             },
             spoken = spoken,
         ) {
@@ -2992,6 +2990,9 @@ private fun Modifier.dockFrame() =
 private fun ReaderViewModel.listening() = heardOf(work) != null || starting
 
 @Composable
+private fun ReaderViewModel.dockHeight() = if (listening()) READER_BAR else 0.dp
+
+@Composable
 private fun rememberNotificationRequest(): (() -> Unit) -> Unit {
     val activity = LocalActivity.current
     val request = rememberNotificationPermission()
@@ -3139,18 +3140,7 @@ private fun ReaderBottomBar(
                 Modifier.align(Alignment.CenterEnd),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                onTranslate?.let {
-                    val label =
-                        if (translated) {
-                            R.string.covers_original
-                        } else {
-                            R.string.translate_page
-                        }
-                    val colors = Look.colors
-                    val tint = if (translated) colors.accent else colors.ink
-                    val icon = Icons.Rounded.Translate
-                    IconAction(icon, stringResource(label), tint, onClick = it)
-                }
+                onTranslate?.let { TranslateAction(translated, it) }
                 onText?.let {
                     val description = stringResource(R.string.text_size)
                     val described =
@@ -3161,6 +3151,13 @@ private fun ReaderBottomBar(
         }
         timeLeft?.let { Hint(it, textAlign = TextAlign.Center) }
     }
+}
+
+@Composable
+private fun TranslateAction(translated: Boolean, onClick: () -> Unit) {
+    val label = if (translated) R.string.covers_original else R.string.translate_page
+    val tint = if (translated) Look.colors.accent else Look.colors.ink
+    IconAction(Icons.Rounded.Translate, stringResource(label), tint, onClick = onClick)
 }
 
 @Composable
@@ -3189,7 +3186,7 @@ private fun TextSheet(
                 enabled = scale > FONT_SCALES.start,
             ) { onFontScale(-0.1f) }
             Hint(
-                "${(settings.fontScale * 100).roundToInt()} %",
+                "${(scale * 100).roundToInt()} %",
                 Modifier.weight(1f),
                 textAlign = TextAlign.Center,
             )
@@ -3344,7 +3341,7 @@ private fun BookmarkRow(
                     color = Look.colors.soft,
                     style = Look.type.note,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = ellipsis,
                 )
             }
         }

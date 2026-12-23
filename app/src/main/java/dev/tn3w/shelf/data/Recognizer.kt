@@ -144,21 +144,30 @@ private class Conv(
                 for (kernelX in 0 until kernelWidth) {
                     for (y in 0 until output.height) {
                         val sourceY = y * strideHeight + kernelY - padTop
-                        for (x in 0 until output.width) {
-                            val sourceX = x * strideWidth + kernelX - padLeft
-                            if (sourceY in 0 until input.height &&
-                                sourceX in 0 until input.width
-                            ) {
-                                val row = channel * input.area + sourceY * input.width
-                                columns[position] = input.data[row + sourceX]
-                            }
-                            position++
-                        }
+                        val start = position
+                        position += output.width
+                        if (sourceY !in 0 until input.height) continue
+                        val row = channel * input.area + sourceY * input.width
+                        unfoldRow(input, columns, kernelX, row, start until position)
                     }
                 }
             }
         }
         return columns
+    }
+
+    private fun unfoldRow(
+        input: Tensor,
+        columns: FloatArray,
+        kernelX: Int,
+        row: Int,
+        target: IntRange,
+    ) {
+        for (position in target) {
+            val sourceX = (position - target.first) * strideWidth + kernelX - padLeft
+            if (sourceX !in 0 until input.width) continue
+            columns[position] = input.data[row + sourceX]
+        }
     }
 
     private fun depthwise(input: Tensor, output: Tensor) {

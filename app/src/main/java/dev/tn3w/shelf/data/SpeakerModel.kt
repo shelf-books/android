@@ -96,7 +96,7 @@ class SpeakerModel private constructor(
     }
 }
 
-fun chatPrompt(prompt: String) =
+private fun chatPrompt(prompt: String) =
     "<|im_start|>user\n$prompt$END\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
 class ModelJudge(private val model: SpeakerModel, private val tokenizer: Tokenizer) :

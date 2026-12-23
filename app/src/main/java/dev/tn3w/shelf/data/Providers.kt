@@ -45,7 +45,7 @@ import kotlin.time.TimeSource.Monotonic.ValueTimeMark
 private const val OFFER_LIMIT = 5
 private const val CANDIDATE_LIMIT = 8
 const val MAX_BOOK_BYTES = 200L * 1024 * 1024
-const val DOWNLOAD_MINUTES = 2L
+private const val DOWNLOAD_MINUTES = 2L
 val downloadClient by lazy { http.forDownloads() }
 
 fun OkHttpClient.forDownloads() = newBuilder()

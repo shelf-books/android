@@ -104,7 +104,7 @@ private class MobiImages(private val database: PalmDatabase, private val first: 
     override fun close() = database.close()
 }
 
-internal fun resourceIndex(source: String): String? {
+private fun resourceIndex(source: String): String? {
     val number = EMBED.find(source)?.groupValues?.get(1)?.toInt(32)
         ?: source.toIntOrNull()
         ?: return null

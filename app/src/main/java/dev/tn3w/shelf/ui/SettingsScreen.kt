@@ -66,10 +66,10 @@ private val PARAGRAPH_SPACINGS = mapOf(
     0.5f to R.string.normal,
     1f to R.string.margin_wide,
 )
-val MARGINS =
+private val MARGINS =
     mapOf(16 to R.string.margin_narrow, 28 to R.string.normal, 44 to R.string.margin_wide)
 private const val DYSLEXIC_FONT = "OpenDyslexic"
-val PAGE_COLORS = PageColor.entries.associateWith { it.label }
+private val PAGE_COLORS = PageColor.entries.associateWith { it.label }
 
 @Keep
 enum class SettingsPage(
@@ -592,7 +592,7 @@ fun rememberNotificationPermission(onResult: (Boolean) -> Unit = {}): () -> Unit
     return { request.launch(POST_NOTIFICATIONS) }
 }
 
-fun Context.openNotificationSettings() = startActivity(
+private fun Context.openNotificationSettings() = startActivity(
     Intent(ACTION_APP_NOTIFICATION_SETTINGS).putExtra(EXTRA_APP_PACKAGE, packageName),
 )
 
@@ -752,7 +752,7 @@ private fun ReaderPreview(settings: Settings) {
 }
 
 @Composable
-fun <T> OptionChoice(
+private fun <T> OptionChoice(
     options: Map<T, Int>,
     selected: T,
     @StringRes title: Int? = null,

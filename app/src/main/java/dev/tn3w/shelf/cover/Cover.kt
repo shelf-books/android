@@ -21,7 +21,7 @@ import kotlin.math.sin
 
 internal typealias ArtDirection = (CoverCanvas) -> Typeset
 
-internal fun directions(genre: CoverGenre): List<ArtDirection> = when (genre) {
+private fun directions(genre: CoverGenre): List<ArtDirection> = when (genre) {
     CoverGenre.Fantasy ->
         listOf(
             ::fantasyPeaks,
@@ -578,7 +578,7 @@ private fun CoverCanvas.drawCentered(
     canvas.drawText(text, width / 2f + offset, baseline, paint)
 }
 
-internal fun CoverCanvas.drawTypography(title: String, author: String, typeset: Typeset) {
+private fun CoverCanvas.drawTypography(title: String, author: String, typeset: Typeset) {
     val font = typeset.font
     val titlePaint = textPaint(
         typeface(font.family, font.weight, typeset.italic),

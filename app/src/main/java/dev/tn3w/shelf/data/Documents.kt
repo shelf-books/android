@@ -56,6 +56,7 @@ private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif")
 private val HEADING = Regex("h([1-6])")
 private val FRONT_MATTER =
     Regex("(?<!\\p{L})(copyright|colophon|imprint|toc|contents|titlepage)(?!\\p{L})")
+private val PARAGRAPH_BREAK = Regex("\\n\\s*\\n")
 internal val WHITESPACE = Regex("\\s+")
 internal val DIGITS = Regex("\\d+")
 private val CHAPTER_LABEL = Regex(
@@ -500,7 +501,7 @@ fun languageCode(tag: String): String {
     }
 }
 
-internal fun signatureOf(file: File): String? {
+private fun signatureOf(file: File): String? {
     val header = file.inputStream().use { input ->
         ByteArray(512).let { it.copyOf(input.read(it).coerceAtLeast(0)) }
     }
@@ -534,7 +535,7 @@ fun epubCover(file: File): ByteArray? = runCatching {
     }
 }.getOrNull()
 
-internal fun epubCoverPath(
+private fun epubCoverPath(
     opf: Element,
     opfPath: String,
     page: (String) -> Element?,
@@ -713,7 +714,7 @@ internal fun headingParts(blocks: List<Block>): List<Pair<String?, List<Block>>>
 }
 
 private fun plainBlocks(text: String) = text
-    .split(Regex("\\n\\s*\\n"))
+    .split(PARAGRAPH_BREAK)
     .map { it.replace(WHITESPACE, " ").trim() }
     .filter { it.isNotEmpty() }
     .map {
@@ -1045,7 +1046,7 @@ internal fun readEpub(
     return assemble(parts, epub, progressesRightToLeft(opf))
 }
 
-internal fun progressesRightToLeft(opf: Element) =
+private fun progressesRightToLeft(opf: Element) =
     opf.selectFirst("spine")?.attr("page-progression-direction") == "rtl"
 
 private fun letters(text: String) = text.filter(Char::isLetterOrDigit).lowercase()
@@ -1162,7 +1163,7 @@ private fun readOpenDocument(book: ZipBook): TextDocument {
 private fun windowsCharacter(hex: String) =
     String(byteArrayOf(hex.toInt(16).toByte()), WINDOWS_1252)
 
-internal fun rtfText(source: String): String {
+private fun rtfText(source: String): String {
     val text = StringBuilder()
     val groups = ArrayDeque<Boolean>()
     var skipping = false
