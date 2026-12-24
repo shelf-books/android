@@ -99,6 +99,25 @@ private class Caster(private val pool: List<Voice>, narrator: Voice) {
     }
 }
 
+private fun speechTrack(mode: Int) = AudioTrack.Builder()
+    .setAudioAttributes(SPEECH_ATTRIBUTES)
+    .setAudioFormat(
+        AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+            .setSampleRate(POCKET_RATE)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build(),
+    )
+    .setBufferSizeInBytes(POCKET_RATE * 4 * BUFFER_SECONDS)
+    .setTransferMode(mode)
+    .build()
+
+private fun mediaButtonTrack() = speechTrack(AudioTrack.MODE_STATIC).apply {
+    val silence = FloatArray(POCKET_RATE * BUFFER_SECONDS)
+    write(silence, 0, silence.size, AudioTrack.WRITE_BLOCKING)
+    setLoopPoints(0, silence.size, -1)
+}
+
 class TtsOutput(
     private val engine: TextToSpeech,
     private val events: SpeechEvents,
@@ -115,6 +134,8 @@ class TtsOutput(
             ?: pool.firstOrNull { it.id == engine.voice?.name }
             ?: Voice(engine.voice?.name.orEmpty(), Gender.Unknown, Age.Adult),
     )
+
+    private val mediaButtonTrack = mediaButtonTrack()
 
     override val ahead = 3
 
@@ -148,6 +169,7 @@ class TtsOutput(
     }
 
     override fun speak(tag: Int, index: Int, line: Line) {
+        mediaButtonTrack.play()
         val params = Bundle().apply {
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, events.volume)
         }
@@ -165,6 +187,7 @@ class TtsOutput(
 
     override fun stop() {
         engine.stop()
+        mediaButtonTrack.pause()
     }
 
     override fun setRate(rate: Float) {
@@ -177,6 +200,7 @@ class TtsOutput(
 
     override fun close() {
         engine.shutdown()
+        mediaButtonTrack.release()
     }
 }
 
@@ -212,18 +236,7 @@ class PocketOutput(
     private val reserve =
         SpeechReserve(FULL_SECONDS * POCKET_RATE, REFILL_SECONDS * POCKET_RATE)
     private val due = ArrayDeque<Due>()
-    private val track = AudioTrack.Builder()
-        .setAudioAttributes(SPEECH_ATTRIBUTES)
-        .setAudioFormat(
-            AudioFormat.Builder()
-                .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                .setSampleRate(POCKET_RATE)
-                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                .build(),
-        )
-        .setBufferSizeInBytes(POCKET_RATE * 4 * BUFFER_SECONDS)
-        .setTransferMode(AudioTrack.MODE_STREAM)
-        .build()
+    private val track = speechTrack(AudioTrack.MODE_STREAM)
 
     @Volatile private var tag = 0
 
