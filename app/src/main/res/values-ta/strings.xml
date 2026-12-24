@@ -683,7 +683,6 @@
     <string name="online_recommendations_sent">ஒத்த புத்தகங்களையும் தொடரின் அடுத்ததையும் கண்டறிய உங்கள் நூலகத்திலிருந்து 10 புத்தகங்கள் வரை %s-க்கு அனுப்பப்படும்.</string>
     <string name="online_needs_network">ஆஃப்லைன் பயன்முறையில் கிடைக்காது. நூலகமும் வாசிப்பானும் தொடர்ந்து இயங்கும்.</string>
     <string name="unreachable">இப்போது %s-ஐ அணுக முடியவில்லை.</string>
-    <string name="single_topic">ஆன்லைன் அட்டவணை ஒரு நேரத்தில் ஒரு தலைப்பால் மட்டுமே வடிகட்டும், தலைப்புகளை விலக்க முடியாது.</string>
     <string name="import_online_hint">Goodreads அல்லது StoryGraph CSV. ஒவ்வொரு புத்தகமும் %s-இல் தேடப்படும்.</string>
     <string name="details">விவரங்கள்</string>
     <string name="original_title">மூலத் தலைப்பு</string>

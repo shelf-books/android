@@ -743,7 +743,6 @@
     <string name="online_recommendations_sent">يُرسل ما يصل إلى 10 كتب من مكتبتك إلى %s للعثور على كتب مشابهة والجزء التالي من السلاسل.</string>
     <string name="online_needs_network">غير متاح في وضع عدم الاتصال. ما زالت مكتبتك والقارئ يعملان.</string>
     <string name="unreachable">يتعذر الوصول إلى %s الآن.</string>
-    <string name="single_topic">يصفّي الفهرس عبر الإنترنت حسب موضوع واحد ولا يمكنه استبعاد مواضيع.</string>
     <string name="import_online_hint">ملف CSV من Goodreads أو StoryGraph. يُبحث عن كل كتاب في %s.</string>
     <string name="details">التفاصيل</string>
     <string name="original_title">العنوان الأصلي</string>

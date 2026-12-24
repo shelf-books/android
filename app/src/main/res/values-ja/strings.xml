@@ -668,7 +668,6 @@
     <string name="online_recommendations_sent">似た本やシリーズの次の巻を探すため、ライブラリの本を最大 10 冊 %s に送信します。</string>
     <string name="online_needs_network">オフラインモードでは使えません。ライブラリとリーダーは引き続き使えます。</string>
     <string name="unreachable">現在 %s に接続できません。</string>
-    <string name="single_topic">オンラインカタログで絞り込めるトピックは一度に 1 つで、除外はできません。</string>
     <string name="import_online_hint">Goodreads または StoryGraph の CSV。すべての本を %s で検索します。</string>
     <string name="details">詳細</string>
     <string name="original_title">原題</string>

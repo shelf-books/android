@@ -668,7 +668,6 @@
     <string name="online_recommendations_sent">最多将您书库中的 10 本书发送到 %s，以查找相似图书和系列的下一本。</string>
     <string name="online_needs_network">离线模式下不可用。书库和阅读器仍可使用。</string>
     <string name="unreachable">目前无法连接 %s。</string>
-    <string name="single_topic">在线目录一次只能按一个主题筛选，且无法排除主题。</string>
     <string name="import_online_hint">Goodreads 或 StoryGraph CSV。每本书都会在 %s 上查找。</string>
     <string name="details">详情</string>
     <string name="original_title">原书名</string>

@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">A könyvtáradból legfeljebb 10 könyvet küld el a %s címre, hogy hasonló könyveket és a sorozatok következő részét megtalálja.</string>
     <string name="online_needs_network">Offline módban nem érhető el. A könyvtár és az olvasó továbbra is működik.</string>
     <string name="unreachable">A %s most nem érhető el.</string>
-    <string name="single_topic">Az online katalógus egyszerre egy témára szűr, és nem tud témákat kizárni.</string>
     <string name="import_online_hint">Goodreads- vagy StoryGraph-CSV. Minden könyvet a %s oldalon keres meg.</string>
     <string name="details">Részletek</string>
     <string name="original_title">Eredeti cím</string>

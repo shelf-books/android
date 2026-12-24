@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Kuni 10 raamatut sinu raamatukogust saadetakse aadressile %s, et leida sarnaseid raamatuid ja sarja järgmine osa.</string>
     <string name="online_needs_network">Pole võrguta režiimis saadaval. Raamatukogu ja luger töötavad edasi.</string>
     <string name="unreachable">%s pole praegu kättesaadav.</string>
-    <string name="single_topic">Võrgukataloog filtreerib ühe teema järgi ega saa teemasid välistada.</string>
     <string name="import_online_hint">Goodreadsi või StoryGraphi CSV. Iga raamat otsitakse üles aadressilt %s.</string>
     <string name="details">Üksikasjad</string>
     <string name="original_title">Algne pealkiri</string>

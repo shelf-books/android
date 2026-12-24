@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Bis zu 10 Bücher aus deiner Bibliothek werden an %s gesendet, um ähnliche Bücher und den nächsten Band einer Reihe zu finden.</string>
     <string name="online_needs_network">Im Offline-Modus nicht verfügbar. Bibliothek und Reader funktionieren weiter.</string>
     <string name="unreachable">%s ist gerade nicht erreichbar.</string>
-    <string name="single_topic">Der Online-Katalog filtert nach einem Thema und kann keine Themen ausschließen.</string>
     <string name="import_online_hint">Goodreads- oder StoryGraph-CSV. Jedes Buch wird auf %s nachgeschlagen.</string>
     <string name="details">Details</string>
     <string name="original_title">Originaltitel</string>

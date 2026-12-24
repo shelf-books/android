@@ -669,7 +669,6 @@
     <string name="online_recommendations_sent">Tối đa 10 cuốn trong thư viện của bạn được gửi đến %s để tìm sách tương tự và tập tiếp theo của bộ sách.</string>
     <string name="online_needs_network">Không dùng được ở chế độ ngoại tuyến. Thư viện và trình đọc vẫn hoạt động.</string>
     <string name="unreachable">Hiện không thể kết nối %s.</string>
-    <string name="single_topic">Danh mục trực tuyến chỉ lọc theo một chủ đề mỗi lần và không thể loại trừ chủ đề.</string>
     <string name="import_online_hint">CSV từ Goodreads hoặc StoryGraph. Mỗi cuốn sách được tra trên %s.</string>
     <string name="details">Chi tiết</string>
     <string name="original_title">Tên gốc</string>

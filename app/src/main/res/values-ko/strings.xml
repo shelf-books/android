@@ -669,7 +669,6 @@
     <string name="online_recommendations_sent">비슷한 책과 시리즈의 다음 권을 찾기 위해 서재의 책을 최대 10권까지 %s로 보냅니다.</string>
     <string name="online_needs_network">오프라인 모드에서는 사용할 수 없습니다. 서재와 리더는 계속 작동합니다.</string>
     <string name="unreachable">지금 %s에 연결할 수 없습니다.</string>
-    <string name="single_topic">온라인 카탈로그는 한 번에 한 주제로만 필터링하며 주제를 제외할 수 없습니다.</string>
     <string name="import_online_hint">Goodreads 또는 StoryGraph CSV. 모든 책을 %s에서 찾습니다.</string>
     <string name="details">상세 정보</string>
     <string name="original_title">원제</string>

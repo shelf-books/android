@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Op til 10 bøger fra dit bibliotek sendes til %s for at finde lignende bøger og den næste i en serie.</string>
     <string name="online_needs_network">Ikke tilgængelig i offlinetilstand. Biblioteket og læseren virker stadig.</string>
     <string name="unreachable">%s kan ikke nås lige nu.</string>
-    <string name="single_topic">Onlinekataloget filtrerer på ét emne ad gangen og kan ikke udelukke emner.</string>
     <string name="import_online_hint">CSV fra Goodreads eller StoryGraph. Hver bog slås op på %s.</string>
     <string name="details">Detaljer</string>
     <string name="original_title">Originaltitel</string>

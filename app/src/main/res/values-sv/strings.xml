@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Upp till 10 böcker från ditt bibliotek skickas till %s för att hitta liknande böcker och nästa i en serie.</string>
     <string name="online_needs_network">Inte tillgängligt i offlineläge. Biblioteket och läsaren fungerar ändå.</string>
     <string name="unreachable">%s kan inte nås just nu.</string>
-    <string name="single_topic">Onlinekatalogen filtrerar på ett ämne i taget och kan inte utesluta ämnen.</string>
     <string name="import_online_hint">CSV från Goodreads eller StoryGraph. Varje bok slås upp på %s.</string>
     <string name="details">Detaljer</string>
     <string name="original_title">Originaltitel</string>

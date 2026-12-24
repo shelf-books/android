@@ -325,8 +325,6 @@ class OnlineBooks(
             facets = (topGenres(FACETS) + listOfNotNull(chosen)).distinct(),
             suggested = wishOf(request.query, tags).without(request.keywords),
             hasMore = request.isPaged && books.size == RESULT_PAGE,
-            ignoresTopics = request.topics.size > 1 ||
-                request.keywords.excluded.isNotEmpty(),
         )
     }
 
@@ -336,9 +334,17 @@ class OnlineBooks(
     private val SearchRequest.topics
         get() = (listOfNotNull(filter.tag) + keywords.included).distinct()
 
+    private suspend fun tagFilter(request: SearchRequest): String? {
+        val tags = tags()
+        val wanted = request.topics.mapNotNull { tags.getOrNull(it)?.slug }
+        val excluded = request.keywords.excluded
+            .mapNotNull { id -> tags.getOrNull(id)?.let { "-${it.slug}" } }
+        return (wanted + excluded).joinToString(",").ifEmpty { null }
+    }
+
     override suspend fun moreResults(request: SearchRequest, page: Int): List<Book> {
         val filters = Filters(
-            tag = request.topics.firstOrNull()?.let(tags()::getOrNull)?.slug,
+            tag = tagFilter(request),
             yearFrom = request.filter.era?.first,
             yearTo = request.filter.era?.last,
         )

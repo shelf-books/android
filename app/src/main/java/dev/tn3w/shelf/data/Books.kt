@@ -92,7 +92,6 @@ data class Results(
     val suggested: Wish = Wish(emptyList(), emptyList()),
     val hasMore: Boolean = false,
     val missingPack: Pair<String, String>? = null,
-    val ignoresTopics: Boolean = false,
 )
 
 sealed interface Books {

@@ -688,7 +688,6 @@
     <string name="online_recommendations_sent">Up to 10 books from your library are sent to %s to find similar books and the next in a series.</string>
     <string name="online_needs_network">Not available in offline mode. Your library and the reader still work.</string>
     <string name="unreachable">%s can’t be reached right now.</string>
-    <string name="single_topic">The online catalogue filters by one topic at a time and can’t exclude topics.</string>
     <string name="import_online_hint">Goodreads or StoryGraph CSV. Every book is looked up on %s.</string>
     <string name="details">Details</string>
     <string name="original_title">Original title</string>

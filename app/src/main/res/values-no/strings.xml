@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Opptil 10 bøker fra biblioteket ditt sendes til %s for å finne lignende bøker og neste bok i en serie.</string>
     <string name="online_needs_network">Ikke tilgjengelig i frakoblet modus. Biblioteket og leseren virker fortsatt.</string>
     <string name="unreachable">%s kan ikke nås akkurat nå.</string>
-    <string name="single_topic">Nettkatalogen filtrerer på ett emne om gangen og kan ikke utelukke emner.</string>
     <string name="import_online_hint">CSV fra Goodreads eller StoryGraph. Hver bok slås opp på %s.</string>
     <string name="details">Detaljer</string>
     <string name="original_title">Originaltittel</string>

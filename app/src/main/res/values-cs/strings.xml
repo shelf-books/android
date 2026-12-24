@@ -714,7 +714,6 @@
     <string name="online_recommendations_sent">Až 10 knih z vaší knihovny se odešle na %s, aby se našly podobné knihy a další díl série.</string>
     <string name="online_needs_network">V offline režimu není k dispozici. Knihovna a čtečka fungují dál.</string>
     <string name="unreachable">%s teď není dostupný.</string>
-    <string name="single_topic">Online katalog filtruje podle jednoho tématu a neumí témata vyloučit.</string>
     <string name="import_online_hint">CSV z Goodreads nebo StoryGraph. Každá kniha se vyhledá na %s.</string>
     <string name="details">Podrobnosti</string>
     <string name="original_title">Původní název</string>

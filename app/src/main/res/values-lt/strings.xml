@@ -714,7 +714,6 @@
     <string name="online_recommendations_sent">Iki 10 knygų iš jūsų bibliotekos siunčiama į %s panašioms knygoms ir kitai serijos daliai rasti.</string>
     <string name="online_needs_network">Neveikia neprisijungus. Biblioteka ir skaityklė veikia toliau.</string>
     <string name="unreachable">%s šiuo metu nepasiekiamas.</string>
-    <string name="single_topic">Internetinis katalogas filtruoja pagal vieną temą ir negali temų atmesti.</string>
     <string name="import_online_hint">Goodreads arba StoryGraph CSV. Kiekvienos knygos ieškoma %s.</string>
     <string name="details">Išsamiau</string>
     <string name="original_title">Originalus pavadinimas</string>

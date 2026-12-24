@@ -699,7 +699,6 @@
     <string name="online_recommendations_sent">עד 10 ספרים מהספרייה שלך נשלחים אל %s כדי למצוא ספרים דומים ואת הספר הבא בסדרה.</string>
     <string name="online_needs_network">לא זמין במצב לא מקוון. הספרייה והקורא ממשיכים לעבוד.</string>
     <string name="unreachable">אי אפשר להגיע אל %s כרגע.</string>
-    <string name="single_topic">הקטלוג המקוון מסנן לפי נושא אחד בכל פעם ולא יכול להחריג נושאים.</string>
     <string name="import_online_hint">CSV של Goodreads או StoryGraph. כל ספר מחופש ב־%s.</string>
     <string name="details">פרטים</string>
     <string name="original_title">שם מקורי</string>

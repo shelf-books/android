@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Benzer kitapları ve serinin sonraki kitabını bulmak için kitaplığınızdan en fazla 10 kitap %s adresine gönderilir.</string>
     <string name="online_needs_network">Çevrimdışı modda kullanılamaz. Kitaplığınız ve okuyucu çalışmaya devam eder.</string>
     <string name="unreachable">%s adresine şu anda ulaşılamıyor.</string>
-    <string name="single_topic">Çevrimiçi katalog tek seferde bir konuya göre süzer ve konuları hariç tutamaz.</string>
     <string name="import_online_hint">Goodreads veya StoryGraph CSV. Her kitap %s üzerinde aranır.</string>
     <string name="details">Ayrıntılar</string>
     <string name="original_title">Özgün ad</string>

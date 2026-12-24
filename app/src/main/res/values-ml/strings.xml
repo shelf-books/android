@@ -683,7 +683,6 @@
     <string name="online_recommendations_sent">സമാന പുസ്തകങ്ങളും പരമ്പരയിലെ അടുത്തതും കണ്ടെത്താൻ ലൈബ്രറിയിലെ 10 പുസ്തകങ്ങൾ വരെ %s-ലേക്ക് അയയ്ക്കുന്നു.</string>
     <string name="online_needs_network">ഓഫ്‌ലൈൻ മോഡിൽ ലഭ്യമല്ല. ലൈബ്രറിയും റീഡറും തുടർന്നും പ്രവർത്തിക്കും.</string>
     <string name="unreachable">ഇപ്പോൾ %s ലഭ്യമല്ല.</string>
-    <string name="single_topic">ഓൺലൈൻ കാറ്റലോഗ് ഒരു സമയം ഒരു വിഷയം മാത്രം ഫിൽട്ടർ ചെയ്യുന്നു, വിഷയങ്ങൾ ഒഴിവാക്കാനാവില്ല.</string>
     <string name="import_online_hint">Goodreads അല്ലെങ്കിൽ StoryGraph CSV. ഓരോ പുസ്തകവും %s-ൽ തിരയുന്നു.</string>
     <string name="details">വിശദാംശങ്ങൾ</string>
     <string name="original_title">മൂല ശീർഷകം</string>

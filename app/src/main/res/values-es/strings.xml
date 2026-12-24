@@ -699,7 +699,6 @@
     <string name="online_recommendations_sent">Hasta 10 libros de tu biblioteca se envían a %s para encontrar libros parecidos y el siguiente de una serie.</string>
     <string name="online_needs_network">No disponible en modo sin conexión. Tu biblioteca y el lector siguen funcionando.</string>
     <string name="unreachable">No se puede acceder a %s en este momento.</string>
-    <string name="single_topic">El catálogo en línea filtra por un solo tema y no puede excluir temas.</string>
     <string name="import_online_hint">CSV de Goodreads o StoryGraph. Cada libro se busca en %s.</string>
     <string name="details">Detalles</string>
     <string name="original_title">Título original</string>

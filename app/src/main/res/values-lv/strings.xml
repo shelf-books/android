@@ -699,7 +699,6 @@
     <string name="online_recommendations_sent">Līdz 10 grāmatām no tavas bibliotēkas tiek nosūtītas uz %s, lai atrastu līdzīgas grāmatas un sērijas nākamo daļu.</string>
     <string name="online_needs_network">Nav pieejams bezsaistes režīmā. Bibliotēka un lasītājs joprojām darbojas.</string>
     <string name="unreachable">%s pašlaik nav sasniedzams.</string>
-    <string name="single_topic">Tiešsaistes katalogs filtrē pēc vienas tēmas un nevar tēmas izslēgt.</string>
     <string name="import_online_hint">Goodreads vai StoryGraph CSV. Katra grāmata tiek meklēta %s.</string>
     <string name="details">Informācija</string>
     <string name="original_title">Oriģinālnosaukums</string>

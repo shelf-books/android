@@ -184,10 +184,6 @@ fun SearchScreen(navigator: Navigator) {
                 onlyReadable = onlyReadable,
                 onReadable = { onlyReadable = it },
             )
-            if (current.ignoresTopics) {
-                val side = Modifier.padding(horizontal = ScreenPadding, vertical = 6.dp)
-                Hint(stringResource(R.string.single_topic), side)
-            }
         }
         if (query.isBlank() && !keywords.isEmpty) {
             val books = current?.books?.filter(::isShown)

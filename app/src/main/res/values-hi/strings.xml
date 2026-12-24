@@ -683,7 +683,6 @@
     <string name="online_recommendations_sent">मिलती-जुलती किताबें और शृंखला की अगली किताब खोजने के लिए आपकी लाइब्रेरी की 10 तक किताबें %s को भेजी जाती हैं।</string>
     <string name="online_needs_network">ऑफ़लाइन मोड में उपलब्ध नहीं। आपकी लाइब्रेरी और रीडर काम करते रहेंगे।</string>
     <string name="unreachable">अभी %s तक नहीं पहुँचा जा सकता।</string>
-    <string name="single_topic">ऑनलाइन कैटलॉग एक बार में एक ही विषय से फ़िल्टर करता है और विषय हटा नहीं सकता।</string>
     <string name="import_online_hint">Goodreads या StoryGraph CSV। हर किताब %s पर खोजी जाती है।</string>
     <string name="details">विवरण</string>
     <string name="original_title">मूल शीर्षक</string>

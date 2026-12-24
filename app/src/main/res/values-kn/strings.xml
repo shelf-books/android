@@ -683,7 +683,6 @@
     <string name="online_recommendations_sent">ಹೋಲುವ ಪುಸ್ತಕಗಳು ಮತ್ತು ಸರಣಿಯ ಮುಂದಿನದನ್ನು ಹುಡುಕಲು ನಿಮ್ಮ ಲೈಬ್ರರಿಯ 10 ಪುಸ್ತಕಗಳವರೆಗೆ %s ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="online_needs_network">ಆಫ್‌ಲೈನ್ ಮೋಡ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. ಲೈಬ್ರರಿ ಮತ್ತು ರೀಡರ್ ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತವೆ.</string>
     <string name="unreachable">ಈಗ %s ಅನ್ನು ತಲುಪಲಾಗುತ್ತಿಲ್ಲ.</string>
-    <string name="single_topic">ಆನ್‌ಲೈನ್ ಕ್ಯಾಟಲಾಗ್ ಒಮ್ಮೆಗೆ ಒಂದೇ ವಿಷಯದಿಂದ ಶೋಧಿಸುತ್ತದೆ ಮತ್ತು ವಿಷಯಗಳನ್ನು ಹೊರಗಿಡಲಾಗದು.</string>
     <string name="import_online_hint">Goodreads ಅಥವಾ StoryGraph CSV. ಪ್ರತಿ ಪುಸ್ತಕವನ್ನು %s ನಲ್ಲಿ ಹುಡುಕಲಾಗುತ್ತದೆ.</string>
     <string name="details">ವಿವರಗಳು</string>
     <string name="original_title">ಮೂಲ ಶೀರ್ಷಿಕೆ</string>

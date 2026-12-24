@@ -699,7 +699,6 @@
     <string name="online_recommendations_sent">До 10 књига из ваше библиотеке шаље се на %s да би се нашле сличне књиге и следећи део серијала.</string>
     <string name="online_needs_network">Није доступно у режиму ван мреже. Библиотека и читач и даље раде.</string>
     <string name="unreachable">%s тренутно није доступан.</string>
-    <string name="single_topic">Мрежни каталог филтрира по једној теми и не може да искључи теме.</string>
     <string name="import_online_hint">Goodreads или StoryGraph CSV. Свака књига се тражи на %s.</string>
     <string name="details">Детаљи</string>
     <string name="original_title">Оригинални наслов</string>

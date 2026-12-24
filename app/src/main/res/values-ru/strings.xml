@@ -714,7 +714,6 @@
     <string name="online_recommendations_sent">До 10 книг из вашей библиотеки отправляются на %s, чтобы найти похожие книги и продолжение серий.</string>
     <string name="online_needs_network">Недоступно в офлайн-режиме. Библиотека и читалка по-прежнему работают.</string>
     <string name="unreachable">%s сейчас недоступен.</string>
-    <string name="single_topic">Онлайн-каталог фильтрует только по одной теме и не умеет исключать темы.</string>
     <string name="import_online_hint">CSV из Goodreads или StoryGraph. Каждая книга ищется на %s.</string>
     <string name="details">Подробности</string>
     <string name="original_title">Оригинальное название</string>

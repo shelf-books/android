@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Tot 10 boeken uit je bibliotheek worden naar %s gestuurd om vergelijkbare boeken en het volgende deel van een serie te vinden.</string>
     <string name="online_needs_network">Niet beschikbaar in offlinemodus. Je bibliotheek en de lezer werken nog.</string>
     <string name="unreachable">%s is nu niet bereikbaar.</string>
-    <string name="single_topic">De online catalogus filtert op één onderwerp tegelijk en kan geen onderwerpen uitsluiten.</string>
     <string name="import_online_hint">Goodreads- of StoryGraph-CSV. Elk boek wordt opgezocht op %s.</string>
     <string name="details">Details</string>
     <string name="original_title">Oorspronkelijke titel</string>

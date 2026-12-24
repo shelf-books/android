@@ -699,7 +699,6 @@
     <string name="online_recommendations_sent">Până la 10 cărți din biblioteca ta sunt trimise la %s pentru a găsi cărți similare și următoarea dintr-o serie.</string>
     <string name="online_needs_network">Indisponibil în modul offline. Biblioteca și cititorul funcționează în continuare.</string>
     <string name="unreachable">%s nu poate fi accesat acum.</string>
-    <string name="single_topic">Catalogul online filtrează după o singură temă și nu poate exclude teme.</string>
     <string name="import_online_hint">CSV Goodreads sau StoryGraph. Fiecare carte este căutată pe %s.</string>
     <string name="details">Detalii</string>
     <string name="original_title">Titlu original</string>

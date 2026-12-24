@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Enintään 10 kirjaa kirjastostasi lähetetään osoitteeseen %s samankaltaisten kirjojen ja sarjan seuraavan osan löytämiseksi.</string>
     <string name="online_needs_network">Ei käytettävissä offline-tilassa. Kirjasto ja lukija toimivat silti.</string>
     <string name="unreachable">%s ei vastaa juuri nyt.</string>
-    <string name="single_topic">Verkkoluettelo suodattaa yhdellä aiheella kerrallaan eikä voi sulkea aiheita pois.</string>
     <string name="import_online_hint">Goodreads- tai StoryGraph-CSV. Jokainen kirja haetaan osoitteesta %s.</string>
     <string name="details">Tiedot</string>
     <string name="original_title">Alkuperäinen nimi</string>

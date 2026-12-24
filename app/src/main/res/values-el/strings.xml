@@ -684,7 +684,6 @@
     <string name="online_recommendations_sent">Έως 10 βιβλία της βιβλιοθήκης σας στέλνονται στο %s για να βρεθούν παρόμοια βιβλία και το επόμενο μιας σειράς.</string>
     <string name="online_needs_network">Μη διαθέσιμο εκτός σύνδεσης. Η βιβλιοθήκη και ο αναγνώστης λειτουργούν κανονικά.</string>
     <string name="unreachable">Το %s δεν είναι προσβάσιμο αυτή τη στιγμή.</string>
-    <string name="single_topic">Ο διαδικτυακός κατάλογος φιλτράρει με ένα θέμα κάθε φορά και δεν εξαιρεί θέματα.</string>
     <string name="import_online_hint">CSV από Goodreads ή StoryGraph. Κάθε βιβλίο αναζητείται στο %s.</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="original_title">Πρωτότυπος τίτλος</string>

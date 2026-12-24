@@ -714,7 +714,6 @@
     <string name="online_recommendations_sent">Do 10 książek z Twojej biblioteki jest wysyłanych do %s, aby znaleźć podobne książki i kolejny tom serii.</string>
     <string name="online_needs_network">Niedostępne w trybie offline. Biblioteka i czytnik nadal działają.</string>
     <string name="unreachable">%s jest teraz nieosiągalny.</string>
-    <string name="single_topic">Katalog online filtruje według jednego tematu i nie może wykluczać tematów.</string>
     <string name="import_online_hint">CSV z Goodreads lub StoryGraph. Każda książka jest wyszukiwana w %s.</string>
     <string name="details">Szczegóły</string>
     <string name="original_title">Tytuł oryginału</string>

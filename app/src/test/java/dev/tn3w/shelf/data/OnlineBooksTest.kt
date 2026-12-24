@@ -111,13 +111,35 @@ class OnlineBooksTest {
     }
 
     @Test
-    fun severalTopicsAreAnsweredWithANotice() = runBlocking {
-        answering("/tags" to TAG_LIST, "/catalogue/en" to results(listOf(book(1))))
-        val single = books().search(SearchRequest("", keywords = Keywords(listOf(0))))
-        assertFalse(single.ignoresTopics)
-        assertEquals("fantasy", asked.last().queryParameter("tag"))
-        val both = SearchRequest("", keywords = Keywords(listOf(0), listOf(1)))
-        assertTrue(books().search(both).ignoresTopics)
+    fun allChosenAndExcludedTopicsAreAskedFor() = runBlocking {
+        val found = results(listOf(book(1)))
+        answering("/tags" to TAG_LIST, "/catalogue/en" to found, "/search" to found)
+        val online = books()
+        suspend fun tagsAskedFor(request: SearchRequest): String? {
+            online.search(request)
+            return asked.last().queryParameter("tag")
+        }
+        val both = Keywords(listOf(0, 1), listOf(2))
+        val single = Keywords(listOf(0))
+        assertEquals("fantasy", tagsAskedFor(SearchRequest("", keywords = single)))
+        assertEquals(
+            "fantasy,lighthouses,-sea-stories",
+            tagsAskedFor(SearchRequest("", SearchFilter(tag = 0), both)),
+        )
+        assertEquals(
+            "-lighthouses",
+            tagsAskedFor(SearchRequest("tides", keywords = Keywords().exclude(1))),
+        )
+        assertNull(tagsAskedFor(SearchRequest("tides", SearchFilter(era = 1900..1999))))
+    }
+
+    @Test
+    fun themesNamedInAQueryAreSuggested() = runBlocking {
+        answering("/tags" to TAG_LIST, "/search" to results(listOf(book(1))))
+        val request = SearchRequest("lighthouses without fantasy")
+        val suggested = books().search(request).suggested
+        assertEquals(listOf("lighthouses"), suggested.tags.map { it.slug })
+        assertEquals(listOf("fantasy"), suggested.excluded.map { it.slug })
     }
 
     @Test
