@@ -55,7 +55,8 @@ jobs:
           code=$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)
           for locale in app/fastlane/metadata/android/*/; do
             language=$(basename "$locale")
-            cp "$locale/changelogs/$code.txt" "dist/changelog-${language%%-*}.txt"
+            cp --update=none "$locale/changelogs/$code.txt" \
+              "dist/changelog-${language%%-*}.txt"
           done
 
       - name: Release
