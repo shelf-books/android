@@ -48,7 +48,7 @@ class OnlineBooks(
         }
         return answer.sortedBy { it.slug }
             .mapIndexed { id, tag ->
-                CountedTag(Tag(id, tag.slug, tag.label, tag.category), tag.works)
+                CountedTag(Tag(id, tag.slug, tag.label, tag.category), tag.workCount)
             }
             .also { api.known.remember(language, it) }
     }

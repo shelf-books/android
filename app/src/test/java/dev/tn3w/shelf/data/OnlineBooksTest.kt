@@ -21,10 +21,13 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 
 private const val MISSING = """{"error":{"code":"not_found","message":"none"}}"""
-private const val TAG_LIST = """{"tags":[
-    {"slug":"sea-stories","label":"Sea stories","category":"genre","works":50},
-    {"slug":"fantasy","label":"Fantasy","category":"genre","works":900},
-    {"slug":"lighthouses","label":"Lighthouses","category":"theme","works":7}]}"""
+private const val TAG_LIST = """{"results":[
+    {"slug":"sea-stories","label":"Sea stories","category":"genre","language":"en",
+        "work_count":50},
+    {"slug":"fantasy","label":"Fantasy","category":"genre","language":"en",
+        "work_count":900},
+    {"slug":"lighthouses","label":"Lighthouses","category":"theme","language":"en",
+        "work_count":7}]}"""
 
 private fun book(id: Int, title: String = "Saltwind $id", author: String = "Mara Voss") =
     """{"id":$id,"language":"en","title":"$title","cover":true,"year":1990,
@@ -98,7 +101,7 @@ class OnlineBooksTest {
 
     @Test
     fun pagesFollowEachOtherUntilTheDepthLimit() = runBlocking {
-        answering("/catalogue/en" to results(listOf(book(1))))
+        answering("/search" to results(listOf(book(1))))
         val tag = Tag(0, "fantasy", "Fantasy", "genre")
         books().tagged(TagQuery(tag, sort = TagSort.Rated, era = 1900..1999), page = 2)
         val url = asked.single()
@@ -113,7 +116,7 @@ class OnlineBooksTest {
     @Test
     fun allChosenAndExcludedTopicsAreAskedFor() = runBlocking {
         val found = results(listOf(book(1)))
-        answering("/tags" to TAG_LIST, "/catalogue/en" to found, "/search" to found)
+        answering("/tags" to TAG_LIST, "/search" to found)
         val online = books()
         suspend fun tagsAskedFor(request: SearchRequest): String? {
             online.search(request)
@@ -179,7 +182,7 @@ class OnlineBooksTest {
     fun libraryBooksAreOnlySentWithConsent() = runBlocking {
         answering(
             "/tags" to TAG_LIST,
-            "/catalogue/en" to results(listOf(book(1), book(8))),
+            "/search" to results(listOf(book(1), book(8))),
             "/recommend" to results(listOf(book(9))),
             "/works/8" to book(8),
         )
@@ -187,7 +190,7 @@ class OnlineBooksTest {
         val row = books().rows(library, 1, emptySet()).single()
         assertEquals(RowKind.Popular, row.kind)
         assertEquals(listOf(1), row.books.map { it.work })
-        assertEquals(setOf("/tags", "/catalogue/en"), paths().toSet())
+        assertEquals(setOf("/tags", "/search"), paths().toSet())
 
         val several = SimilarRoute(SimilarKind.Books, listOf(8, 1))
         asked.clear()
@@ -205,7 +208,7 @@ class OnlineBooksTest {
             "/tags" to TAG_LIST,
             "/works/5" to book(5),
             "/authors/70/works" to results(listOf(book(5), book(6))),
-            "/similar/5" to results(listOf(book(7))),
+            "/recommend" to results(listOf(book(7))),
         )
         val related = books().related(books().page(5)!!)!!
         assertEquals(listOf(6), related.byAuthor.map { it.work })
