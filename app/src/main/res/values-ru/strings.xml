@@ -723,6 +723,8 @@
     <string name="award_won">победа</string>
     <string name="award_nominated">номинация</string>
     <string name="award_shortlisted">шорт-лист</string>
+    <string name="award_longlisted">лонг-лист</string>
+    <string name="award_listed">в списке</string>
     <string name="adaptations">Адаптации</string>
     <string name="editions">Издания</string>
     <string name="characters">Персонажи</string>

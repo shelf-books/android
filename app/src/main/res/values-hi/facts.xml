@@ -152,5 +152,502 @@
         <item>स्कॉटलैंड</item>
         <item>वेल्स</item>
         <item>उत्तरी आयरलैंड</item>
+        <item>13th arrondissement of Paris</item>
+        <item>14th arrondissement of Paris</item>
+        <item>15th arrondissement of Paris</item>
+        <item>16th arrondissement of Paris</item>
+        <item>7th arrondissement of Paris</item>
+        <item>अफ़्रीका</item>
+        <item>अलास्का</item>
+        <item>सिकन्दरिया</item>
+        <item>ऐम्स्टर्डैम</item>
+        <item>एंटीलियन क्रेओल</item>
+        <item>Appalachian English</item>
+        <item>अरामी भाषा</item>
+        <item>Archduchy of Austria</item>
+        <item>आर्कटिक</item>
+        <item>अटलांटा</item>
+        <item>अन्ध महासागर</item>
+        <item>आउशवित्स यातना शिविर</item>
+        <item>अज़रबैजान सोवियत समाजवादी गणराज्य</item>
+        <item>Ba\'athist Syria</item>
+        <item>बाल्टीमोर</item>
+        <item>बार्सिलोना</item>
+        <item>बेल एयर</item>
+        <item>बर्कली, कैलिफोर्निया</item>
+        <item>बर्कशायर</item>
+        <item>बर्लिन</item>
+        <item>Bernese German</item>
+        <item>बेथेसडा</item>
+        <item>बेवर्ली हिल्स</item>
+        <item>बाइबिली इब्रानी</item>
+        <item>बोस्टन</item>
+        <item>Brandenburg-Prussia</item>
+        <item>British America</item>
+        <item>ब्रुकलीन</item>
+        <item>ब्रसेल्स</item>
+        <item>Brussels Dutch</item>
+        <item>बुख़ारेस्ट</item>
+        <item>बुडापेस्ट</item>
+        <item>ब्यूनस आयर्स</item>
+        <item>कैलिफ़ोर्निया</item>
+        <item>कैम्ब्रिज</item>
+        <item>कनाडियाई अंग्रजी़</item>
+        <item>Canadian French</item>
+        <item>चग़ताई भाषा</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>चेवा भाषा</item>
+        <item>शिकागो</item>
+        <item>Chinese Soviet Republic</item>
+        <item>Cisleithania</item>
+        <item>श्रेण्य एथेंस</item>
+        <item>Colonial Nigeria</item>
+        <item>कॉलराडो</item>
+        <item>Congress Poland</item>
+        <item>कनेक्टिकट</item>
+        <item>Crown Colony of Malta</item>
+        <item>आरागॉन राज्य</item>
+        <item>कैस्तिला का राजमुकुट</item>
+        <item>साइम</item>
+        <item>डेटन</item>
+        <item>लोंदेंडरी / डेरी</item>
+        <item>डेवन</item>
+        <item>भारतीय अधिराज्य</item>
+        <item>डबलिन</item>
+        <item>Duchy of Bavaria</item>
+        <item>Duchy of Florence</item>
+        <item>Duchy of Milan</item>
+        <item>Duchy of Parma and Piacenza</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>Duchy of Saxe-Weimar-Eisenach</item>
+        <item>Duchy of Württemberg</item>
+        <item>Early Modern English</item>
+        <item>Early Modern Spanish</item>
+        <item>पूर्व जर्मनी</item>
+        <item>East Hampton</item>
+        <item>एडिनबरा</item>
+        <item>मिस्री अरबी</item>
+        <item>Electorate of Cologne</item>
+        <item>Electorate of Saxony</item>
+        <item>यूरोप</item>
+        <item>एक्सेर</item>
+        <item>Fante</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>फ़्लोरेन्स</item>
+        <item>फ़्लोरिडा</item>
+        <item>फोर्ट वर्थ</item>
+        <item>डानत्सिग मुक्त नगर</item>
+        <item>गैस्कॉन</item>
+        <item>जिनेवा</item>
+        <item>जर्मन राइख</item>
+        <item>ग़ज़नवी साम्राज्य</item>
+        <item>Gikuyu</item>
+        <item>गोल्ड कोस्ट</item>
+        <item>Grand Duchy of Baden</item>
+        <item>Grand Duchy of Finland</item>
+        <item>Grand Duchy of Mecklenburg-Schwerin</item>
+        <item>Grand Duchy of Tuscany</item>
+        <item>ग्रेट ब्रिटेन</item>
+        <item>गिल्डफोर्ड</item>
+        <item>गुप्त राजवंश</item>
+        <item>हैब्सबर्ग राजशाही</item>
+        <item>हालिकार्नास्सोस</item>
+        <item>हैम्बर्ग</item>
+        <item>हैम्पस्टेड</item>
+        <item>हनोवर</item>
+        <item>हॉलीवुड</item>
+        <item>Icelandic Commonwealth</item>
+        <item>इलिनॉय</item>
+        <item>Ionian League</item>
+        <item>आयरिश मुक्त राज्य</item>
+        <item>इस्तांबुल</item>
+        <item>यरुशलम</item>
+        <item>केंसिंग्टन</item>
+        <item>ख़ारकिव</item>
+        <item>मिस्र ख़िदीवियत</item>
+        <item>Kingdom of Bavaria</item>
+        <item>Kingdom of Croatia</item>
+        <item>डेनमार्क</item>
+        <item>Kingdom of Egypt</item>
+        <item>Kingdom of Hanover</item>
+        <item>आयरलैंड राजशाही</item>
+        <item>Kingdom of Lombardy–Venetia</item>
+        <item>Kingdom of Montenegro</item>
+        <item>Kingdom of Naples</item>
+        <item>Kingdom of Northumbria</item>
+        <item>Kingdom of Portugal</item>
+        <item>Kingdom of Romania</item>
+        <item>Kingdom of Sardinia</item>
+        <item>Kingdom of Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>Lakota</item>
+        <item>लोज़ान</item>
+        <item>लेवंटाइन अरबी</item>
+        <item>लिस्बन</item>
+        <item>लिटिल रॉक</item>
+        <item>लिवरपूल</item>
+        <item>लंदन</item>
+        <item>लॉस एंजेलिस</item>
+        <item>लुईज़ियाना</item>
+        <item>मद्रिद</item>
+        <item>मग़रिबी अरबी</item>
+        <item>मेन</item>
+        <item>मन्दारिन भाषा</item>
+        <item>मैनहटन</item>
+        <item>Mars</item>
+        <item>मैरीलैंड</item>
+        <item>मैसाचूसिट्स</item>
+        <item>मेक्सिको नगर</item>
+        <item>मध्य पूर्व</item>
+        <item>Middle French</item>
+        <item>Middle High German</item>
+        <item>मिलानो</item>
+        <item>मिनियापोलिस</item>
+        <item>मिनेसोटा</item>
+        <item>मिन्‍स्‍क</item>
+        <item>मिसिसिप्पी</item>
+        <item>आधुनिक यूनानी भाषा</item>
+        <item>मास्को</item>
+        <item>म्यूनिख</item>
+        <item>मितिलिनी</item>
+        <item>नापोली</item>
+        <item>नेब्रास्का</item>
+        <item>Neo-Latin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>नेवाडा</item>
+        <item>न्यू इंग्लैंड</item>
+        <item>नया हेम्पशायर</item>
+        <item>न्यू हैवन</item>
+        <item>न्यू जर्सी</item>
+        <item>नया मेक्सिको</item>
+        <item>न्यूयॉर्क नगर</item>
+        <item>New York dialect</item>
+        <item>नीस</item>
+        <item>Nigerian Pidgin</item>
+        <item>उत्तर अफ़्रीका</item>
+        <item>उत्तरी केरोलिना</item>
+        <item>नॉर्थम्प्टन</item>
+        <item>नॉर्विच</item>
+        <item>Nzema</item>
+        <item>ओहायो</item>
+        <item>पुरानी चीनी</item>
+        <item>Old Norse</item>
+        <item>औरिगन</item>
+        <item>ऑक्सफोर्ड</item>
+        <item>Pacific Northwest</item>
+        <item>पालो आल्टो</item>
+        <item>पोप राज्य</item>
+        <item>पेरिस</item>
+        <item>पेन्सिलवेनिया</item>
+        <item>फिलाडेल्फिया</item>
+        <item>पोलिश जनवादी गणराज्य</item>
+        <item>पोर्टलैंड, ऑरेगॉन</item>
+        <item>प्रिंस एडवर्ड द्वीप</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Princeton</item>
+        <item>Principality of Moldavia</item>
+        <item>प्रुशिया</item>
+        <item>Punic</item>
+        <item>Putonghua</item>
+        <item>Republic of Egypt</item>
+        <item>Republic of Geneva</item>
+        <item>जेनोआ गणराज्य</item>
+        <item>आयरलैण्ड</item>
+        <item>वेनिस गणराज्य</item>
+        <item>रोमन साम्राज्य</item>
+        <item>रोमानी भाषा</item>
+        <item>Romanian People\'s Republic</item>
+        <item>रोम</item>
+        <item>Russian Republic</item>
+        <item>Russian Socialist Federative Soviet Republic</item>
+        <item>Russian standard language</item>
+        <item>सेंट पीटर्सबर्ग</item>
+        <item>सामानी साम्राज्य</item>
+        <item>सैन डिएगो</item>
+        <item>सैन फ्रांसिस्को</item>
+        <item>सांता मोनिका</item>
+        <item>स्कौट्स भाषा</item>
+        <item>Scottish Highlands</item>
+        <item>सीऐटल</item>
+        <item>Second Syrian Republic</item>
+        <item>सलजूक़ साम्राज्य</item>
+        <item>सर्बी क्रोएशियन भाषा</item>
+        <item>Seventeen Provinces</item>
+        <item>स्लावी भाषाएँ</item>
+        <item>स्लोवेनियाई भाषा</item>
+        <item>Socialist Federal Republic of Yugoslavia</item>
+        <item>दक्षिण अमेरिका</item>
+        <item>दक्षिण पूर्व एशिया</item>
+        <item>Southern Netherlands</item>
+        <item>स्पैनिश साम्राज्य</item>
+        <item>सेंट लुइस</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>स्टॉकहोम</item>
+        <item>मिस्र सल्तनत</item>
+        <item>Sussex</item>
+        <item>सीरियाई भाषा</item>
+        <item>टॅक्सस</item>
+        <item>तिब्बत</item>
+        <item>टोक्यो</item>
+        <item>टोरण्टो</item>
+        <item>त्रिनिदाद और टोबैगो</item>
+        <item>टूकसों</item>
+        <item>Tus</item>
+        <item>Tuscan</item>
+        <item>टूबिंगन</item>
+        <item>Ukrainian People\'s Republic</item>
+        <item>Ukrainian Soviet Socialist Republic</item>
+        <item>संयुक्त अरब गणतंत्र</item>
+        <item>United Principalities of Moldavia and Wallachia</item>
+        <item>United Provinces of Central Italy</item>
+        <item>वैंकूवर</item>
+        <item>Venetian</item>
+        <item>वेनिस</item>
+        <item>वर्मांट</item>
+        <item>वियना</item>
+        <item>वाइमर</item>
+        <item>पश्चिम जर्मनी</item>
+        <item>Western Han</item>
+        <item>विस्कॉन्सिन</item>
+        <item>Xiang Chinese</item>
+        <item>यॉर्कशायर</item>
+        <item>चोउ राजवंश</item>
+        <item>ज़्यूरिख़</item>
+        <item>कार्यकर्ता</item>
+        <item>ऐडमिरल</item>
+        <item>advertising person</item>
+        <item>विमान-चालक</item>
+        <item>दूत</item>
+        <item>anarchist</item>
+        <item>एनिमेटर</item>
+        <item>मानव विज्ञानी</item>
+        <item>सूक्ति लेखक</item>
+        <item>apologist</item>
+        <item>पुरातत्त्ववेत्ता</item>
+        <item>वास्तुक</item>
+        <item>architectural drafter</item>
+        <item>architectural historian</item>
+        <item>architectural theoretician</item>
+        <item>कला संग्राहक</item>
+        <item>कला समीक्षक</item>
+        <item>कला इतिहासकार</item>
+        <item>art theorist</item>
+        <item>astrologer</item>
+        <item>खगोल विज्ञानी</item>
+        <item>astrophysicist</item>
+        <item>एथलीट</item>
+        <item>बैंड नेता</item>
+        <item>banker</item>
+        <item>बैरिस्टर</item>
+        <item>जैवरसायनज्ञ</item>
+        <item>जीवविज्ञानी</item>
+        <item>bookseller</item>
+        <item>वनस्पतिशास्त्री</item>
+        <item>व्यापारिक सलाहकार</item>
+        <item>business executive</item>
+        <item>व्यापार प्रबंधक</item>
+        <item>calligrapher</item>
+        <item>caricaturist</item>
+        <item>ceramicist</item>
+        <item>रसायनशास्त्र वैज्ञानिक</item>
+        <item>मुख्य कार्यकारी अधिकारी</item>
+        <item>नृत्य-परिकल्पक</item>
+        <item>chronicler</item>
+        <item>church historian</item>
+        <item>सिविल सेवा</item>
+        <item>शास्त्रीय संगीतकार</item>
+        <item>classical philologist</item>
+        <item>classical scholar</item>
+        <item>cleric</item>
+        <item>जलवायु कार्यकर्ता</item>
+        <item>collector</item>
+        <item>collector of fairy tales</item>
+        <item>हास्य अभिनेता</item>
+        <item>संचालक</item>
+        <item>संरक्षणवादी</item>
+        <item>संवाददाता</item>
+        <item>कॉस्ट्यूम डिजाइनर</item>
+        <item>अपराध कथा लेखक</item>
+        <item>criminologist</item>
+        <item>आलोचक</item>
+        <item>cultural studies scholar</item>
+        <item>क्यूरेटर</item>
+        <item>नर्तक / नर्तकी</item>
+        <item>designer</item>
+        <item>dissident</item>
+        <item>डोसेंट</item>
+        <item>documentary filmmaker</item>
+        <item>प्रारूपकार</item>
+        <item>पारिस्थितिकीविद्</item>
+        <item>economic historian</item>
+        <item>economic journalist</item>
+        <item>संपादन</item>
+        <item>educator</item>
+        <item>elegist</item>
+        <item>पर्यावरणविद्</item>
+        <item>epistemologist</item>
+        <item>etcher</item>
+        <item>ethnologist</item>
+        <item>ethologist</item>
+        <item>evangelist</item>
+        <item>विकासवादी जीवविज्ञानी</item>
+        <item>exhibition curator</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>fantasy author</item>
+        <item>feminist</item>
+        <item>फिल्म अभिनेता</item>
+        <item>film critic</item>
+        <item>फिल्म निर्माता</item>
+        <item>financier</item>
+        <item>folklorist</item>
+        <item>foreign correspondent</item>
+        <item>संस्थापक</item>
+        <item>futurist</item>
+        <item>geneticist</item>
+        <item>भूगोलशास्त्री</item>
+        <item>भूवैज्ञानिक</item>
+        <item>भू-राजनीतिक विश्लेषक</item>
+        <item>governess</item>
+        <item>graphic artist</item>
+        <item>graphic designer</item>
+        <item>guitarist</item>
+        <item>हार्पसीकॉर्ड वादक</item>
+        <item>historian of religion</item>
+        <item>historian of the modern period</item>
+        <item>मानवाधिकार कार्यकर्ता</item>
+        <item>हास्यकार</item>
+        <item>जैज संगीतकार</item>
+        <item>न्यायधीश</item>
+        <item>कोशकार</item>
+        <item>पुस्तकालय अध्यक्ष</item>
+        <item>literary editor</item>
+        <item>literary historian</item>
+        <item>lithographer</item>
+        <item>तर्कशास्त्री</item>
+        <item>magazine writer</item>
+        <item>जादूगर</item>
+        <item>प्रबंधक</item>
+        <item>mangaka</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>मध्यकालीन लैटिन</item>
+        <item>medievalist</item>
+        <item>संस्मरण लेखक</item>
+        <item>merchant</item>
+        <item>military historian</item>
+        <item>सेना कर्मचारी</item>
+        <item>मिशनरी</item>
+        <item>मॉडल</item>
+        <item>molecular biologist</item>
+        <item>साधु</item>
+        <item>mountaineer</item>
+        <item>music arranger</item>
+        <item>music critic</item>
+        <item>संगीत अध्यापक</item>
+        <item>music historian</item>
+        <item>music journalist</item>
+        <item>music theorist</item>
+        <item>संगीतशास्त्रज्ञ</item>
+        <item>mycologist</item>
+        <item>mystic</item>
+        <item>mythographer</item>
+        <item>प्रकृतिवादी</item>
+        <item>naval officer</item>
+        <item>neuroscientist</item>
+        <item>nuclear physicist</item>
+        <item>occultist</item>
+        <item>ओपेरा गायक</item>
+        <item>opinion journalist</item>
+        <item>वक्ता</item>
+        <item>ऑर्गनवादक</item>
+        <item>orientalist</item>
+        <item>ornithologist</item>
+        <item>parson</item>
+        <item>pastor</item>
+        <item>patron of the arts</item>
+        <item>शांति कार्यकर्ता</item>
+        <item>pediatrician</item>
+        <item>penciller</item>
+        <item>भेषजज्ञ</item>
+        <item>लोकोपकारक</item>
+        <item>भाषाविद</item>
+        <item>विज्ञान के दार्शनिक</item>
+        <item>फ़ोटोपत्रकार</item>
+        <item>physician writer</item>
+        <item>शरीरक्रिया विज्ञानी</item>
+        <item>पियानोवादक</item>
+        <item>picture book writer</item>
+        <item>poet lawyer</item>
+        <item>polar explorer</item>
+        <item>political activist</item>
+        <item>political scientist</item>
+        <item>राजनीतिक लेखक</item>
+        <item>postage stamp designer</item>
+        <item>preacher</item>
+        <item>presenter</item>
+        <item>पादरी</item>
+        <item>primary school teacher</item>
+        <item>printmaker</item>
+        <item>प्रोग्रामर</item>
+        <item>psychoanalyst</item>
+        <item>सार्वजनिक हस्ती</item>
+        <item>टिप्पणीकार</item>
+        <item>रब्बी</item>
+        <item>रेडिओजॉकी</item>
+        <item>रिकार्ड निर्माता</item>
+        <item>recording artist</item>
+        <item>religious studies scholar</item>
+        <item>renaissance Latin</item>
+        <item>संवाददाता</item>
+        <item>शोधकर्ता</item>
+        <item>resistance fighter</item>
+        <item>क्रांतिकारी</item>
+        <item>नाविक</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>scenographer</item>
+        <item>विद्वान</item>
+        <item>school teacher</item>
+        <item>science journalist</item>
+        <item>शिल्पकार</item>
+        <item>secondary school teacher</item>
+        <item>sex educator</item>
+        <item>गायक</item>
+        <item>गायक-गीतकार</item>
+        <item>social critic</item>
+        <item>social scientist</item>
+        <item>सामाजिक कार्यकर्ता</item>
+        <item>प्रोग्रामर</item>
+        <item>गीतकार</item>
+        <item>spy</item>
+        <item>मंच अभिनेता</item>
+        <item>राजमर्मज्ञ</item>
+        <item>सांख्यिकीविद्</item>
+        <item>statutory auditor</item>
+        <item>strategist</item>
+        <item>street artist</item>
+        <item>सर्जन</item>
+        <item>टेलीविज़न अभिनेता</item>
+        <item>television director</item>
+        <item>टेलीविज़न प्रस्तोता</item>
+        <item>theatre designer</item>
+        <item>नाटक दिग्दर्शक</item>
+        <item>रंगमंच प्रबंधक</item>
+        <item>theatrologist</item>
+        <item>सैद्धांतिक भौतिक विज्ञानी</item>
+        <item>श्रम संघवादी</item>
+        <item>यात्री</item>
+        <item>type designer</item>
+        <item>ufologist</item>
+        <item>urban planner</item>
+        <item>वायलिन वादक</item>
+        <item>visual artist</item>
+        <item>women\'s rights activist</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

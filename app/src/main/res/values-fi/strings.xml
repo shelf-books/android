@@ -693,6 +693,8 @@
     <string name="award_won">voitto</string>
     <string name="award_nominated">ehdokkuus</string>
     <string name="award_shortlisted">lyhytlistalla</string>
+    <string name="award_longlisted">pitkällä listalla</string>
+    <string name="award_listed">listalla</string>
     <string name="adaptations">Sovitukset</string>
     <string name="editions">Painokset</string>
     <string name="characters">Henkilöt</string>

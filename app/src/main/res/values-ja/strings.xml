@@ -677,6 +677,8 @@
     <string name="award_won">受賞</string>
     <string name="award_nominated">ノミネート</string>
     <string name="award_shortlisted">最終候補</string>
+    <string name="award_longlisted">一次候補</string>
+    <string name="award_listed">リスト掲載</string>
     <string name="adaptations">翻案</string>
     <string name="editions">版</string>
     <string name="characters">登場人物</string>

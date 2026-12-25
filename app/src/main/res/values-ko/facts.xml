@@ -152,5 +152,502 @@
         <item>스코틀랜드</item>
         <item>웨일스</item>
         <item>북아일랜드</item>
+        <item>파리 13구</item>
+        <item>파리 14구</item>
+        <item>파리 15구</item>
+        <item>파리 16구</item>
+        <item>파리 7구</item>
+        <item>아프리카</item>
+        <item>알래스카주</item>
+        <item>알렉산드리아</item>
+        <item>암스테르담</item>
+        <item>Antillean Creole</item>
+        <item>Appalachian English</item>
+        <item>아람어</item>
+        <item>오스트리아 대공국</item>
+        <item>북극</item>
+        <item>애틀랜타</item>
+        <item>대서양</item>
+        <item>아우슈비츠 강제 수용소</item>
+        <item>아제르바이잔 소비에트 사회주의 공화국</item>
+        <item>바트주의 시리아</item>
+        <item>볼티모어</item>
+        <item>바르셀로나</item>
+        <item>벨 에어</item>
+        <item>버클리</item>
+        <item>버크셔주</item>
+        <item>베를린</item>
+        <item>베른 독일어</item>
+        <item>베세즈다</item>
+        <item>베벌리힐스</item>
+        <item>고대 히브리어</item>
+        <item>보스턴</item>
+        <item>브란덴부르크-프로이센</item>
+        <item>영국령 아메리카</item>
+        <item>브루클린</item>
+        <item>브뤼셀</item>
+        <item>브뤼셀 방언</item>
+        <item>부쿠레슈티</item>
+        <item>부다페스트</item>
+        <item>부에노스아이레스</item>
+        <item>캘리포니아주</item>
+        <item>케임브리지</item>
+        <item>캐나다 영어</item>
+        <item>캐나다 프랑스어</item>
+        <item>차가타이어</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>치체와어</item>
+        <item>시카고</item>
+        <item>중화소비에트공화국</item>
+        <item>시스라이타니아</item>
+        <item>고대 아테네</item>
+        <item>나이지리아 식민지</item>
+        <item>콜로라도주</item>
+        <item>폴란드 입헌왕국</item>
+        <item>코네티컷주</item>
+        <item>Crown Colony of Malta</item>
+        <item>아라곤 연합왕국</item>
+        <item>카스티야 연합왕국</item>
+        <item>키메</item>
+        <item>데이턴</item>
+        <item>데리</item>
+        <item>데번주</item>
+        <item>인도 자치령</item>
+        <item>더블린</item>
+        <item>바이에른 공국</item>
+        <item>피렌체 공국</item>
+        <item>밀라노 공국</item>
+        <item>파르마 피아첸차 공국</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>작센바이마르아이제나흐 대공국</item>
+        <item>Duchy of Württemberg</item>
+        <item>초기 현대 영어</item>
+        <item>Early Modern Spanish</item>
+        <item>동독</item>
+        <item>East Hampton</item>
+        <item>에든버러</item>
+        <item>이집트 아랍어</item>
+        <item>쾰른 선제후국</item>
+        <item>작센 선제후국</item>
+        <item>유럽</item>
+        <item>엑서터</item>
+        <item>Fante</item>
+        <item>유고슬라비아 연방 인민 공화국</item>
+        <item>피렌체</item>
+        <item>플로리다주</item>
+        <item>포트워스</item>
+        <item>단치히 자유시</item>
+        <item>가스코뉴어</item>
+        <item>제네바</item>
+        <item>독일국</item>
+        <item>가즈나 왕조</item>
+        <item>키쿠유어</item>
+        <item>영국령 골드코스트</item>
+        <item>바덴 대공국</item>
+        <item>핀란드 대공국</item>
+        <item>메클렌부르크슈베린 대공국</item>
+        <item>토스카나 대공국</item>
+        <item>그레이트브리튼섬</item>
+        <item>길퍼드</item>
+        <item>굽타 왕조</item>
+        <item>합스부르크 제국</item>
+        <item>할리카르낫소스</item>
+        <item>함부르크</item>
+        <item>햄프스티드</item>
+        <item>하노버</item>
+        <item>할리우드</item>
+        <item>아이슬란드 자유국</item>
+        <item>일리노이주</item>
+        <item>이오니아 동맹</item>
+        <item>아일랜드 자유국</item>
+        <item>이스탄불</item>
+        <item>예루살렘</item>
+        <item>켄징턴</item>
+        <item>하르키우</item>
+        <item>이집트 케디브국</item>
+        <item>바이에른 왕국</item>
+        <item>크로아티아 왕국</item>
+        <item>덴마크 왕국</item>
+        <item>이집트 왕국</item>
+        <item>하노버 왕국</item>
+        <item>아일랜드 왕국</item>
+        <item>롬바르디아-베네치아 왕국</item>
+        <item>몬테네그로 왕국</item>
+        <item>나폴리 왕국</item>
+        <item>노섬브리아 왕국</item>
+        <item>포르투갈 왕국</item>
+        <item>루마니아 왕국</item>
+        <item>사르데냐 왕국</item>
+        <item>뷔르템베르크 왕국</item>
+        <item>라호이아</item>
+        <item>Laarbeek</item>
+        <item>라코타어</item>
+        <item>로잔</item>
+        <item>레반트 아랍어</item>
+        <item>리스본</item>
+        <item>리틀록</item>
+        <item>리버풀</item>
+        <item>런던</item>
+        <item>로스앤젤레스</item>
+        <item>루이지애나주</item>
+        <item>마드리드</item>
+        <item>마그레브 아랍어</item>
+        <item>메인주</item>
+        <item>중국 관화</item>
+        <item>맨해튼</item>
+        <item>Mars</item>
+        <item>메릴랜드주</item>
+        <item>매사추세츠주</item>
+        <item>멕시코시티</item>
+        <item>중동</item>
+        <item>중세 프랑스어</item>
+        <item>중세 고지 독일어</item>
+        <item>밀라노</item>
+        <item>미니애폴리스</item>
+        <item>미네소타주</item>
+        <item>민스크</item>
+        <item>미시시피주</item>
+        <item>현대 그리스어</item>
+        <item>모스크바</item>
+        <item>뮌헨</item>
+        <item>미틸리니</item>
+        <item>나폴리</item>
+        <item>네브래스카주</item>
+        <item>근대 라틴어</item>
+        <item>뇌이쉬르센</item>
+        <item>네바다주</item>
+        <item>뉴잉글랜드</item>
+        <item>뉴햄프셔주</item>
+        <item>뉴헤이번</item>
+        <item>뉴저지주</item>
+        <item>뉴멕시코주</item>
+        <item>뉴욕</item>
+        <item>뉴욕 방언</item>
+        <item>니스</item>
+        <item>나이지리아 피진</item>
+        <item>북아프리카</item>
+        <item>노스캐롤라이나주</item>
+        <item>노샘프턴</item>
+        <item>노리치</item>
+        <item>Nzema</item>
+        <item>오하이오주</item>
+        <item>상고한어</item>
+        <item>고대 노르드어</item>
+        <item>오리건주</item>
+        <item>옥스퍼드</item>
+        <item>태평양 북서부</item>
+        <item>팰로앨토</item>
+        <item>교황령</item>
+        <item>파리</item>
+        <item>펜실베이니아주</item>
+        <item>필라델피아</item>
+        <item>폴란드 인민공화국</item>
+        <item>포틀랜드</item>
+        <item>프린스에드워드아일랜드</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>프린스턴</item>
+        <item>몰다비아 공국</item>
+        <item>프로이센</item>
+        <item>포에니어</item>
+        <item>푸퉁화</item>
+        <item>이집트 공화국</item>
+        <item>제네바 공화국</item>
+        <item>제노바 공화국</item>
+        <item>아일랜드</item>
+        <item>베네치아 공화국</item>
+        <item>로마 제국</item>
+        <item>롬어</item>
+        <item>Romanian People\'s Republic</item>
+        <item>로마</item>
+        <item>러시아 공화국</item>
+        <item>러시아 사회주의 연방 소비에트 공화국</item>
+        <item>Russian standard language</item>
+        <item>상트페테르부르크</item>
+        <item>사만 토후국</item>
+        <item>샌디에고</item>
+        <item>샌프란시스코</item>
+        <item>샌타모니카</item>
+        <item>스코트어</item>
+        <item>스코틀랜드 고지</item>
+        <item>시애틀</item>
+        <item>시리아 공화국</item>
+        <item>셀주크 제국</item>
+        <item>세르보크로아트어</item>
+        <item>네덜란드 17주</item>
+        <item>슬라브어파</item>
+        <item>슬로베니아어</item>
+        <item>유고슬라비아 사회주의 연방공화국</item>
+        <item>남아메리카</item>
+        <item>동남아시아</item>
+        <item>Southern Netherlands</item>
+        <item>스페인 제국</item>
+        <item>세인트루이스</item>
+        <item>표준 독일어</item>
+        <item>다마스쿠스국</item>
+        <item>State of Greater Lebanon</item>
+        <item>시리아국</item>
+        <item>스톡홀름</item>
+        <item>이집트 술탄국</item>
+        <item>서식스</item>
+        <item>시리아어</item>
+        <item>텍사스주</item>
+        <item>티베트</item>
+        <item>도쿄도</item>
+        <item>토론토</item>
+        <item>트리니다드 토바고</item>
+        <item>투손</item>
+        <item>투스</item>
+        <item>토스카나어</item>
+        <item>튀빙겐</item>
+        <item>우크라이나 인민공화국</item>
+        <item>우크라이나 소비에트 사회주의 공화국</item>
+        <item>아랍 연합 공화국</item>
+        <item>몰다비아 왈라키아 연합공국</item>
+        <item>중앙이탈리아 연방</item>
+        <item>밴쿠버</item>
+        <item>베네토어</item>
+        <item>베네치아</item>
+        <item>버몬트주</item>
+        <item>빈</item>
+        <item>바이마르</item>
+        <item>서독</item>
+        <item>전한</item>
+        <item>위스콘신주</item>
+        <item>샹어</item>
+        <item>요크셔</item>
+        <item>주나라</item>
+        <item>취리히</item>
+        <item>운동가</item>
+        <item>제독</item>
+        <item>advertising person</item>
+        <item>비행사</item>
+        <item>대사</item>
+        <item>무정부주의자</item>
+        <item>애니메이터</item>
+        <item>인류학자</item>
+        <item>aphorist</item>
+        <item>apologist</item>
+        <item>고고학자</item>
+        <item>건축가</item>
+        <item>제도사</item>
+        <item>architectural historian</item>
+        <item>건축이론가</item>
+        <item>미술품 수집가</item>
+        <item>미술 평론가</item>
+        <item>미술사학자</item>
+        <item>미술 이론가</item>
+        <item>점성가</item>
+        <item>천문학자</item>
+        <item>천체물리학자</item>
+        <item>선수</item>
+        <item>밴드리더</item>
+        <item>은행가</item>
+        <item>법정 변호사</item>
+        <item>생화학자</item>
+        <item>생물학자</item>
+        <item>서적상</item>
+        <item>식물학자</item>
+        <item>business consultant</item>
+        <item>business executive</item>
+        <item>경영자</item>
+        <item>서예가</item>
+        <item>풍자화가</item>
+        <item>도예가</item>
+        <item>화학자</item>
+        <item>최고경영자</item>
+        <item>안무가</item>
+        <item>chronicler</item>
+        <item>church historian</item>
+        <item>공무원</item>
+        <item>classical composer</item>
+        <item>classical philologist</item>
+        <item>서양고전학자</item>
+        <item>성직자</item>
+        <item>climate activist</item>
+        <item>수집가</item>
+        <item>동화 수집가</item>
+        <item>코미디언</item>
+        <item>지휘자</item>
+        <item>conservationist</item>
+        <item>특파원</item>
+        <item>의상 디자이너</item>
+        <item>추리작가</item>
+        <item>범죄학자</item>
+        <item>평론가</item>
+        <item>cultural studies scholar</item>
+        <item>학예사</item>
+        <item>무용가</item>
+        <item>디자이너</item>
+        <item>반체제</item>
+        <item>도슨트</item>
+        <item>documentary filmmaker</item>
+        <item>데생화가</item>
+        <item>생태학자</item>
+        <item>economic historian</item>
+        <item>경제 저널리스트</item>
+        <item>객원 편집자</item>
+        <item>교육자</item>
+        <item>elegist</item>
+        <item>환경운동가</item>
+        <item>epistemologist</item>
+        <item>에칭화가</item>
+        <item>ethnologist</item>
+        <item>동물행동학자</item>
+        <item>전도사</item>
+        <item>진화생물학자</item>
+        <item>exhibition curator</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>판타지 작가</item>
+        <item>여성주의자</item>
+        <item>영화 배우</item>
+        <item>영화평론가</item>
+        <item>영화제작자</item>
+        <item>금융인</item>
+        <item>folklorist</item>
+        <item>foreign correspondent</item>
+        <item>설립자</item>
+        <item>미래학자</item>
+        <item>유전학자</item>
+        <item>지리학자</item>
+        <item>지질학자</item>
+        <item>geopolitical analyst</item>
+        <item>governess</item>
+        <item>그래픽 예술가</item>
+        <item>그래픽 디자이너</item>
+        <item>기타 연주자</item>
+        <item>하프시코드 연주자</item>
+        <item>historian of religion</item>
+        <item>historian of the modern period</item>
+        <item>인권운동가</item>
+        <item>유머 작가</item>
+        <item>jazz musician</item>
+        <item>판사</item>
+        <item>사전 편찬자</item>
+        <item>사서</item>
+        <item>literary editor</item>
+        <item>literary historian</item>
+        <item>석판화가</item>
+        <item>논리학자</item>
+        <item>magazine writer</item>
+        <item>마법사</item>
+        <item>경영자</item>
+        <item>일본 만화가</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>중세 라틴어</item>
+        <item>medievalist</item>
+        <item>회고록 작가</item>
+        <item>상인</item>
+        <item>military historian</item>
+        <item>군인</item>
+        <item>선교사</item>
+        <item>모델</item>
+        <item>분자생물학자</item>
+        <item>수도자</item>
+        <item>산악인</item>
+        <item>music arranger</item>
+        <item>음악 평론</item>
+        <item>음악 교육자</item>
+        <item>music historian</item>
+        <item>music journalist</item>
+        <item>music theorist</item>
+        <item>음악학자</item>
+        <item>균류학자</item>
+        <item>mystic</item>
+        <item>신화작가</item>
+        <item>자연과학자</item>
+        <item>해군 장교</item>
+        <item>신경과학자</item>
+        <item>핵물리학자</item>
+        <item>occultist</item>
+        <item>오페라 가수</item>
+        <item>opinion journalist</item>
+        <item>웅변가</item>
+        <item>오르가니스트</item>
+        <item>오리엔탈리스트</item>
+        <item>조류학자</item>
+        <item>parson</item>
+        <item>목사</item>
+        <item>예술 후원자</item>
+        <item>peace activist</item>
+        <item>소아과 의사</item>
+        <item>penciller</item>
+        <item>약사</item>
+        <item>자선가</item>
+        <item>언어학자</item>
+        <item>과학철학자</item>
+        <item>사진 기자</item>
+        <item>physician writer</item>
+        <item>생리학자</item>
+        <item>피아노 연주자</item>
+        <item>그림책 작가</item>
+        <item>poet lawyer</item>
+        <item>polar explorer</item>
+        <item>정치운동가</item>
+        <item>정치학자</item>
+        <item>political writer</item>
+        <item>우표 디자이너</item>
+        <item>설교자</item>
+        <item>진행자</item>
+        <item>사제</item>
+        <item>primary school teacher</item>
+        <item>판화가</item>
+        <item>프로그래머</item>
+        <item>정신분석학자</item>
+        <item>공인</item>
+        <item>시사평론가</item>
+        <item>랍비</item>
+        <item>라디오 DJ</item>
+        <item>음악 프로듀서</item>
+        <item>recording artist</item>
+        <item>종교학자</item>
+        <item>renaissance Latin</item>
+        <item>기자</item>
+        <item>연구원</item>
+        <item>resistance fighter</item>
+        <item>혁명가</item>
+        <item>선원</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>무대 디자이너</item>
+        <item>학자</item>
+        <item>학교 선생</item>
+        <item>science journalist</item>
+        <item>조각가</item>
+        <item>secondary school teacher</item>
+        <item>sex educator</item>
+        <item>가수</item>
+        <item>싱어송라이터</item>
+        <item>social critic</item>
+        <item>사회과학자</item>
+        <item>사회복지사</item>
+        <item>소프트웨어 개발자</item>
+        <item>작곡가 겸 작사가</item>
+        <item>간첩</item>
+        <item>연극 배우</item>
+        <item>statesperson</item>
+        <item>통계학자</item>
+        <item>감사</item>
+        <item>전략가</item>
+        <item>거리 예술가</item>
+        <item>외과의</item>
+        <item>텔레비전 배우</item>
+        <item>텔레비전 감독</item>
+        <item>TV 사회자</item>
+        <item>theatre designer</item>
+        <item>연극연출가</item>
+        <item>theatre manager</item>
+        <item>연극학자</item>
+        <item>이론물리학자</item>
+        <item>노동운동가</item>
+        <item>여행자</item>
+        <item>서체 디자이너</item>
+        <item>ufologist</item>
+        <item>도시설계가</item>
+        <item>바이올리니스트</item>
+        <item>시각 예술가</item>
+        <item>여성인권운동가</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

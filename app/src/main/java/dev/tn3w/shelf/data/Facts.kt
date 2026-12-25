@@ -15,6 +15,9 @@ private val CATALOGUES = mapOf(
 
 private val COUNTRY_SPELLINGS = mapOf(
     "USA" to "United States",
+    "United States of America" to "United States",
+    "Russian Federation" to "Russia",
+    "USSR" to "Soviet Union",
     "UK" to "United Kingdom",
     "Austria-Hungary" to "Austria–Hungary",
     "British India" to "British Raj",

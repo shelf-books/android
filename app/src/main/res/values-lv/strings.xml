@@ -708,6 +708,8 @@
     <string name="award_won">uzvara</string>
     <string name="award_nominated">nominācija</string>
     <string name="award_shortlisted">īsajā sarakstā</string>
+    <string name="award_longlisted">garajā sarakstā</string>
+    <string name="award_listed">sarakstā</string>
     <string name="adaptations">Adaptācijas</string>
     <string name="editions">Izdevumi</string>
     <string name="characters">Varoņi</string>

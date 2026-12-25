@@ -678,6 +678,8 @@
     <string name="award_won">수상</string>
     <string name="award_nominated">후보</string>
     <string name="award_shortlisted">최종 후보</string>
+    <string name="award_longlisted">1차 후보</string>
+    <string name="award_listed">목록 선정</string>
     <string name="adaptations">각색</string>
     <string name="editions">판본</string>
     <string name="characters">등장인물</string>

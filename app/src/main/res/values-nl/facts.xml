@@ -152,5 +152,502 @@
         <item>Schotland</item>
         <item>Wales</item>
         <item>Noord-Ierland</item>
+        <item>13e arrondissement van Parijs</item>
+        <item>14e arrondissement van Parijs</item>
+        <item>15e arrondissement van Parijs</item>
+        <item>16e arrondissement van Parijs</item>
+        <item>7e arrondissement van Parijs</item>
+        <item>Afrika</item>
+        <item>Alaska</item>
+        <item>Alexandrië</item>
+        <item>Amsterdam</item>
+        <item>Antilliaans Creools</item>
+        <item>Appalachian English</item>
+        <item>Aramees</item>
+        <item>Aartshertogdom Oostenrijk</item>
+        <item>Arctis</item>
+        <item>Atlanta</item>
+        <item>Atlantische Oceaan</item>
+        <item>Auschwitz</item>
+        <item>Azerbeidzjaanse Socialistische Sovjetrepubliek</item>
+        <item>Ba\'athistisch Syrië</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlijn</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>Hebreeuws</item>
+        <item>Boston</item>
+        <item>Brandenburg-Pruisen</item>
+        <item>Brits-Amerika</item>
+        <item>Brooklyn</item>
+        <item>Brussel</item>
+        <item>Brussels-Nederlands</item>
+        <item>Boekarest</item>
+        <item>Boedapest</item>
+        <item>Buenos Aires</item>
+        <item>Californië</item>
+        <item>Cambridge</item>
+        <item>Canadees-Engels</item>
+        <item>Canadees-Frans</item>
+        <item>Chagatai</item>
+        <item>Chaldeeuws</item>
+        <item>Nyanja</item>
+        <item>Chicago</item>
+        <item>Jiangxi Sovjet</item>
+        <item>Cisleithanië</item>
+        <item>Oude Athene</item>
+        <item>Kolonie en Protectoraat Nigeria</item>
+        <item>Colorado</item>
+        <item>Congres-Polen</item>
+        <item>Connecticut</item>
+        <item>Crown Colony of Malta</item>
+        <item>Kroon van Aragón</item>
+        <item>Kroon van Castilië</item>
+        <item>Cyme</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Dominion India</item>
+        <item>Dublin</item>
+        <item>Hertogdom Beieren</item>
+        <item>Hertogdom Florence</item>
+        <item>Hertogdom Milaan</item>
+        <item>Hertogdom Parma en Piacenza</item>
+        <item>Hertogdom Saksen-Eisenach</item>
+        <item>Hertogdom Saksen-Weimar-Eisenach</item>
+        <item>Hertogdom Württemberg</item>
+        <item>Vroegmodern Engels</item>
+        <item>Early Modern Spanish</item>
+        <item>Duitse Democratische Republiek</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>Egyptisch-Arabisch</item>
+        <item>Keurvorstendom Keulen</item>
+        <item>Keurvorstendom Saksen</item>
+        <item>Europa</item>
+        <item>Exeter</item>
+        <item>Fanti</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Florence</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Vrije Stad Danzig</item>
+        <item>Gascons</item>
+        <item>Genève</item>
+        <item>Duitse Rijk</item>
+        <item>Ghaznaviden</item>
+        <item>Gikuyu</item>
+        <item>Britse Goudkust</item>
+        <item>Groothertogdom Baden</item>
+        <item>Grootvorstendom Finland</item>
+        <item>Groothertogdom Mecklenburg-Schwerin</item>
+        <item>Groothertogdom Toscane</item>
+        <item>Groot-Brittannië</item>
+        <item>Guildford</item>
+        <item>Gupta\'s</item>
+        <item>Habsburgse monarchie</item>
+        <item>Halicarnassus</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>IJslands Gemenebest</item>
+        <item>Illinois</item>
+        <item>Ionische bond</item>
+        <item>Ierse Vrijstaat</item>
+        <item>Istanbul</item>
+        <item>Jeruzalem</item>
+        <item>Kensington</item>
+        <item>Charkiv</item>
+        <item>Kedivaat Egypte</item>
+        <item>Koninkrijk Beieren</item>
+        <item>Koninkrijk Kroatië</item>
+        <item>Koninkrijk Denemarken</item>
+        <item>Koninkrijk Egypte</item>
+        <item>Koninkrijk Hannover</item>
+        <item>Koninkrijk Ierland</item>
+        <item>Lombardije-Venetië</item>
+        <item>Koninkrijk Montenegro</item>
+        <item>Koninkrijk Napels</item>
+        <item>Koninkrijk Northumbria</item>
+        <item>Koninkrijk Portugal</item>
+        <item>Koninkrijk Roemenië</item>
+        <item>Koninkrijk Sardinië</item>
+        <item>Koninkrijk Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>Lakota</item>
+        <item>Lausanne</item>
+        <item>Levantijns-Arabisch</item>
+        <item>Lissabon</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Londen</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Maghrebijns-Arabisch</item>
+        <item>Maine</item>
+        <item>Mandarijn</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Mexico-Stad</item>
+        <item>Midden-Oosten</item>
+        <item>Middelfrans</item>
+        <item>Middelhoogduits</item>
+        <item>Milaan</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>Nieuwgrieks</item>
+        <item>Moskou</item>
+        <item>München</item>
+        <item>Mytilini</item>
+        <item>Napels</item>
+        <item>Nebraska</item>
+        <item>Neolatijn</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>New England</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
+        <item>New York dialect</item>
+        <item>Nice</item>
+        <item>Nigeriaans-Pidgin</item>
+        <item>Noord-Afrika</item>
+        <item>North Carolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzima</item>
+        <item>Ohio</item>
+        <item>Oudchinees</item>
+        <item>Oudnoords</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pacific Northwest</item>
+        <item>Palo Alto</item>
+        <item>Kerkelijke Staat</item>
+        <item>Parijs</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Volksrepubliek Polen</item>
+        <item>Portland</item>
+        <item>Prins Edwardeiland</item>
+        <item>Prinsaartsbisdom Salzburg</item>
+        <item>Princeton</item>
+        <item>Vorstendom Moldavië</item>
+        <item>Pruisen</item>
+        <item>Punisch</item>
+        <item>Putonghua</item>
+        <item>Republiek Egypte</item>
+        <item>Republiek van Genève</item>
+        <item>Republiek Genua</item>
+        <item>Ierland</item>
+        <item>Republiek Venetië</item>
+        <item>Romeinse Keizerrijk</item>
+        <item>Romani</item>
+        <item>Volksrepubliek Roemenië</item>
+        <item>Rome</item>
+        <item>Russische Republiek</item>
+        <item>Bolsjewistisch Rusland</item>
+        <item>Russian standard language</item>
+        <item>Sint-Petersburg</item>
+        <item>Samanid Empire</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>Schots</item>
+        <item>Schotse Hooglanden</item>
+        <item>Seattle</item>
+        <item>Syrische Republiek</item>
+        <item>Seltsjoekenrijk</item>
+        <item>Servo-Kroatisch</item>
+        <item>Zeventien Provinciën</item>
+        <item>Slavische talen</item>
+        <item>Sloveens</item>
+        <item>Socialistische Federale Republiek Joegoslavië</item>
+        <item>Zuid-Amerika</item>
+        <item>Zuidoost-Azië</item>
+        <item>Zuidelijke Nederlanden</item>
+        <item>Spaanse Rijk</item>
+        <item>Saint Louis</item>
+        <item>standaard Duits</item>
+        <item>Staat Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>Staat Syrië</item>
+        <item>Stockholm</item>
+        <item>Sultanaat Egypte</item>
+        <item>Sussex</item>
+        <item>Syrisch</item>
+        <item>Texas</item>
+        <item>Tibet</item>
+        <item>Tokio</item>
+        <item>Toronto</item>
+        <item>Trinidad en Tobago</item>
+        <item>Tucson</item>
+        <item>Toes</item>
+        <item>Tuscan</item>
+        <item>Tübingen</item>
+        <item>Volksrepubliek Oekraïne</item>
+        <item>Oekraïense Socialistische Sovjetrepubliek</item>
+        <item>Verenigde Arabische Republiek</item>
+        <item>Vorstendom Roemenië</item>
+        <item>Verenigde Provincies van Centraal-Italië</item>
+        <item>Vancouver</item>
+        <item>Venetiaans</item>
+        <item>Venetië</item>
+        <item>Vermont</item>
+        <item>Wenen</item>
+        <item>Weimar</item>
+        <item>Bondsrepubliek Duitsland</item>
+        <item>Westelijke Han-dynastie</item>
+        <item>Wisconsin</item>
+        <item>Xiang</item>
+        <item>Yorkshire</item>
+        <item>Zhou-dynastie</item>
+        <item>Zürich</item>
+        <item>activist</item>
+        <item>admiraal</item>
+        <item>reclamemaker</item>
+        <item>piloot</item>
+        <item>ambassadeur</item>
+        <item>anarchist</item>
+        <item>animator</item>
+        <item>antropoloog</item>
+        <item>aforist</item>
+        <item>apologeten</item>
+        <item>archeoloog</item>
+        <item>architect</item>
+        <item>architectonisch tekenaar</item>
+        <item>architectuurhistoricus</item>
+        <item>architectuurtheoreticus</item>
+        <item>kunstverzamelaar</item>
+        <item>kunstcriticus</item>
+        <item>kunsthistoricus</item>
+        <item>kunsttheoreticus</item>
+        <item>astroloog</item>
+        <item>astronoom</item>
+        <item>astrofysicus</item>
+        <item>sporter</item>
+        <item>bandleider</item>
+        <item>bankier</item>
+        <item>barrister</item>
+        <item>biochemicus</item>
+        <item>bioloog</item>
+        <item>boekhandelaar</item>
+        <item>botanicus</item>
+        <item>organisatieadviseur</item>
+        <item>bedrijfsdirecteur</item>
+        <item>business manager</item>
+        <item>kalligraaf</item>
+        <item>karikaturist</item>
+        <item>keramist</item>
+        <item>scheikundige</item>
+        <item>bestuursvoorzitter</item>
+        <item>choreograaf</item>
+        <item>kroniekschrijver</item>
+        <item>kerkhistoricus</item>
+        <item>ambtenaar</item>
+        <item>klassiek componist</item>
+        <item>klassiek filoloog</item>
+        <item>classicus</item>
+        <item>clericus</item>
+        <item>klimaatactivist</item>
+        <item>verzamelaar</item>
+        <item>sprookjesverzamelaar</item>
+        <item>komiek</item>
+        <item>dirigent</item>
+        <item>natuurbeschermer</item>
+        <item>correspondent</item>
+        <item>kostuumontwerper</item>
+        <item>detectiveschrijver</item>
+        <item>criminoloog</item>
+        <item>criticus</item>
+        <item>cultuurwetenschapper</item>
+        <item>conservator</item>
+        <item>danser</item>
+        <item>ontwerper</item>
+        <item>dissident</item>
+        <item>docent</item>
+        <item>documentairefilmmaker</item>
+        <item>tekenaar</item>
+        <item>ecoloog</item>
+        <item>economisch historicus</item>
+        <item>economiejournalist</item>
+        <item>redacteur</item>
+        <item>leerkracht</item>
+        <item>elegist</item>
+        <item>milieuactivist</item>
+        <item>epistemoloog</item>
+        <item>etser</item>
+        <item>etnoloog</item>
+        <item>etholoog</item>
+        <item>evangelist</item>
+        <item>evolutiebioloog</item>
+        <item>curator</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>fantasy author</item>
+        <item>feminist</item>
+        <item>filmacteur</item>
+        <item>filmcriticus</item>
+        <item>filmmaker</item>
+        <item>financier</item>
+        <item>volkskundige</item>
+        <item>buitenlandse correspondent</item>
+        <item>oprichter</item>
+        <item>futuroloog</item>
+        <item>geneticus</item>
+        <item>geograaf</item>
+        <item>geoloog</item>
+        <item>geopoliticus</item>
+        <item>gouvernante</item>
+        <item>graficus</item>
+        <item>grafisch ontwerper</item>
+        <item>gitarist</item>
+        <item>clavecinist</item>
+        <item>godsdiensthistoricus</item>
+        <item>historicus van de moderne tijd</item>
+        <item>mensenrechtenverdediger</item>
+        <item>humorist</item>
+        <item>jazzmuzikant</item>
+        <item>rechter</item>
+        <item>lexicograaf</item>
+        <item>bibliothecaris</item>
+        <item>literair redacteur</item>
+        <item>literatuurhistoricus</item>
+        <item>lithograaf</item>
+        <item>logicus</item>
+        <item>magazine writer</item>
+        <item>magiër</item>
+        <item>manager</item>
+        <item>mangaka</item>
+        <item>medisch schrijver</item>
+        <item>medieval Italian</item>
+        <item>Middeleeuws Latijn</item>
+        <item>mediëvist</item>
+        <item>memoirist</item>
+        <item>koopman</item>
+        <item>militair historicus</item>
+        <item>militair</item>
+        <item>missionaris</item>
+        <item>model</item>
+        <item>moleculair bioloog</item>
+        <item>monnik</item>
+        <item>bergbeklimmer</item>
+        <item>arrangeur</item>
+        <item>muziekcriticus</item>
+        <item>muziekpedagoog</item>
+        <item>muziekhistoricus</item>
+        <item>muziekjournalist</item>
+        <item>muziektheoreticus</item>
+        <item>musicoloog</item>
+        <item>mycoloog</item>
+        <item>mysticus</item>
+        <item>mythograaf</item>
+        <item>natuuronderzoeker</item>
+        <item>marineofficier</item>
+        <item>neurowetenschapper</item>
+        <item>kernfysicus</item>
+        <item>occultist</item>
+        <item>operazanger</item>
+        <item>opinion journalist</item>
+        <item>spreker</item>
+        <item>organist</item>
+        <item>oriëntalist</item>
+        <item>ornitholoog</item>
+        <item>pastoor</item>
+        <item>pastor</item>
+        <item>mecenas</item>
+        <item>vredesactivist</item>
+        <item>kinderarts</item>
+        <item>stripschetser</item>
+        <item>apotheker</item>
+        <item>filantroop</item>
+        <item>filoloog</item>
+        <item>wetenschapsfilosoof</item>
+        <item>persfotograaf</item>
+        <item>medisch auteur</item>
+        <item>fysioloog</item>
+        <item>pianist</item>
+        <item>picture book writer</item>
+        <item>juridisch dichter</item>
+        <item>poolreiziger</item>
+        <item>politiek activist</item>
+        <item>politicoloog</item>
+        <item>politiek schrijver</item>
+        <item>postzegelontwerper</item>
+        <item>prediker</item>
+        <item>presentator</item>
+        <item>priester</item>
+        <item>basisschoolleraar</item>
+        <item>prentkunstenaar</item>
+        <item>programmeur</item>
+        <item>psychoanalist</item>
+        <item>publiek figuur</item>
+        <item>commentator</item>
+        <item>rabbijn</item>
+        <item>radiopresentator</item>
+        <item>muziekproducent</item>
+        <item>studiomuzikant</item>
+        <item>godsdienstwetenschapper</item>
+        <item>renaissance Latin</item>
+        <item>verslaggever</item>
+        <item>onderzoeker</item>
+        <item>verzetsstrijder</item>
+        <item>revolutionair</item>
+        <item>zeeman</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>scenograaf</item>
+        <item>geleerde</item>
+        <item>leerkracht</item>
+        <item>wetenschapsjournalist</item>
+        <item>beeldhouwer</item>
+        <item>middelbareschooldocent</item>
+        <item>sexueel pedagoog</item>
+        <item>zanger</item>
+        <item>singer-songwriter</item>
+        <item>maatschappijcriticus</item>
+        <item>sociaal wetenschapper</item>
+        <item>maatschappelijk werker</item>
+        <item>softwareontwikkelaar</item>
+        <item>songwriter</item>
+        <item>spion</item>
+        <item>toneelspeler</item>
+        <item>staatspersoon</item>
+        <item>statisticus</item>
+        <item>accountant</item>
+        <item>strateeg</item>
+        <item>straatkunstenaar</item>
+        <item>chirurg</item>
+        <item>televisieacteur</item>
+        <item>televisieregisseur</item>
+        <item>televisiepresentator</item>
+        <item>theaterontwerper</item>
+        <item>toneelregisseur</item>
+        <item>theatermanager</item>
+        <item>theaterwetenschapper</item>
+        <item>theoretisch natuurkundige</item>
+        <item>vakbondsbestuurder</item>
+        <item>reiziger</item>
+        <item>letterontwerper</item>
+        <item>ufoloog</item>
+        <item>stedenbouwkundige</item>
+        <item>violist</item>
+        <item>beeldend kunstenaar</item>
+        <item>vrouwenrechtenactivist</item>
+        <item>wereldreiziger</item>
     </string-array>
 </resources>

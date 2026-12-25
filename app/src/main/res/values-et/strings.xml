@@ -693,6 +693,8 @@
     <string name="award_won">võitja</string>
     <string name="award_nominated">nominent</string>
     <string name="award_shortlisted">lühinimekirjas</string>
+    <string name="award_longlisted">pikas nimekirjas</string>
+    <string name="award_listed">nimekirjas</string>
     <string name="adaptations">Töötlused</string>
     <string name="editions">Väljaanded</string>
     <string name="characters">Tegelased</string>

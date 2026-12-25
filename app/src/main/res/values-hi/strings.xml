@@ -692,6 +692,8 @@
     <string name="award_won">विजेता</string>
     <string name="award_nominated">नामांकित</string>
     <string name="award_shortlisted">अंतिम सूची में</string>
+    <string name="award_longlisted">लंबी सूची में</string>
+    <string name="award_listed">सूची में</string>
     <string name="adaptations">रूपांतरण</string>
     <string name="editions">संस्करण</string>
     <string name="characters">पात्र</string>

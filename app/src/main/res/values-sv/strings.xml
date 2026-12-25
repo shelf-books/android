@@ -693,6 +693,8 @@
     <string name="award_won">vunnit</string>
     <string name="award_nominated">nominerad</string>
     <string name="award_shortlisted">på kortlistan</string>
+    <string name="award_longlisted">på långlistan</string>
+    <string name="award_listed">på listan</string>
     <string name="adaptations">Bearbetningar</string>
     <string name="editions">Utgåvor</string>
     <string name="characters">Karaktärer</string>

@@ -152,5 +152,502 @@
         <item>Escocia</item>
         <item>Gales</item>
         <item>Irlanda del Norte</item>
+        <item>XIII Distrito de París</item>
+        <item>XIV Distrito de París</item>
+        <item>XV distrito de París</item>
+        <item>XVI Distrito de París</item>
+        <item>VII Distrito de París</item>
+        <item>África</item>
+        <item>Alaska</item>
+        <item>Alejandría</item>
+        <item>Ámsterdam</item>
+        <item>criollo antillano</item>
+        <item>Appalachian English</item>
+        <item>arameo</item>
+        <item>Archiducado de Austria</item>
+        <item>Ártico</item>
+        <item>Atlanta</item>
+        <item>Océano Atlántico</item>
+        <item>Campo de concentración de Auschwitz</item>
+        <item>República Socialista Soviética de Azerbaiyán</item>
+        <item>Siria baazista</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlín</item>
+        <item>Alemán bernés</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>hebreo bíblico</item>
+        <item>Boston</item>
+        <item>Brandeburgo-Prusia</item>
+        <item>América británica</item>
+        <item>Brooklyn</item>
+        <item>Bruselas</item>
+        <item>Brussels Dutch</item>
+        <item>Bucarest</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>California</item>
+        <item>Cambridge</item>
+        <item>inglés canadiense</item>
+        <item>francés canadiense</item>
+        <item>chagatai</item>
+        <item>caldeo neoarameo</item>
+        <item>chichewa</item>
+        <item>Chicago</item>
+        <item>República Soviética de China</item>
+        <item>Cisleitania</item>
+        <item>Antigua Atenas</item>
+        <item>Nigeria colonial</item>
+        <item>Colorado</item>
+        <item>Congress Poland</item>
+        <item>Connecticut</item>
+        <item>Colonia de la Corona de Malta</item>
+        <item>Corona de Aragón</item>
+        <item>Corona de Castilla</item>
+        <item>Cime</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Unión de la India</item>
+        <item>Dublín</item>
+        <item>Ducado de Baviera</item>
+        <item>Ducado de Florencia</item>
+        <item>Ducado de Milán</item>
+        <item>Ducado de Parma</item>
+        <item>Ducado de Sajonia-Eisenach</item>
+        <item>Ducado de Sajonia-Weimar-Eisenach</item>
+        <item>Ducado de Wurtemberg</item>
+        <item>inglés moderno temprano</item>
+        <item>español medio</item>
+        <item>Alemania Oriental</item>
+        <item>East Hampton</item>
+        <item>Edimburgo</item>
+        <item>árabe egipcio</item>
+        <item>Electorado de Colonia</item>
+        <item>Electorado de Sajonia</item>
+        <item>Europa</item>
+        <item>Exeter</item>
+        <item>lengua fante</item>
+        <item>República Federal Popular de Yugoslavia</item>
+        <item>Florencia</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Ciudad libre de Dánzig</item>
+        <item>gascón</item>
+        <item>Ginebra</item>
+        <item>German Reich</item>
+        <item>Imperio gaznávida</item>
+        <item>kikuyu</item>
+        <item>Costa de Oro británica</item>
+        <item>Gran Ducado de Baden</item>
+        <item>Gran Ducado de Finlandia</item>
+        <item>Mecklemburgo-Schwerin</item>
+        <item>Gran Ducado de Toscana</item>
+        <item>Gran Bretaña</item>
+        <item>Guildford</item>
+        <item>Imperio Gupta</item>
+        <item>Monarquía Habsburgo</item>
+        <item>Halicarnaso</item>
+        <item>Hamburgo</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Mancomunidad Islandesa</item>
+        <item>Illinois</item>
+        <item>Liga Jónica</item>
+        <item>Estado Libre Irlandés</item>
+        <item>Estambul</item>
+        <item>Jerusalén</item>
+        <item>Kensington</item>
+        <item>Járkov</item>
+        <item>Jedivato de Egipto</item>
+        <item>Reino de Baviera</item>
+        <item>Reino de Croacia</item>
+        <item>Reino de Dinamarca</item>
+        <item>Reino de Egipto</item>
+        <item>Reino de Hanóver</item>
+        <item>Reino de Irlanda</item>
+        <item>Reino de Lombardía-Venecia</item>
+        <item>Reino de Montenegro</item>
+        <item>Reino de Nápoles</item>
+        <item>Reino de Northumbria</item>
+        <item>Reino de Portugal</item>
+        <item>Reino de Rumania</item>
+        <item>Reino de Cerdeña</item>
+        <item>Reino de Wurtemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>lakota</item>
+        <item>Lausana</item>
+        <item>árabe levantino</item>
+        <item>Lisboa</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Londres</item>
+        <item>Los Ángeles</item>
+        <item>Luisiana</item>
+        <item>Madrid</item>
+        <item>árabe magrebí</item>
+        <item>Maine</item>
+        <item>chino mandarín</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Ciudad de México</item>
+        <item>Medio Oriente</item>
+        <item>francés medio</item>
+        <item>alto alemán medio</item>
+        <item>Milán</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Misisipi</item>
+        <item>griego</item>
+        <item>Moscú</item>
+        <item>Múnich</item>
+        <item>Mitilene</item>
+        <item>Nápoles</item>
+        <item>Nebraska</item>
+        <item>neolatín</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Nueva Inglaterra</item>
+        <item>Nuevo Hampshire</item>
+        <item>New Haven</item>
+        <item>Nueva Jersey</item>
+        <item>Nuevo México</item>
+        <item>Nueva York</item>
+        <item>inglés de Nueva York</item>
+        <item>Niza</item>
+        <item>Pidgin nigeriano</item>
+        <item>Norte de África</item>
+        <item>Carolina del Norte</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Idioma nzema</item>
+        <item>Ohio</item>
+        <item>chino antiguo</item>
+        <item>nórdico antiguo</item>
+        <item>Oregón</item>
+        <item>Oxford</item>
+        <item>Noroeste del Pacífico</item>
+        <item>Palo Alto</item>
+        <item>Estados Pontificios</item>
+        <item>París</item>
+        <item>Pensilvania</item>
+        <item>Filadelfia</item>
+        <item>República Popular de Polonia</item>
+        <item>Portland</item>
+        <item>Isla del Príncipe Eduardo</item>
+        <item>Principado-Arzobispal de Salzburgo</item>
+        <item>Princeton</item>
+        <item>Principado de Moldavia</item>
+        <item>Prusia</item>
+        <item>púnico</item>
+        <item>putonghua</item>
+        <item>República de Egipto</item>
+        <item>República de Ginebra</item>
+        <item>República de Génova</item>
+        <item>Irlanda</item>
+        <item>República de Venecia</item>
+        <item>Imperio romano</item>
+        <item>romaní</item>
+        <item>República Popular Rumana</item>
+        <item>Roma</item>
+        <item>República Rusa</item>
+        <item>Rusia Soviética</item>
+        <item>Russian standard language</item>
+        <item>San Petersburgo</item>
+        <item>Imperio samánida</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Mónica</item>
+        <item>escocés</item>
+        <item>Tierras Altas de Escocia</item>
+        <item>Seattle</item>
+        <item>República de Siria</item>
+        <item>Imperio selyúcida</item>
+        <item>serbocroata</item>
+        <item>Diecisiete Provincias</item>
+        <item>lenguas eslavas</item>
+        <item>esloveno</item>
+        <item>República Federativa Socialista de Yugoslavia</item>
+        <item>América del Sur</item>
+        <item>Sudeste Asiático</item>
+        <item>Países Bajos meridionales</item>
+        <item>Imperio español</item>
+        <item>San Luis</item>
+        <item>alemán estándar</item>
+        <item>Estado de Damasco</item>
+        <item>Estado del Gran Líbano</item>
+        <item>Estado de Siria</item>
+        <item>Estocolmo</item>
+        <item>Sultanato de Egipto</item>
+        <item>Sussex</item>
+        <item>siríaco</item>
+        <item>Texas</item>
+        <item>Tíbet</item>
+        <item>Tokio</item>
+        <item>Toronto</item>
+        <item>Trinidad y Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>toscano</item>
+        <item>Tubinga</item>
+        <item>República Popular Ucraniana</item>
+        <item>República Socialista Soviética de Ucrania</item>
+        <item>República Árabe Unida</item>
+        <item>Principado de Rumanía</item>
+        <item>Provincias Unidas de Italia Central</item>
+        <item>Vancouver</item>
+        <item>véneto</item>
+        <item>Venecia</item>
+        <item>Vermont</item>
+        <item>Viena</item>
+        <item>Weimar</item>
+        <item>Alemania Occidental</item>
+        <item>Dinastía Han Occidental</item>
+        <item>Wisconsin</item>
+        <item>xiang</item>
+        <item>condado de York</item>
+        <item>Dinastía Zhou</item>
+        <item>Zúrich</item>
+        <item>activista</item>
+        <item>almirante</item>
+        <item>publicitario</item>
+        <item>piloto de aviación</item>
+        <item>embajador</item>
+        <item>anarquista</item>
+        <item>animador</item>
+        <item>antropólogo</item>
+        <item>aforista</item>
+        <item>apologeta</item>
+        <item>arqueólogo</item>
+        <item>arquitecto</item>
+        <item>arquitecto técnico especializado en diseño técnico</item>
+        <item>historiador de la arquitectura</item>
+        <item>teórico de la arquitectura</item>
+        <item>coleccionista de arte</item>
+        <item>crítico de arte</item>
+        <item>historiador del arte</item>
+        <item>teórico del arte</item>
+        <item>astrólogo</item>
+        <item>astrónomo</item>
+        <item>astrofísico</item>
+        <item>deportista</item>
+        <item>líder de banda</item>
+        <item>banquero</item>
+        <item>barrister</item>
+        <item>bioquímico</item>
+        <item>biólogo</item>
+        <item>librero</item>
+        <item>botánico</item>
+        <item>consultor de negocios</item>
+        <item>ejecutivo de empresa</item>
+        <item>gerente</item>
+        <item>calígrafo</item>
+        <item>caricaturista</item>
+        <item>ceramista</item>
+        <item>químico</item>
+        <item>director ejecutivo</item>
+        <item>coreógrafo</item>
+        <item>cronista</item>
+        <item>historiador de la Iglesia</item>
+        <item>funcionario</item>
+        <item>compositor de música clásica</item>
+        <item>filólogo clásico</item>
+        <item>clasicista</item>
+        <item>clérigo</item>
+        <item>activista por el clima</item>
+        <item>coleccionista</item>
+        <item>coleccionista de cuentos fantásticos</item>
+        <item>comediante</item>
+        <item>director de orquesta</item>
+        <item>conservacionista</item>
+        <item>corresponsal</item>
+        <item>diseñador de vestuario</item>
+        <item>escritor de ficción de detectives</item>
+        <item>criminólogo</item>
+        <item>crítico</item>
+        <item>académico de la cultura</item>
+        <item>conservador de museo</item>
+        <item>bailarín</item>
+        <item>diseñador</item>
+        <item>disidente</item>
+        <item>docente</item>
+        <item>director de documentales</item>
+        <item>dibujante</item>
+        <item>ecólogo</item>
+        <item>historiador económico</item>
+        <item>economic journalist</item>
+        <item>redactor</item>
+        <item>educador</item>
+        <item>elegíaco</item>
+        <item>ambientalista</item>
+        <item>epistemólogo</item>
+        <item>aguafuertista</item>
+        <item>etnólogo</item>
+        <item>etólogo</item>
+        <item>evangelista</item>
+        <item>biólogo evolutivo</item>
+        <item>comisario de exposiciones</item>
+        <item>terapeuta existencial</item>
+        <item>fabulista</item>
+        <item>escritor de fantasía</item>
+        <item>feminista</item>
+        <item>actor de cine</item>
+        <item>crítico de cine</item>
+        <item>cineasta</item>
+        <item>financiero</item>
+        <item>folclorista</item>
+        <item>corresponsal extranjero</item>
+        <item>fundador</item>
+        <item>futurólogo</item>
+        <item>genetista</item>
+        <item>geógrafo</item>
+        <item>geólogo</item>
+        <item>geopolitólogo</item>
+        <item>institutriz</item>
+        <item>artista gráfico</item>
+        <item>diseñador gráfico</item>
+        <item>guitarrista</item>
+        <item>clavecinista</item>
+        <item>historiador de la religión</item>
+        <item>historiador de la Edad Moderna</item>
+        <item>defensor de derechos humanos</item>
+        <item>humorista</item>
+        <item>músico de jazz</item>
+        <item>juez</item>
+        <item>lexicógrafo</item>
+        <item>bibliotecario</item>
+        <item>editor literario</item>
+        <item>historiador de la literatura</item>
+        <item>litógrafo</item>
+        <item>lógico</item>
+        <item>magazine writer</item>
+        <item>mago</item>
+        <item>gerente</item>
+        <item>mangaka</item>
+        <item>escritor sobre medicina</item>
+        <item>italiano medieval</item>
+        <item>latín medieval</item>
+        <item>medievalista</item>
+        <item>memorialista</item>
+        <item>comerciante</item>
+        <item>historiador militar</item>
+        <item>militar</item>
+        <item>misionero</item>
+        <item>modelo</item>
+        <item>biólogo molecular</item>
+        <item>monje</item>
+        <item>montañero</item>
+        <item>arreglista musical</item>
+        <item>crítico musical</item>
+        <item>profesor de música</item>
+        <item>historiador de la música</item>
+        <item>periodista musical</item>
+        <item>teórico de la música</item>
+        <item>musicólogo</item>
+        <item>micólogo</item>
+        <item>místico</item>
+        <item>mitógrafo</item>
+        <item>naturalista</item>
+        <item>oficial naval</item>
+        <item>neurocientífico</item>
+        <item>físico nuclear</item>
+        <item>ocultista</item>
+        <item>cantante de ópera</item>
+        <item>periodista de opinión</item>
+        <item>orador</item>
+        <item>organista</item>
+        <item>orientalista</item>
+        <item>ornitólogo</item>
+        <item>párroco</item>
+        <item>pastor</item>
+        <item>mecenas</item>
+        <item>activista por la paz</item>
+        <item>pediatra</item>
+        <item>dibujante de historieta</item>
+        <item>farmacéutico</item>
+        <item>filántropo</item>
+        <item>filólogo</item>
+        <item>filósofo de la ciencia</item>
+        <item>fotoperiodista</item>
+        <item>médico-escritor</item>
+        <item>fisiólogo</item>
+        <item>pianista</item>
+        <item>autor de libros ilustrados</item>
+        <item>poeta abogado</item>
+        <item>explorador polar</item>
+        <item>activista político</item>
+        <item>politólogo</item>
+        <item>escritor político</item>
+        <item>diseñador de sellos postales</item>
+        <item>predicador</item>
+        <item>presentador</item>
+        <item>sacerdote</item>
+        <item>maestro de escuela primaria</item>
+        <item>grabador</item>
+        <item>programador</item>
+        <item>psicoanalista</item>
+        <item>figura pública</item>
+        <item>comentarista</item>
+        <item>rabino</item>
+        <item>personalidad de radio</item>
+        <item>productor discográfico</item>
+        <item>artista discográfico</item>
+        <item>científico de la religión</item>
+        <item>latín humanista</item>
+        <item>reportero</item>
+        <item>investigador</item>
+        <item>militante de la resistencia</item>
+        <item>revolucionario</item>
+        <item>marino</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>escenógrafo</item>
+        <item>erudito</item>
+        <item>maestro</item>
+        <item>periodista científico</item>
+        <item>escultor</item>
+        <item>profesor de educación secundaria</item>
+        <item>formador sexual</item>
+        <item>cantante</item>
+        <item>cantautor</item>
+        <item>crítico social</item>
+        <item>científico social</item>
+        <item>trabajador social</item>
+        <item>desarrollador de software</item>
+        <item>compositor de canciones</item>
+        <item>espía</item>
+        <item>actor de teatro</item>
+        <item>estadista</item>
+        <item>estadístico</item>
+        <item>auditor de cuentas</item>
+        <item>estratega</item>
+        <item>artista callejero</item>
+        <item>cirujano</item>
+        <item>actor de televisión</item>
+        <item>realizador de televisión</item>
+        <item>presentador de televisión</item>
+        <item>decorador de teatro</item>
+        <item>director de escena</item>
+        <item>mánager de teatro</item>
+        <item>teatrólogo</item>
+        <item>físico teórico</item>
+        <item>sindicalista</item>
+        <item>viajero</item>
+        <item>diseñador tipográfico</item>
+        <item>ufólogo</item>
+        <item>urbanista</item>
+        <item>violinista</item>
+        <item>artista visual</item>
+        <item>activista por los derechos de las mujeres</item>
+        <item>trotamundos</item>
     </string-array>
 </resources>

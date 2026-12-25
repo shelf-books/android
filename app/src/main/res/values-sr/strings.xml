@@ -708,6 +708,8 @@
     <string name="award_won">победа</string>
     <string name="award_nominated">номинација</string>
     <string name="award_shortlisted">ужи избор</string>
+    <string name="award_longlisted">шири избор</string>
+    <string name="award_listed">на списку</string>
     <string name="adaptations">Адаптације</string>
     <string name="editions">Издања</string>
     <string name="characters">Ликови</string>

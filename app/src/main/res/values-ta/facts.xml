@@ -152,5 +152,502 @@
         <item>ஸ்காட்லாந்து</item>
         <item>வேல்ஸ்</item>
         <item>வட அயர்லாந்து</item>
+        <item>13th arrondissement of Paris</item>
+        <item>14th arrondissement of Paris</item>
+        <item>15th arrondissement of Paris</item>
+        <item>16th arrondissement of Paris</item>
+        <item>7th arrondissement of Paris</item>
+        <item>ஆபிரிக்கா</item>
+        <item>அலாஸ்கா</item>
+        <item>அலெக்சாந்திரியா</item>
+        <item>ஆம்ஸ்டர்டம்</item>
+        <item>Antillean Creole</item>
+        <item>Appalachian English</item>
+        <item>அரமேயம்</item>
+        <item>Archduchy of Austria</item>
+        <item>ஆர்க்டிக்</item>
+        <item>அட்லான்டா</item>
+        <item>அத்திலாந்திக்குப் பெருங்கடல்</item>
+        <item>அவுஷ்விட்ஸ் வதை முகாம்</item>
+        <item>அசர்பைச்சான் சோவியத்து சமவுடைமைக் குடியரசு</item>
+        <item>Ba\'athist Syria</item>
+        <item>பால்ட்டிமோர்</item>
+        <item>பார்செலோனா</item>
+        <item>பெல் ஏர்</item>
+        <item>பெர்க்லி</item>
+        <item>Berkshire</item>
+        <item>பெர்லின்</item>
+        <item>Bernese German</item>
+        <item>பேதேஸ்டா</item>
+        <item>பிவெர்லி ஹில்ஸ்</item>
+        <item>விவிலிய எபிரேயம்</item>
+        <item>பாஸ்டன்</item>
+        <item>Brandenburg-Prussia</item>
+        <item>British America</item>
+        <item>புரூக்ளின்</item>
+        <item>பிரெஸ்சல்ஸ் மாநகரம்</item>
+        <item>Brussels Dutch</item>
+        <item>புக்கரெஸ்ட்</item>
+        <item>புடாபெஸ்ட்</item>
+        <item>புவெனஸ் ஐரிஸ்</item>
+        <item>கலிபோர்னியா</item>
+        <item>கேம்பிரிட்ஜ்</item>
+        <item>Canadian English</item>
+        <item>Canadian French</item>
+        <item>சகாடை</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>நியாஞ்ச மொழி</item>
+        <item>சிகாகோ</item>
+        <item>Chinese Soviet Republic</item>
+        <item>Cisleithania</item>
+        <item>பாரம்பரிய ஏதென்சு</item>
+        <item>Colonial Nigeria</item>
+        <item>கொலராடோ</item>
+        <item>Congress Poland</item>
+        <item>கனெடிகட்</item>
+        <item>Crown Colony of Malta</item>
+        <item>Crown of Aragon</item>
+        <item>Crown of Castile</item>
+        <item>Cyme</item>
+        <item>டயட்டன்</item>
+        <item>டெர்ரி</item>
+        <item>டேவன்</item>
+        <item>இந்திய மேலாட்சி அரசு</item>
+        <item>டப்லின்</item>
+        <item>Duchy of Bavaria</item>
+        <item>Duchy of Florence</item>
+        <item>Duchy of Milan</item>
+        <item>Duchy of Parma and Piacenza</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>Duchy of Saxe-Weimar-Eisenach</item>
+        <item>Duchy of Württemberg</item>
+        <item>ஆரம்பகால நவீன ஆங்கிலம்</item>
+        <item>Early Modern Spanish</item>
+        <item>ஜெர்மன் சனநாயகக் குடியரசு</item>
+        <item>East Hampton</item>
+        <item>எடின்பரோ</item>
+        <item>எகிப்திய அரபு</item>
+        <item>Electorate of Cologne</item>
+        <item>Electorate of Saxony</item>
+        <item>ஐரோப்பா</item>
+        <item>எக்சீட்டர்</item>
+        <item>Fante</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>புளோரன்சு</item>
+        <item>புளோரிடா</item>
+        <item>வொர்த் கோட்டை, டெக்சாஸ்</item>
+        <item>Free City of Danzig</item>
+        <item>Gascon</item>
+        <item>ஜெனீவா</item>
+        <item>ஜெர்மன் ரெய்க்</item>
+        <item>கசானவித்து வம்சம்</item>
+        <item>கிகுயு மொழி</item>
+        <item>Gold Coast Colony</item>
+        <item>Grand Duchy of Baden</item>
+        <item>Grand Duchy of Finland</item>
+        <item>Grand Duchy of Mecklenburg-Schwerin</item>
+        <item>Grand Duchy of Tuscany</item>
+        <item>பெரிய பிரித்தானியா</item>
+        <item>கில்டுபோர்ட்</item>
+        <item>குப்தப் பேரரசு</item>
+        <item>Habsburg monarchy</item>
+        <item>ஆலிகார்னாசசு</item>
+        <item>ஹாம்பெர்க்</item>
+        <item>Hampstead</item>
+        <item>ஹனோவர்</item>
+        <item>ஹாலிவுட்</item>
+        <item>Icelandic Commonwealth</item>
+        <item>இலினொய்</item>
+        <item>Ionian League</item>
+        <item>Irish Free State</item>
+        <item>இசுதான்புல்</item>
+        <item>எருசலேம்</item>
+        <item>Kensington</item>
+        <item>கார்கீவ்</item>
+        <item>Khedivate of Egypt</item>
+        <item>Kingdom of Bavaria</item>
+        <item>Kingdom of Croatia</item>
+        <item>டென்மார்க்</item>
+        <item>Kingdom of Egypt</item>
+        <item>Kingdom of Hanover</item>
+        <item>அயர்லாந்து இராச்சியம்</item>
+        <item>Kingdom of Lombardy–Venetia</item>
+        <item>Kingdom of Montenegro</item>
+        <item>Kingdom of Naples</item>
+        <item>Kingdom of Northumbria</item>
+        <item>போர்த்துகல் இராச்சியம்</item>
+        <item>Kingdom of Romania</item>
+        <item>Kingdom of Sardinia</item>
+        <item>Kingdom of Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>Lakota</item>
+        <item>லோசான்</item>
+        <item>Levantine Arabic</item>
+        <item>லிஸ்பன்</item>
+        <item>லிட்டில் ராக்</item>
+        <item>லிவர்பூல்</item>
+        <item>இலண்டன்</item>
+        <item>லாஸ் ஏஞ்சலஸ்</item>
+        <item>லூசியானா</item>
+        <item>மத்ரித்</item>
+        <item>Maghrebi Arabic</item>
+        <item>மேய்ன்</item>
+        <item>மாண்டரின் மொழி</item>
+        <item>மன்ஹாட்டன்</item>
+        <item>Mars</item>
+        <item>மேரிலாந்து</item>
+        <item>மாசச்சூசெட்ஸ்</item>
+        <item>மெக்சிகோ நகரம்</item>
+        <item>மத்திய கிழக்கு நாடுகள்</item>
+        <item>Middle French</item>
+        <item>Middle High German</item>
+        <item>மிலன்</item>
+        <item>மினியாப்பொலிஸ்</item>
+        <item>மினசோட்டா</item>
+        <item>மின்ஸ்க்</item>
+        <item>மிசிசிப்பி</item>
+        <item>Modern Greek</item>
+        <item>மாஸ்கோ</item>
+        <item>மியூனிக்</item>
+        <item>மிட்டிலீனி</item>
+        <item>நாபொலி</item>
+        <item>நெப்ராஸ்கா</item>
+        <item>Neo-Latin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>நெவாடா</item>
+        <item>நியூ இங்கிலாந்து</item>
+        <item>நியூ ஹாம்சயர்</item>
+        <item>நியூ ஹேவன்</item>
+        <item>நியூ செர்சி</item>
+        <item>நியூ மெக்சிகோ</item>
+        <item>நியூயார்க் நகரம்</item>
+        <item>New York dialect</item>
+        <item>நீஸ்</item>
+        <item>Nigerian Pidgin</item>
+        <item>வடக்கு ஆப்பிரிக்கா</item>
+        <item>வட கரொலைனா</item>
+        <item>நோர்தம்ப்டன்</item>
+        <item>நொர்விச்</item>
+        <item>Nzema</item>
+        <item>ஒகையோ</item>
+        <item>Old Chinese</item>
+        <item>Old Norse</item>
+        <item>ஓரிகன்</item>
+        <item>ஆக்சுபோர்டு</item>
+        <item>Pacific Northwest</item>
+        <item>பாலோ ஆல்டோ</item>
+        <item>திருத்தந்தை நாடுகள்</item>
+        <item>பாரிஸ்</item>
+        <item>பென்சில்வேனியா</item>
+        <item>பிலடெல்பியா</item>
+        <item>Polish People\'s Republic</item>
+        <item>போர்ட்லன்ட்</item>
+        <item>இளவரசர் எட்வர்ட் தீவு</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>பிரின்ஸ்டன்</item>
+        <item>மோல்டாவியா</item>
+        <item>புருசியா</item>
+        <item>Punic</item>
+        <item>Putonghua</item>
+        <item>Republic of Egypt</item>
+        <item>Republic of Geneva</item>
+        <item>செனோவாக் குடியரசு</item>
+        <item>அயர்லாந்து குடியரசு</item>
+        <item>Republic of Venice</item>
+        <item>உரோமைப் பேரரசு</item>
+        <item>உரோமானி மொழி</item>
+        <item>Romanian People\'s Republic</item>
+        <item>உரோமை நகரம்</item>
+        <item>உருசியக் குடியரசு</item>
+        <item>Russian Socialist Federative Soviet Republic</item>
+        <item>Russian standard language</item>
+        <item>செயின்ட் பீட்டர்ஸ்பேர்க்</item>
+        <item>சாமனியப் பேரரசு</item>
+        <item>சான் டியேகோ</item>
+        <item>சான் பிரான்சிஸ்கோ</item>
+        <item>சாந்தா மொனிக்கா</item>
+        <item>சுகாத்து மொழி</item>
+        <item>Scottish Highlands</item>
+        <item>சியாட்டில்</item>
+        <item>Second Syrian Republic</item>
+        <item>செல்யூக் பேரரசு</item>
+        <item>செருபோகுரோவாசிய மொழி</item>
+        <item>Seventeen Provinces</item>
+        <item>சிலாவிய மொழிகள்</item>
+        <item>சுலோவேனிய மொழி</item>
+        <item>Socialist Federal Republic of Yugoslavia</item>
+        <item>தென் அமெரிக்கா</item>
+        <item>தென்கிழக்காசியா</item>
+        <item>Southern Netherlands</item>
+        <item>எசுப்பானியப் பேரரசு</item>
+        <item>செயின்ட் லூயிஸ்</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>ஸ்டாக்ஹோம்</item>
+        <item>Sultanate of Egypt</item>
+        <item>சுஸெஸ்</item>
+        <item>சிரியாக் மொழி</item>
+        <item>டெக்சஸ்</item>
+        <item>திபெத்து</item>
+        <item>தோக்கியோ</item>
+        <item>ரொறன்ரோ</item>
+        <item>டிரினிடாட் மற்றும் டொபாகோ</item>
+        <item>டக்சன்</item>
+        <item>Tus</item>
+        <item>Tuscan</item>
+        <item>Tübingen</item>
+        <item>Ukrainian People\'s Republic</item>
+        <item>Ukrainian Soviet Socialist Republic</item>
+        <item>United Arab Republic</item>
+        <item>United Principalities of Moldavia and Wallachia</item>
+        <item>United Provinces of Central Italy</item>
+        <item>வான்கூவர்</item>
+        <item>வெநேத மொழி</item>
+        <item>வெனிசு</item>
+        <item>வெர்மான்ட்</item>
+        <item>வியன்னா</item>
+        <item>Weimar</item>
+        <item>மேற்கு செருமனி</item>
+        <item>Western Han</item>
+        <item>விஸ்கொன்சின்</item>
+        <item>Xiang Chinese</item>
+        <item>யார்க்சையர்</item>
+        <item>சவு அரசமரபு</item>
+        <item>சூரிக்கு</item>
+        <item>செயற்பாட்டாளர்</item>
+        <item>admiral</item>
+        <item>advertising person</item>
+        <item>வானோடி</item>
+        <item>தூதுவர்</item>
+        <item>anarchist</item>
+        <item>animator</item>
+        <item>மானிடவியலர்</item>
+        <item>aphorist</item>
+        <item>apologist</item>
+        <item>தொல்லியலாளர்</item>
+        <item>கட்டடக் கலைஞர்</item>
+        <item>architectural drafter</item>
+        <item>architectural historian</item>
+        <item>architectural theoretician</item>
+        <item>art collector</item>
+        <item>art critic</item>
+        <item>கலை வரலாற்றாளர்</item>
+        <item>art theorist</item>
+        <item>சோதிடர்</item>
+        <item>வானியல் வல்லுநர்</item>
+        <item>வானியற்பியலாளர்</item>
+        <item>மெய்வல்லுனர்</item>
+        <item>bandleader</item>
+        <item>வங்கியாளர்</item>
+        <item>பார் அட் லா</item>
+        <item>உயிர் வேதியியலாளர்</item>
+        <item>உயிரியல் அறிஞர்</item>
+        <item>நூல் விற்பனையாளர்</item>
+        <item>தாவரவியலாளர்</item>
+        <item>business consultant</item>
+        <item>business executive</item>
+        <item>business manager</item>
+        <item>calligrapher</item>
+        <item>caricaturist</item>
+        <item>ceramicist</item>
+        <item>வேதியியலாளர்</item>
+        <item>முதன்மை செயல் அதிகாரி</item>
+        <item>நடன இயக்குநர்</item>
+        <item>chronicler</item>
+        <item>church historian</item>
+        <item>அரசு ஊழியர்</item>
+        <item>classical composer</item>
+        <item>classical philologist</item>
+        <item>classical scholar</item>
+        <item>மதகுரு</item>
+        <item>climate activist</item>
+        <item>collector</item>
+        <item>collector of fairy tales</item>
+        <item>நகைச்சுவை நடிகர்</item>
+        <item>இசை நடத்துநர்</item>
+        <item>conservationist</item>
+        <item>correspondent</item>
+        <item>ஆடைகலன் வடிவமைப்பாளர்</item>
+        <item>குற்றப் புனைகதை எழுத்தாளர்</item>
+        <item>criminologist</item>
+        <item>critic</item>
+        <item>cultural studies scholar</item>
+        <item>அருங்காட்சியகக் காப்பாளர்</item>
+        <item>நடனக் கலைஞர்</item>
+        <item>வரைகலைஞர்</item>
+        <item>dissident</item>
+        <item>docent</item>
+        <item>documentary filmmaker</item>
+        <item>draftsperson</item>
+        <item>ecologist</item>
+        <item>economic historian</item>
+        <item>economic journalist</item>
+        <item>editing staff</item>
+        <item>educator</item>
+        <item>elegist</item>
+        <item>சூழலியாளர்</item>
+        <item>epistemologist</item>
+        <item>etcher</item>
+        <item>இனவிளக்கவியலர்</item>
+        <item>ethologist</item>
+        <item>நற்செய்தியாளர்</item>
+        <item>evolutionary biologist</item>
+        <item>exhibition curator</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>fantasy author</item>
+        <item>feminist</item>
+        <item>திரைப்பட நடிகர்</item>
+        <item>திரைப்பட விமர்சகர்</item>
+        <item>திரைப்பட படைப்பாளி</item>
+        <item>financier</item>
+        <item>folklorist</item>
+        <item>foreign correspondent</item>
+        <item>founder</item>
+        <item>futurist</item>
+        <item>மரபியலர்</item>
+        <item>geographer</item>
+        <item>நிலவியலாளர்</item>
+        <item>geopolitical analyst</item>
+        <item>governess</item>
+        <item>graphic artist</item>
+        <item>கணினி பக்கவடிவமைப்பாளர்</item>
+        <item>கித்தார் ஒலிப்பனர்</item>
+        <item>harpsichordist</item>
+        <item>historian of religion</item>
+        <item>historian of the modern period</item>
+        <item>மனித உரிமை செயற்பாட்டாளர்</item>
+        <item>humorist</item>
+        <item>jazz musician</item>
+        <item>நீதியரசர்</item>
+        <item>சொற்களஞ்சிய ஆசிரியர்</item>
+        <item>நூலகர்</item>
+        <item>literary editor</item>
+        <item>literary historian</item>
+        <item>lithographer</item>
+        <item>logician</item>
+        <item>magazine writer</item>
+        <item>magician</item>
+        <item>manager</item>
+        <item>mangaka</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>medieval Latin</item>
+        <item>medievalist</item>
+        <item>memoirist</item>
+        <item>வணிகர்</item>
+        <item>military historian</item>
+        <item>இராணுவ பணியாளர்</item>
+        <item>மறைப்பணியாளர்</item>
+        <item>உருமாதிரிக் கலைஞர்</item>
+        <item>அணுத்திரள் உயிரியலாளர்</item>
+        <item>துறவி</item>
+        <item>மலையேறுநர்</item>
+        <item>இசை அமைப்பாளர்</item>
+        <item>music critic</item>
+        <item>music educator</item>
+        <item>music historian</item>
+        <item>music journalist</item>
+        <item>music theorist</item>
+        <item>musicologist</item>
+        <item>mycologist</item>
+        <item>mystic</item>
+        <item>mythographer</item>
+        <item>இயற்கையியலர்</item>
+        <item>naval officer</item>
+        <item>நரம்பு அறிவியலாளர்</item>
+        <item>அணுக்கரு விஞ்ஞானி</item>
+        <item>occultist</item>
+        <item>opera singer</item>
+        <item>opinion journalist</item>
+        <item>orator</item>
+        <item>organist</item>
+        <item>orientalist</item>
+        <item>பறவையியலாளர்</item>
+        <item>parson</item>
+        <item>போதகர்</item>
+        <item>patron of the arts</item>
+        <item>peace activist</item>
+        <item>pediatrician</item>
+        <item>penciller</item>
+        <item>pharmacist</item>
+        <item>வள்ளல்</item>
+        <item>philologist</item>
+        <item>philosopher of science</item>
+        <item>photojournalist</item>
+        <item>physician writer</item>
+        <item>physiologist</item>
+        <item>pianist</item>
+        <item>picture book writer</item>
+        <item>poet lawyer</item>
+        <item>polar explorer</item>
+        <item>அரசியற் செயற்பாட்டாளர்</item>
+        <item>political scientist</item>
+        <item>அரசியல் எழுத்தாளர்</item>
+        <item>postage stamp designer</item>
+        <item>preacher</item>
+        <item>presenter</item>
+        <item>பாதிரியார்</item>
+        <item>primary school teacher</item>
+        <item>printmaker</item>
+        <item>நிரலாளர்</item>
+        <item>psychoanalyst</item>
+        <item>public figure</item>
+        <item>pundit</item>
+        <item>யூத மதகுரு</item>
+        <item>radio personality</item>
+        <item>record producer</item>
+        <item>recording artist</item>
+        <item>religious studies scholar</item>
+        <item>renaissance Latin</item>
+        <item>செய்தியாளர்</item>
+        <item>ஆராய்ச்சியாளர்</item>
+        <item>resistance fighter</item>
+        <item>revolutionary</item>
+        <item>கலவர்</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>scenographer</item>
+        <item>scholar</item>
+        <item>பள்ளி ஆசிரியர்</item>
+        <item>science journalist</item>
+        <item>சிற்பி</item>
+        <item>secondary school teacher</item>
+        <item>sex educator</item>
+        <item>பாடகர்</item>
+        <item>singer songwriter</item>
+        <item>social critic</item>
+        <item>social scientist</item>
+        <item>social worker</item>
+        <item>மென்பொருள் உருவாக்குனர்</item>
+        <item>பாடலாசிரியர்</item>
+        <item>spy</item>
+        <item>மேடை நடிகர்</item>
+        <item>statesperson</item>
+        <item>statistician</item>
+        <item>statutory auditor</item>
+        <item>strategist</item>
+        <item>street artist</item>
+        <item>அறுவைச் சிகிச்சை நிபுணர்</item>
+        <item>television actor</item>
+        <item>தொலைக்காட்சி இயக்குனர்</item>
+        <item>தொலைக்காட்சி தொகுப்பாளர்</item>
+        <item>theatre designer</item>
+        <item>நாடக இயக்குநர்</item>
+        <item>தியேட்டர் மேலாளர்</item>
+        <item>theatrologist</item>
+        <item>கருத்தியற்பியலாளர்</item>
+        <item>trade unionist</item>
+        <item>traveler</item>
+        <item>தட்டச்சுப்பொறி வடிவமைப்பாளர்</item>
+        <item>ufologist</item>
+        <item>urban planner</item>
+        <item>வயலின் கலைஞர்</item>
+        <item>visual artist</item>
+        <item>women\'s rights activist</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

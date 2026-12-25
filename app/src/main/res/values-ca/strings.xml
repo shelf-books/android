@@ -708,6 +708,8 @@
     <string name="award_won">guanyat</string>
     <string name="award_nominated">nominat</string>
     <string name="award_shortlisted">finalista</string>
+    <string name="award_longlisted">preseleccionat</string>
+    <string name="award_listed">a la llista</string>
     <string name="adaptations">Adaptacions</string>
     <string name="editions">Edicions</string>
     <string name="characters">Personatges</string>

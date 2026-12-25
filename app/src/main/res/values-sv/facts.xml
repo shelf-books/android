@@ -152,5 +152,502 @@
         <item>Skottland</item>
         <item>Wales</item>
         <item>Nordirland</item>
+        <item>Paris trettonde arrondissement</item>
+        <item>Paris fjortonde arrondissement</item>
+        <item>Paris femtonde arrondissement</item>
+        <item>Paris sextonde arrondissement</item>
+        <item>Paris sjunde arrondissement</item>
+        <item>Afrika</item>
+        <item>Alaska</item>
+        <item>Alexandria</item>
+        <item>Amsterdam</item>
+        <item>antillisk kreol</item>
+        <item>Appalachian English</item>
+        <item>arameiska</item>
+        <item>Ärkehertigdömet Österrike</item>
+        <item>Arktis</item>
+        <item>Atlanta</item>
+        <item>Atlanten</item>
+        <item>Auschwitz</item>
+        <item>Azerbajdzjanska SSR</item>
+        <item>Ba\'athist Syria</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>bibelhebreiska</item>
+        <item>Boston</item>
+        <item>Brandenburg-Preussen</item>
+        <item>Brittiska Amerika</item>
+        <item>Brooklyn</item>
+        <item>Bryssel</item>
+        <item>Brussels Dutch</item>
+        <item>Bukarest</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>Kalifornien</item>
+        <item>Cambridge</item>
+        <item>kanadensisk engelska</item>
+        <item>kanadensisk franska</item>
+        <item>tjagataiska</item>
+        <item>Kaldeisk nyarameiska</item>
+        <item>chichewa</item>
+        <item>Chicago</item>
+        <item>Kinesiska sovjetrepubliken</item>
+        <item>Cisleithanien</item>
+        <item>antikens Aten</item>
+        <item>Kolonin och protektoratet Nigeria</item>
+        <item>Colorado</item>
+        <item>Kongresspolen</item>
+        <item>Connecticut</item>
+        <item>Kronkolonin Malta</item>
+        <item>Aragonska kronan</item>
+        <item>Kastilianska kronan</item>
+        <item>Kyme, Aiolien</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Dominionen Indien</item>
+        <item>Dublin</item>
+        <item>Hertigdömet Bayern</item>
+        <item>Hertigdömet Florens</item>
+        <item>Hertigdömet Milano</item>
+        <item>Hertigdömet Parma</item>
+        <item>Sachsen-Eisenach</item>
+        <item>Sachsen-Weimar-Eisenach</item>
+        <item>Hertigdömet Württemberg</item>
+        <item>tidig nyengelska</item>
+        <item>klassisk spanska</item>
+        <item>Östtyskland</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>egyptisk arabiska</item>
+        <item>Kurfurstendömet Köln</item>
+        <item>Kurfurstendömet Sachsen</item>
+        <item>Europa</item>
+        <item>Exeter</item>
+        <item>Fante</item>
+        <item>Folkrepubliken Jugoslavien</item>
+        <item>Florens</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Fria staden Danzig</item>
+        <item>Gascon</item>
+        <item>Genève</item>
+        <item>Tyska riket</item>
+        <item>Ghaznaviderna</item>
+        <item>kikuyu</item>
+        <item>Guldkusten</item>
+        <item>Storhertigdömet Baden</item>
+        <item>Storfurstendömet Finland</item>
+        <item>Mecklenburg-Schwerin</item>
+        <item>Storhertigdömet Toscana</item>
+        <item>Storbritannien</item>
+        <item>Guildford</item>
+        <item>Guptariket</item>
+        <item>Habsburgska monarkin</item>
+        <item>Halikarnassos</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Fristaten Island</item>
+        <item>Illinois</item>
+        <item>Joniska förbundet</item>
+        <item>Irländska fristaten</item>
+        <item>Istanbul</item>
+        <item>Jerusalem</item>
+        <item>Kensington</item>
+        <item>Charkiv</item>
+        <item>Khedivet Egypten</item>
+        <item>Kungariket Bayern</item>
+        <item>Kungariket Kroatien</item>
+        <item>Konungariket Danmark</item>
+        <item>Kungariket Egypten</item>
+        <item>Kungariket Hannover</item>
+        <item>Kungariket Irland</item>
+        <item>Kungariket Lombardiet-Venetien</item>
+        <item>Kungariket Montenegro</item>
+        <item>Kungariket Neapel</item>
+        <item>Northumbria</item>
+        <item>Kungariket Portugal</item>
+        <item>Kungariket Rumänien</item>
+        <item>Kungariket Sardinien</item>
+        <item>Kungariket Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>lakota</item>
+        <item>Lausanne</item>
+        <item>nordlevantinsk arabiska</item>
+        <item>Lissabon</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>London</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Maghrebarabiska</item>
+        <item>Maine</item>
+        <item>mandarin</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Mexico City</item>
+        <item>Mellanöstern</item>
+        <item>medelfranska</item>
+        <item>medelhögtyska</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>nygrekiska</item>
+        <item>Moskva</item>
+        <item>München</item>
+        <item>Mytilene</item>
+        <item>Neapel</item>
+        <item>Nebraska</item>
+        <item>nylatin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>New England</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
+        <item>New York dialect</item>
+        <item>Nice</item>
+        <item>nigeriansk pidgin</item>
+        <item>Nordafrika</item>
+        <item>North Carolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzema</item>
+        <item>Ohio</item>
+        <item>fornkinesiska</item>
+        <item>fornnordiska</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pacific Northwest</item>
+        <item>Palo Alto</item>
+        <item>Kyrkostaten</item>
+        <item>Paris</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Folkrepubliken Polen</item>
+        <item>Portland</item>
+        <item>Prince Edward Island</item>
+        <item>Ärkebiskopsdömet Salzburg</item>
+        <item>Princeton</item>
+        <item>Furstendömet Moldavien</item>
+        <item>Preussen</item>
+        <item>puniska</item>
+        <item>putonghua</item>
+        <item>Republiken Egypten</item>
+        <item>Republiken Genève</item>
+        <item>Republiken Genua</item>
+        <item>Irland</item>
+        <item>Republiken Venedig</item>
+        <item>Romerska kejsardömet</item>
+        <item>romani</item>
+        <item>Folkrepubliken Rumänien</item>
+        <item>Rom</item>
+        <item>Ryska republiken</item>
+        <item>Sovjetryssland</item>
+        <item>Russian standard language</item>
+        <item>Sankt Petersburg</item>
+        <item>Samanidiska riket</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>lågskotska</item>
+        <item>Skotska högländerna</item>
+        <item>Seattle</item>
+        <item>Republiken Syrien</item>
+        <item>Seldjukiska riket</item>
+        <item>serbokroatiska</item>
+        <item>De sjutton provinserna</item>
+        <item>slaviska språk</item>
+        <item>slovenska</item>
+        <item>Socialistiska federativa republiken Jugoslavien</item>
+        <item>Sydamerika</item>
+        <item>Sydostasien</item>
+        <item>Södra Nederländerna</item>
+        <item>Spanska imperiet</item>
+        <item>Saint Louis</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>Storlibanon</item>
+        <item>Staten Syrien</item>
+        <item>Stockholm</item>
+        <item>Sultanatet Egypten</item>
+        <item>Sussex</item>
+        <item>syriska</item>
+        <item>Texas</item>
+        <item>Tibet</item>
+        <item>Tokyo</item>
+        <item>Toronto</item>
+        <item>Trinidad och Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>toskanska</item>
+        <item>Tübingen</item>
+        <item>Ukrainska folkrepubliken</item>
+        <item>Ukrainska SSR</item>
+        <item>Förenade arabrepubliken</item>
+        <item>Förenade furstendömena Moldavien och Valakiet</item>
+        <item>Centralitaliens förenade provinser</item>
+        <item>Vancouver</item>
+        <item>venetianska</item>
+        <item>Venedig</item>
+        <item>Vermont</item>
+        <item>Wien</item>
+        <item>Weimar</item>
+        <item>Västtyskland</item>
+        <item>Västra Han</item>
+        <item>Wisconsin</item>
+        <item>xiang</item>
+        <item>Yorkshire</item>
+        <item>Zhoudynastin</item>
+        <item>Zürich</item>
+        <item>aktivist</item>
+        <item>amiral</item>
+        <item>reklammakare</item>
+        <item>pilot</item>
+        <item>ambassadör</item>
+        <item>anarkist</item>
+        <item>animatör</item>
+        <item>antropolog</item>
+        <item>aforistiker</item>
+        <item>apologet</item>
+        <item>arkeolog</item>
+        <item>arkitekt</item>
+        <item>ritare, arkitektbyrå</item>
+        <item>arkitekturhistoriker</item>
+        <item>arkitekturteoretiker</item>
+        <item>konstsamlare</item>
+        <item>konstkritiker</item>
+        <item>konsthistoriker</item>
+        <item>konstteoretiker</item>
+        <item>astrolog</item>
+        <item>astronom</item>
+        <item>astrofysiker</item>
+        <item>idrottare</item>
+        <item>bandledare</item>
+        <item>bankman</item>
+        <item>barrister</item>
+        <item>biokemist</item>
+        <item>biolog</item>
+        <item>bokhandlare</item>
+        <item>botaniker</item>
+        <item>verksamhetskonsult</item>
+        <item>företagsledare</item>
+        <item>affärsansvarig</item>
+        <item>kalligraf</item>
+        <item>karikatyrtecknare</item>
+        <item>keramiker</item>
+        <item>kemist</item>
+        <item>verkställande direktör</item>
+        <item>koreograf</item>
+        <item>krönikör</item>
+        <item>kyrkohistoriker</item>
+        <item>ämbetsman</item>
+        <item>klassisk tonsättare</item>
+        <item>klassisk filolog</item>
+        <item>antikvetare</item>
+        <item>klerk</item>
+        <item>klimataktivist</item>
+        <item>samlare</item>
+        <item>sagosamlare</item>
+        <item>komiker</item>
+        <item>dirigent</item>
+        <item>naturvårdare</item>
+        <item>korrespondent</item>
+        <item>kostymtecknare</item>
+        <item>kriminalförfattare</item>
+        <item>kriminolog</item>
+        <item>kritiker</item>
+        <item>kulturvetare</item>
+        <item>kurator</item>
+        <item>dansare</item>
+        <item>formgivare</item>
+        <item>dissident</item>
+        <item>docent</item>
+        <item>dokumentärfilmare</item>
+        <item>tecknare</item>
+        <item>ekolog</item>
+        <item>ekonomihistoriker</item>
+        <item>economic journalist</item>
+        <item>redaktör</item>
+        <item>pedagog</item>
+        <item>elegiker</item>
+        <item>miljöaktivist</item>
+        <item>epistemolog</item>
+        <item>etsare</item>
+        <item>etnolog</item>
+        <item>etolog</item>
+        <item>evangelist</item>
+        <item>evolutionsbiolog</item>
+        <item>kurator</item>
+        <item>existentiell terapeut</item>
+        <item>fabulist</item>
+        <item>fantasyförfattare</item>
+        <item>feminist</item>
+        <item>filmskådespelare</item>
+        <item>filmkritiker</item>
+        <item>filmskapare</item>
+        <item>investerare</item>
+        <item>folklorist</item>
+        <item>Utrikeskorrespondent</item>
+        <item>grundare</item>
+        <item>futurolog</item>
+        <item>genetiker</item>
+        <item>geograf</item>
+        <item>geolog</item>
+        <item>geopolitiker</item>
+        <item>guvernant</item>
+        <item>grafiker</item>
+        <item>grafisk formgivare</item>
+        <item>gitarrist</item>
+        <item>cembalist</item>
+        <item>religionshistoriker</item>
+        <item>nutidshistoriker</item>
+        <item>människorättsförsvarare</item>
+        <item>humorist</item>
+        <item>jazzmusiker</item>
+        <item>domare</item>
+        <item>lexikograf</item>
+        <item>bibliotekarie</item>
+        <item>litteraturredaktör</item>
+        <item>litteraturhistoriker</item>
+        <item>litograf</item>
+        <item>logiker</item>
+        <item>tidningsskribent</item>
+        <item>magiker</item>
+        <item>manager</item>
+        <item>mangaka</item>
+        <item>medicinsk författare</item>
+        <item>medieval Italian</item>
+        <item>medeltidslatin</item>
+        <item>medeltidshistoriker</item>
+        <item>memoarförfattare</item>
+        <item>köpman</item>
+        <item>militärhistoriker</item>
+        <item>militär</item>
+        <item>missionär</item>
+        <item>modell</item>
+        <item>molekylärbiolog</item>
+        <item>munk</item>
+        <item>alpinist</item>
+        <item>musikarrangör</item>
+        <item>musikkritiker</item>
+        <item>musikpedagog</item>
+        <item>musikhistoriker</item>
+        <item>musikjournalist</item>
+        <item>musikteoretiker</item>
+        <item>musikvetare</item>
+        <item>mykolog</item>
+        <item>mystiker</item>
+        <item>mytograf</item>
+        <item>naturvetare</item>
+        <item>sjöofficer</item>
+        <item>neuroforskare</item>
+        <item>kärnfysiker</item>
+        <item>ockultist</item>
+        <item>operasångare</item>
+        <item>opinion journalist</item>
+        <item>orator</item>
+        <item>organist</item>
+        <item>orientalist</item>
+        <item>ornitolog</item>
+        <item>församlingspräst</item>
+        <item>pastor</item>
+        <item>mecenat</item>
+        <item>fredsaktivist</item>
+        <item>barnläkare</item>
+        <item>serietecknare</item>
+        <item>apotekare</item>
+        <item>filantrop</item>
+        <item>filolog</item>
+        <item>vetenskapsfilosof</item>
+        <item>pressfotograf</item>
+        <item>läkarförfattare</item>
+        <item>fysiolog</item>
+        <item>pianist</item>
+        <item>bilderboksförfattare</item>
+        <item>diktarjurist</item>
+        <item>polarforskare</item>
+        <item>politisk aktivist</item>
+        <item>statsvetare</item>
+        <item>politisk författare</item>
+        <item>frimärkskonstnär</item>
+        <item>predikant</item>
+        <item>programledare</item>
+        <item>präst</item>
+        <item>grundskollärare</item>
+        <item>gravör</item>
+        <item>programmerare</item>
+        <item>psykoanalytiker</item>
+        <item>offentlig person</item>
+        <item>kommentator</item>
+        <item>rabbin</item>
+        <item>radioprogramledare</item>
+        <item>musikproducent</item>
+        <item>skivartist</item>
+        <item>religionsvetare</item>
+        <item>renaissance Latin</item>
+        <item>reporter</item>
+        <item>forskare</item>
+        <item>motståndskämpe</item>
+        <item>revolutionär</item>
+        <item>sjöman</item>
+        <item>salongsvärd</item>
+        <item>satirical novelist</item>
+        <item>scenograf</item>
+        <item>vitter</item>
+        <item>skollärare</item>
+        <item>vetenskapsjournalist</item>
+        <item>skulptör</item>
+        <item>gymnasielärare</item>
+        <item>sexualupplysare</item>
+        <item>sångare</item>
+        <item>singer-songwriter</item>
+        <item>socialkritiker</item>
+        <item>samhällsvetare</item>
+        <item>socionom</item>
+        <item>systemutvecklare</item>
+        <item>låtskrivare</item>
+        <item>spion</item>
+        <item>scenskådespelare</item>
+        <item>statsperson</item>
+        <item>statistiker</item>
+        <item>revisor</item>
+        <item>strateg</item>
+        <item>gatukonstnär</item>
+        <item>kirurg</item>
+        <item>tv-skådespelare</item>
+        <item>tv-regissör</item>
+        <item>TV-programledare</item>
+        <item>teaterdekoratör</item>
+        <item>teaterregissör</item>
+        <item>teaterchef</item>
+        <item>teatervetare</item>
+        <item>teoretisk fysiker</item>
+        <item>fackföreningsperson</item>
+        <item>resenär</item>
+        <item>typsnittsdesigner</item>
+        <item>ufolog</item>
+        <item>stadsplanerare</item>
+        <item>violinist</item>
+        <item>bildkonstnär</item>
+        <item>kvinnosakspolitiker</item>
+        <item>världsresenär</item>
     </string-array>
 </resources>

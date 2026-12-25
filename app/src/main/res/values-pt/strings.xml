@@ -708,6 +708,8 @@
     <string name="award_won">vencedor</string>
     <string name="award_nominated">indicado</string>
     <string name="award_shortlisted">finalista</string>
+    <string name="award_longlisted">semifinalista</string>
+    <string name="award_listed">na lista</string>
     <string name="adaptations">Adaptações</string>
     <string name="editions">Edições</string>
     <string name="characters">Personagens</string>

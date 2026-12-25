@@ -693,6 +693,8 @@
     <string name="award_won">kazandı</string>
     <string name="award_nominated">aday</string>
     <string name="award_shortlisted">kısa listede</string>
+    <string name="award_longlisted">uzun listede</string>
+    <string name="award_listed">listede</string>
     <string name="adaptations">Uyarlamalar</string>
     <string name="editions">Baskılar</string>
     <string name="characters">Karakterler</string>

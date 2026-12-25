@@ -693,6 +693,8 @@
     <string name="award_won">nyertes</string>
     <string name="award_nominated">jelölt</string>
     <string name="award_shortlisted">szűkített listán</string>
+    <string name="award_longlisted">bővített listán</string>
+    <string name="award_listed">a listán</string>
     <string name="adaptations">Feldolgozások</string>
     <string name="editions">Kiadások</string>
     <string name="characters">Szereplők</string>

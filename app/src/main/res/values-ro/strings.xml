@@ -708,6 +708,8 @@
     <string name="award_won">câștigat</string>
     <string name="award_nominated">nominalizat</string>
     <string name="award_shortlisted">pe lista scurtă</string>
+    <string name="award_longlisted">pe lista lungă</string>
+    <string name="award_listed">pe listă</string>
     <string name="adaptations">Adaptări</string>
     <string name="editions">Ediții</string>
     <string name="characters">Personaje</string>

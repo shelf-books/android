@@ -44,7 +44,7 @@ fun BookDetails(work: Work) {
             isolated(listOfNotNull(work.originalTitle?.takeIf { it != work.title })),
         ),
         Fact(R.string.translators, isolated(work.translators)),
-        Fact(R.string.places, translated(work.settings, ::countryName)),
+        Fact(R.string.places, places(work.settings)),
         awards(work.awards),
         Fact(R.string.adaptations, adaptations, "\n"),
         Fact(R.string.characters, isolated(work.characters)),
@@ -131,6 +131,12 @@ private fun translated(
 ) = isolated(names.map(factLabels(localized))).distinct()
 
 @Composable
+private fun places(names: List<String>): List<String> {
+    val country = factLabels(::countryName)
+    return isolated(names.mapNotNull { placeName(it, country) }).distinct()
+}
+
+@Composable
 private fun FactRow(fact: Fact) {
     var expanded by rememberSaveable(fact.title) { mutableStateOf(false) }
     val hidden = if (expanded) 0 else hiddenOf(fact.values)
@@ -175,6 +181,8 @@ private fun awardResult(result: String?) = when (result) {
     "won" -> stringResource(R.string.award_won)
     "nominated" -> stringResource(R.string.award_nominated)
     "shortlisted" -> stringResource(R.string.award_shortlisted)
+    "longlisted" -> stringResource(R.string.award_longlisted)
+    "listed" -> stringResource(R.string.award_listed)
     else -> result
 }
 

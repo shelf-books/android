@@ -152,5 +152,502 @@
         <item>Σκωτία</item>
         <item>Ουαλία</item>
         <item>Βόρεια Ιρλανδία</item>
+        <item>13ο δημοτικό διαμέρισμα του Παρισιού</item>
+        <item>14ο δημοτικό διαμέρισμα του Παρισιού</item>
+        <item>15ο δημοτικό διαμέρισμα του Παρισιού</item>
+        <item>16ο δημοτικό διαμέρισμα του Παρισιού</item>
+        <item>7ο δημοτικό διαμέρισμα του Παρισιού</item>
+        <item>Αφρική</item>
+        <item>Αλάσκα</item>
+        <item>Αλεξάνδρεια</item>
+        <item>Άμστερνταμ</item>
+        <item>Antillean Creole</item>
+        <item>Appalachian English</item>
+        <item>Αραμαϊκή γλώσσα</item>
+        <item>Αρχιδουκάτο της Αυστρίας</item>
+        <item>Αρκτική</item>
+        <item>Ατλάντα</item>
+        <item>Ατλαντικός Ωκεανός</item>
+        <item>Στρατόπεδο Συγκέντρωσης Άουσβιτς</item>
+        <item>Αζερική Σοβιετική Σοσιαλιστική Δημοκρατία</item>
+        <item>Ba\'athist Syria</item>
+        <item>Βαλτιμόρη</item>
+        <item>Βαρκελώνη</item>
+        <item>Μπελ Αιρ</item>
+        <item>Μπέρκλεϋ</item>
+        <item>Μπέρκσαϊρ</item>
+        <item>Βερολίνο</item>
+        <item>γερμανικά της Βέρνης</item>
+        <item>Μπεθέσντα</item>
+        <item>Μπέβερλι Χιλς</item>
+        <item>Βιβλική Εβραϊκή</item>
+        <item>Βοστώνη</item>
+        <item>Βρανδεμβούργο-Πρωσία</item>
+        <item>Βρετανική Αμερική</item>
+        <item>Μπρούκλιν</item>
+        <item>Βρυξέλλες</item>
+        <item>Brussels Dutch</item>
+        <item>Βουκουρέστι</item>
+        <item>Βουδαπέστη</item>
+        <item>Μπουένος Άιρες</item>
+        <item>Καλιφόρνια</item>
+        <item>Κέιμπριτζ</item>
+        <item>Canadian English</item>
+        <item>Καναδικά Γαλλικά</item>
+        <item>Τσαγαταϊκή γλώσσα</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>Chewa</item>
+        <item>Σικάγο</item>
+        <item>Chinese Soviet Republic</item>
+        <item>Κισλεϊθανία</item>
+        <item>Αρχαία Αθήνα</item>
+        <item>Αποικιακή Νιγηρία</item>
+        <item>Κολοράντο</item>
+        <item>Congress Poland</item>
+        <item>Κονέκτικατ</item>
+        <item>Αποικία του Στέμματος της Μάλτας</item>
+        <item>Στέμμα της Αραγωνίας</item>
+        <item>Στέμμα της Καστίλης</item>
+        <item>Κύμη Αιολίδας</item>
+        <item>Ντέιτον</item>
+        <item>Ντέρι</item>
+        <item>Ντέβον</item>
+        <item>Dominion of India</item>
+        <item>Δουβλίνο</item>
+        <item>Δουκάτο της Βαυαρίας</item>
+        <item>Δουκάτο της Φλωρεντίας</item>
+        <item>Δουκάτο του Μιλάνου</item>
+        <item>Δουκάτο της Πάρμας</item>
+        <item>Σαξονία-Άιζεναχ</item>
+        <item>Σαξονία-Βαϊμάρη-Άισεναχ</item>
+        <item>Δουκάτο της Βυρτεμβέργης</item>
+        <item>πρώιμα σύγχρονα αγγλικά</item>
+        <item>Early Modern Spanish</item>
+        <item>Λαοκρατική Δημοκρατία της Γερμανίας</item>
+        <item>East Hampton</item>
+        <item>Εδιμβούργο</item>
+        <item>Αιγυπτιακά Αραβικά</item>
+        <item>Εκλεκτοράτο της Κολωνίας</item>
+        <item>Εκλεκτοράτο της Σαξονίας</item>
+        <item>Ευρώπη</item>
+        <item>Έξετερ</item>
+        <item>Fante</item>
+        <item>Ομοσπονδιακή Λαϊκή Δημοκρατία της Γιουγκοσλαβίας</item>
+        <item>Φλωρεντία</item>
+        <item>Φλόριντα</item>
+        <item>Φορτ Γουόρθ</item>
+        <item>Ελεύθερη Πόλη του Ντάντσιχ</item>
+        <item>Gascon</item>
+        <item>Γενεύη</item>
+        <item>Γερμανικό Ράιχ</item>
+        <item>Γαζναβίδες</item>
+        <item>Gikuyu</item>
+        <item>Χρυσή Ακτή</item>
+        <item>Μεγάλο Δουκάτο του Μπάντεν</item>
+        <item>Μεγάλο Δουκάτο της Φινλανδίας</item>
+        <item>Μεγάλο Δουκάτο του Μεκλεμβούργου-Σβερίν</item>
+        <item>Μεγάλο Δουκάτο της Τοσκάνης</item>
+        <item>Μεγάλη Βρετανία</item>
+        <item>Γκίλφορντ</item>
+        <item>Αυτοκρατορία Γκούπτα</item>
+        <item>Μοναρχία των Αψβούργων</item>
+        <item>Αλικαρνασσός</item>
+        <item>Αμβούργο</item>
+        <item>Χάμπστεντ</item>
+        <item>Αννόβερο</item>
+        <item>Χόλιγουντ</item>
+        <item>Ισλανδική Κοινοπολιτεία</item>
+        <item>Ιλινόι</item>
+        <item>Κοινό των Ιώνων</item>
+        <item>Ελεύθερο Κράτος της Ιρλανδίας</item>
+        <item>Κωνσταντινούπολη</item>
+        <item>Ιερουσαλήμ</item>
+        <item>Κένσινγκτον</item>
+        <item>Χάρκοβο</item>
+        <item>Χεδιβάτο της Αιγύπτου</item>
+        <item>Βασίλειο της Βαυαρίας</item>
+        <item>Βασίλειο της Κροατίας</item>
+        <item>Βασίλειο της Δανίας</item>
+        <item>Βασίλειο της Αιγύπτου</item>
+        <item>Βασίλειο του Αννόβερου</item>
+        <item>Βασίλειο της Ιρλανδίας</item>
+        <item>Βασίλειο της Λομβαρδίας και της Βενετίας</item>
+        <item>Βασίλειο του Μαυροβουνίου</item>
+        <item>Βασίλειο της Νεαπόλεως</item>
+        <item>Βασίλειο της Νορθούμπρια</item>
+        <item>Βασίλειο της Πορτογαλίας</item>
+        <item>Βασίλειο της Ρουμανίας</item>
+        <item>Βασίλειο της Σαρδηνίας</item>
+        <item>Βασίλειο της Βυρτεμβέργης</item>
+        <item>Λα Χόγια</item>
+        <item>Laarbeek</item>
+        <item>γλώσσα Λακότα</item>
+        <item>Λωζάνη</item>
+        <item>Λεβαντίνικα αραβικά</item>
+        <item>Λισαβόνα</item>
+        <item>Λιτλ Ροκ</item>
+        <item>Λίβερπουλ</item>
+        <item>Λονδίνο</item>
+        <item>Λος Άντζελες</item>
+        <item>Λουιζιάνα</item>
+        <item>Μαδρίτη</item>
+        <item>Maghrebi Arabic</item>
+        <item>Μέιν</item>
+        <item>Μανδαρινικά κινέζικα</item>
+        <item>Μανχάταν</item>
+        <item>Mars</item>
+        <item>Μέριλαντ</item>
+        <item>Μασαχουσέτη</item>
+        <item>Πόλη του Μεξικού</item>
+        <item>Μέση Ανατολή</item>
+        <item>Μέσα Γαλλικά</item>
+        <item>Μέση άνω γερμανική γλώσσα</item>
+        <item>Μιλάνο</item>
+        <item>Μινεάπολις</item>
+        <item>Μινεσότα</item>
+        <item>Μινσκ</item>
+        <item>Μισισίπι</item>
+        <item>Νέα ελληνικά</item>
+        <item>Μόσχα</item>
+        <item>Μόναχο</item>
+        <item>Μυτιλήνη</item>
+        <item>Νάπολη</item>
+        <item>Νεμπράσκα</item>
+        <item>Neo-Latin</item>
+        <item>Νεγί-συρ-Σεν</item>
+        <item>Νεβάδα</item>
+        <item>Νέα Αγγλία</item>
+        <item>Νιου Χάμσαϊρ</item>
+        <item>Νιου Χέιβεν</item>
+        <item>Νιου Τζέρσεϊ</item>
+        <item>Νέο Μεξικό</item>
+        <item>Νέα Υόρκη</item>
+        <item>New York dialect</item>
+        <item>Νίκαια</item>
+        <item>Πίντγκιν της Νιγηρίας</item>
+        <item>Βόρεια Αφρική</item>
+        <item>Βόρεια Καρολίνα</item>
+        <item>Νορθάμπτον</item>
+        <item>Νόριτς</item>
+        <item>Nzema</item>
+        <item>Οχάιο</item>
+        <item>Παλαιά Κινεζικά</item>
+        <item>Αρχαία σκανδιναβική γλώσσα</item>
+        <item>Όρεγκον</item>
+        <item>Οξφόρδη</item>
+        <item>Pacific Northwest</item>
+        <item>Πάλο Άλτο</item>
+        <item>Παπικά Κράτη</item>
+        <item>Παρίσι</item>
+        <item>Πενσιλβάνια</item>
+        <item>Φιλαδέλφεια</item>
+        <item>Λαϊκή Δημοκρατία της Πολωνίας</item>
+        <item>Πόρτλαντ</item>
+        <item>Νήσος του Πρίγκηπα Εδουάρδου</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Πρίνστον</item>
+        <item>Ηγεμονία της Μολδαβίας</item>
+        <item>Πρωσία</item>
+        <item>Punic</item>
+        <item>Putonghua</item>
+        <item>Δημοκρατία της Αιγύπτου</item>
+        <item>Δημοκρατία της Γενεύης</item>
+        <item>Δημοκρατία της Γένοβας</item>
+        <item>Ιρλανδία</item>
+        <item>Βενετική Δημοκρατία</item>
+        <item>Ρωμαϊκή Αυτοκρατορία</item>
+        <item>Ρομανί γλώσσα</item>
+        <item>Romanian People\'s Republic</item>
+        <item>Ρώμη</item>
+        <item>Ρωσική Δημοκρατία</item>
+        <item>Σοβιετική Ρωσία</item>
+        <item>Russian standard language</item>
+        <item>Αγία Πετρούπολη</item>
+        <item>Αυτοκρατορία των Σαμανιδών</item>
+        <item>Σαν Ντιέγκο</item>
+        <item>Σαν Φρανσίσκο</item>
+        <item>Σάντα Μόνικα</item>
+        <item>σκωτς</item>
+        <item>Υψίπεδα της Σκωτίας</item>
+        <item>Σιάτλ</item>
+        <item>Συριακή Δημοκρατία</item>
+        <item>Αυτοκρατορία των Σελτζούκων</item>
+        <item>Σερβοκροατική γλώσσα</item>
+        <item>Δεκαεπτά Επαρχίες</item>
+        <item>Σλαβικές γλώσσες</item>
+        <item>Σλοβενικά</item>
+        <item>Σοσιαλιστική Ομοσπονδιακή Δημοκρατία της Γιουγκοσλαβίας</item>
+        <item>Νότια Αμερική</item>
+        <item>Νοτιοανατολική Ασία</item>
+        <item>Νότιες Κάτω Χώρες</item>
+        <item>Ισπανική Αποικιακή Αυτοκρατορία</item>
+        <item>Σαιντ Λούις</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>Στοκχόλμη</item>
+        <item>Σουλτανάτο της Αιγύπτου</item>
+        <item>Σάσεξ</item>
+        <item>Συριακή γλώσσα</item>
+        <item>Τέξας</item>
+        <item>Θιβέτ</item>
+        <item>Τόκιο</item>
+        <item>Τορόντο</item>
+        <item>Τρινιντάντ και Τομπάγκο</item>
+        <item>Τούσον</item>
+        <item>Τους</item>
+        <item>Τοσκανική γλώσσα</item>
+        <item>Τύμπινγκεν</item>
+        <item>Λαϊκή Δημοκρατία της Ουκρανίας</item>
+        <item>Σοβιετική Σοσιαλιστική Δημοκρατία της Ουκρανίας</item>
+        <item>Ηνωμένη Αραβική Δημοκρατία</item>
+        <item>Ηνωμένα Πριγκηπάτα</item>
+        <item>Ηνωμένες Επαρχίες της Κεντρικής Ιταλίας</item>
+        <item>Βανκούβερ</item>
+        <item>Νέα βενετική γλώσσα</item>
+        <item>Βενετία</item>
+        <item>Βερμόντ</item>
+        <item>Βιέννη</item>
+        <item>Βαϊμάρη</item>
+        <item>Δυτική Γερμανία</item>
+        <item>Western Han</item>
+        <item>Ουισκόνσιν</item>
+        <item>Xiang Chinese</item>
+        <item>Γιόρκσιρ</item>
+        <item>Δυναστεία Τσόου</item>
+        <item>Ζυρίχη</item>
+        <item>ακτιβιστής</item>
+        <item>ναύαρχος</item>
+        <item>διαφημιστής</item>
+        <item>αεροπόρος</item>
+        <item>πρέσβης</item>
+        <item>αναρχικός</item>
+        <item>ανιματέρ</item>
+        <item>ανθρωπολόγος</item>
+        <item>αφοριστής</item>
+        <item>απολογητής</item>
+        <item>αρχαιολόγος</item>
+        <item>αρχιτέκτονας</item>
+        <item>ειδικός αρχιτεκτονικού σχεδίου</item>
+        <item>ιστορικός της αρχιτεκτονικής</item>
+        <item>θεωρητικός της αρχιτεκτονικής</item>
+        <item>συλλέκτης τέχνης</item>
+        <item>κριτικός τέχνης</item>
+        <item>ιστορικός τέχνης</item>
+        <item>θεωρητικός της τέχνης</item>
+        <item>αστρολόγος</item>
+        <item>αστρονόμος</item>
+        <item>αστροφυσικός</item>
+        <item>αθλητής</item>
+        <item>αρχηγός μουσικού συγκροτήματος</item>
+        <item>τραπεζίτης</item>
+        <item>barrister</item>
+        <item>βιοχημικός</item>
+        <item>βιολόγος</item>
+        <item>βιβλιοπώλης</item>
+        <item>βοτανολόγος</item>
+        <item>σύμβουλος επιχειρήσεων</item>
+        <item>επιχειρηματικό στέλεχος</item>
+        <item>διευθυντής επιχειρήσεων</item>
+        <item>καλλιγράφος</item>
+        <item>γελοιογράφος</item>
+        <item>κεραμουργός</item>
+        <item>χημικός</item>
+        <item>διευθύνων σύμβουλος</item>
+        <item>χορογράφος</item>
+        <item>χρονικογράφος</item>
+        <item>εκκλησιαστικός ιστορικός</item>
+        <item>δημόσιος υπάλληλος</item>
+        <item>κλασικός συνθέτης</item>
+        <item>κλασικός φιλόλογος</item>
+        <item>κλασικιστής</item>
+        <item>κληρικός</item>
+        <item>ακτιβιστής για το περιβάλλον</item>
+        <item>συλλέκτης</item>
+        <item>συλλέκτης παραμυθιών</item>
+        <item>κωμικός</item>
+        <item>διευθυντής ορχήστρας</item>
+        <item>συντηρητής</item>
+        <item>ανταποκριτής</item>
+        <item>ενδυματολόγος</item>
+        <item>συγγραφέας αστυνομικών έργων</item>
+        <item>εγκληματολόγος</item>
+        <item>κριτικός</item>
+        <item>cultural studies scholar</item>
+        <item>έφορος</item>
+        <item>χορευτής</item>
+        <item>σχεδιαστής</item>
+        <item>διαφωνών</item>
+        <item>docent</item>
+        <item>documentary filmmaker</item>
+        <item>σκιτσογράφος</item>
+        <item>οικολόγος</item>
+        <item>ιστορικός των οικονομικών</item>
+        <item>economic journalist</item>
+        <item>συνεισφέρων συντάκτης</item>
+        <item>εκπαιδευτικός</item>
+        <item>ελεγειακός ποιητής</item>
+        <item>περιβαλλοντολόγος</item>
+        <item>επιστημολόγος</item>
+        <item>οξυγράφος</item>
+        <item>εθνολόγος</item>
+        <item>ηθολόγος</item>
+        <item>evangelist</item>
+        <item>εξελικτικός βιολόγος</item>
+        <item>επιμελητής εκθέσεων</item>
+        <item>υπαρξιακός θεραπευτής</item>
+        <item>μυθογράφος</item>
+        <item>fantasy author</item>
+        <item>φεμινιστής</item>
+        <item>ηθοποιός ταινιών</item>
+        <item>κριτικός κινηματογράφου</item>
+        <item>κινηματογραφιστής</item>
+        <item>επενδυτής</item>
+        <item>λαογράφος</item>
+        <item>ξένος ανταποκριτής</item>
+        <item>ιδρυτής</item>
+        <item>futurist</item>
+        <item>γενετιστής</item>
+        <item>γεωγράφος</item>
+        <item>γεωλόγος</item>
+        <item>Γεωπολιτικός</item>
+        <item>γκουβερνάντα</item>
+        <item>καλλιτέχνης γραφικών τεχνών</item>
+        <item>γραφίστας</item>
+        <item>κιθαρίστας</item>
+        <item>τσεμπαλίστας</item>
+        <item>ιστορικός της θρησκείας</item>
+        <item>ιστορικός της σύγχρονης εποχής</item>
+        <item>αγωνιστής/στρια υπέρ των ανθρωπίνων δικαιωμάτων</item>
+        <item>χιουμορίστας</item>
+        <item>τζαζ μουσικός</item>
+        <item>δικαστής</item>
+        <item>λεξικογράφος</item>
+        <item>βιβλιοθηκονόμος</item>
+        <item>φιλολογικός συντάκτης</item>
+        <item>ιστορικός της λογοτεχνίας</item>
+        <item>λιθογράφος</item>
+        <item>λογικολόγος</item>
+        <item>magazine writer</item>
+        <item>μάγος</item>
+        <item>μάνατζερ</item>
+        <item>δημιουργός μάνγκα</item>
+        <item>ιατρικός συγγραφέας</item>
+        <item>medieval Italian</item>
+        <item>Μεσαιωνικά Λατινικά</item>
+        <item>μεσαιωνολόγος</item>
+        <item>συγγραφέας απομνημονευμάτων</item>
+        <item>έμπορος</item>
+        <item>στρατιωτικός ιστορικός</item>
+        <item>στρατιωτικός</item>
+        <item>ιεραπόστολος</item>
+        <item>μοντέλο</item>
+        <item>μοριακός βιολόγος</item>
+        <item>μοναχός</item>
+        <item>ορειβάτης</item>
+        <item>ενορχηστρωτής</item>
+        <item>κριτικός μουσικής</item>
+        <item>μουσικός παιδαγωγός</item>
+        <item>ιστορικός της μουσικής</item>
+        <item>μουσικός δημοσιογράφος</item>
+        <item>μουσικός θεωρητικός</item>
+        <item>μουσικολόγος</item>
+        <item>μυκητολόγος</item>
+        <item>μυστικιστής</item>
+        <item>μυθογράφος</item>
+        <item>φυσιοδίφης</item>
+        <item>αξιωματικός του ναυτικού</item>
+        <item>νευροεπιστήμονας</item>
+        <item>επιστήμονας πυρηνικής φυσικής</item>
+        <item>αποκρυφιστής</item>
+        <item>λυρικός τραγουδιστής</item>
+        <item>opinion journalist</item>
+        <item>ρήτορας</item>
+        <item>οργανίστας</item>
+        <item>ανατολιστής</item>
+        <item>ορνιθολόγος</item>
+        <item>parson</item>
+        <item>πάστορας</item>
+        <item>μαικήνας</item>
+        <item>ακτιβιστής για την ειρήνη</item>
+        <item>παιδίατρος</item>
+        <item>μολυβιστής</item>
+        <item>φαρμακοποιός</item>
+        <item>φιλάνθρωπος</item>
+        <item>φιλόλογος</item>
+        <item>φιλόσοφος της επιστήμης</item>
+        <item>φωτορεπόρτερ</item>
+        <item>ιατρός συγγραφέας</item>
+        <item>φυσιολόγος</item>
+        <item>πιανίστας</item>
+        <item>picture book writer</item>
+        <item>ποιητής-νομικός</item>
+        <item>εξερευνητής των πόλων της Γης</item>
+        <item>πολιτικός ακτιβιστής</item>
+        <item>πολιτικός επιστήμονας</item>
+        <item>πολιτικός συγγραφέας</item>
+        <item>σχεδιαστής γραμματοσήμων</item>
+        <item>ιεροκήρυκας</item>
+        <item>παρουσιαστής</item>
+        <item>ιερέας</item>
+        <item>δάσκαλος δημοτικού σχολείου</item>
+        <item>χαράκτης</item>
+        <item>προγραμματιστής</item>
+        <item>ψυχαναλυτής</item>
+        <item>δημόσιο πρόσωπο</item>
+        <item>σχολιαστής</item>
+        <item>ραββίνος</item>
+        <item>ραδιοφωνικός παρουσιαστής</item>
+        <item>μουσικός παραγωγός</item>
+        <item>μουσικός ηχογραφήσεων</item>
+        <item>θρησκειολόγος</item>
+        <item>renaissance Latin</item>
+        <item>ρεπόρτερ</item>
+        <item>ερευνητής</item>
+        <item>αντιστασιακός</item>
+        <item>επαναστάτης</item>
+        <item>ναυτικός</item>
+        <item>οικοδέσποινα λογοτεχνικού σαλονιού</item>
+        <item>satirical novelist</item>
+        <item>σκηνογράφος</item>
+        <item>πολυμαθής</item>
+        <item>δάσκαλος</item>
+        <item>science journalist</item>
+        <item>γλύπτης</item>
+        <item>καθηγητής δευτεροβάθμιας εκπαίδευσης</item>
+        <item>ειδικός στην σεξουαλική διαπαιδαγώγηση</item>
+        <item>τραγουδιστής</item>
+        <item>τραγουδιστής-τραγουδοποιός</item>
+        <item>κοινωνικός κριτικός</item>
+        <item>κοινωνικός επιστήμονας</item>
+        <item>κοινωνικός λειτουργός</item>
+        <item>προγραμματιστής λογισμικού</item>
+        <item>τραγουδοποιός</item>
+        <item>κατάσκοπος</item>
+        <item>ηθοποιός θεάτρου</item>
+        <item>κυβερνητικός υπάλληλος</item>
+        <item>στατιστικολόγος</item>
+        <item>statutory auditor</item>
+        <item>στρατηγιστής</item>
+        <item>καλλιτέχνης του δρόμου</item>
+        <item>χειρουργός</item>
+        <item>ηθοποιός τηλεόρασης</item>
+        <item>σκηνοθέτης τηλεόρασης</item>
+        <item>τηλεοπτικός παρουσιαστής</item>
+        <item>σχεδιαστής θεάτρου</item>
+        <item>σκηνοθέτης θεάτρου</item>
+        <item>διευθυντής θεάτρου</item>
+        <item>θεατρολόγος</item>
+        <item>θεωρητικός φυσικός</item>
+        <item>συνδικαλιστής</item>
+        <item>ταξιδιώτης</item>
+        <item>σχεδιαστής γραμματοσειρών</item>
+        <item>ουφολόγος</item>
+        <item>πολεοδόμος</item>
+        <item>βιολονίστας</item>
+        <item>εικαστικός καλλιτέχνης</item>
+        <item>ακτιβιστής για τα δικαιώματα των γυναικών</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

@@ -723,6 +723,8 @@
     <string name="award_won">wygrana</string>
     <string name="award_nominated">nominacja</string>
     <string name="award_shortlisted">krótka lista</string>
+    <string name="award_longlisted">długa lista</string>
+    <string name="award_listed">na liście</string>
     <string name="adaptations">Adaptacje</string>
     <string name="editions">Wydania</string>
     <string name="characters">Postacie</string>

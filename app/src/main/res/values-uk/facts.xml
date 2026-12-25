@@ -152,5 +152,502 @@
         <item>Шотландія</item>
         <item>Уельс</item>
         <item>Північна Ірландія</item>
+        <item>XIII округ Парижа</item>
+        <item>XIV округ Парижа</item>
+        <item>XV округ Парижа</item>
+        <item>XVI округ Парижа</item>
+        <item>VII округ Парижа</item>
+        <item>Африка</item>
+        <item>Аляска</item>
+        <item>Александрія</item>
+        <item>Амстердам</item>
+        <item>Антильська франко-креольська мова</item>
+        <item>Appalachian English</item>
+        <item>арамейська мова</item>
+        <item>Австрійське ерцгерцогство</item>
+        <item>Арктика</item>
+        <item>Атланта</item>
+        <item>Атлантичний океан</item>
+        <item>Аушвіц</item>
+        <item>Азербайджанська Радянська Соціалістична Республіка</item>
+        <item>Сирійська Арабська Республіка</item>
+        <item>Балтимор</item>
+        <item>Барселона</item>
+        <item>Бел-Ейр</item>
+        <item>Берклі</item>
+        <item>Беркшир</item>
+        <item>Берлін</item>
+        <item>Bernese German</item>
+        <item>Бетесда</item>
+        <item>Беверлі-Гіллз</item>
+        <item>давньоєврейська мова</item>
+        <item>Бостон</item>
+        <item>Бранденбург-Пруссія</item>
+        <item>Британська Америка</item>
+        <item>Бруклін</item>
+        <item>Брюссель</item>
+        <item>Марольський соціолект</item>
+        <item>Бухарест</item>
+        <item>Будапешт</item>
+        <item>Буенос-Айрес</item>
+        <item>Каліфорнія</item>
+        <item>Кембридж</item>
+        <item>канадська англійська</item>
+        <item>канадська французька</item>
+        <item>чагатайська мова</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>ньянджа</item>
+        <item>Чикаго</item>
+        <item>Китайська Радянська Республіка</item>
+        <item>Цислейтанія</item>
+        <item>Стародавні Афіни</item>
+        <item>Нігерія</item>
+        <item>Колорадо</item>
+        <item>Королівство Польське</item>
+        <item>Коннектикут</item>
+        <item>Коронна колонія Мальта</item>
+        <item>Арагонська Корона</item>
+        <item>Кастильська Корона</item>
+        <item>Кими Еолідські</item>
+        <item>Дейтон</item>
+        <item>Деррі</item>
+        <item>Девон</item>
+        <item>Домініон Індія</item>
+        <item>Дублін</item>
+        <item>Баварське герцогство</item>
+        <item>Флорентійське герцогство</item>
+        <item>Міланське герцогство</item>
+        <item>Пармське герцогство</item>
+        <item>Саксен-Айзенахське герцогство</item>
+        <item>Велике герцогство Саксен-Веймар-Айзенахське</item>
+        <item>Вюртемберзьке герцогство</item>
+        <item>ранньосучасна англійська</item>
+        <item>Early Modern Spanish</item>
+        <item>Німецька Демократична Республіка</item>
+        <item>Іст-Гамптон</item>
+        <item>Единбург</item>
+        <item>єгипетська арабська мова</item>
+        <item>Кельнське курфюрство</item>
+        <item>Саксонське курфюрство</item>
+        <item>Європа</item>
+        <item>Ексетер</item>
+        <item>мова фанте</item>
+        <item>Федеративна Народна Республіка Югославія</item>
+        <item>Флоренція</item>
+        <item>Флорида</item>
+        <item>Форт-Верт</item>
+        <item>Вільне місто Данциг</item>
+        <item>Гасконська мова</item>
+        <item>Женева</item>
+        <item>Німецький Рейх</item>
+        <item>Газневідська імперія</item>
+        <item>Кікуйю</item>
+        <item>Золотий Берег</item>
+        <item>Велике герцогство Баденське</item>
+        <item>Велике князівство Фінляндське</item>
+        <item>Велике герцогство Мекленбург-Шверінське</item>
+        <item>Велике герцогство Тосканське</item>
+        <item>Велика Британія</item>
+        <item>Гілфорд</item>
+        <item>Імперія Гуптів</item>
+        <item>Габсбурзька монархія</item>
+        <item>Галікарнас</item>
+        <item>Гамбург</item>
+        <item>Гемпстед</item>
+        <item>Ганновер</item>
+        <item>Голлівуд</item>
+        <item>Ісландська Вільна держава</item>
+        <item>Іллінойс</item>
+        <item>Іонійський союз</item>
+        <item>Ірландська Вільна держава</item>
+        <item>Стамбул</item>
+        <item>Єрусалим</item>
+        <item>Кенсінгтон</item>
+        <item>Харків</item>
+        <item>Єгипетський хедиват</item>
+        <item>Баварське королівство</item>
+        <item>Хорватське королівство</item>
+        <item>Королівство Данія</item>
+        <item>Єгипетське королівство</item>
+        <item>Ганноверське королівство</item>
+        <item>Ірландське королівство</item>
+        <item>Ломбардо-Венеційське королівство</item>
+        <item>Королівство Чорногорія</item>
+        <item>Неаполітанське королівство</item>
+        <item>Нортумбрія</item>
+        <item>Португальське королівство</item>
+        <item>Румунське королівство</item>
+        <item>Сардинське королівство</item>
+        <item>Вюртемберзьке королівство</item>
+        <item>Ла-Хоя</item>
+        <item>Ларбек</item>
+        <item>Лакота</item>
+        <item>Лозанна</item>
+        <item>Левантійська арабська мова</item>
+        <item>Лісабон</item>
+        <item>Літл-Рок</item>
+        <item>Ліверпуль</item>
+        <item>Лондон</item>
+        <item>Лос-Анджелес</item>
+        <item>Луїзіана</item>
+        <item>Мадрид</item>
+        <item>магрибська арабська мова</item>
+        <item>Мен</item>
+        <item>мандаринська мова</item>
+        <item>Мангеттен</item>
+        <item>Марс</item>
+        <item>Меріленд</item>
+        <item>Массачусетс</item>
+        <item>Мехіко</item>
+        <item>Середній Схід</item>
+        <item>середньофранцузька мова</item>
+        <item>середньоверхньонімецька мова</item>
+        <item>Мілан</item>
+        <item>Міннеаполіс</item>
+        <item>Міннесота</item>
+        <item>Мінськ</item>
+        <item>Міссісіпі</item>
+        <item>новогрецька мова</item>
+        <item>Москва</item>
+        <item>Мюнхен</item>
+        <item>Мітилена</item>
+        <item>Неаполь</item>
+        <item>Небраска</item>
+        <item>Нова латина</item>
+        <item>Неї-сюр-Сен</item>
+        <item>Невада</item>
+        <item>Нова Англія</item>
+        <item>Нью-Гемпшир</item>
+        <item>Нью-Гейвен</item>
+        <item>Нью-Джерсі</item>
+        <item>Нью-Мексико</item>
+        <item>Нью-Йорк</item>
+        <item>New York dialect</item>
+        <item>Ніцца</item>
+        <item>нігерійський піджин</item>
+        <item>Північна Африка</item>
+        <item>Північна Кароліна</item>
+        <item>Нортгемптон</item>
+        <item>Норвіч</item>
+        <item>Нзема</item>
+        <item>Огайо</item>
+        <item>давньокитайська мова</item>
+        <item>давньоскандинавська мова</item>
+        <item>Орегон</item>
+        <item>Оксфорд</item>
+        <item>Тихоокеанський північний захід</item>
+        <item>Пало-Альто</item>
+        <item>Папська держава</item>
+        <item>Париж</item>
+        <item>Пенсільванія</item>
+        <item>Філадельфія</item>
+        <item>Польська Народна Республіка</item>
+        <item>Портленд</item>
+        <item>Острів Принца Едварда</item>
+        <item>Зальцбурзьке князівство-єпикопство</item>
+        <item>Принстон</item>
+        <item>Молдавське князівство</item>
+        <item>Пруссія</item>
+        <item>пунічна мова</item>
+        <item>путунхуа</item>
+        <item>Республіка Єгипет</item>
+        <item>Республіка Женева</item>
+        <item>Генуезька республіка</item>
+        <item>Ірландія</item>
+        <item>Венеційська республіка</item>
+        <item>Римська імперія</item>
+        <item>ромська мова</item>
+        <item>Румунська Народна Республіка</item>
+        <item>Рим</item>
+        <item>Російська республіка</item>
+        <item>Російська Соціалістична Федеративна Радянська Республіка</item>
+        <item>Russian standard language</item>
+        <item>Санкт-Петербург</item>
+        <item>Саманідська держава</item>
+        <item>Сан-Дієго</item>
+        <item>Сан-Франциско</item>
+        <item>Санта-Моніка</item>
+        <item>шотландська рівнинна мова</item>
+        <item>Хайлендс</item>
+        <item>Сіетл</item>
+        <item>Сирійська Республіка</item>
+        <item>Сельджуцька імперія</item>
+        <item>сербохорватська мова</item>
+        <item>Сімнадцять провінцій</item>
+        <item>слов\'янські мови</item>
+        <item>словенська мова</item>
+        <item>Соціалістична Федеративна Республіка Югославія</item>
+        <item>Південна Америка</item>
+        <item>Південно-Східна Азія</item>
+        <item>Південні Нідерланди</item>
+        <item>Іспанська імперія</item>
+        <item>Сент-Луїс</item>
+        <item>стандартизована німецька мова</item>
+        <item>Держава Дамаск</item>
+        <item>State of Greater Lebanon</item>
+        <item>Держава Сирія</item>
+        <item>Стокгольм</item>
+        <item>Єгипетський султанат</item>
+        <item>Сассекс</item>
+        <item>сирійська мова</item>
+        <item>Техас</item>
+        <item>Тибет</item>
+        <item>Токіо</item>
+        <item>Торонто</item>
+        <item>Тринідад і Тобаго</item>
+        <item>Тусон</item>
+        <item>Тус</item>
+        <item>Тосканська мова</item>
+        <item>Тюбінген</item>
+        <item>Українська Народна Республіка</item>
+        <item>Українська Радянська Соціалістична Республіка</item>
+        <item>Об\'єднана Арабська Республіка</item>
+        <item>Об\'єднане князівство Волощини і Молдови</item>
+        <item>Об\'єднані провінції Центральної Італії</item>
+        <item>Ванкувер</item>
+        <item>венеційська мова</item>
+        <item>Венеція</item>
+        <item>Вермонт</item>
+        <item>Відень</item>
+        <item>Веймар</item>
+        <item>Федеративна Республіка Німеччина</item>
+        <item>Західна Хань</item>
+        <item>Вісконсин</item>
+        <item>Сянська мова</item>
+        <item>Йоркшир</item>
+        <item>Династія Чжоу</item>
+        <item>Цюрих</item>
+        <item>активіст</item>
+        <item>адмірал</item>
+        <item>рекламіст</item>
+        <item>льотчик</item>
+        <item>посол</item>
+        <item>анархіст</item>
+        <item>аніматор</item>
+        <item>антрополог</item>
+        <item>автор афоризмів</item>
+        <item>апологет</item>
+        <item>археолог</item>
+        <item>архітектор</item>
+        <item>архітектурний кресляр</item>
+        <item>історик архітектури</item>
+        <item>теоретик архітектури</item>
+        <item>колекціонер мистецтва</item>
+        <item>художній критик</item>
+        <item>мистецтвознавець</item>
+        <item>теоретик мистецтва</item>
+        <item>астролог</item>
+        <item>астроном</item>
+        <item>астрофізик</item>
+        <item>спортсмен</item>
+        <item>лідер гурту</item>
+        <item>банкір</item>
+        <item>баристер</item>
+        <item>біохімік</item>
+        <item>біолог</item>
+        <item>книгар</item>
+        <item>ботанік</item>
+        <item>бізнес-консультант</item>
+        <item>виконавчий директор</item>
+        <item>бізнес-менеджер</item>
+        <item>каліграф</item>
+        <item>карикатурист</item>
+        <item>кераміст</item>
+        <item>хімік</item>
+        <item>генеральний директор</item>
+        <item>хореограф</item>
+        <item>літописець</item>
+        <item>історик церкви</item>
+        <item>державний службовець</item>
+        <item>композитор класичної музики</item>
+        <item>класичний філолог</item>
+        <item>класицист</item>
+        <item>клерик</item>
+        <item>кліматичний активіст</item>
+        <item>колекціонер</item>
+        <item>збирач казок</item>
+        <item>комік</item>
+        <item>диригент</item>
+        <item>охоронець довкілля</item>
+        <item>кореспондент</item>
+        <item>художник з костюмів</item>
+        <item>письменник детективного жанру</item>
+        <item>кримінолог</item>
+        <item>критик</item>
+        <item>культуролог</item>
+        <item>куратор</item>
+        <item>танцюрист</item>
+        <item>дизайнер</item>
+        <item>дисидент</item>
+        <item>доцент</item>
+        <item>режисер-документаліст</item>
+        <item>рисувальник</item>
+        <item>еколог</item>
+        <item>історик економіки</item>
+        <item>economic journalist</item>
+        <item>редактор</item>
+        <item>вихователь</item>
+        <item>елегіст</item>
+        <item>захисник довкілля</item>
+        <item>епістемолог</item>
+        <item>офортист</item>
+        <item>етнолог</item>
+        <item>етолог</item>
+        <item>благовісник</item>
+        <item>еволюціоніст</item>
+        <item>куратор мистецької виставки</item>
+        <item>existential therapist</item>
+        <item>байкар</item>
+        <item>автор фентезі</item>
+        <item>feminist</item>
+        <item>кіноактор</item>
+        <item>кінокритик</item>
+        <item>кінематографіст</item>
+        <item>фінансист</item>
+        <item>фольклорист</item>
+        <item>закордонний кореспондент</item>
+        <item>засновник</item>
+        <item>футоролог</item>
+        <item>генетик</item>
+        <item>географ</item>
+        <item>геолог</item>
+        <item>геополітик</item>
+        <item>гувернер</item>
+        <item>графік</item>
+        <item>графічний дизайнер</item>
+        <item>гітарист</item>
+        <item>клавесиніст</item>
+        <item>історик релігії</item>
+        <item>історик Нового часу</item>
+        <item>правозахисник</item>
+        <item>гуморист</item>
+        <item>джазмен</item>
+        <item>суддя</item>
+        <item>лексикограф</item>
+        <item>бібліотекар</item>
+        <item>літературний редактор</item>
+        <item>історик літератури</item>
+        <item>літограф</item>
+        <item>логік</item>
+        <item>magazine writer</item>
+        <item>чарівник</item>
+        <item>керівник</item>
+        <item>манґака</item>
+        <item>медичний письменник</item>
+        <item>середньовічна італійська</item>
+        <item>середньовічна латина</item>
+        <item>медієвіст</item>
+        <item>мемуарист</item>
+        <item>торговець</item>
+        <item>військовий історик</item>
+        <item>військовослужбовець</item>
+        <item>місіонер</item>
+        <item>модель</item>
+        <item>молекулярний біолог</item>
+        <item>чернець</item>
+        <item>альпініст</item>
+        <item>аранжувальник</item>
+        <item>музичний критик</item>
+        <item>музичний педагог</item>
+        <item>історик музики</item>
+        <item>музичний журналіст</item>
+        <item>теоретик музики</item>
+        <item>музикознавець</item>
+        <item>міколог</item>
+        <item>містик</item>
+        <item>міфограф</item>
+        <item>натураліст</item>
+        <item>офіцер ВМФ</item>
+        <item>нейронауковець</item>
+        <item>фізик-ядерник</item>
+        <item>окультист</item>
+        <item>оперний співак</item>
+        <item>opinion journalist</item>
+        <item>оратор</item>
+        <item>органіст</item>
+        <item>орієнталіст</item>
+        <item>орнітолог</item>
+        <item>парох</item>
+        <item>пастор</item>
+        <item>меценат</item>
+        <item>антивоєнний активіст</item>
+        <item>педіатр</item>
+        <item>пенсилер</item>
+        <item>фармацевт</item>
+        <item>філантроп</item>
+        <item>філолог</item>
+        <item>філософ науки</item>
+        <item>фотокореспондент</item>
+        <item>лікар-письменник</item>
+        <item>фізіолог</item>
+        <item>піаніст</item>
+        <item>picture book writer</item>
+        <item>поет-адвокат</item>
+        <item>полярний дослідник</item>
+        <item>політичний активіст</item>
+        <item>політолог</item>
+        <item>політичний публіцист</item>
+        <item>дизайнер поштових марок</item>
+        <item>проповідник</item>
+        <item>ведучий</item>
+        <item>священник</item>
+        <item>вчитель початкових класів</item>
+        <item>художник-гравер</item>
+        <item>програміст</item>
+        <item>психоаналітик</item>
+        <item>громадський діяч</item>
+        <item>коментатор</item>
+        <item>рабин</item>
+        <item>радіоведучий</item>
+        <item>музичний продюсер</item>
+        <item>студійний музикант</item>
+        <item>релігієзнавець</item>
+        <item>латина епохі Відродження</item>
+        <item>репортер</item>
+        <item>дослідник</item>
+        <item>боєць опору</item>
+        <item>революціонер</item>
+        <item>моряк</item>
+        <item>господиня літературного салону</item>
+        <item>satirical novelist</item>
+        <item>сценограф</item>
+        <item>ерудит</item>
+        <item>шкільний учитель</item>
+        <item>науковий журналіст</item>
+        <item>скульптор</item>
+        <item>вчитель</item>
+        <item>секс-просвітник</item>
+        <item>співак</item>
+        <item>автор-виконавець</item>
+        <item>social critic</item>
+        <item>соціальний науковець</item>
+        <item>соціальний працівник</item>
+        <item>розробник програмного забезпечення</item>
+        <item>пісняр</item>
+        <item>шпигун</item>
+        <item>актор театру</item>
+        <item>державний діяч</item>
+        <item>статистик</item>
+        <item>аудитор</item>
+        <item>стратег</item>
+        <item>вуличний артист</item>
+        <item>хірург</item>
+        <item>телеактор</item>
+        <item>телережисер</item>
+        <item>телеведучий</item>
+        <item>театральний дизайнер</item>
+        <item>театральний режисер</item>
+        <item>директор театру</item>
+        <item>театрознавець</item>
+        <item>фізик-теоретик</item>
+        <item>профспілковий діяч</item>
+        <item>мандрівник</item>
+        <item>типограф</item>
+        <item>уфолог</item>
+        <item>містобудівник</item>
+        <item>скрипаль</item>
+        <item>візуальний митець</item>
+        <item>активіст за права жінок</item>
+        <item>учасник навколосвітніх подорожей</item>
     </string-array>
 </resources>

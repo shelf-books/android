@@ -723,6 +723,8 @@
     <string name="award_won">laimėta</string>
     <string name="award_nominated">nominuota</string>
     <string name="award_shortlisted">trumpajame sąraše</string>
+    <string name="award_longlisted">ilgajame sąraše</string>
+    <string name="award_listed">sąraše</string>
     <string name="adaptations">Adaptacijos</string>
     <string name="editions">Leidimai</string>
     <string name="characters">Veikėjai</string>

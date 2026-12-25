@@ -693,6 +693,8 @@
     <string name="award_won">νίκη</string>
     <string name="award_nominated">υποψηφιότητα</string>
     <string name="award_shortlisted">βραχεία λίστα</string>
+    <string name="award_longlisted">μακρά λίστα</string>
+    <string name="award_listed">στη λίστα</string>
     <string name="adaptations">Διασκευές</string>
     <string name="editions">Εκδόσεις</string>
     <string name="characters">Χαρακτήρες</string>

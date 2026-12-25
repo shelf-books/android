@@ -152,5 +152,502 @@
         <item>Skócia</item>
         <item>Wales</item>
         <item>Észak-Írország</item>
+        <item>Párizs 13. kerülete</item>
+        <item>Párizs 14. kerülete</item>
+        <item>Párizs 15. kerülete</item>
+        <item>Párizs 16. kerülete</item>
+        <item>Párizs 7. kerülete</item>
+        <item>Afrika</item>
+        <item>Alaszka</item>
+        <item>Alexandria</item>
+        <item>Amszterdam</item>
+        <item>Antillean Creole</item>
+        <item>appalache-i angol</item>
+        <item>arámi</item>
+        <item>Osztrák Főhercegség</item>
+        <item>Arktisz</item>
+        <item>Atlanta</item>
+        <item>Atlanti-óceán</item>
+        <item>auschwitzi koncentrációs tábor</item>
+        <item>Azerbajdzsáni Szovjet Szocialista Köztársaság</item>
+        <item>Ba\'athist Syria</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>berni német</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>klasszikus héber</item>
+        <item>Boston</item>
+        <item>Brandenburg-Poroszország</item>
+        <item>Brit-Amerika</item>
+        <item>Brooklyn</item>
+        <item>Brüsszel</item>
+        <item>brüsszeli holland</item>
+        <item>Bukarest</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>Kalifornia</item>
+        <item>Cambridge</item>
+        <item>kanadai angol</item>
+        <item>kanadai francia</item>
+        <item>csagatáj</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>cseva</item>
+        <item>Chicago</item>
+        <item>Kínai Szovjetköztársaság</item>
+        <item>Ciszlajtánia</item>
+        <item>klasszikus Athén</item>
+        <item>Nigéria gyarmat és protektorátus</item>
+        <item>Colorado</item>
+        <item>Kongresszusi Lengyelország</item>
+        <item>Connecticut</item>
+        <item>Málta koronagyarmat</item>
+        <item>az Aragón Korona országai</item>
+        <item>a Kasztíliai Korona országai</item>
+        <item>Kümé</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Indiai Domínium</item>
+        <item>Dublin</item>
+        <item>Bajor Hercegség</item>
+        <item>Firenzei Hercegség</item>
+        <item>Milánói Hercegség</item>
+        <item>Parmai Hercegség</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>Szász–Weimar–Eisenach</item>
+        <item>Württembergi Hercegség</item>
+        <item>korai modern angol</item>
+        <item>Early Modern Spanish</item>
+        <item>Német Demokratikus Köztársaság</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>egyiptomi arab</item>
+        <item>Kölni Választófejedelemség</item>
+        <item>Szász Választófejedelemség</item>
+        <item>Európa</item>
+        <item>Exeter</item>
+        <item>Fante</item>
+        <item>Jugoszláv Szövetségi Népköztársaság</item>
+        <item>Firenze</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Danzig Szabad Város</item>
+        <item>Gascon</item>
+        <item>Genf</item>
+        <item>Német Birodalom</item>
+        <item>Gaznavidák</item>
+        <item>kikuju</item>
+        <item>Aranypart</item>
+        <item>Badeni Nagyhercegség</item>
+        <item>Finn Nagyhercegség</item>
+        <item>Mecklenburg-Schwerin</item>
+        <item>Toszkánai Nagyhercegség</item>
+        <item>Brit-sziget</item>
+        <item>Guildford</item>
+        <item>Gupta Birodalom</item>
+        <item>Habsburg Birodalom</item>
+        <item>Halikarnasszosz</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Izlandi Szabadállam</item>
+        <item>Illinois</item>
+        <item>Ionian League</item>
+        <item>Ír Szabadállam</item>
+        <item>Isztambul</item>
+        <item>Jeruzsálem</item>
+        <item>Kensington</item>
+        <item>Harkiv</item>
+        <item>Egyiptomi Alkirályság</item>
+        <item>Bajor Királyság</item>
+        <item>Horvát Királyság</item>
+        <item>Dán Királyság</item>
+        <item>Egyiptomi Királyság</item>
+        <item>Hannoveri Királyság</item>
+        <item>Ír Királyság</item>
+        <item>Lombard–Velencei Királyság</item>
+        <item>Montenegrói Királyság</item>
+        <item>Nápolyi Királyság</item>
+        <item>Northumbria</item>
+        <item>Portugál Királyság</item>
+        <item>Román Királyság</item>
+        <item>Szárd Királyság</item>
+        <item>Württembergi Királyság</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>Lakota</item>
+        <item>Lausanne</item>
+        <item>Levantine Arabic</item>
+        <item>Lisszabon</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>London</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Maghrebi Arabic</item>
+        <item>Maine</item>
+        <item>mandarin</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Mexikóváros</item>
+        <item>Közel-Kelet</item>
+        <item>középfrancia</item>
+        <item>középfelnémet</item>
+        <item>Milánó</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minszk</item>
+        <item>Mississippi</item>
+        <item>újgörög</item>
+        <item>Moszkva</item>
+        <item>München</item>
+        <item>Mitilíni</item>
+        <item>Nápoly</item>
+        <item>Nebraska</item>
+        <item>újlatin nyelv</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Új-Anglia</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>Új-Mexikó</item>
+        <item>New York</item>
+        <item>New York dialect</item>
+        <item>Nizza</item>
+        <item>nigériai pidzsin</item>
+        <item>Észak-Afrika</item>
+        <item>Észak-Karolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzema</item>
+        <item>Ohio</item>
+        <item>ókínai</item>
+        <item>óészaki</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pacific Northwest</item>
+        <item>Palo Alto</item>
+        <item>Pápai Állam</item>
+        <item>Párizs</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Lengyel Népköztársaság</item>
+        <item>Portland</item>
+        <item>Prince Edward-sziget</item>
+        <item>Salzburgi Érsekség</item>
+        <item>Princeton</item>
+        <item>Moldvai Fejedelemség</item>
+        <item>Poroszország</item>
+        <item>pun</item>
+        <item>putunghua</item>
+        <item>Egyiptomi Köztársaság</item>
+        <item>Genfi Köztársaság</item>
+        <item>Genovai Köztársaság</item>
+        <item>Írország</item>
+        <item>Velencei Köztársaság</item>
+        <item>Római Birodalom</item>
+        <item>cigány nyelv</item>
+        <item>Román Népköztársaság</item>
+        <item>Róma</item>
+        <item>Oroszországi Köztársaság</item>
+        <item>Szovjet-Oroszország</item>
+        <item>Russian standard language</item>
+        <item>Szentpétervár</item>
+        <item>Samanid Empire</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>scots</item>
+        <item>Skót-felföld</item>
+        <item>Seattle</item>
+        <item>Szíriai Köztársaság</item>
+        <item>Nagyszeldzsuk Birodalom</item>
+        <item>szerbhorvát</item>
+        <item>Dél-Németalföld</item>
+        <item>szláv nyelvek</item>
+        <item>szlovén</item>
+        <item>Jugoszláv Szocialista Szövetségi Köztársaság</item>
+        <item>Dél-Amerika</item>
+        <item>Délkelet-Ázsia</item>
+        <item>Dél-Németalföld</item>
+        <item>Spanyol Birodalom</item>
+        <item>Saint Louis</item>
+        <item>irodalmi német</item>
+        <item>Damaszkuszi Állam</item>
+        <item>State of Greater Lebanon</item>
+        <item>Szíriai Állam</item>
+        <item>Stockholm</item>
+        <item>Egyiptomi Szultánság</item>
+        <item>Sussex</item>
+        <item>szír</item>
+        <item>Texas</item>
+        <item>Tibet</item>
+        <item>Tokió</item>
+        <item>Toronto</item>
+        <item>Trinidad és Tobago</item>
+        <item>Tucson</item>
+        <item>Túsz</item>
+        <item>toszkán</item>
+        <item>Tübingen</item>
+        <item>Ukrán Népköztársaság</item>
+        <item>Ukrán Szovjet Szocialista Köztársaság</item>
+        <item>Egyesült Arab Köztársaság</item>
+        <item>Moldva és Havasalföld Egyesült Fejedelemségei</item>
+        <item>United Provinces of Central Italy</item>
+        <item>Vancouver</item>
+        <item>velencei</item>
+        <item>Velence</item>
+        <item>Vermont</item>
+        <item>Bécs</item>
+        <item>Weimar</item>
+        <item>Nyugat-Németország</item>
+        <item>Nyugati Han-korszak</item>
+        <item>Wisconsin</item>
+        <item>Xiang Chinese</item>
+        <item>Yorkshire</item>
+        <item>Csou-dinasztia</item>
+        <item>Zürich</item>
+        <item>aktivista</item>
+        <item>tengernagy</item>
+        <item>reklámszakember</item>
+        <item>pilóta</item>
+        <item>nagykövet</item>
+        <item>anarchista</item>
+        <item>animátor</item>
+        <item>antropológus</item>
+        <item>aforizmaszerző</item>
+        <item>apologéta</item>
+        <item>régész</item>
+        <item>építészmérnök</item>
+        <item>építészeti műszaki rajzoló</item>
+        <item>építészettörténész</item>
+        <item>építészetteoretikus</item>
+        <item>műgyűjtő</item>
+        <item>műkritikus</item>
+        <item>művészettörténész</item>
+        <item>művészetteoretikus</item>
+        <item>asztrológus</item>
+        <item>csillagász</item>
+        <item>asztrofizikus</item>
+        <item>sportoló</item>
+        <item>zenekarvezető</item>
+        <item>bankár</item>
+        <item>barrister</item>
+        <item>biokémikus</item>
+        <item>biológus</item>
+        <item>könyvkereskedő</item>
+        <item>botanikus</item>
+        <item>üzleti konzulens</item>
+        <item>vállalatvezető</item>
+        <item>üzleti menedzser</item>
+        <item>kalligráfus</item>
+        <item>karikaturista</item>
+        <item>keramikus</item>
+        <item>kémikus</item>
+        <item>vezérigazgató</item>
+        <item>koreográfus</item>
+        <item>krónikaíró</item>
+        <item>egyháztörténész</item>
+        <item>köztisztviselő</item>
+        <item>komolyzeneszerző</item>
+        <item>klasszika-filológus</item>
+        <item>ókortudós</item>
+        <item>egyházi személy</item>
+        <item>klímaaktivista</item>
+        <item>gyűjtő</item>
+        <item>mesegyűjtő</item>
+        <item>humorista</item>
+        <item>karmester</item>
+        <item>természetvédő</item>
+        <item>tudósító</item>
+        <item>jelmeztervező</item>
+        <item>krimiíró</item>
+        <item>kriminológus</item>
+        <item>kritikus</item>
+        <item>cultural studies scholar</item>
+        <item>kurátor</item>
+        <item>táncművész</item>
+        <item>formatervező</item>
+        <item>másként gondolkodó</item>
+        <item>docens</item>
+        <item>dokumentumfilm-rendező</item>
+        <item>rajzoló</item>
+        <item>ökológus</item>
+        <item>gazdaságtörténész</item>
+        <item>gazdasági újságíró</item>
+        <item>szerkesztő</item>
+        <item>pedagógus</item>
+        <item>elégiaköltő</item>
+        <item>környezetvédő</item>
+        <item>episztemológus</item>
+        <item>rézkarckészítő</item>
+        <item>etnológus</item>
+        <item>etológus</item>
+        <item>evangélista</item>
+        <item>evolúcióbiológus</item>
+        <item>kiállítási kurátor</item>
+        <item>existential therapist</item>
+        <item>meseíró</item>
+        <item>fantasyíró</item>
+        <item>feminista</item>
+        <item>filmszínész</item>
+        <item>filmkritikus</item>
+        <item>filmkészítő</item>
+        <item>pénzember</item>
+        <item>folklórkutató</item>
+        <item>külföldi tudósító</item>
+        <item>alapító</item>
+        <item>jövőkutató</item>
+        <item>genetikus</item>
+        <item>geográfus</item>
+        <item>geológus</item>
+        <item>geopolitikus</item>
+        <item>nevelőnő</item>
+        <item>grafikusművész</item>
+        <item>tervezőgrafikus</item>
+        <item>gitáros</item>
+        <item>csembalóművész</item>
+        <item>vallástörténész</item>
+        <item>modern kori történész</item>
+        <item>emberi jogi aktivista</item>
+        <item>humorista</item>
+        <item>dzsesszzenész</item>
+        <item>bíró</item>
+        <item>lexikográfus</item>
+        <item>könyvtáros</item>
+        <item>irodalmi szerkesztő</item>
+        <item>irodalomtörténész</item>
+        <item>litográfus</item>
+        <item>logikatudós</item>
+        <item>magazine writer</item>
+        <item>varázsló</item>
+        <item>menedzser</item>
+        <item>mangaka</item>
+        <item>orvosi szakíró</item>
+        <item>medieval Italian</item>
+        <item>középkori latin nyelv</item>
+        <item>középkortörténész</item>
+        <item>emlékíró</item>
+        <item>kereskedő</item>
+        <item>hadtörténész</item>
+        <item>fegyveres erők tagja</item>
+        <item>misszionárius</item>
+        <item>modell</item>
+        <item>molekuláris biológus</item>
+        <item>szerzetes</item>
+        <item>hegymászó</item>
+        <item>hangszerelő</item>
+        <item>zenekritikus</item>
+        <item>zenepedagógus</item>
+        <item>zenetörténész</item>
+        <item>zenei újságíró</item>
+        <item>zeneteoretikus</item>
+        <item>zenetudós</item>
+        <item>gombabiológus</item>
+        <item>misztikus</item>
+        <item>mitográfus</item>
+        <item>természettudós</item>
+        <item>tengerésztiszt</item>
+        <item>idegtudós</item>
+        <item>magfizikus</item>
+        <item>okkultista</item>
+        <item>operaénekes</item>
+        <item>opinion journalist</item>
+        <item>szónok</item>
+        <item>orgonaművész</item>
+        <item>orientalista</item>
+        <item>ornitológus</item>
+        <item>lelkész</item>
+        <item>lelkipásztor</item>
+        <item>mecénás</item>
+        <item>békeaktivista</item>
+        <item>gyermekorvos</item>
+        <item>penciller</item>
+        <item>gyógyszerész</item>
+        <item>filantróp</item>
+        <item>filológus</item>
+        <item>tudományfilozófus</item>
+        <item>fotóriporter</item>
+        <item>orvos-író</item>
+        <item>fiziológus</item>
+        <item>zongorista</item>
+        <item>képeskönyvíró</item>
+        <item>jogász-költő</item>
+        <item>sarkkutató</item>
+        <item>politikai aktivista</item>
+        <item>politológus</item>
+        <item>politikai író</item>
+        <item>bélyegtervező</item>
+        <item>prédikátor</item>
+        <item>műsorvezető</item>
+        <item>pap</item>
+        <item>tanító</item>
+        <item>gravírozó</item>
+        <item>programozó</item>
+        <item>pszichoanalitikus</item>
+        <item>közéleti szereplő</item>
+        <item>politikai kommentátor</item>
+        <item>rabbi</item>
+        <item>rádiós műsorvezető</item>
+        <item>zenei rendező</item>
+        <item>felvételt készítő művész</item>
+        <item>hittudós</item>
+        <item>reneszánsz latin nyelv</item>
+        <item>riporter</item>
+        <item>kutató</item>
+        <item>ellenálló</item>
+        <item>forradalmár</item>
+        <item>tengerész</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>színházi díszlettervező</item>
+        <item>tudós ember</item>
+        <item>tanár</item>
+        <item>tudományos újságíró</item>
+        <item>szobrász</item>
+        <item>középiskolai tanár</item>
+        <item>szexuális oktató</item>
+        <item>énekes</item>
+        <item>énekes-dalszerző</item>
+        <item>társadalomkritikus</item>
+        <item>társadalomtudós</item>
+        <item>szociális munkás</item>
+        <item>szoftverfejlesztő</item>
+        <item>dalszerző</item>
+        <item>kém</item>
+        <item>színházi színész</item>
+        <item>államférfi</item>
+        <item>statisztikus</item>
+        <item>könyvvizsgáló</item>
+        <item>stratéga</item>
+        <item>utcaművész</item>
+        <item>sebész</item>
+        <item>televíziós színész</item>
+        <item>televíziós rendező</item>
+        <item>televízióműsor-vezető</item>
+        <item>színházi látványtervező</item>
+        <item>színházi rendező</item>
+        <item>színházigazgató</item>
+        <item>teatrológus</item>
+        <item>elméleti fizikus</item>
+        <item>szakszervezeti tisztségviselő</item>
+        <item>utazó</item>
+        <item>betűtervező</item>
+        <item>ufológus</item>
+        <item>várostervező</item>
+        <item>hegedűs</item>
+        <item>képzőművész</item>
+        <item>nőjogi aktivista</item>
+        <item>világutazó</item>
     </string-array>
 </resources>

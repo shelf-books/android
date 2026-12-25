@@ -678,6 +678,8 @@
     <string name="award_won">đoạt giải</string>
     <string name="award_nominated">đề cử</string>
     <string name="award_shortlisted">danh sách rút gọn</string>
+    <string name="award_longlisted">danh sách dài</string>
+    <string name="award_listed">trong danh sách</string>
     <string name="adaptations">Chuyển thể</string>
     <string name="editions">Ấn bản</string>
     <string name="characters">Nhân vật</string>

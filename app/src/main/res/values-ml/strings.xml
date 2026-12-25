@@ -692,6 +692,8 @@
     <string name="award_won">വിജയി</string>
     <string name="award_nominated">നാമനിർദ്ദേശം</string>
     <string name="award_shortlisted">ചുരുക്കപ്പട്ടികയിൽ</string>
+    <string name="award_longlisted">പ്രാഥമിക പട്ടികയിൽ</string>
+    <string name="award_listed">പട്ടികയിൽ</string>
     <string name="adaptations">അനുകൽപ്പനങ്ങൾ</string>
     <string name="editions">പതിപ്പുകൾ</string>
     <string name="characters">കഥാപാത്രങ്ങൾ</string>

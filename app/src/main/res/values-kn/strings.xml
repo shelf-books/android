@@ -692,6 +692,8 @@
     <string name="award_won">ವಿಜೇತ</string>
     <string name="award_nominated">ನಾಮನಿರ್ದೇಶಿತ</string>
     <string name="award_shortlisted">ಅಂತಿಮ ಪಟ್ಟಿಯಲ್ಲಿ</string>
+    <string name="award_longlisted">ದೀರ್ಘ ಪಟ್ಟಿಯಲ್ಲಿ</string>
+    <string name="award_listed">ಪಟ್ಟಿಯಲ್ಲಿ</string>
     <string name="adaptations">ರೂಪಾಂತರಗಳು</string>
     <string name="editions">ಆವೃತ್ತಿಗಳು</string>
     <string name="characters">ಪಾತ್ರಗಳು</string>

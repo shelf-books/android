@@ -152,5 +152,502 @@
         <item>إسكتلندا</item>
         <item>ويلز</item>
         <item>أيرلندا الشمالية</item>
+        <item>الدائرة الثالثة عشرة في باريس</item>
+        <item>الدائرة الرابعة عشرة في باريس</item>
+        <item>الدائرة الخامسة عشرة في باريس</item>
+        <item>الدائرة السادسة عشرة في باريس</item>
+        <item>الدائرة السابعة في باريس</item>
+        <item>إفريقيا</item>
+        <item>ألاسكا</item>
+        <item>الإسكندرية</item>
+        <item>أمستردام</item>
+        <item>كريولية أنتيلية</item>
+        <item>Appalachian English</item>
+        <item>الآرامية</item>
+        <item>أرشيدوقية النمسا</item>
+        <item>المنطقة القطبية الشمالية</item>
+        <item>أتلانتا</item>
+        <item>المحيط الأطلسي</item>
+        <item>معسكر أوشفيتز بيركينو</item>
+        <item>جمهورية أذربيجان الاشتراكية السوفيتية</item>
+        <item>سوريا البعثية</item>
+        <item>بلتيمور</item>
+        <item>برشلونة</item>
+        <item>بيل أير</item>
+        <item>بيركيلي</item>
+        <item>باركشير</item>
+        <item>برلين</item>
+        <item>Bernese German</item>
+        <item>بيثيسدا</item>
+        <item>بيفرلي هيلز</item>
+        <item>العبرانية</item>
+        <item>بوسطن</item>
+        <item>براندنبورغ بروسيا</item>
+        <item>أمريكا البريطانية</item>
+        <item>بروكلين</item>
+        <item>مدينة بروكسل</item>
+        <item>Brussels Dutch</item>
+        <item>بوخارست</item>
+        <item>بودابست</item>
+        <item>بوينس آيرس</item>
+        <item>كاليفورنيا</item>
+        <item>كامبريدج</item>
+        <item>إنجليزية كندية</item>
+        <item>فرنسية كندية</item>
+        <item>الجغتائية</item>
+        <item>لغة آرامية كلدانية حديثة</item>
+        <item>الشيشيوائية</item>
+        <item>شيكاغو</item>
+        <item>جمهورية الصين السوفيتية</item>
+        <item>سيسليثانيا</item>
+        <item>أثينا الكلاسيكية</item>
+        <item>المستعمرة النيجيرية</item>
+        <item>كولورادو</item>
+        <item>كونغرس بولندا</item>
+        <item>كونيتيكت</item>
+        <item>Crown Colony of Malta</item>
+        <item>تاج أرغون</item>
+        <item>تاج قشتالة</item>
+        <item>Cyme</item>
+        <item>دايتون</item>
+        <item>ديري</item>
+        <item>ديفون</item>
+        <item>اتحاد الهند</item>
+        <item>دبلن</item>
+        <item>دوقية بافاريا</item>
+        <item>دوقية فلورنسا</item>
+        <item>دوقية ميلانو</item>
+        <item>دوقية بارما</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>دوقية ساكسونيا فايمر أيزيناخ الكبرى</item>
+        <item>Duchy of Württemberg</item>
+        <item>الإنجليزية الحديثة المبكرة</item>
+        <item>Early Modern Spanish</item>
+        <item>ألمانيا الشرقية</item>
+        <item>إيست هامبتون</item>
+        <item>إدنبرة</item>
+        <item>العامية المصرية</item>
+        <item>انتخابية كولونيا</item>
+        <item>انتخابية سكسونيا</item>
+        <item>أوروبا</item>
+        <item>إكستر</item>
+        <item>الفانتية</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>فلورنسا</item>
+        <item>فلوريدا</item>
+        <item>فورت وورث</item>
+        <item>مدينة دانزيغ الحرة</item>
+        <item>Gascon</item>
+        <item>جنيف</item>
+        <item>الرايخ الألماني</item>
+        <item>الدولة الغزنوية</item>
+        <item>الكيكويوئية</item>
+        <item>ساحل الذهب الإنجليزي</item>
+        <item>دوقية بادن الكبرى</item>
+        <item>دوقية فنلندا الكبرى</item>
+        <item>دوقية مكلنبورغ شفيرين الكبرى</item>
+        <item>دوقية تسكانة الكبرى</item>
+        <item>بريطانيا</item>
+        <item>غلدفورد</item>
+        <item>إمبراطورية جوبتا</item>
+        <item>ملكية هابسبورغ</item>
+        <item>هاليكارناسوس</item>
+        <item>هامبورغ</item>
+        <item>هامبستاد</item>
+        <item>هانوفر</item>
+        <item>هوليوود</item>
+        <item>كومنولث آيسلندي</item>
+        <item>إلينوي</item>
+        <item>Ionian League</item>
+        <item>الدولة الأيرلندية الحرة</item>
+        <item>إسطنبول</item>
+        <item>القدس</item>
+        <item>كنزينغتون</item>
+        <item>خاركيف</item>
+        <item>الخديوية المصرية</item>
+        <item>مملكة بافاريا</item>
+        <item>Kingdom of Croatia</item>
+        <item>مملكة الدنمارك</item>
+        <item>المملكة المصرية</item>
+        <item>مملكة هانوفر</item>
+        <item>مملكة أيرلندا</item>
+        <item>مملكة لمبرديا فينيشيا</item>
+        <item>مملكة الجبل الأسود</item>
+        <item>مملكة نابولي</item>
+        <item>نورثمبريا</item>
+        <item>مملكة البرتغال</item>
+        <item>مملكة رومانيا</item>
+        <item>مملكة سردينيا</item>
+        <item>مملكة فورتمبيرغ</item>
+        <item>لاهويا</item>
+        <item>لاربيك</item>
+        <item>لغة لاكوتا</item>
+        <item>لوزان</item>
+        <item>العربية الشامية</item>
+        <item>لشبونة</item>
+        <item>ليتل روك</item>
+        <item>ليفربول</item>
+        <item>لندن</item>
+        <item>لوس أنجلوس</item>
+        <item>لويزيانا</item>
+        <item>مدريد</item>
+        <item>لهجات عربية مغاربية</item>
+        <item>مين</item>
+        <item>الصينية المندرينية</item>
+        <item>مانهاتن</item>
+        <item>Mars</item>
+        <item>ماريلند</item>
+        <item>ماساتشوستس</item>
+        <item>مدينة مكسيكو</item>
+        <item>الشرق الأوسط</item>
+        <item>اللغة الفرنسية الوسطى</item>
+        <item>اللغة الألمانية العليا الوسطى</item>
+        <item>ميلانو</item>
+        <item>منيابولس</item>
+        <item>منيسوتا</item>
+        <item>مينسك</item>
+        <item>مسيسيبي</item>
+        <item>اليونانية الحديثة</item>
+        <item>موسكو</item>
+        <item>ميونخ</item>
+        <item>ميتيليني</item>
+        <item>نابولي</item>
+        <item>نبراسكا</item>
+        <item>لاتينية جديدة</item>
+        <item>نويي-سور-سين</item>
+        <item>نيفادا</item>
+        <item>إنجلترا الجديدة</item>
+        <item>نيوهامبشير</item>
+        <item>نيو هيفن</item>
+        <item>نيوجيرسي</item>
+        <item>نيو مكسيكو</item>
+        <item>نيويورك</item>
+        <item>New York dialect</item>
+        <item>نيس</item>
+        <item>البيدغينية النيجيرية</item>
+        <item>شمال إفريقيا</item>
+        <item>كارولاينا الشمالية</item>
+        <item>نورثامبتون</item>
+        <item>نورتش</item>
+        <item>لغة نزيمة</item>
+        <item>أوهايو</item>
+        <item>الصينية القديمة</item>
+        <item>لغة نوردية قديمة</item>
+        <item>أوريغن</item>
+        <item>أكسفورد</item>
+        <item>إقليم الشمال الغربي الهادئ</item>
+        <item>بالو ألتو</item>
+        <item>الدولة البابوية</item>
+        <item>باريس</item>
+        <item>بنسيلفانيا</item>
+        <item>فيلادلفيا</item>
+        <item>جمهورية بولندا الشعبية</item>
+        <item>بورتلاند</item>
+        <item>جزيرة الأمير إدوارد</item>
+        <item>إمارة أبرشية زالتسبورغ</item>
+        <item>برينستون</item>
+        <item>إمارة ملداوة</item>
+        <item>بروسيا</item>
+        <item>البونيقية</item>
+        <item>Putonghua</item>
+        <item>جمهورية مصر</item>
+        <item>جمهورية جنيف</item>
+        <item>جمهورية جنوة</item>
+        <item>أيرلندا</item>
+        <item>جمهورية البندقية</item>
+        <item>الإمبراطورية الرومانية</item>
+        <item>الرومنية</item>
+        <item>الجمهورية الشعبية الرومانية</item>
+        <item>روما</item>
+        <item>الجمهورية الروسية</item>
+        <item>جمهورية روسيا الاتحادية الاشتراكية السوفيتية</item>
+        <item>Russian standard language</item>
+        <item>سانت بطرسبرغ</item>
+        <item>الدولة السامانية</item>
+        <item>سان دييغو</item>
+        <item>سان فرانسيسكو</item>
+        <item>سانتا مونيكا</item>
+        <item>إسكتلندية</item>
+        <item>مرتفعات إسكتلندا</item>
+        <item>سياتل</item>
+        <item>الجمهورية السورية الثانية</item>
+        <item>الدولة السلجوقية</item>
+        <item>الصربية الكرواتية</item>
+        <item>الأقاليم السبعة عشر</item>
+        <item>لغات صقلبية</item>
+        <item>السلوفينية</item>
+        <item>جمهورية يوغسلافيا الاشتراكية الاتحادية</item>
+        <item>أمريكا الجنوبية</item>
+        <item>جنوب شرق آسيا</item>
+        <item>الأراضي المنخفضة الجنوبية</item>
+        <item>الإمبراطورية الإسبانية</item>
+        <item>سانت لويس</item>
+        <item>الألمانية القياسية</item>
+        <item>دولة دمشق</item>
+        <item>دولة لبنان الكبير</item>
+        <item>الدولة السورية</item>
+        <item>ستوكهولم</item>
+        <item>السلطنة المصرية</item>
+        <item>ساسكس</item>
+        <item>السريانية</item>
+        <item>تكساس</item>
+        <item>التبت</item>
+        <item>طوكيو</item>
+        <item>تورنتو</item>
+        <item>ترينيداد وتوباغو</item>
+        <item>توسان</item>
+        <item>طوس</item>
+        <item>لغة توسكانية</item>
+        <item>توبينغن</item>
+        <item>جمهورية أوكرانيا الشعبية</item>
+        <item>جمهورية أوكرانيا الاشتراكية السوفيتية</item>
+        <item>الجمهورية العربية المتحدة</item>
+        <item>الممالك المتحدة</item>
+        <item>المقاطعات المتحدة في إيطاليا الوسطى</item>
+        <item>فانكوفر</item>
+        <item>الفينيسية</item>
+        <item>البندقية</item>
+        <item>فيرمونت</item>
+        <item>فيينا</item>
+        <item>فايمار</item>
+        <item>ألمانيا الغربية</item>
+        <item>Western Han</item>
+        <item>ويسكونسن</item>
+        <item>الصينية الشيانغية</item>
+        <item>يوركشاير</item>
+        <item>سلالة تشو</item>
+        <item>زيورخ</item>
+        <item>ناشط</item>
+        <item>أميرال</item>
+        <item>صانع إعلانات</item>
+        <item>طيار</item>
+        <item>سفير</item>
+        <item>لاسلطوي</item>
+        <item>رسام رسوم متحركة</item>
+        <item>عالم إنسان</item>
+        <item>حكيم</item>
+        <item>apologist</item>
+        <item>عالم آثار</item>
+        <item>معمار</item>
+        <item>رسام معماري</item>
+        <item>مؤرخ معماري</item>
+        <item>منظر معماري</item>
+        <item>جامع تحف</item>
+        <item>ناقد فني</item>
+        <item>مؤرخ الفن</item>
+        <item>مُنظر فني</item>
+        <item>منجم</item>
+        <item>فلكي</item>
+        <item>فيزيائي فلكي</item>
+        <item>رياضي</item>
+        <item>قائد فرقة</item>
+        <item>مصرفي</item>
+        <item>محام بالقضاء العالي</item>
+        <item>عالم كيمياء حيوية</item>
+        <item>أحيائي</item>
+        <item>بائع كتب</item>
+        <item>عالم نبات</item>
+        <item>مستشار أعمال</item>
+        <item>مسير أعمال</item>
+        <item>مدير أعمال</item>
+        <item>خطاط</item>
+        <item>رسام هزلي</item>
+        <item>خزاف</item>
+        <item>كيميائي</item>
+        <item>رئيس تنفيذي</item>
+        <item>مصمم رقص</item>
+        <item>مؤرخ إخباري</item>
+        <item>مؤرخ المسيحية</item>
+        <item>موظف مدني</item>
+        <item>ملحن كلاسيكي</item>
+        <item>عالم لغوي كلاسيكي</item>
+        <item>باحث في تاريخ العصور الكلاسيكية</item>
+        <item>رجل دين</item>
+        <item>ناشط مناخي</item>
+        <item>جامع مقتنيات</item>
+        <item>collector of fairy tales</item>
+        <item>فنان كوميدي</item>
+        <item>قائد أوركسترا</item>
+        <item>محافظ على الطبيعة</item>
+        <item>مراسل</item>
+        <item>مصمم أزياء</item>
+        <item>كاتب جريمة</item>
+        <item>عالم جريمة</item>
+        <item>ناقد</item>
+        <item>عالِم دراسات ثقافية</item>
+        <item>أمين متحف</item>
+        <item>راقص</item>
+        <item>مصمم</item>
+        <item>منشق</item>
+        <item>محاضر</item>
+        <item>صانع أفلام وثائقية</item>
+        <item>راسم</item>
+        <item>عالم بيئة</item>
+        <item>مؤرخ اقتصادي</item>
+        <item>economic journalist</item>
+        <item>محرر</item>
+        <item>تربوي</item>
+        <item>elegist</item>
+        <item>عالم بيئة</item>
+        <item>فيلسوف نظرية المعرفة</item>
+        <item>نقاش</item>
+        <item>عالم بالشعوب</item>
+        <item>عالم سلوك الحيوان</item>
+        <item>evangelist</item>
+        <item>عالم أحياء تطورية</item>
+        <item>أمين فني</item>
+        <item>existential therapist</item>
+        <item>كاتب رمزي</item>
+        <item>مؤلف فنتازيا</item>
+        <item>نسوي</item>
+        <item>ممثل أفلام</item>
+        <item>ناقد سينمائي</item>
+        <item>صانع أفلام</item>
+        <item>خبير مالي</item>
+        <item>فلكلوري</item>
+        <item>مراسل أجنبي</item>
+        <item>مؤسس</item>
+        <item>مستقبلي</item>
+        <item>عالم وراثة</item>
+        <item>جغرافي</item>
+        <item>عالم أرض</item>
+        <item>جيوسياسي</item>
+        <item>مؤدبة</item>
+        <item>فنان رسوميات</item>
+        <item>مصمم رسوميات</item>
+        <item>عازف قيثارة</item>
+        <item>عازف هاربسكورد</item>
+        <item>مؤرخ أديان</item>
+        <item>مؤرخ للعصر الحديث</item>
+        <item>ناشط حقوقي</item>
+        <item>فكاهي</item>
+        <item>عازف جاز</item>
+        <item>قاضٍ</item>
+        <item>معجمي</item>
+        <item>أمين مكتبة</item>
+        <item>محرر أدبي</item>
+        <item>مؤرخ أدبي</item>
+        <item>طباع حجري</item>
+        <item>منطقي</item>
+        <item>magazine writer</item>
+        <item>ساحر</item>
+        <item>مدير</item>
+        <item>مانغاكا</item>
+        <item>كاتب في مجال الطب</item>
+        <item>medieval Italian</item>
+        <item>لاتينية العصور الوسطى</item>
+        <item>مختص في الدراسات القروسطية</item>
+        <item>كاتب مذكرات</item>
+        <item>تاجر</item>
+        <item>مؤرخ عسكري</item>
+        <item>عسكري</item>
+        <item>مبشر</item>
+        <item>عارض</item>
+        <item>عالم أحياء جزيئية</item>
+        <item>راهب</item>
+        <item>متسلق جبال</item>
+        <item>موزع موسيقي</item>
+        <item>ناقد موسيقي</item>
+        <item>معلم موسيقى</item>
+        <item>مؤرخ موسيقى</item>
+        <item>صحفي الموسيقى</item>
+        <item>مُنظر موسيقى</item>
+        <item>عالم موسيقى</item>
+        <item>عالم فطريات</item>
+        <item>متصوف</item>
+        <item>كاتب عن الأساطير</item>
+        <item>عالم طبيعة</item>
+        <item>ضابط بحري</item>
+        <item>عالم أعصاب</item>
+        <item>عالم نووي</item>
+        <item>خفياني</item>
+        <item>مغني أوبرا</item>
+        <item>opinion journalist</item>
+        <item>خطيب</item>
+        <item>عازف أرغن</item>
+        <item>مستشرق</item>
+        <item>عالم طيور</item>
+        <item>كاهن</item>
+        <item>قس</item>
+        <item>راعي فنون</item>
+        <item>ناشط سلام</item>
+        <item>طبيب أطفال</item>
+        <item>رسام بالرصاص</item>
+        <item>صيدلي</item>
+        <item>فاعل خير</item>
+        <item>فقيه لغة</item>
+        <item>فيلسوف العلوم</item>
+        <item>مصور صحفي</item>
+        <item>كاتب طبي</item>
+        <item>عالم وظائف الأعضاء</item>
+        <item>عازف بيانو</item>
+        <item>picture book writer</item>
+        <item>شاعر قانوني</item>
+        <item>polar explorer</item>
+        <item>ناشط سياسي</item>
+        <item>عالم سياسة</item>
+        <item>كاتب سياسي</item>
+        <item>مصمم طوابع البريد</item>
+        <item>داعية</item>
+        <item>مذيع</item>
+        <item>قسيس</item>
+        <item>معلم مدرسة ابتدائية</item>
+        <item>مصمم مطبوعات</item>
+        <item>مبرمج</item>
+        <item>محلل نفسي</item>
+        <item>شخصية عامة</item>
+        <item>ناقد رأي</item>
+        <item>رباني</item>
+        <item>إذاعي</item>
+        <item>منتج أغاني</item>
+        <item>موسيقي تسجيلات</item>
+        <item>باحث في الأديان</item>
+        <item>النهضة اللاتينية</item>
+        <item>مراسل صحفي</item>
+        <item>باحث</item>
+        <item>مقاوم</item>
+        <item>ثوري</item>
+        <item>بحار</item>
+        <item>صاحب صالون أدبي</item>
+        <item>satirical novelist</item>
+        <item>مصمم مشاهد</item>
+        <item>باحث علمي</item>
+        <item>معلم مدرسي</item>
+        <item>صحفي علمي</item>
+        <item>نحات</item>
+        <item>مدرس ثانوي</item>
+        <item>sex educator</item>
+        <item>مغنٍّ</item>
+        <item>مغن مؤلف</item>
+        <item>ناقد اجتماعي</item>
+        <item>عالم اجتماع</item>
+        <item>عامل اجتماعي</item>
+        <item>مطور برمجيات</item>
+        <item>كاتب أغاني</item>
+        <item>جاسوس</item>
+        <item>ممثل مسرحي</item>
+        <item>رجل دولة</item>
+        <item>عالم إحصاء</item>
+        <item>مدقق حسابات</item>
+        <item>مُخطِّط إستراتيجي</item>
+        <item>فنان الشارع</item>
+        <item>جراح</item>
+        <item>ممثل تلفزي</item>
+        <item>مخرج تلفزيوني</item>
+        <item>مقدم تلفزيوني</item>
+        <item>مصمم مسرحي</item>
+        <item>مخرج مسرحي</item>
+        <item>مدير مسرح</item>
+        <item>مختص في الدراسات المسرحية</item>
+        <item>فيزيائي نظري</item>
+        <item>نقابي</item>
+        <item>رحالة</item>
+        <item>مصمم خطوط</item>
+        <item>يوفولوجي</item>
+        <item>مخطط حضري</item>
+        <item>عازف كمان</item>
+        <item>فنان تشكيلي</item>
+        <item>ناشط في مجال حقوق المرأة</item>
+        <item>جوّاب عالم</item>
     </string-array>
 </resources>

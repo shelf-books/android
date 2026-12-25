@@ -708,6 +708,8 @@
     <string name="award_won">זכייה</string>
     <string name="award_nominated">מועמדות</string>
     <string name="award_shortlisted">רשימה קצרה</string>
+    <string name="award_longlisted">רשימה ארוכה</string>
+    <string name="award_listed">ברשימה</string>
     <string name="adaptations">עיבודים</string>
     <string name="editions">מהדורות</string>
     <string name="characters">דמויות</string>

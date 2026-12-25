@@ -152,5 +152,502 @@
         <item>Skottland</item>
         <item>Wales</item>
         <item>Nord-Irland</item>
+        <item>13. arrondissement</item>
+        <item>14. arrondissement</item>
+        <item>15. arrondissement</item>
+        <item>16. arrondissement</item>
+        <item>7. arrondissement</item>
+        <item>Afrika</item>
+        <item>Alaska</item>
+        <item>Alexandria</item>
+        <item>Amsterdam</item>
+        <item>antiller-kreolsk</item>
+        <item>Appalachian English</item>
+        <item>arameisk</item>
+        <item>Erkehertugdømmet Østerrike</item>
+        <item>Arktis</item>
+        <item>Atlanta</item>
+        <item>Atlanterhavet</item>
+        <item>Auschwitz</item>
+        <item>Den aserbajdsjanske sosialistiske sovjetrepublikk</item>
+        <item>Syria under Baath-partiet</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>klassisk hebraisk</item>
+        <item>Boston</item>
+        <item>Brandenburg-Preussen</item>
+        <item>British America</item>
+        <item>Brooklyn</item>
+        <item>Brussel</item>
+        <item>Brussels Dutch</item>
+        <item>București</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>California</item>
+        <item>Cambridge</item>
+        <item>canadisk engelsk</item>
+        <item>canadisk-fransk</item>
+        <item>Chagatai</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>chewa</item>
+        <item>Chicago</item>
+        <item>Den kinesiske sovjetrepublikk</item>
+        <item>Cisleithania</item>
+        <item>Antikkens Athen</item>
+        <item>Kolonien og protektoratet Nigeria</item>
+        <item>Colorado</item>
+        <item>Kongress-Polen</item>
+        <item>Connecticut</item>
+        <item>Crown Colony of Malta</item>
+        <item>Aragóns kronvelde</item>
+        <item>kronregionen Castilla</item>
+        <item>Cyme</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Unionen India</item>
+        <item>Dublin</item>
+        <item>Hertugdømmet Bayern</item>
+        <item>Hertugdømmet Firenze</item>
+        <item>Hertugdømmet Milano</item>
+        <item>Hertugdømmet Parma</item>
+        <item>Sachsen-Eisenach</item>
+        <item>Sachsen-Weimar-Eisenach</item>
+        <item>Hertugdømmet Württemberg</item>
+        <item>tidlig moderne engelsk</item>
+        <item>mellomspansk</item>
+        <item>Øst-Tyskland</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>egyptisk arabisk</item>
+        <item>Kurfyrstedømmet Köln</item>
+        <item>Kurfyrstedømmet Sachsen</item>
+        <item>Europa</item>
+        <item>Exeter</item>
+        <item>fanti</item>
+        <item>Jugoslavias føderale folkerepublikk</item>
+        <item>Firenze</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Fristaden Danzig</item>
+        <item>gascon</item>
+        <item>Genève</item>
+        <item>Det tyske riket</item>
+        <item>Ghaznavid</item>
+        <item>kikuyu</item>
+        <item>Gullkysten</item>
+        <item>Storhertugdømmet Baden</item>
+        <item>Storfyrstedømmet Finland</item>
+        <item>Mecklenburg-Schwerin</item>
+        <item>Storhertugdømmet Toscana</item>
+        <item>Storbritannia</item>
+        <item>Guildford</item>
+        <item>Guptariket</item>
+        <item>Habsburgmonarkiet</item>
+        <item>Halikarnassos</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Den islandske fristat</item>
+        <item>Illinois</item>
+        <item>Det joniske forbund</item>
+        <item>Den irske fristaten</item>
+        <item>Istanbul</item>
+        <item>Jerusalem</item>
+        <item>Kensington</item>
+        <item>Kharkiv</item>
+        <item>Khedivatet Egypt</item>
+        <item>Kongeriket Bayern</item>
+        <item>Kingdom of Croatia</item>
+        <item>Kongeriket Danmark</item>
+        <item>Kongedømmet Egypt</item>
+        <item>Kingdom of Hanover</item>
+        <item>Kongeriket Irland</item>
+        <item>Kongedømmet Lombardia-Venetia</item>
+        <item>Kongeriket Montenegro</item>
+        <item>Kongedømmet Napoli</item>
+        <item>Northumbria</item>
+        <item>Kongedømmet Portugal</item>
+        <item>Kongedømmet Romania</item>
+        <item>Kongedømmet Sardinia</item>
+        <item>Kongeriket Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>lakota</item>
+        <item>Lausanne</item>
+        <item>Levantine Arabic</item>
+        <item>Lisboa</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>London</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Maghrebi Arabic</item>
+        <item>Maine</item>
+        <item>mandarin</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Mexico by</item>
+        <item>Midtøsten</item>
+        <item>mellomfransk</item>
+        <item>middelhøytysk</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>nygresk</item>
+        <item>Moskva</item>
+        <item>München</item>
+        <item>Mytilene</item>
+        <item>Napoli</item>
+        <item>Nebraska</item>
+        <item>nylatin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>New England</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
+        <item>New York City English</item>
+        <item>Nice</item>
+        <item>nigeriansk pidgin</item>
+        <item>Nord-Afrika</item>
+        <item>Nord-Carolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzema</item>
+        <item>Ohio</item>
+        <item>Gammelkinesisk</item>
+        <item>norrønt</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pacific Northwest</item>
+        <item>Palo Alto</item>
+        <item>Kirkestaten</item>
+        <item>Paris</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Folkerepublikken Polen</item>
+        <item>Portland</item>
+        <item>Prince Edward Island</item>
+        <item>Salzburg erkebispedømme</item>
+        <item>Princeton</item>
+        <item>Fyrstedømmet Moldavia</item>
+        <item>Preussen</item>
+        <item>punisk</item>
+        <item>Putonghua</item>
+        <item>Republikken Egypt</item>
+        <item>République de Genève</item>
+        <item>Republikken Genova</item>
+        <item>Irland</item>
+        <item>Republikken Venezia</item>
+        <item>Det romerske keiserriket</item>
+        <item>romanés</item>
+        <item>Romanian People\'s Republic</item>
+        <item>Roma</item>
+        <item>Den russiske republikk</item>
+        <item>Sovjet-Russland</item>
+        <item>Russian standard language</item>
+        <item>St. Petersburg</item>
+        <item>Samanidene</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>skotsk</item>
+        <item>Det skotske høylandet</item>
+        <item>Seattle</item>
+        <item>Republikken Syria</item>
+        <item>Seldsjukkriket</item>
+        <item>serbokroatisk</item>
+        <item>De sytten nederlandske provinser</item>
+        <item>slaviske språk</item>
+        <item>slovensk</item>
+        <item>Den sosialistiske føderale republikken Jugoslavia</item>
+        <item>Sør-Amerika</item>
+        <item>Sørøst-Asia</item>
+        <item>De sørlige Nederlandene</item>
+        <item>Det spanske imperiet</item>
+        <item>St. Louis</item>
+        <item>standardtysk</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>Stockholm</item>
+        <item>Sultanatet Egypt</item>
+        <item>Sussex</item>
+        <item>gammelsyrisk</item>
+        <item>Texas</item>
+        <item>Tibet</item>
+        <item>Tokyo</item>
+        <item>Toronto</item>
+        <item>Trinidad og Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>toskansk</item>
+        <item>Tübingen</item>
+        <item>Den ukrainske folkerepublikk</item>
+        <item>Den ukrainske sosialistiske sovjetrepublikk</item>
+        <item>Den forente arabiske republikk</item>
+        <item>De forenede fyrstedømmene Moldavia og Vallakia</item>
+        <item>United Provinces of Central Italy</item>
+        <item>Vancouver</item>
+        <item>venetiansk</item>
+        <item>Venezia</item>
+        <item>Vermont</item>
+        <item>Wien</item>
+        <item>Weimar</item>
+        <item>Vest-Tyskland</item>
+        <item>Det vestlige Han-dynasti</item>
+        <item>Wisconsin</item>
+        <item>Xiang</item>
+        <item>Yorkshire</item>
+        <item>Zhou-dynastiet</item>
+        <item>Zürich</item>
+        <item>aktivist</item>
+        <item>admiral</item>
+        <item>reklamearbeider</item>
+        <item>flyger</item>
+        <item>ambassadør</item>
+        <item>anarkist</item>
+        <item>animatør</item>
+        <item>antropolog</item>
+        <item>aforismeforfatter</item>
+        <item>apologet</item>
+        <item>arkeolog</item>
+        <item>arkitekt</item>
+        <item>CAD-tegner, arkitektur</item>
+        <item>arkitekturhistoriker</item>
+        <item>arkitekturteoretiker</item>
+        <item>kunstsamler</item>
+        <item>kunstkritiker</item>
+        <item>kunsthistoriker</item>
+        <item>kunstteoretiker</item>
+        <item>astrolog</item>
+        <item>astronom</item>
+        <item>astrofysiker</item>
+        <item>idrettsutøver</item>
+        <item>bandleder</item>
+        <item>bankier</item>
+        <item>skrankeadvokat</item>
+        <item>biokjemiker</item>
+        <item>biolog</item>
+        <item>bokhandler</item>
+        <item>botaniker</item>
+        <item>bedriftsrådgiver</item>
+        <item>bedriftsleder</item>
+        <item>bedriftsleder</item>
+        <item>kalligraf</item>
+        <item>karikaturtegner</item>
+        <item>keramiker</item>
+        <item>kjemiker</item>
+        <item>administrerende direktør</item>
+        <item>koreograf</item>
+        <item>krønikeskriver</item>
+        <item>kirkehistoriker</item>
+        <item>offentlig tjenesteperson</item>
+        <item>klassisk komponist</item>
+        <item>klassisk filolog</item>
+        <item>klassisk filolog</item>
+        <item>geistlig</item>
+        <item>klimaaktivist</item>
+        <item>samler</item>
+        <item>eventyrsamler</item>
+        <item>komiker</item>
+        <item>dirigent</item>
+        <item>naturverner</item>
+        <item>korrespondent</item>
+        <item>kostymedesigner</item>
+        <item>krimforfatter</item>
+        <item>kriminolog</item>
+        <item>kritiker</item>
+        <item>kulturviter</item>
+        <item>kurator</item>
+        <item>danser</item>
+        <item>designer</item>
+        <item>dissident</item>
+        <item>dosent</item>
+        <item>dokumentarfilmskaper</item>
+        <item>tegner</item>
+        <item>økolog</item>
+        <item>økonomisk historiker</item>
+        <item>economic journalist</item>
+        <item>redaktør</item>
+        <item>lærer</item>
+        <item>elegiker</item>
+        <item>miljøverner</item>
+        <item>kunnskapsteoretiker</item>
+        <item>raderer</item>
+        <item>etnolog</item>
+        <item>etolog</item>
+        <item>evangelist</item>
+        <item>evolusjonsbiolog</item>
+        <item>kurator</item>
+        <item>eksistentialistisk terapeut</item>
+        <item>fabulist</item>
+        <item>fantasy-forfatter</item>
+        <item>feminist</item>
+        <item>filmskuespiller</item>
+        <item>filmkritiker</item>
+        <item>filmskaper</item>
+        <item>investor</item>
+        <item>folklorist</item>
+        <item>utenrikskorrespondent</item>
+        <item>grunnlegger</item>
+        <item>futurolog</item>
+        <item>genetiker</item>
+        <item>geograf</item>
+        <item>geolog</item>
+        <item>geopolitiker</item>
+        <item>guvernante</item>
+        <item>grafiker</item>
+        <item>grafisk designer</item>
+        <item>gitarist</item>
+        <item>cembalist</item>
+        <item>religionshistoriker</item>
+        <item>moderne historiker</item>
+        <item>menneskerettsaktivist</item>
+        <item>humorist</item>
+        <item>jazzmusiker</item>
+        <item>dommer</item>
+        <item>leksikograf</item>
+        <item>bibliotekar</item>
+        <item>litteraturredaktør</item>
+        <item>litteraturhistoriker</item>
+        <item>litograf</item>
+        <item>logiker</item>
+        <item>magazine writer</item>
+        <item>trollperson</item>
+        <item>næringslivsleder</item>
+        <item>mangaartist</item>
+        <item>medisinsk forfatter</item>
+        <item>middelalderitaliensk</item>
+        <item>middelalderlatin</item>
+        <item>middelalderhistoriker</item>
+        <item>memoarforfatter</item>
+        <item>handelsmann</item>
+        <item>militærhistoriker</item>
+        <item>militært personell</item>
+        <item>misjonær</item>
+        <item>modell</item>
+        <item>molekylærbiolog</item>
+        <item>munk</item>
+        <item>fjellklatrer</item>
+        <item>arrangør</item>
+        <item>musikkritiker</item>
+        <item>musikkpedagog</item>
+        <item>musikkhistoriker</item>
+        <item>musikkjournalist</item>
+        <item>musikkteoretiker</item>
+        <item>musikkforsker</item>
+        <item>mykolog</item>
+        <item>mystiker</item>
+        <item>mytograf</item>
+        <item>naturviter</item>
+        <item>sjøoffiser</item>
+        <item>nevroviter</item>
+        <item>kjernefysiker</item>
+        <item>okkultist</item>
+        <item>operasanger</item>
+        <item>opinion journalist</item>
+        <item>orator</item>
+        <item>organist</item>
+        <item>orientalist</item>
+        <item>ornitolog</item>
+        <item>protestantisk prest</item>
+        <item>pastor</item>
+        <item>mesén</item>
+        <item>fredsaktivist</item>
+        <item>barnelege</item>
+        <item>tegneserietegner</item>
+        <item>farmasøyt</item>
+        <item>filantrop</item>
+        <item>filolog</item>
+        <item>vitenskapsteoretiker</item>
+        <item>fotojournalist</item>
+        <item>medisinsk forfatter</item>
+        <item>fysiolog</item>
+        <item>pianist</item>
+        <item>picture book writer</item>
+        <item>dikterjurist</item>
+        <item>polfarer</item>
+        <item>politisk aktivist</item>
+        <item>statsviter</item>
+        <item>politisk skribent</item>
+        <item>frimerkekunstner</item>
+        <item>predikant</item>
+        <item>arrangementvert</item>
+        <item>prest</item>
+        <item>grunnskolelærer</item>
+        <item>grafiker</item>
+        <item>programmerer</item>
+        <item>psykoanalytiker</item>
+        <item>offentlig person</item>
+        <item>kommentator</item>
+        <item>rabbiner</item>
+        <item>radioprogramleder</item>
+        <item>plateprodusent</item>
+        <item>plateartist</item>
+        <item>religionsviter</item>
+        <item>renaissance Latin</item>
+        <item>reporter</item>
+        <item>forsker</item>
+        <item>motstandskjemper</item>
+        <item>revolusjonær</item>
+        <item>sjømann</item>
+        <item>salongvertinne</item>
+        <item>satirical novelist</item>
+        <item>scenograf</item>
+        <item>lærd</item>
+        <item>skolelærer</item>
+        <item>vitenskapsjournalist</item>
+        <item>billedhugger</item>
+        <item>ungdomsskolelærer</item>
+        <item>seksualpedagog</item>
+        <item>sanger</item>
+        <item>sanger og låtskriver</item>
+        <item>samfunnskritiker</item>
+        <item>samfunnsviter</item>
+        <item>sosionom</item>
+        <item>programvareutvikler</item>
+        <item>låtskriver</item>
+        <item>spion</item>
+        <item>teaterskuespiller</item>
+        <item>statsmann</item>
+        <item>statistiker</item>
+        <item>revisor</item>
+        <item>strateg</item>
+        <item>gateartist</item>
+        <item>kirurg</item>
+        <item>fjernsynsskuespiller</item>
+        <item>TV-regissør</item>
+        <item>TV-programleder</item>
+        <item>theatre designer</item>
+        <item>sceneinstruktør</item>
+        <item>teatersjef</item>
+        <item>teaterviter</item>
+        <item>teoretisk fysiker</item>
+        <item>fagforeningsperson</item>
+        <item>reisende</item>
+        <item>typograf</item>
+        <item>ufolog</item>
+        <item>byplanlegger</item>
+        <item>fiolinist</item>
+        <item>billedkunstner</item>
+        <item>kvinnesaksforkjemper</item>
+        <item>globetrotter</item>
     </string-array>
 </resources>

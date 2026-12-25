@@ -692,6 +692,8 @@
     <string name="award_won">గెలుపు</string>
     <string name="award_nominated">నామినేషన్</string>
     <string name="award_shortlisted">తుది జాబితాలో</string>
+    <string name="award_longlisted">ప్రాథమిక జాబితాలో</string>
+    <string name="award_listed">జాబితాలో</string>
     <string name="adaptations">అనుసరణలు</string>
     <string name="editions">ఎడిషన్లు</string>
     <string name="characters">పాత్రలు</string>

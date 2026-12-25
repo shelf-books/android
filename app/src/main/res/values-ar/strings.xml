@@ -752,6 +752,8 @@
     <string name="award_won">فوز</string>
     <string name="award_nominated">ترشيح</string>
     <string name="award_shortlisted">القائمة القصيرة</string>
+    <string name="award_longlisted">القائمة الطويلة</string>
+    <string name="award_listed">ضمن القائمة</string>
     <string name="adaptations">الاقتباسات</string>
     <string name="editions">الطبعات</string>
     <string name="characters">الشخصيات</string>

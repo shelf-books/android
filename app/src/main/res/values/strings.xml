@@ -697,6 +697,8 @@
     <string name="award_won">won</string>
     <string name="award_nominated">nominated</string>
     <string name="award_shortlisted">shortlisted</string>
+    <string name="award_longlisted">longlisted</string>
+    <string name="award_listed">listed</string>
     <string name="adaptations">Adaptations</string>
     <string name="editions">Editions</string>
     <string name="characters">Characters</string>

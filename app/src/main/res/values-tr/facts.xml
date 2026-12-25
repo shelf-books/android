@@ -152,5 +152,502 @@
         <item>İskoçya</item>
         <item>Galler</item>
         <item>Kuzey İrlanda</item>
+        <item>13. arrondissement</item>
+        <item>14. arrondissement</item>
+        <item>15. arrondissement</item>
+        <item>16. arrondissement</item>
+        <item>Paris\'in 7. bölgesi</item>
+        <item>Afrika</item>
+        <item>Alaska</item>
+        <item>İskenderiye</item>
+        <item>Amsterdam</item>
+        <item>Antiller Kreolü</item>
+        <item>Appalachian English</item>
+        <item>Aramice</item>
+        <item>Avusturya Arşidüklüğü</item>
+        <item>Arktika</item>
+        <item>Atlanta</item>
+        <item>Atlas Okyanusu</item>
+        <item>Auschwitz toplama kampı</item>
+        <item>Azerbaycan Sovyet Sosyalist Cumhuriyeti</item>
+        <item>Baasçı Suriye</item>
+        <item>Baltimore</item>
+        <item>Barselona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>Kitâb-ı Mukaddes İbranicesi</item>
+        <item>Boston</item>
+        <item>Brandenburg-Prusya</item>
+        <item>Britanya Amerikası</item>
+        <item>Brooklyn</item>
+        <item>Brüksel Şehri</item>
+        <item>Brussels Dutch</item>
+        <item>Bükreş</item>
+        <item>Budapeşte</item>
+        <item>Buenos Aires</item>
+        <item>Kaliforniya</item>
+        <item>Cambridge</item>
+        <item>Kanada İngilizcesi</item>
+        <item>Kanada Fransızcası</item>
+        <item>Çağatayca</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>Çevaca</item>
+        <item>Şikago</item>
+        <item>Çin Sovyet Cumhuriyeti</item>
+        <item>Cisleytanya</item>
+        <item>Antik Atina</item>
+        <item>Nijerya Kolonisi ve Protektorası</item>
+        <item>Colorado</item>
+        <item>Polonya Kongre Krallığı</item>
+        <item>Connecticut</item>
+        <item>Malta Kolonisi</item>
+        <item>Aragon Tacı</item>
+        <item>Kastilya Tacı</item>
+        <item>Kyme</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Hindistan Dominyonu</item>
+        <item>Dublin</item>
+        <item>Bavyera Dükalığı</item>
+        <item>Floransa Dükalığı</item>
+        <item>Milano Dükalığı</item>
+        <item>Parma Dükalığı</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>Saksonya-Weimar-Eisenach</item>
+        <item>Württemberg Dükalığı</item>
+        <item>Erken Modern İngilizce</item>
+        <item>Early Modern Spanish</item>
+        <item>Doğu Almanya</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>Mısır Arapçası</item>
+        <item>Köln Elektörlüğü</item>
+        <item>Saksonya Elektörlüğü</item>
+        <item>Avrupa</item>
+        <item>Exeter</item>
+        <item>Fante lehçesi</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Firenze</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Özgür Danzig Şehri</item>
+        <item>Gaskonca</item>
+        <item>Cenevre</item>
+        <item>Alman Reich</item>
+        <item>Gazne Devleti</item>
+        <item>Gikuyu</item>
+        <item>Altın Sahili</item>
+        <item>Baden Büyük Dukalığı</item>
+        <item>Finlandiya Grandüklüğü</item>
+        <item>Mecklenburg-Schwerin</item>
+        <item>Toskana Büyük Dükalığı</item>
+        <item>Büyük Britanya</item>
+        <item>Guildford</item>
+        <item>Gupta İmparatorluğu</item>
+        <item>Habsburg Monarşisi</item>
+        <item>Halikarnassos</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Icelandic Commonwealth</item>
+        <item>Illinois</item>
+        <item>Ionian League</item>
+        <item>Serbest İrlanda Devleti</item>
+        <item>İstanbul</item>
+        <item>Kudüs</item>
+        <item>Kensington</item>
+        <item>Harkiv</item>
+        <item>Mısır Hidivliği</item>
+        <item>Bavyera Krallığı</item>
+        <item>Kingdom of Croatia</item>
+        <item>Danimarka</item>
+        <item>Mısır Krallığı</item>
+        <item>Hannover Krallığı</item>
+        <item>İrlanda Krallığı</item>
+        <item>Lombardiya-Venedik Krallığı</item>
+        <item>Karadağ Krallığı</item>
+        <item>Napoli Krallığı</item>
+        <item>Northumbria</item>
+        <item>Portekiz Krallığı</item>
+        <item>Romanya Krallığı</item>
+        <item>Sardinya Krallığı</item>
+        <item>Württemberg Krallığı</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>Lakota dili</item>
+        <item>Lozan</item>
+        <item>Levant Arapçası</item>
+        <item>Lizbon</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Londra</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Mağrip Arapçası</item>
+        <item>Maine</item>
+        <item>Mandarin</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Meksiko</item>
+        <item>Orta Doğu</item>
+        <item>Orta Fransızca</item>
+        <item>Orta Yüksek Almanca</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>Yunanca</item>
+        <item>Moskova</item>
+        <item>Münih</item>
+        <item>Midilli</item>
+        <item>Napoli</item>
+        <item>Nebraska</item>
+        <item>Yeni Latince</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Yeni İngiltere</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
+        <item>New York dialect</item>
+        <item>Nice</item>
+        <item>Nigerian Pidgin</item>
+        <item>Kuzey Afrika</item>
+        <item>Kuzey Karolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzema</item>
+        <item>Ohio</item>
+        <item>Eski Çince</item>
+        <item>Eski Norsça</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pasifik Kuzeybatısı</item>
+        <item>Palo Alto</item>
+        <item>Papalık Devleti</item>
+        <item>Paris</item>
+        <item>Pensilvanya</item>
+        <item>Philadelphia</item>
+        <item>Polonya Halk Cumhuriyeti</item>
+        <item>Portland</item>
+        <item>Prens Edward Adası</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Princeton</item>
+        <item>Boğdan Prensliği</item>
+        <item>Prusya</item>
+        <item>Pönce</item>
+        <item>Putonghua</item>
+        <item>Republic of Egypt</item>
+        <item>Cenevre Cumhuriyeti</item>
+        <item>Ceneviz Cumhuriyeti</item>
+        <item>İrlanda</item>
+        <item>Venedik Cumhuriyeti</item>
+        <item>Roma İmparatorluğu</item>
+        <item>Çingenece</item>
+        <item>Romanian People\'s Republic</item>
+        <item>Roma</item>
+        <item>Rusya Cumhuriyeti</item>
+        <item>Russian Socialist Federative Soviet Republic</item>
+        <item>Russian standard language</item>
+        <item>Sankt-Peterburg</item>
+        <item>Samanid Empire</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>İskoçça</item>
+        <item>Kuzey İskoçya</item>
+        <item>Seattle</item>
+        <item>İkinci Suriye Cumhuriyeti</item>
+        <item>Büyük Selçuklu İmparatorluğu</item>
+        <item>Sırp-Hırvatça</item>
+        <item>17 il</item>
+        <item>Slav dilleri</item>
+        <item>Slovence</item>
+        <item>Yugoslavya Sosyalist Federal Cumhuriyeti</item>
+        <item>Güney Amerika</item>
+        <item>Güneydoğu Asya</item>
+        <item>Southern Netherlands</item>
+        <item>İspanyol İmparatorluğu</item>
+        <item>St. Louis</item>
+        <item>Standart Almanca</item>
+        <item>Fransız Şam Devleti</item>
+        <item>State of Greater Lebanon</item>
+        <item>Suriye Devleti</item>
+        <item>Stockholm</item>
+        <item>Mısır Sultanlığı</item>
+        <item>Sussex</item>
+        <item>Süryanice</item>
+        <item>Teksas</item>
+        <item>Tibet</item>
+        <item>Tokyo</item>
+        <item>Toronto</item>
+        <item>Trinidad ve Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>Toskana lehçesi</item>
+        <item>Tübingen</item>
+        <item>Ukrayna Halk Cumhuriyeti</item>
+        <item>Ukrayna Sovyet Sosyalist Cumhuriyeti</item>
+        <item>Birleşik Arap Cumhuriyeti</item>
+        <item>Eflak ve Boğdan Birleşik Prensliği</item>
+        <item>United Provinces of Central Italy</item>
+        <item>Vancouver</item>
+        <item>Venedikçe</item>
+        <item>Venedik</item>
+        <item>Vermont</item>
+        <item>Viyana</item>
+        <item>Weimar</item>
+        <item>Batı Almanya</item>
+        <item>Western Han</item>
+        <item>Wisconsin</item>
+        <item>Xiang Çincesi</item>
+        <item>Yorkshire</item>
+        <item>Zhou Hanedanı</item>
+        <item>Zürih</item>
+        <item>aktivist</item>
+        <item>Oramiral</item>
+        <item>reklamcı</item>
+        <item>pilot</item>
+        <item>büyükelçi</item>
+        <item>anarşist</item>
+        <item>animatör</item>
+        <item>antropolog</item>
+        <item>aforist</item>
+        <item>apologist</item>
+        <item>arkeolog</item>
+        <item>mimar</item>
+        <item>architectural drafter</item>
+        <item>architectural historian</item>
+        <item>architectural theoretician</item>
+        <item>sanat koleksiyoncusu</item>
+        <item>art critic</item>
+        <item>sanat tarihçisi</item>
+        <item>art theorist</item>
+        <item>astrolog</item>
+        <item>astronom</item>
+        <item>astrofizikçi</item>
+        <item>sporcu</item>
+        <item>bandleader</item>
+        <item>bankacı</item>
+        <item>barrister</item>
+        <item>biyokimyacı</item>
+        <item>biyolog</item>
+        <item>bookseller</item>
+        <item>botanikçi</item>
+        <item>İşletme danışmanı</item>
+        <item>business executive</item>
+        <item>business manager</item>
+        <item>kaligraf</item>
+        <item>karikatürist</item>
+        <item>seramikçi</item>
+        <item>kimyager</item>
+        <item>icra kurulu başkanı</item>
+        <item>choreographer</item>
+        <item>vakanüvis</item>
+        <item>church historian</item>
+        <item>memur</item>
+        <item>Klasik müzik bestecisi</item>
+        <item>classical philologist</item>
+        <item>classical scholar</item>
+        <item>cleric</item>
+        <item>climate activist</item>
+        <item>koleksiyoncu</item>
+        <item>collector of fairy tales</item>
+        <item>komedyen</item>
+        <item>orkestra şefi</item>
+        <item>conservationist</item>
+        <item>muhabir</item>
+        <item>kostüm tasarımcısı</item>
+        <item>crime fiction writer</item>
+        <item>cezabilimci</item>
+        <item>eleştirmen</item>
+        <item>cultural studies scholar</item>
+        <item>Küratör</item>
+        <item>dansçı</item>
+        <item>tasarımcı</item>
+        <item>Muhalif</item>
+        <item>doçent</item>
+        <item>Belgeselci</item>
+        <item>Desinatör</item>
+        <item>ecologist</item>
+        <item>economic historian</item>
+        <item>economic journalist</item>
+        <item>Gönüllü Editör</item>
+        <item>eğitimci</item>
+        <item>elegist</item>
+        <item>Çevreci</item>
+        <item>epistemologist</item>
+        <item>etcher</item>
+        <item>etnolog</item>
+        <item>etolojist</item>
+        <item>evangelist</item>
+        <item>evrimsel biyolog</item>
+        <item>exhibition curator</item>
+        <item>existential therapist</item>
+        <item>fabl yazarı</item>
+        <item>fantasy author</item>
+        <item>feminist</item>
+        <item>sinema oyuncusu</item>
+        <item>film eleştirmeni</item>
+        <item>sinema sanatçısı</item>
+        <item>financier</item>
+        <item>halkbilimci</item>
+        <item>foreign correspondent</item>
+        <item>kurucu</item>
+        <item>futurist</item>
+        <item>geneticist</item>
+        <item>coğrafyacı</item>
+        <item>jeolog</item>
+        <item>geopolitical analyst</item>
+        <item>mürebbiye</item>
+        <item>grafik sanatçısı</item>
+        <item>grafik tasarımcı</item>
+        <item>gitarist</item>
+        <item>harpsichordist</item>
+        <item>historian of religion</item>
+        <item>modern zaman tarihçisi</item>
+        <item>insan hakları savunucusu</item>
+        <item>humorist</item>
+        <item>caz müzisyeni</item>
+        <item>hâkim</item>
+        <item>sözlükçü</item>
+        <item>kütüphaneci</item>
+        <item>editör</item>
+        <item>literary historian</item>
+        <item>lithographer</item>
+        <item>logician</item>
+        <item>magazine writer</item>
+        <item>majisyen</item>
+        <item>yönetici</item>
+        <item>mangaka</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>Orta Çağ Latincesi</item>
+        <item>medievalist</item>
+        <item>hatırat</item>
+        <item>tacir</item>
+        <item>military historian</item>
+        <item>askerî personel</item>
+        <item>misyonerlik</item>
+        <item>manken</item>
+        <item>moleküler biyolog</item>
+        <item>keşiş</item>
+        <item>dağcı</item>
+        <item>aranjör</item>
+        <item>music critic</item>
+        <item>müzik öğretmeni</item>
+        <item>music historian</item>
+        <item>music journalist</item>
+        <item>müzik kuramcısı</item>
+        <item>müzikolog</item>
+        <item>mikolojist</item>
+        <item>mystic</item>
+        <item>mythographer</item>
+        <item>naturalist</item>
+        <item>naval officer</item>
+        <item>sinirbilimci</item>
+        <item>nuclear physicist</item>
+        <item>okültist</item>
+        <item>opera sanatçısı</item>
+        <item>opinion journalist</item>
+        <item>hatip</item>
+        <item>organist</item>
+        <item>orientalist</item>
+        <item>Ornitolog</item>
+        <item>rahip</item>
+        <item>pastör</item>
+        <item>mesen</item>
+        <item>peace activist</item>
+        <item>pediyatrist</item>
+        <item>çizer</item>
+        <item>eczacı</item>
+        <item>hayırsever</item>
+        <item>filolog</item>
+        <item>bilim felsefecisi</item>
+        <item>foto muhabiri</item>
+        <item>physician writer</item>
+        <item>physiologist</item>
+        <item>piyanist</item>
+        <item>picture book writer</item>
+        <item>hukukçu şair</item>
+        <item>polar explorer</item>
+        <item>siyasi aktivist</item>
+        <item>siyaset bilimci</item>
+        <item>political writer</item>
+        <item>postage stamp designer</item>
+        <item>vaiz</item>
+        <item>sunucu</item>
+        <item>papaz</item>
+        <item>primary school teacher</item>
+        <item>grafiker</item>
+        <item>bilgisayar programcılığı</item>
+        <item>Psikanalizci</item>
+        <item>halk figürü</item>
+        <item>yorumcu</item>
+        <item>haham</item>
+        <item>radyo sunucusu</item>
+        <item>albüm yapımcısı</item>
+        <item>stüdyo sanatçısı</item>
+        <item>ilahiyat uzmanı</item>
+        <item>renaissance Latin</item>
+        <item>muhabir</item>
+        <item>araştırmacı</item>
+        <item>direniş savaşçısı</item>
+        <item>devrimci</item>
+        <item>denizci</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>tiyatro dekoratörü</item>
+        <item>bilge</item>
+        <item>school teacher</item>
+        <item>science journalist</item>
+        <item>heykeltıraş</item>
+        <item>lise öğretmeni</item>
+        <item>sex educator</item>
+        <item>şarkıcı</item>
+        <item>şarkıcı-şarkı yazarı</item>
+        <item>social critic</item>
+        <item>sosyal bilimci</item>
+        <item>social worker</item>
+        <item>yazılım geliştirici</item>
+        <item>şarkı yazarı</item>
+        <item>ajan</item>
+        <item>tiyatro oyuncusu</item>
+        <item>devlet görevlisi</item>
+        <item>istatistikçi</item>
+        <item>Kanuni denetçi</item>
+        <item>stratejist</item>
+        <item>sokak sanatçısı</item>
+        <item>cerrah</item>
+        <item>dizi oyuncusu</item>
+        <item>televizyon yönetmeni</item>
+        <item>televizyon sunucusu</item>
+        <item>theatre designer</item>
+        <item>tiyatro yönetmeni</item>
+        <item>theatre manager</item>
+        <item>theatrologist</item>
+        <item>teorik fizikçi</item>
+        <item>sendikalist</item>
+        <item>gezgin</item>
+        <item>tipograf</item>
+        <item>ufolog</item>
+        <item>Şehir plancısı</item>
+        <item>kemancı</item>
+        <item>görsel sanatlar sanatçısı</item>
+        <item>women\'s rights activist</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

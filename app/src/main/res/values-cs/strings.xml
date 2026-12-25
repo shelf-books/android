@@ -723,6 +723,8 @@
     <string name="award_won">vítěz</string>
     <string name="award_nominated">nominace</string>
     <string name="award_shortlisted">užší výběr</string>
+    <string name="award_longlisted">širší výběr</string>
+    <string name="award_listed">na seznamu</string>
     <string name="adaptations">Adaptace</string>
     <string name="editions">Vydání</string>
     <string name="characters">Postavy</string>

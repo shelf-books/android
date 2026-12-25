@@ -693,6 +693,8 @@
     <string name="award_won">gewonnen</string>
     <string name="award_nominated">genomineerd</string>
     <string name="award_shortlisted">op de shortlist</string>
+    <string name="award_longlisted">op de longlist</string>
+    <string name="award_listed">op de lijst</string>
     <string name="adaptations">Bewerkingen</string>
     <string name="editions">Edities</string>
     <string name="characters">Personages</string>

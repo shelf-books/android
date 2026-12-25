@@ -152,5 +152,502 @@
         <item>Scotland</item>
         <item>Wales</item>
         <item>Bắc Ireland</item>
+        <item>Quận 13</item>
+        <item>Quận 14</item>
+        <item>Quận 15</item>
+        <item>Quận 16</item>
+        <item>Quận 7</item>
+        <item>châu Phi</item>
+        <item>Alaska</item>
+        <item>Alexandria</item>
+        <item>Amsterdam</item>
+        <item>tiếng lai Ăng-ti</item>
+        <item>Appalachian English</item>
+        <item>tiếng Aram</item>
+        <item>Đại Công quốc Áo</item>
+        <item>vùng Bắc Cực</item>
+        <item>Atlanta</item>
+        <item>Đại Tây Dương</item>
+        <item>Trại tập trung Auschwitz</item>
+        <item>Cộng hòa Xã hội chủ nghĩa Xô viết Azerbaijan</item>
+        <item>Ba\'athist Syria</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>tiếng Hebrew Kinh Thánh</item>
+        <item>Boston</item>
+        <item>Brandenburg-Phổ</item>
+        <item>Mỹ thuộc Anh</item>
+        <item>Brooklyn</item>
+        <item>Bruxelles</item>
+        <item>Brussels Dutch</item>
+        <item>Bucharest</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>California</item>
+        <item>Cambridge</item>
+        <item>tiếng Anh Canada</item>
+        <item>tiếng Pháp Canada</item>
+        <item>Chagatai</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>tiếng Chewa</item>
+        <item>Chicago</item>
+        <item>Cộng hoà Xô viết Trung Hoa</item>
+        <item>Cisleithania</item>
+        <item>Athens</item>
+        <item>Colonial Nigeria</item>
+        <item>Colorado</item>
+        <item>Vương quốc Lập hiến Ba Lan</item>
+        <item>Connecticut</item>
+        <item>Crown Colony of Malta</item>
+        <item>Vương quyền Aragon</item>
+        <item>Vương quyền Castilla</item>
+        <item>Cyme</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Lãnh thổ tự trị Ấn Độ</item>
+        <item>Dublin</item>
+        <item>Công quốc Bavaria</item>
+        <item>Công quốc Firenze</item>
+        <item>Công quốc Milano</item>
+        <item>Công quốc Parma</item>
+        <item>Sachsen-Eisenach</item>
+        <item>Sachsen-Weimar-Eisenach</item>
+        <item>Công quốc Württemberg</item>
+        <item>tiếng Anh cận đại</item>
+        <item>Early Modern Spanish</item>
+        <item>Cộng hòa Dân chủ Đức</item>
+        <item>Đông Hampton</item>
+        <item>Edinburgh</item>
+        <item>tiếng Ả Rập Ai Cập</item>
+        <item>Tuyển hầu quốc Köln</item>
+        <item>Tuyển đế hầu quốc Sachsen</item>
+        <item>châu Âu</item>
+        <item>Exeter</item>
+        <item>Fante</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Firenze</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Thành phố tự do Danzig</item>
+        <item>Tiếng Gascon</item>
+        <item>Genève</item>
+        <item>German Reich</item>
+        <item>Ghaznavid Empire</item>
+        <item>tiếng Gikuyu</item>
+        <item>Gold Coast Colony</item>
+        <item>Đại Công quốc Baden</item>
+        <item>Đại Công quốc Phần Lan</item>
+        <item>Đại công quốc Mecklenburg-Schwerin</item>
+        <item>Đại công quốc Toscana</item>
+        <item>Đảo Anh</item>
+        <item>Guildford</item>
+        <item>Đế quốc Gupta</item>
+        <item>Quân chủ Habsburg</item>
+        <item>Halicarnassus</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Icelandic Commonwealth</item>
+        <item>Illinois</item>
+        <item>Ionian League</item>
+        <item>Nhà nước tự do Ireland</item>
+        <item>Istanbul</item>
+        <item>Jerusalem</item>
+        <item>Kensington</item>
+        <item>Kharkiv</item>
+        <item>Thời kỳ Khedive của Ai Cập</item>
+        <item>Vương quốc Bayern</item>
+        <item>Kingdom of Croatia</item>
+        <item>Vương quốc Đan Mạch</item>
+        <item>Vương quốc Ai Cập</item>
+        <item>Vương quốc Hannover</item>
+        <item>Vương quốc Ireland</item>
+        <item>Vương quốc Lombardo–Veneto</item>
+        <item>Vương quốc Montenegro</item>
+        <item>Vương quốc Napoli</item>
+        <item>Vương quốc Northumbria</item>
+        <item>Vương quốc Bồ Đào Nha</item>
+        <item>Vương quốc România</item>
+        <item>Vương quốc Sardigna</item>
+        <item>Vương quốc Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>tiếng Lakota</item>
+        <item>Lausanne</item>
+        <item>Tiếng Ả Rập Levant</item>
+        <item>Lisboa</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Luân Đôn</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>tiếng Ả Rập Maghreb</item>
+        <item>Maine</item>
+        <item>Quan thoại</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Thành phố México</item>
+        <item>Trung Đông</item>
+        <item>tiếng Pháp trung đại</item>
+        <item>tiếng Đức trung kỳ trung cổ</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>tiếng Hy Lạp hiện đại</item>
+        <item>Moskva</item>
+        <item>München</item>
+        <item>Mytilene</item>
+        <item>Napoli</item>
+        <item>Nebraska</item>
+        <item>Neo-Latin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Tân Anh</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>Thành phố New York</item>
+        <item>New York dialect</item>
+        <item>Nice</item>
+        <item>Pidgin Nigeria</item>
+        <item>Bắc Phi</item>
+        <item>Bắc Carolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>Nzema</item>
+        <item>Ohio</item>
+        <item>tiếng Hán thượng cổ</item>
+        <item>tiếng Bắc Âu cổ</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Tây Bắc Thái Bình Dương</item>
+        <item>Palo Alto</item>
+        <item>Lãnh địa Giáo hoàng</item>
+        <item>Paris</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Cộng hòa Nhân dân Ba Lan</item>
+        <item>Portland</item>
+        <item>Đảo Hoàng tử Edward</item>
+        <item>Giáo phận vương quyền Salzburg</item>
+        <item>Princeton</item>
+        <item>Công quốc Moldavia</item>
+        <item>Phổ</item>
+        <item>Punic</item>
+        <item>Putonghua</item>
+        <item>Republic of Egypt</item>
+        <item>Republic of Geneva</item>
+        <item>Cộng hòa Genova</item>
+        <item>Ireland</item>
+        <item>Cộng hòa Venezia</item>
+        <item>Đế quốc La Mã</item>
+        <item>tiếng Digan</item>
+        <item>Cộng hòa Nhân dân România</item>
+        <item>Roma</item>
+        <item>Cộng hòa Nga</item>
+        <item>Nga Xô viết</item>
+        <item>Russian standard language</item>
+        <item>Sankt-Peterburg</item>
+        <item>Samanid Empire</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>tiếng Scots</item>
+        <item>Scottish Highlands</item>
+        <item>Seattle</item>
+        <item>Cộng hòa Syria</item>
+        <item>Đế quốc Seljuk</item>
+        <item>tiếng Serbia-Croatia</item>
+        <item>Seventeen Provinces</item>
+        <item>ngữ tộc Slav</item>
+        <item>tiếng Slovene</item>
+        <item>Cộng hòa Liên bang Xã hội chủ nghĩa Nam Tư</item>
+        <item>Nam Mỹ</item>
+        <item>Đông Nam Á</item>
+        <item>Nam Nederlanden</item>
+        <item>Đế quốc Tây Ban Nha</item>
+        <item>St. Louis</item>
+        <item>Tiếng Đức chuẩn</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>Quốc gia Syria</item>
+        <item>Stockholm</item>
+        <item>Vương quốc Hồi giáo Ai Cập</item>
+        <item>Sussex</item>
+        <item>tiếng Syriac</item>
+        <item>Texas</item>
+        <item>Tây Tạng</item>
+        <item>Tokyo</item>
+        <item>Toronto</item>
+        <item>Trinidad và Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>Phương ngữ Tuscan</item>
+        <item>Tübingen</item>
+        <item>Cộng hòa Nhân dân Ukraina</item>
+        <item>Cộng hòa Xã hội chủ nghĩa Xô viết Ukraina</item>
+        <item>Cộng hòa Ả Rập Thống nhất</item>
+        <item>Thân vương quốc Liên hiệp</item>
+        <item>United Provinces of Central Italy</item>
+        <item>Vancouver</item>
+        <item>tiếng Venezia</item>
+        <item>Venezia</item>
+        <item>Vermont</item>
+        <item>Viên</item>
+        <item>Weimar</item>
+        <item>Tây Đức</item>
+        <item>Tây Hán</item>
+        <item>Wisconsin</item>
+        <item>tiếng Tương</item>
+        <item>Yorkshire</item>
+        <item>nhà Chu</item>
+        <item>Zürich</item>
+        <item>nhà hoạt động</item>
+        <item>đô đốc</item>
+        <item>advertising person</item>
+        <item>phi công</item>
+        <item>đại sứ</item>
+        <item>anarchist</item>
+        <item>nghệ sĩ diễn hoạt</item>
+        <item>nhà nhân chủng học</item>
+        <item>nhà cách ngôn</item>
+        <item>apologist</item>
+        <item>nhà khảo cổ học</item>
+        <item>kiến trúc sư</item>
+        <item>họa viên kiến trúc</item>
+        <item>architectural historian</item>
+        <item>architectural theoretician</item>
+        <item>nhà sưu tập nghệ thuật</item>
+        <item>nhà phê bình nghệ thuật</item>
+        <item>nhà sử học nghệ thuật</item>
+        <item>nhà lý thuyết nghệ thuật</item>
+        <item>chiêm tinh gia</item>
+        <item>nhà thiên văn học</item>
+        <item>astrophysicist</item>
+        <item>vận động viên</item>
+        <item>người chỉ huy dàn nhạc</item>
+        <item>chủ ngân hàng</item>
+        <item>luật sư tranh tụng</item>
+        <item>nhà hóa sinh</item>
+        <item>nhà sinh học</item>
+        <item>người bán sách</item>
+        <item>nhà thực vật học</item>
+        <item>business consultant</item>
+        <item>lãnh đạo doanh nghiệp</item>
+        <item>người quản lý kinh doanh</item>
+        <item>thư pháp gia</item>
+        <item>họa sĩ biếm họa</item>
+        <item>nghệ sĩ gốm</item>
+        <item>nhà hóa học</item>
+        <item>tổng giám đốc điều hành</item>
+        <item>biên đạo múa</item>
+        <item>người ghi chép biên niên sử</item>
+        <item>church historian</item>
+        <item>công chức</item>
+        <item>nhà soạn nhạc cổ điển</item>
+        <item>classical philologist</item>
+        <item>học giả cổ điển</item>
+        <item>giáo sĩ</item>
+        <item>climate activist</item>
+        <item>nhà sưu tầm</item>
+        <item>nhà sưu tập truyện cổ tích</item>
+        <item>diễn viên hài</item>
+        <item>nhạc trưởng</item>
+        <item>conservationist</item>
+        <item>phóng viên hiện trường</item>
+        <item>nhà thiết kế phục trang</item>
+        <item>crime fiction writer</item>
+        <item>criminologist</item>
+        <item>nhà phê bình</item>
+        <item>nhà nghiên cứu văn hóa</item>
+        <item>người giám tuyển</item>
+        <item>vũ công</item>
+        <item>nhà thiết kế</item>
+        <item>người bất đồng chính kiến</item>
+        <item>giảng viên</item>
+        <item>nhà làm phim tài liệu</item>
+        <item>người phác họa</item>
+        <item>nhà sinh thái học</item>
+        <item>nhà sử học kinh tế</item>
+        <item>economic journalist</item>
+        <item>biên tập viên đóng góp</item>
+        <item>nhà sư phạm</item>
+        <item>elegist</item>
+        <item>nhà môi trường học</item>
+        <item>nhà nhận thức luận</item>
+        <item>thợ khắc</item>
+        <item>ethnologist</item>
+        <item>ethologist</item>
+        <item>evangelist</item>
+        <item>evolutionary biologist</item>
+        <item>người phụ trách triển lãm</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>fantasy author</item>
+        <item>Người hoạt động vì nữ quyền</item>
+        <item>diễn viên điện ảnh</item>
+        <item>nhà phê bình phim</item>
+        <item>nhà làm phim</item>
+        <item>financier</item>
+        <item>nhà văn học dân gian</item>
+        <item>foreign correspondent</item>
+        <item>người sáng lập</item>
+        <item>futurist</item>
+        <item>geneticist</item>
+        <item>nhà địa lý</item>
+        <item>nhà địa chất học</item>
+        <item>nhà phân tích địa chính trị</item>
+        <item>phó mẫu</item>
+        <item>nghệ sĩ đồ họa</item>
+        <item>nhà thiết kế đồ họa</item>
+        <item>cầm thủ guitar</item>
+        <item>nghệ sĩ đàn harpsichord</item>
+        <item>historian of religion</item>
+        <item>historian of the modern period</item>
+        <item>nhà hoạt động nhân quyền</item>
+        <item>người hài hước</item>
+        <item>nhạc sĩ nhạc jazz</item>
+        <item>thẩm phán</item>
+        <item>người biên soạn từ điển</item>
+        <item>thủ thư</item>
+        <item>biên tập viên văn học</item>
+        <item>nhà lịch sử văn học</item>
+        <item>nghệ sĩ in thạch bản</item>
+        <item>logician</item>
+        <item>magazine writer</item>
+        <item>magician</item>
+        <item>giám đốc</item>
+        <item>mangaka</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>medieval Latin</item>
+        <item>nhà Trung Cổ học</item>
+        <item>người viết hồi ký</item>
+        <item>thương gia</item>
+        <item>nhà sử học quân sự</item>
+        <item>quân nhân</item>
+        <item>nhà truyền giáo</item>
+        <item>người mẫu</item>
+        <item>molecular biologist</item>
+        <item>tu sĩ</item>
+        <item>mountaineer</item>
+        <item>nghệ sĩ cải biên nhạc</item>
+        <item>nhà phê bình âm nhạc</item>
+        <item>giáo viên âm nhạc</item>
+        <item>nhà sử học âm nhạc</item>
+        <item>music journalist</item>
+        <item>nhà lý luận âm nhạc</item>
+        <item>nhà âm nhạc học</item>
+        <item>nhà nấm học</item>
+        <item>thần bí</item>
+        <item>nhà thần thoại học</item>
+        <item>nhà tự nhiên học</item>
+        <item>sĩ quan hải quân</item>
+        <item>neuroscientist</item>
+        <item>nuclear physicist</item>
+        <item>nhà huyền bí học</item>
+        <item>ca sĩ opera</item>
+        <item>opinion journalist</item>
+        <item>nhà hùng biện</item>
+        <item>nghệ sĩ đàn organ</item>
+        <item>nhà Đông phương học</item>
+        <item>nhà điểu học</item>
+        <item>parson</item>
+        <item>mục sư</item>
+        <item>người bảo trợ nghệ thuật</item>
+        <item>nhà hoạt động vì hòa bình</item>
+        <item>bác sĩ nhi khoa</item>
+        <item>penciller</item>
+        <item>dược sĩ</item>
+        <item>nhà từ thiện</item>
+        <item>nhà ngữ văn</item>
+        <item>nhà triết học khoa học</item>
+        <item>phóng viên ảnh</item>
+        <item>tác giả bác sĩ</item>
+        <item>nhà sinh lý học</item>
+        <item>nghệ sĩ dương cầm</item>
+        <item>picture book writer</item>
+        <item>nhà thơ luật học</item>
+        <item>polar explorer</item>
+        <item>nhà hoạt động chính trị</item>
+        <item>nhà khoa học chính trị</item>
+        <item>nhà văn chính trị</item>
+        <item>thiết kế tem</item>
+        <item>nhà thuyết giáo</item>
+        <item>người dẫn chương trình</item>
+        <item>tư tế</item>
+        <item>primary school teacher</item>
+        <item>thợ in bản khắc</item>
+        <item>lập trình viên</item>
+        <item>psychoanalyst</item>
+        <item>nhân vật công chúng</item>
+        <item>nhà phân tích</item>
+        <item>rabbi</item>
+        <item>nhân vật phát thanh</item>
+        <item>nhà sản xuất âm nhạc</item>
+        <item>nghệ sĩ thu âm</item>
+        <item>học giả tôn giáo học</item>
+        <item>renaissance Latin</item>
+        <item>phóng viên</item>
+        <item>nhà nghiên cứu</item>
+        <item>resistance fighter</item>
+        <item>nhà cách mạng</item>
+        <item>thủy thủ viễn dương</item>
+        <item>salonnière</item>
+        <item>satirical novelist</item>
+        <item>nhà thiết kế bối cảnh</item>
+        <item>người uyên bác</item>
+        <item>giáo viên nhà trường</item>
+        <item>science journalist</item>
+        <item>nhà điêu khắc</item>
+        <item>giáo viên trung học</item>
+        <item>sex educator</item>
+        <item>ca sĩ</item>
+        <item>ca sĩ kiêm sáng tác nhạc</item>
+        <item>social critic</item>
+        <item>nhà khoa học xã hội</item>
+        <item>social worker</item>
+        <item>nhà phát triển phần mềm</item>
+        <item>nhạc sĩ sáng tác bài hát</item>
+        <item>gián điệp</item>
+        <item>diễn viên sân khấu</item>
+        <item>chính trị gia</item>
+        <item>nhà thống kê</item>
+        <item>statutory auditor</item>
+        <item>chiến lược gia</item>
+        <item>nghệ sĩ đường phố</item>
+        <item>bác sĩ phẫu thuật</item>
+        <item>diễn viên truyền hình</item>
+        <item>đạo diễn truyền hình</item>
+        <item>người dẫn chương trình truyền hình</item>
+        <item>nhà thiết kế rạp hát</item>
+        <item>đạo diễn sân khấu</item>
+        <item>quản lý rạp hát</item>
+        <item>theatrologist</item>
+        <item>nhà vật lý lý thuyết</item>
+        <item>trade unionist</item>
+        <item>nhà lữ hành</item>
+        <item>type designer</item>
+        <item>nhà nghiên cứu UFO</item>
+        <item>nhà quy hoạch đô thị</item>
+        <item>nghệ sĩ vĩ cầm</item>
+        <item>nghệ sĩ tạo hình</item>
+        <item>nhà hoạt động nữ quyền</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

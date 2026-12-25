@@ -152,5 +152,502 @@
         <item>סקוטלנד</item>
         <item>ויילס</item>
         <item>צפון אירלנד</item>
+        <item>הרובע השלושה-עשר של פריז</item>
+        <item>הרובע הארבעה-עשר של פריז</item>
+        <item>הרובע החמישה-עשר של פריז</item>
+        <item>הרובע השישה-עשר של פריז</item>
+        <item>הרובע השביעי של פריז</item>
+        <item>אפריקה</item>
+        <item>אלסקה</item>
+        <item>אלכסנדריה</item>
+        <item>אמסטרדם</item>
+        <item>קריאולית אנטילית</item>
+        <item>אנגלית אפלצ\'ית</item>
+        <item>ארמית</item>
+        <item>ארכידוכסות אוסטריה</item>
+        <item>האזור הארקטי</item>
+        <item>אטלנטה</item>
+        <item>האוקיינוס האטלנטי</item>
+        <item>אושוויץ</item>
+        <item>הרפובליקה הסובייטית הסוציאליסטית של אזרבייג\'ן</item>
+        <item>סוריה בתקופת שלטון הבעת\'</item>
+        <item>בולטימור</item>
+        <item>ברצלונה</item>
+        <item>בל אייר</item>
+        <item>ברקלי</item>
+        <item>ברקשייר</item>
+        <item>ברלין</item>
+        <item>Bernese German</item>
+        <item>בת\'סדה</item>
+        <item>בוורלי הילס</item>
+        <item>עברית מקראית</item>
+        <item>בוסטון</item>
+        <item>ברנדנבורג-פרוסיה</item>
+        <item>אמריקה הבריטית</item>
+        <item>ברוקלין</item>
+        <item>בריסל</item>
+        <item>Brussels Dutch</item>
+        <item>בוקרשט</item>
+        <item>בודפשט</item>
+        <item>בואנוס איירס</item>
+        <item>קליפורניה</item>
+        <item>קיימברידג\'</item>
+        <item>אנגלית קנדית</item>
+        <item>צרפתית קנדית</item>
+        <item>טורקית צ\'אגאטאי</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>צ\'ואה</item>
+        <item>שיקגו</item>
+        <item>הרפובליקה הסובייטית הסינית</item>
+        <item>ציסלייטניה</item>
+        <item>אתונה העתיקה</item>
+        <item>ניגריה הקולוניאלית</item>
+        <item>קולורדו</item>
+        <item>פולין הקונגרסאית</item>
+        <item>קונטיקט</item>
+        <item>מלטה הבריטית</item>
+        <item>כתר אראגון</item>
+        <item>כתר קסטיליה</item>
+        <item>קימה</item>
+        <item>דייטון</item>
+        <item>דרי</item>
+        <item>דבון</item>
+        <item>הדומיניון של הודו</item>
+        <item>דבלין</item>
+        <item>דוכסות בוואריה</item>
+        <item>דוכסות פירנצה</item>
+        <item>דוכסות מילאנו</item>
+        <item>דוכסות פארמה</item>
+        <item>דוכסות סקסוניה-אייזנך</item>
+        <item>הדוכסות הגדולה של סקסוניה-ויימאר-אייזנך</item>
+        <item>דוכסות וירטמברג</item>
+        <item>אנגלית מודרנית מוקדמת</item>
+        <item>ספרדית אמצעית</item>
+        <item>גרמניה המזרחית</item>
+        <item>East Hampton</item>
+        <item>אדינבורו</item>
+        <item>ערבית מצרית</item>
+        <item>נסיכות הבוחר מקלן</item>
+        <item>נסיכות הבוחר מסקסוניה</item>
+        <item>אירופה</item>
+        <item>אקסטר</item>
+        <item>Fante</item>
+        <item>הרפובליקה הפדרלית הסוציאליסטית של יוגוסלביה</item>
+        <item>פירנצה</item>
+        <item>פלורידה</item>
+        <item>פורט וורת\'</item>
+        <item>העיר החופשית דנציג</item>
+        <item>Gascon</item>
+        <item>ז\'נבה</item>
+        <item>הרייך הגרמני</item>
+        <item>האימפריה הע\'זנווית</item>
+        <item>קיקויו</item>
+        <item>חוף הזהב</item>
+        <item>הדוכסות הגדולה של באדן</item>
+        <item>הדוכסות הגדולה של פינלנד</item>
+        <item>הדוכסות הגדולה של מקלנבורג-שוורין</item>
+        <item>הדוכסות הגדולה של טוסקנה</item>
+        <item>בריטניה הגדולה</item>
+        <item>גילדפורד</item>
+        <item>ממלכת גופטה</item>
+        <item>ממלכת הבסבורג</item>
+        <item>הליקרנסוס</item>
+        <item>המבורג</item>
+        <item>המפסטד</item>
+        <item>הנובר</item>
+        <item>הוליווד</item>
+        <item>Icelandic Commonwealth</item>
+        <item>אילינוי</item>
+        <item>הליגה האיונית</item>
+        <item>מדינת אירלנד החופשית</item>
+        <item>איסטנבול</item>
+        <item>ירושלים</item>
+        <item>קנזינגטון</item>
+        <item>חרקיב</item>
+        <item>ח\'דיוות מצרים</item>
+        <item>ממלכת בוואריה</item>
+        <item>ממלכת קרואטיה</item>
+        <item>ממלכת דנמרק</item>
+        <item>ממלכת מצרים</item>
+        <item>ממלכת הנובר</item>
+        <item>ממלכת אירלנד</item>
+        <item>ממלכת לומברדיה-ונציה</item>
+        <item>ממלכת מונטנגרו</item>
+        <item>ממלכת נאפולי</item>
+        <item>ממלכת נורת\'מבריה</item>
+        <item>ממלכת פורטוגל</item>
+        <item>ממלכת רומניה</item>
+        <item>ממלכת סרדיניה</item>
+        <item>ממלכת וירטמברג</item>
+        <item>לה חויה</item>
+        <item>Laarbeek</item>
+        <item>לקוטה</item>
+        <item>לוזאן</item>
+        <item>ערבית לבנטינית</item>
+        <item>ליסבון</item>
+        <item>ליטל רוק</item>
+        <item>ליברפול</item>
+        <item>לונדון</item>
+        <item>לוס אנג\'לס</item>
+        <item>לואיזיאנה</item>
+        <item>מדריד</item>
+        <item>ערבית צפון-אפריקנית</item>
+        <item>מיין</item>
+        <item>מנדרינית</item>
+        <item>מנהטן</item>
+        <item>Mars</item>
+        <item>מרילנד</item>
+        <item>מסצ\'וסטס</item>
+        <item>מקסיקו סיטי</item>
+        <item>המזרח התיכון</item>
+        <item>צרפתית של ימי הביניים</item>
+        <item>גרמנית עילית תיכונה</item>
+        <item>מילאנו</item>
+        <item>מיניאפוליס</item>
+        <item>מינסוטה</item>
+        <item>מינסק</item>
+        <item>מיסיסיפי</item>
+        <item>יוונית מודרנית</item>
+        <item>מוסקבה</item>
+        <item>מינכן</item>
+        <item>מיטילנה</item>
+        <item>נאפולי</item>
+        <item>נברסקה</item>
+        <item>לטינית חדשה</item>
+        <item>ניי-סיר-סן</item>
+        <item>נבדה</item>
+        <item>ניו אינגלנד</item>
+        <item>ניו המפשייר</item>
+        <item>ניו הייבן</item>
+        <item>ניו ג\'רזי</item>
+        <item>ניו מקסיקו</item>
+        <item>ניו יורק</item>
+        <item>New York dialect</item>
+        <item>ניס</item>
+        <item>פידג\'ין ניגרי</item>
+        <item>צפון אפריקה</item>
+        <item>קרוליינה הצפונית</item>
+        <item>נורת\'האמפטון</item>
+        <item>נוריץ\'</item>
+        <item>Nzema</item>
+        <item>אוהיו</item>
+        <item>סינית עתיקה</item>
+        <item>נורדית עתיקה</item>
+        <item>אורגון</item>
+        <item>אוקספורד</item>
+        <item>אזור הפסיפיק נורת\' וסט</item>
+        <item>פאלו אלטו</item>
+        <item>מדינת האפיפיור</item>
+        <item>פריז</item>
+        <item>פנסילבניה</item>
+        <item>פילדלפיה</item>
+        <item>הרפובליקה העממית הפולנית</item>
+        <item>פורטלנד</item>
+        <item>אי הנסיך אדוארד</item>
+        <item>בישופות זלצבורג</item>
+        <item>פרינסטון</item>
+        <item>נסיכות מולדובה</item>
+        <item>פרוסיה</item>
+        <item>פונית</item>
+        <item>פוטונגחווה</item>
+        <item>רפובליקת מצרים</item>
+        <item>רפובליקת ז\'נבה</item>
+        <item>הרפובליקה של ג\'נובה</item>
+        <item>אירלנד</item>
+        <item>הרפובליקה של ונציה</item>
+        <item>האימפריה הרומית</item>
+        <item>רומאני</item>
+        <item>הרפובליקה העממית הרומנית</item>
+        <item>רומא</item>
+        <item>הרפובליקה הרוסית</item>
+        <item>הרפובליקה הסובייטית הפדרטיבית הסוציאליסטית הרוסית</item>
+        <item>Russian standard language</item>
+        <item>סנקט פטרבורג</item>
+        <item>האימפריה הסמאנית</item>
+        <item>סן דייגו</item>
+        <item>סן פרנסיסקו</item>
+        <item>סנטה מוניקה</item>
+        <item>סקוטית</item>
+        <item>היילנדס</item>
+        <item>סיאטל</item>
+        <item>הרפובליקה הסורית השנייה</item>
+        <item>האימפריה הסלג\'וקית</item>
+        <item>סרבו-קרואטית</item>
+        <item>שבעה-עשר המחוזות</item>
+        <item>שפות סלאביות</item>
+        <item>סלובנית</item>
+        <item>הרפובליקה הפדרלית הסוציאליסטית של יוגוסלביה</item>
+        <item>אמריקה הדרומית</item>
+        <item>דרום-מזרח אסיה</item>
+        <item>ארצות השפלה הדרומיות</item>
+        <item>האימפריה הספרדית</item>
+        <item>סנט לואיס</item>
+        <item>גרמנית תקנית</item>
+        <item>מדינת דמשק</item>
+        <item>מדינת לבנון הגדולה</item>
+        <item>מדינת סוריה</item>
+        <item>סטוקהולם</item>
+        <item>סולטנות מצרים</item>
+        <item>סאסקס</item>
+        <item>סורית</item>
+        <item>טקסס</item>
+        <item>טיבט</item>
+        <item>טוקיו</item>
+        <item>טורונטו</item>
+        <item>טרינידד וטובגו</item>
+        <item>טוסון</item>
+        <item>תוס</item>
+        <item>טוסקנית</item>
+        <item>טיבינגן</item>
+        <item>הרפובליקה העממית של אוקראינה</item>
+        <item>הרפובליקה הסובייטית הסוציאליסטית האוקראינית</item>
+        <item>הרפובליקה הערבית המאוחדת</item>
+        <item>הנסיכויות הרומניות המאוחדות</item>
+        <item>הפרובינציות המאוחדות של מרכז איטליה</item>
+        <item>ונקובר</item>
+        <item>ונטית</item>
+        <item>ונציה</item>
+        <item>ורמונט</item>
+        <item>וינה</item>
+        <item>ויימאר</item>
+        <item>גרמניה המערבית</item>
+        <item>שושלת האן המערבית</item>
+        <item>ויסקונסין</item>
+        <item>שיאנג</item>
+        <item>יורקשייר</item>
+        <item>שושלת ג\'ואו</item>
+        <item>ציריך</item>
+        <item>פעיל חברתי</item>
+        <item>אדמירל</item>
+        <item>פרסומאי</item>
+        <item>טייס</item>
+        <item>שגריר</item>
+        <item>אנרכיסט</item>
+        <item>אנימטור</item>
+        <item>אנתרופולוג</item>
+        <item>אפוריסט</item>
+        <item>אפולוגטיקאי</item>
+        <item>ארכאולוג</item>
+        <item>אדריכל</item>
+        <item>שרטט</item>
+        <item>היסטוריון אדריכלות</item>
+        <item>architectural theoretician</item>
+        <item>אספן אמנות</item>
+        <item>מבקר אמנות</item>
+        <item>היסטוריון אמנות</item>
+        <item>תאורטיקן אמנות</item>
+        <item>אסטרולוג</item>
+        <item>אסטרונום</item>
+        <item>אסטרופיזיקאי</item>
+        <item>ספורטאי</item>
+        <item>מוביל הרכב</item>
+        <item>בנקאי</item>
+        <item>פרקליט</item>
+        <item>ביוכימאי</item>
+        <item>ביולוג</item>
+        <item>מוכר ספרים</item>
+        <item>בוטנאי</item>
+        <item>יועץ עסקי</item>
+        <item>מנהל עסקים</item>
+        <item>מנהל עסקים</item>
+        <item>קליגרף</item>
+        <item>קריקטוריסט</item>
+        <item>אמן קרמיקה</item>
+        <item>כימאי</item>
+        <item>מנהל כללי</item>
+        <item>כוריאוגרף</item>
+        <item>כרוניקן, כתב עיתונאי</item>
+        <item>היסטוריון של הנצרות</item>
+        <item>עובד ציבור</item>
+        <item>מלחין קלאסי</item>
+        <item>פילולוג קלאסי</item>
+        <item>חוקר העת הקלאסית</item>
+        <item>איש דת</item>
+        <item>פעיל אקלים</item>
+        <item>collector</item>
+        <item>אספן אגדות</item>
+        <item>קומיקאי</item>
+        <item>מנצח</item>
+        <item>שמרן טבע</item>
+        <item>כתב חדשות</item>
+        <item>מעצב תלבושות</item>
+        <item>מחבר ספרות פשע</item>
+        <item>קרימינולוג</item>
+        <item>מבקר</item>
+        <item>חוקר לימודי תרבות</item>
+        <item>אוצר</item>
+        <item>רקדן</item>
+        <item>מעצב</item>
+        <item>דיסידנט</item>
+        <item>דוצנט</item>
+        <item>יוצר קולנוע תיעודי</item>
+        <item>שרטט</item>
+        <item>אקולוג</item>
+        <item>היסטוריון כלכלי</item>
+        <item>עיתונאי כלכלה</item>
+        <item>עורך תורם</item>
+        <item>מחנך</item>
+        <item>elegist</item>
+        <item>סביבתן</item>
+        <item>אפיסטמולוג</item>
+        <item>גלופאי</item>
+        <item>ethnologist</item>
+        <item>אתולוג</item>
+        <item>evangelist</item>
+        <item>ביולוג אבולוציוני</item>
+        <item>אוצר תערוכה</item>
+        <item>פסיכיאטר אקזיסטנציאליסטי</item>
+        <item>ממשיל משלים</item>
+        <item>סופר פנטזיה</item>
+        <item>פמיניסט</item>
+        <item>שחקן קולנוע</item>
+        <item>מבקר קולנוע</item>
+        <item>יוצר קולנוע</item>
+        <item>ממונאי</item>
+        <item>פולקלוריסט</item>
+        <item>foreign correspondent</item>
+        <item>מייסד</item>
+        <item>עתידן</item>
+        <item>גנטיקאי</item>
+        <item>גאוגרף</item>
+        <item>גאולוג</item>
+        <item>גאופוליטיקאי</item>
+        <item>מחנכת פרטית</item>
+        <item>גרפיקאי</item>
+        <item>מעצב גרפי</item>
+        <item>גיטריסט</item>
+        <item>נגן צ\'מבלו</item>
+        <item>היסטוריון של הדתות</item>
+        <item>היסטוריון  העת החדשה</item>
+        <item>פעיל זכויות אדם</item>
+        <item>הומוריסטן</item>
+        <item>מוזיקאי ג\'אז</item>
+        <item>שופט</item>
+        <item>מילונאי</item>
+        <item>ספרן</item>
+        <item>עורך ספרותי</item>
+        <item>היסטוריון של הספרות</item>
+        <item>ליתוגרף</item>
+        <item>לוגיקאי</item>
+        <item>magazine writer</item>
+        <item>קוסם</item>
+        <item>מנהל</item>
+        <item>אמן מאנגה</item>
+        <item>כותב רפואי</item>
+        <item>איטלקית של ימי הביניים</item>
+        <item>לטינית של ימי הביניים</item>
+        <item>היסטוריון של ימי הביניים</item>
+        <item>כותב זכרונות</item>
+        <item>סוחר</item>
+        <item>היסטוריון צבאי</item>
+        <item>איש צבא</item>
+        <item>מיסיונר</item>
+        <item>דוגמן</item>
+        <item>ביולוג מולקולרי</item>
+        <item>נזיר</item>
+        <item>מטפס הרים</item>
+        <item>מעבד מוזיקלי</item>
+        <item>מבקר מוזיקה</item>
+        <item>מחנך מוזיקה</item>
+        <item>היסטוריון של המוזיקה</item>
+        <item>עיתונאי מוזיקה</item>
+        <item>תאורטיקאי של המוזיקה</item>
+        <item>מוזיקולוג</item>
+        <item>מיקולוג</item>
+        <item>מיסטיקן</item>
+        <item>מיתוגרף</item>
+        <item>חוקר טבע</item>
+        <item>חובל</item>
+        <item>מדען מוח</item>
+        <item>מדען גרעין</item>
+        <item>occultist</item>
+        <item>זמר אופרה</item>
+        <item>opinion journalist</item>
+        <item>נואם</item>
+        <item>נגן עוגב</item>
+        <item>מזרחן</item>
+        <item>אורניתולוג</item>
+        <item>parson</item>
+        <item>כומר</item>
+        <item>פטרון אמנות</item>
+        <item>פעיל שלום</item>
+        <item>רופא ילדים</item>
+        <item>עפרונאי</item>
+        <item>רוקח</item>
+        <item>נדבן</item>
+        <item>פילולוג</item>
+        <item>פילוסוף של המדע</item>
+        <item>צלם עיתונות</item>
+        <item>רופא סופר</item>
+        <item>פיזיולוג</item>
+        <item>פסנתרן</item>
+        <item>picture book writer</item>
+        <item>משפטן-משורר</item>
+        <item>חוקר קוטב</item>
+        <item>פעיל פוליטי</item>
+        <item>חוקר מדע המדינה</item>
+        <item>סופר פוליטי</item>
+        <item>מעצב בולים</item>
+        <item>דרשן</item>
+        <item>מנחה</item>
+        <item>כהן דת</item>
+        <item>מורה בבית ספר יסודי</item>
+        <item>אמן הדפס</item>
+        <item>מתכנת</item>
+        <item>פסיכואנליטיקאי</item>
+        <item>איש ציבור</item>
+        <item>פרשן</item>
+        <item>רב</item>
+        <item>מגיש רדיו</item>
+        <item>מפיק מוזיקלי</item>
+        <item>אמן הקלטה</item>
+        <item>חוקר דתות</item>
+        <item>לטינית של הרנסאנס</item>
+        <item>כתב</item>
+        <item>חוקר</item>
+        <item>לוחם מחתרת</item>
+        <item>מהפכן</item>
+        <item>ספן</item>
+        <item>בעל סלון ספרותי</item>
+        <item>satirical novelist</item>
+        <item>תפאורן</item>
+        <item>scholar</item>
+        <item>מורה בית ספר</item>
+        <item>עיתונאי מדע</item>
+        <item>פסל</item>
+        <item>מורה בתיכון</item>
+        <item>מחנך מיני</item>
+        <item>זמר</item>
+        <item>זמר-יוצר</item>
+        <item>מבקר חברתי</item>
+        <item>מדען חברתי</item>
+        <item>עובד סוציאלי</item>
+        <item>מפתח תוכנה</item>
+        <item>פזמונאי</item>
+        <item>מרגל</item>
+        <item>שחקן תיאטרון</item>
+        <item>מדינאי</item>
+        <item>סטטיסטיקאי</item>
+        <item>statutory auditor</item>
+        <item>אסטרטג</item>
+        <item>אמן רחוב</item>
+        <item>כירורג</item>
+        <item>שחקן טלוויזיה</item>
+        <item>במאי טלוויזיה</item>
+        <item>מנחה טלוויזיה</item>
+        <item>מעצב תיאטרון</item>
+        <item>במאי תיאטרון</item>
+        <item>מנהל תיאטרון</item>
+        <item>חוקר תיאטרון</item>
+        <item>פיזיקאי תאורטי</item>
+        <item>איש איגוד מקצועי</item>
+        <item>נוסע</item>
+        <item>מעצב גופנים</item>
+        <item>עב\"מולוג</item>
+        <item>מתכנן ערים ואזורים</item>
+        <item>כנר</item>
+        <item>אמן חזותי</item>
+        <item>פעיל זכויות נשים</item>
+        <item>world traveler</item>
     </string-array>
 </resources>

@@ -677,6 +677,8 @@
     <string name="award_won">获奖</string>
     <string name="award_nominated">提名</string>
     <string name="award_shortlisted">入围</string>
+    <string name="award_longlisted">初选入围</string>
+    <string name="award_listed">上榜</string>
     <string name="adaptations">改编作品</string>
     <string name="editions">版本</string>
     <string name="characters">人物</string>

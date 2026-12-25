@@ -152,5 +152,502 @@
         <item>Skotlanti</item>
         <item>Wales</item>
         <item>Pohjois-Irlanti</item>
+        <item>13. arrondissementti</item>
+        <item>14. arrondissementti</item>
+        <item>15. arrondissementti</item>
+        <item>16. arrondissementti</item>
+        <item>7. arrondissementti</item>
+        <item>Afrikka</item>
+        <item>Alaska</item>
+        <item>Aleksandria</item>
+        <item>Amsterdam</item>
+        <item>Antillean Creole</item>
+        <item>Appalachian English</item>
+        <item>aramea</item>
+        <item>Itävallan arkkiherttuakunta</item>
+        <item>arktinen alue</item>
+        <item>Atlanta</item>
+        <item>Atlantin valtameri</item>
+        <item>Auschwitz</item>
+        <item>Azerbaidžanin sosialistinen neuvostotasavalta</item>
+        <item>Syyrian arabitasavalta</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berliini</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>Raamatun heprea</item>
+        <item>Boston</item>
+        <item>Brandenburg-Preussi</item>
+        <item>Brittiläinen Amerikka</item>
+        <item>Brooklyn</item>
+        <item>Bryssel</item>
+        <item>Brussels Dutch</item>
+        <item>Bukarest</item>
+        <item>Budapest</item>
+        <item>Buenos Aires</item>
+        <item>Kalifornia</item>
+        <item>Cambridge</item>
+        <item>kanadanenglanti</item>
+        <item>kanadanranska</item>
+        <item>tšagatai</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>njandža</item>
+        <item>Chicago</item>
+        <item>Kiinan neuvostotasavalta</item>
+        <item>Cisleithania</item>
+        <item>Antiikin Ateena</item>
+        <item>Nigerian siirtomaa ja protektoraatti</item>
+        <item>Colorado</item>
+        <item>Kongressi-Puola</item>
+        <item>Connecticut</item>
+        <item>Maltan kruununsiirtomaa</item>
+        <item>Aragonian kruunu</item>
+        <item>Crown of Castile</item>
+        <item>Kyme</item>
+        <item>Dayton</item>
+        <item>Londonderry</item>
+        <item>Devon</item>
+        <item>Intian dominio</item>
+        <item>Dublin</item>
+        <item>Duchy of Bavaria</item>
+        <item>Firenzen herttuakunta</item>
+        <item>Milanon herttuakunta</item>
+        <item>Parman herttuakunta</item>
+        <item>Duchy of Saxe-Eisenach</item>
+        <item>Duchy of Saxe-Weimar-Eisenach</item>
+        <item>Duchy of Württemberg</item>
+        <item>varhaisuusenglanti</item>
+        <item>Early Modern Spanish</item>
+        <item>Saksan demokraattinen tasavalta</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>egyptinarabia</item>
+        <item>Kölnin vaaliruhtinaskunta</item>
+        <item>Saksin vaaliruhtinaskunta</item>
+        <item>Eurooppa</item>
+        <item>Exeter</item>
+        <item>Fante</item>
+        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Firenze</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Danzigin vapaakaupunki</item>
+        <item>Gascon</item>
+        <item>Geneve</item>
+        <item>Saksan valtakunta</item>
+        <item>Ghaznavidien valtakunta</item>
+        <item>kikuju</item>
+        <item>Kultarannikko</item>
+        <item>Badenin suurherttuakunta</item>
+        <item>Suomen suuriruhtinaskunta</item>
+        <item>Mecklenburg-Schwerinin suurherttuakunta</item>
+        <item>Toscanan suurherttuakunta</item>
+        <item>Iso-Britannia</item>
+        <item>Guildford</item>
+        <item>Gupta-valtakunta</item>
+        <item>Habsburgien monarkia</item>
+        <item>Halikarnassos</item>
+        <item>Hampuri</item>
+        <item>Hampstead</item>
+        <item>Hannover</item>
+        <item>Hollywood</item>
+        <item>Islannin vapaavaltio</item>
+        <item>Illinois</item>
+        <item>Ionian League</item>
+        <item>Irlannin vapaavaltio</item>
+        <item>Istanbul</item>
+        <item>Jerusalem</item>
+        <item>Kensington</item>
+        <item>Harkova</item>
+        <item>Egyptin kedivaatti</item>
+        <item>Baijerin kuningaskunta</item>
+        <item>Kingdom of Croatia</item>
+        <item>Tanskan kuningaskunta</item>
+        <item>Egyptin kuningaskunta</item>
+        <item>Hannoverin kuningaskunta</item>
+        <item>Irlannin kuningaskunta</item>
+        <item>Lombardia-Venetsian kuningaskunta</item>
+        <item>Montenegron kuningaskunta</item>
+        <item>Napolin kuningaskunta</item>
+        <item>Northumbria</item>
+        <item>Portugalin kuningaskunta</item>
+        <item>Romanian kuningaskunta</item>
+        <item>Sardinian kuningaskunta</item>
+        <item>Württembergin kuningaskunta</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>lakota</item>
+        <item>Lausanne</item>
+        <item>Levantine Arabic</item>
+        <item>Lissabon</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Lontoo</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>Maghrebi Arabic</item>
+        <item>Maine</item>
+        <item>mandariinikiina</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>México</item>
+        <item>Lähi-itä</item>
+        <item>keskiranska</item>
+        <item>keskiyläsaksa</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>nykykreikka</item>
+        <item>Moskova</item>
+        <item>München</item>
+        <item>Mytilíni</item>
+        <item>Napoli</item>
+        <item>Nebraska</item>
+        <item>uuslatina</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Uusi-Englanti</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
+        <item>New York dialect</item>
+        <item>Nizza</item>
+        <item>nigerianpidgin</item>
+        <item>Pohjois-Afrikka</item>
+        <item>Pohjois-Carolina</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>nzima</item>
+        <item>Ohio</item>
+        <item>muinaiskiina</item>
+        <item>muinaisnorja</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Luoteis-Yhdysvallat</item>
+        <item>Palo Alto</item>
+        <item>Kirkkovaltio</item>
+        <item>Pariisi</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Puolan kansantasavalta</item>
+        <item>Portland</item>
+        <item>Prinssi Edwardin saari</item>
+        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Princeton</item>
+        <item>Moldovan ruhtinaskunta</item>
+        <item>Preussi</item>
+        <item>puuni</item>
+        <item>mandariinikiina</item>
+        <item>Republic of Egypt</item>
+        <item>Republic of Geneva</item>
+        <item>Genovan tasavalta</item>
+        <item>Irlanti</item>
+        <item>Venetsian tasavalta</item>
+        <item>Rooman keisarikunta</item>
+        <item>romani</item>
+        <item>Romanian kansantasavalta</item>
+        <item>Rooma</item>
+        <item>Venäjän tasavalta</item>
+        <item>Neuvosto-Venäjä</item>
+        <item>Russian standard language</item>
+        <item>Pietari</item>
+        <item>Samanid Empire</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>skotti</item>
+        <item>Ylämaat</item>
+        <item>Seattle</item>
+        <item>Second Syrian Republic</item>
+        <item>Seldžukkien valtakunta</item>
+        <item>serbokroaatti</item>
+        <item>Seitsemäntoista provinssia</item>
+        <item>slaavilaiset kielet</item>
+        <item>sloveeni</item>
+        <item>Jugoslavian sosialistinen liittotasavalta</item>
+        <item>Etelä-Amerikka</item>
+        <item>Kaakkois-Aasia</item>
+        <item>Southern Netherlands</item>
+        <item>Espanjan imperiumi</item>
+        <item>St. Louis</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>Tukholma</item>
+        <item>Egyptin sulttaanikunta</item>
+        <item>Sussex</item>
+        <item>syyria</item>
+        <item>Texas</item>
+        <item>Tiibet</item>
+        <item>Tokio</item>
+        <item>Toronto</item>
+        <item>Trinidad ja Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>Tuscan</item>
+        <item>Tübingen</item>
+        <item>Ukrainan kansantasavalta</item>
+        <item>Ukrainan sosialistinen neuvostotasavalta</item>
+        <item>Yhdistynyt arabitasavalta</item>
+        <item>Moldavian ja Valakian yhdistyneet ruhtinaskunnat</item>
+        <item>United Provinces of Central Italy</item>
+        <item>Vancouver</item>
+        <item>venetsia</item>
+        <item>Venetsia</item>
+        <item>Vermont</item>
+        <item>Wien</item>
+        <item>Weimar</item>
+        <item>Länsi-Saksa</item>
+        <item>Läntinen Han-dynastia</item>
+        <item>Wisconsin</item>
+        <item>xiang-kiina</item>
+        <item>Yorkshire</item>
+        <item>Zhou-dynastia</item>
+        <item>Zürich</item>
+        <item>aktivisti</item>
+        <item>amiraali</item>
+        <item>mainostaja</item>
+        <item>lentäjä</item>
+        <item>suurlähettiläs</item>
+        <item>anarkisti</item>
+        <item>animaattori</item>
+        <item>antropologi</item>
+        <item>aforistikko</item>
+        <item>apologist</item>
+        <item>arkeologi</item>
+        <item>arkkitehti</item>
+        <item>suunnitteluavustaja, arkkitehtipalvelut</item>
+        <item>arkkitehtuurihistorioitsija</item>
+        <item>architectural theoretician</item>
+        <item>taidekeräilijä</item>
+        <item>taidekriitikko</item>
+        <item>taidehistorioitsija</item>
+        <item>taideteoreetikko</item>
+        <item>astrologi</item>
+        <item>tähtitieteilijä</item>
+        <item>astrofyysikko</item>
+        <item>urheilija</item>
+        <item>bandleader</item>
+        <item>pankkiiri</item>
+        <item>barrister</item>
+        <item>biokemisti</item>
+        <item>biologi</item>
+        <item>kirjakauppias</item>
+        <item>kasvitieteilijä</item>
+        <item>yrityskonsultti</item>
+        <item>yritysjohtaja</item>
+        <item>liiketoimintajohtaja</item>
+        <item>kalligrafi</item>
+        <item>pilapiirtäjä</item>
+        <item>keramiikkataiteilija</item>
+        <item>kemisti</item>
+        <item>toimitusjohtaja</item>
+        <item>koreografi</item>
+        <item>kronikoitsija</item>
+        <item>kirkkohistorioitsija</item>
+        <item>virkamies</item>
+        <item>klassisen musiikin säveltäjä</item>
+        <item>klassillinen filologi</item>
+        <item>antiikintutkija</item>
+        <item>pappi</item>
+        <item>ilmastoaktivisti</item>
+        <item>keräilijä</item>
+        <item>tarinankerääjä</item>
+        <item>koomikko</item>
+        <item>kapellimestari</item>
+        <item>luonnonsuojelija</item>
+        <item>kirjeenvaihtaja</item>
+        <item>puvustaja</item>
+        <item>rikoskirjailija</item>
+        <item>kriminologi</item>
+        <item>kriitikko</item>
+        <item>kulttuurintutkija</item>
+        <item>kuraattori</item>
+        <item>tanssija</item>
+        <item>muotoilija</item>
+        <item>toisinajattelija</item>
+        <item>dosentti</item>
+        <item>dokumenttiohjaaja</item>
+        <item>piirtäjä</item>
+        <item>ekologi</item>
+        <item>taloushistorioitsija</item>
+        <item>economic journalist</item>
+        <item>toimittaja</item>
+        <item>opettaja</item>
+        <item>elegist</item>
+        <item>ympäristoaktivisti</item>
+        <item>tietoteoreetikko</item>
+        <item>etsaaja</item>
+        <item>kansatieteilijä</item>
+        <item>etologi</item>
+        <item>evankelista</item>
+        <item>evoluutiobiologi</item>
+        <item>näyttelykuraattori</item>
+        <item>existential therapist</item>
+        <item>eläinsatukirjailija</item>
+        <item>fantasy author</item>
+        <item>feministi</item>
+        <item>elokuvanäyttelijä</item>
+        <item>elokuvakriitikko</item>
+        <item>elokuvantekijä</item>
+        <item>rahoittaja</item>
+        <item>folkloristi</item>
+        <item>ulkomaankirjeenvaihtaja</item>
+        <item>perustaja</item>
+        <item>tulevaisuudentutkija</item>
+        <item>perinnöllisyystieteilijä</item>
+        <item>maantieteilijä</item>
+        <item>geologi</item>
+        <item>geopoliitikko</item>
+        <item>kotiopettajatar</item>
+        <item>taidegraafikko</item>
+        <item>graafinen suunnittelija</item>
+        <item>kitaristi</item>
+        <item>cembalisti</item>
+        <item>uskontohistorioitsija</item>
+        <item>historian of the modern period</item>
+        <item>ihmisoikeusaktivisti</item>
+        <item>humoristikirjailija</item>
+        <item>jazzmuusikko</item>
+        <item>tuomari</item>
+        <item>leksikografi</item>
+        <item>kirjastonhoitaja</item>
+        <item>kustannustoimittaja</item>
+        <item>kirjallisuushistorioitsija</item>
+        <item>litografi</item>
+        <item>loogikko</item>
+        <item>magazine writer</item>
+        <item>velho</item>
+        <item>päällikkö</item>
+        <item>mangaka</item>
+        <item>medical author</item>
+        <item>medieval Italian</item>
+        <item>keskiajan latina</item>
+        <item>medievisti</item>
+        <item>memoirist</item>
+        <item>kauppias</item>
+        <item>sotahistorioitsija</item>
+        <item>sotilashenkilö</item>
+        <item>lähetystyöntekijä</item>
+        <item>malli</item>
+        <item>molekyylibiologi</item>
+        <item>munkki</item>
+        <item>vuorikiipeilijä</item>
+        <item>sovittaja</item>
+        <item>musiikkikriitikko</item>
+        <item>musiikkipedagogi</item>
+        <item>musiikkihistorioitsija</item>
+        <item>musiikkitoimittaja</item>
+        <item>musiikkiteoreetikko</item>
+        <item>musiikkitieteilijä</item>
+        <item>sienitieteilijä</item>
+        <item>mystikko</item>
+        <item>mythographer</item>
+        <item>luonnontieteilijä</item>
+        <item>laivastoupseeri</item>
+        <item>neurotieteilijä</item>
+        <item>ydinfyysikko</item>
+        <item>okkultisti</item>
+        <item>oopperalaulaja</item>
+        <item>opinion journalist</item>
+        <item>puhuja</item>
+        <item>urkuri</item>
+        <item>orientalisti</item>
+        <item>ornitologi</item>
+        <item>parson</item>
+        <item>pastori</item>
+        <item>mesenaatti</item>
+        <item>rauhanaktivisti</item>
+        <item>lastenlääkäri</item>
+        <item>sarjakuvapiirtäjä</item>
+        <item>apteekkari</item>
+        <item>filantrooppi</item>
+        <item>filologi</item>
+        <item>tieteenfilosofi</item>
+        <item>kuvajournalisti</item>
+        <item>physician writer</item>
+        <item>fysiologi</item>
+        <item>pianisti</item>
+        <item>picture book writer</item>
+        <item>poet lawyer</item>
+        <item>naparetkeilijä</item>
+        <item>poliittinen aktivisti</item>
+        <item>politiikan tutkija</item>
+        <item>poliittinen kirjailija</item>
+        <item>postimerkkisuunnittelija</item>
+        <item>saarnaaja</item>
+        <item>juontaja</item>
+        <item>pappi</item>
+        <item>peruskoulun alaluokkien opettaja</item>
+        <item>kaivertaja</item>
+        <item>ohjelmoija</item>
+        <item>psykoanalyytikko</item>
+        <item>julkisuuden henkilö</item>
+        <item>asiantuntija</item>
+        <item>rabbi</item>
+        <item>radiojuontaja</item>
+        <item>musiikkituottaja</item>
+        <item>levyttävä artisti</item>
+        <item>uskontotieteilijä</item>
+        <item>renaissance Latin</item>
+        <item>uutistoimittaja</item>
+        <item>tutkija</item>
+        <item>vastarintataistelija</item>
+        <item>vallankumouksellinen</item>
+        <item>merimies</item>
+        <item>kirjallisuussalongin emäntä</item>
+        <item>satirical novelist</item>
+        <item>lavastaja</item>
+        <item>scholar</item>
+        <item>opettaja</item>
+        <item>tiedetoimittaja</item>
+        <item>kuvanveistäjä</item>
+        <item>toisen asteen opettaja</item>
+        <item>sex educator</item>
+        <item>laulaja</item>
+        <item>laulaja-lauluntekijä</item>
+        <item>yhteiskuntakriitikko</item>
+        <item>yhteiskuntatieteilijä</item>
+        <item>sosiaalityöntekijä</item>
+        <item>ohjelmistosuunnittelija</item>
+        <item>lauluntekijä</item>
+        <item>vakooja</item>
+        <item>teatterinäyttelijä</item>
+        <item>valtiomies</item>
+        <item>tilastotieteilijä</item>
+        <item>tilintarkastaja</item>
+        <item>strategi</item>
+        <item>katuesiintyjä</item>
+        <item>kirurgi</item>
+        <item>televisionäyttelijä</item>
+        <item>televisio-ohjaaja</item>
+        <item>televisiojuontaja</item>
+        <item>teatterisuunnittelija</item>
+        <item>teatteriohjaaja</item>
+        <item>teatterinjohtaja</item>
+        <item>teatterintutkija</item>
+        <item>teoreettinen fyysikko</item>
+        <item>ammattiyhdistysihminen</item>
+        <item>matkustaja</item>
+        <item>kirjainmuotoilija</item>
+        <item>ufologi</item>
+        <item>kaupunkisuunnittelija</item>
+        <item>viulisti</item>
+        <item>kuvataiteilija</item>
+        <item>naisasia-aktivisti</item>
+        <item>maailmanmatkaaja</item>
     </string-array>
 </resources>

@@ -723,6 +723,8 @@
     <string name="award_won">перемога</string>
     <string name="award_nominated">номінація</string>
     <string name="award_shortlisted">короткий список</string>
+    <string name="award_longlisted">довгий список</string>
+    <string name="award_listed">у списку</string>
     <string name="adaptations">Адаптації</string>
     <string name="editions">Видання</string>
     <string name="characters">Персонажі</string>

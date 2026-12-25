@@ -152,5 +152,502 @@
         <item>Scoția</item>
         <item>Țara Galilor</item>
         <item>Irlanda de Nord</item>
+        <item>Arondismentul 13 din Paris</item>
+        <item>Arondismentul 14 din Paris</item>
+        <item>Arondismentul 15 din Paris</item>
+        <item>Arondismentul 16 din Paris</item>
+        <item>Arondismentul 7 din Paris</item>
+        <item>Africa</item>
+        <item>Alaska</item>
+        <item>Alexandria</item>
+        <item>Amsterdam</item>
+        <item>Antillean Creole</item>
+        <item>engleză apalașiană</item>
+        <item>aramaică</item>
+        <item>Arhiducatul Austriei</item>
+        <item>Arctica</item>
+        <item>Atlanta</item>
+        <item>Oceanul Atlantic</item>
+        <item>Lagărul de concentrare Auschwitz</item>
+        <item>Republica Sovietică Socialistă Azerbaidjană</item>
+        <item>Siria baathistă</item>
+        <item>Baltimore</item>
+        <item>Barcelona</item>
+        <item>Bel Air</item>
+        <item>Berkeley</item>
+        <item>Berkshire</item>
+        <item>Berlin</item>
+        <item>Bernese German</item>
+        <item>Bethesda</item>
+        <item>Beverly Hills</item>
+        <item>ebraică biblică</item>
+        <item>Boston</item>
+        <item>Brandenburg-Prusia</item>
+        <item>America Britanică</item>
+        <item>Brooklyn</item>
+        <item>Bruxelles</item>
+        <item>Limba brusselară</item>
+        <item>București</item>
+        <item>Budapesta</item>
+        <item>Buenos Aires</item>
+        <item>California</item>
+        <item>Cambridge</item>
+        <item>Engleză canadiană</item>
+        <item>franceza canadiană</item>
+        <item>Limba ciagatai</item>
+        <item>Chaldean Neo-Aramaic</item>
+        <item>chewa</item>
+        <item>Chicago</item>
+        <item>Republica Sovietică Chineză</item>
+        <item>Cisleithania</item>
+        <item>Atena clasică</item>
+        <item>Nigeria colonială</item>
+        <item>Colorado</item>
+        <item>Polonia Congresului</item>
+        <item>Connecticut</item>
+        <item>Colonia Malta</item>
+        <item>Coroana Aragonului</item>
+        <item>Coroana Castiliei</item>
+        <item>Cyme</item>
+        <item>Dayton</item>
+        <item>Derry</item>
+        <item>Devon</item>
+        <item>Dominionul Indiei</item>
+        <item>Dublin</item>
+        <item>Ducatul de Bavaria</item>
+        <item>Ducatul Florenței</item>
+        <item>Ducatul Milanului</item>
+        <item>Ducatul de Parma și Piacenza</item>
+        <item>Saxa-Eisenach</item>
+        <item>Saxa-Weimar-Eisenach</item>
+        <item>Ducatul de Württemberg</item>
+        <item>Limba engleză modernă timpurie</item>
+        <item>Early Modern Spanish</item>
+        <item>Republica Democrată Germană</item>
+        <item>East Hampton</item>
+        <item>Edinburgh</item>
+        <item>Araba egipteană</item>
+        <item>Principatul electoral Köln</item>
+        <item>Principatul Saxoniei</item>
+        <item>Europa</item>
+        <item>Exeter</item>
+        <item>Fante</item>
+        <item>Republica Federală Populară a Iugoslaviei</item>
+        <item>Florența</item>
+        <item>Florida</item>
+        <item>Fort Worth</item>
+        <item>Orașul Liber Danzig</item>
+        <item>Gascon</item>
+        <item>Geneva</item>
+        <item>Imperiul German</item>
+        <item>Ghaznavid Empire</item>
+        <item>Gikuyu</item>
+        <item>Coasta de Aur</item>
+        <item>Marele Ducat de Baden</item>
+        <item>Marele Principat al Finlandei</item>
+        <item>Mecklenburg-Schwerin</item>
+        <item>Marele Ducat de Toscana</item>
+        <item>Marea Britanie</item>
+        <item>Guildford</item>
+        <item>Dinastia Gupta</item>
+        <item>Monarhia Habsburgică</item>
+        <item>Halicarnassus</item>
+        <item>Hamburg</item>
+        <item>Hampstead</item>
+        <item>Hanovra</item>
+        <item>Hollywood</item>
+        <item>Comunitatea Islandeză</item>
+        <item>Illinois</item>
+        <item>Liga Ioniană</item>
+        <item>Statul Liber Irlandez</item>
+        <item>Istanbul</item>
+        <item>Ierusalim</item>
+        <item>Kensington</item>
+        <item>Harkov</item>
+        <item>Kedivatul Egiptului</item>
+        <item>Regatul Bavariei</item>
+        <item>Regatul Croației</item>
+        <item>Regatul Danemarcei</item>
+        <item>Regatul Egiptului</item>
+        <item>Regatul Hanovra</item>
+        <item>Regatul Irlandei</item>
+        <item>Regatul Lombardia-Veneția</item>
+        <item>Regatul Muntenegrului</item>
+        <item>Regatul de Neapole</item>
+        <item>Northumbria</item>
+        <item>Regatul Portugaliei</item>
+        <item>Regatul României</item>
+        <item>Regatul Sardiniei</item>
+        <item>Regatul Württemberg</item>
+        <item>La Jolla</item>
+        <item>Laarbeek</item>
+        <item>lakota</item>
+        <item>Lausanne</item>
+        <item>arabă levantină</item>
+        <item>Lisabona</item>
+        <item>Little Rock</item>
+        <item>Liverpool</item>
+        <item>Londra</item>
+        <item>Los Angeles</item>
+        <item>Louisiana</item>
+        <item>Madrid</item>
+        <item>limba arabă magrebiană</item>
+        <item>Maine</item>
+        <item>mandarină</item>
+        <item>Manhattan</item>
+        <item>Mars</item>
+        <item>Maryland</item>
+        <item>Massachusetts</item>
+        <item>Ciudad de México</item>
+        <item>Orientul Mijlociu</item>
+        <item>franceza medie</item>
+        <item>Middle High German</item>
+        <item>Milano</item>
+        <item>Minneapolis</item>
+        <item>Minnesota</item>
+        <item>Minsk</item>
+        <item>Mississippi</item>
+        <item>greacă modernă</item>
+        <item>Moscova</item>
+        <item>München</item>
+        <item>Mytilene</item>
+        <item>Napoli</item>
+        <item>Nebraska</item>
+        <item>neolatin</item>
+        <item>Neuilly-sur-Seine</item>
+        <item>Nevada</item>
+        <item>Noua Anglie</item>
+        <item>New Hampshire</item>
+        <item>New Haven</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York City</item>
+        <item>New York dialect</item>
+        <item>Nisa</item>
+        <item>Nigerian Pidgin</item>
+        <item>Africa Nordică</item>
+        <item>Carolina de Nord</item>
+        <item>Northampton</item>
+        <item>Norwich</item>
+        <item>dialect nzema</item>
+        <item>Ohio</item>
+        <item>chineză veche</item>
+        <item>nordică veche</item>
+        <item>Oregon</item>
+        <item>Oxford</item>
+        <item>Pacific Northwest</item>
+        <item>Palo Alto</item>
+        <item>Statele Papale</item>
+        <item>Paris</item>
+        <item>Pennsylvania</item>
+        <item>Philadelphia</item>
+        <item>Republica Populară Polonă</item>
+        <item>Portland</item>
+        <item>Insula Prințului Edward</item>
+        <item>principatul arhiepiscopal de Salzburg</item>
+        <item>Princeton</item>
+        <item>Principatul Moldovei</item>
+        <item>Prusia</item>
+        <item>limba punică</item>
+        <item>Putonghua</item>
+        <item>Republica Egipt</item>
+        <item>Republica Geneva</item>
+        <item>Republica Genova</item>
+        <item>Irlanda</item>
+        <item>Republica Venețiană</item>
+        <item>Imperiul Roman</item>
+        <item>romani</item>
+        <item>Republica Populară Română</item>
+        <item>Roma</item>
+        <item>Republica Rusă</item>
+        <item>Rusia bolșevică</item>
+        <item>Russian standard language</item>
+        <item>Sankt Petersburg</item>
+        <item>Imperiul Samanid</item>
+        <item>San Diego</item>
+        <item>San Francisco</item>
+        <item>Santa Monica</item>
+        <item>scots</item>
+        <item>Highlands</item>
+        <item>Seattle</item>
+        <item>A Doua Republica Siriană</item>
+        <item>Imperiul Selgiuc</item>
+        <item>sârbo-croată</item>
+        <item>Cele Șaptesprezece Provincii</item>
+        <item>limbi slave</item>
+        <item>slovenă</item>
+        <item>Republica Socialistă Federativă Iugoslavia</item>
+        <item>America de Sud</item>
+        <item>Asia de Sud-Est</item>
+        <item>Țările de Jos de Sud</item>
+        <item>Imperiul Spaniol</item>
+        <item>Saint Louis</item>
+        <item>Standard High German</item>
+        <item>State of Damascus</item>
+        <item>State of Greater Lebanon</item>
+        <item>State of Syria</item>
+        <item>Stockholm</item>
+        <item>Sultanatul Egiptului</item>
+        <item>Sussex</item>
+        <item>siriacă</item>
+        <item>Texas</item>
+        <item>Tibet</item>
+        <item>Tokyo</item>
+        <item>Toronto</item>
+        <item>Trinidad și Tobago</item>
+        <item>Tucson</item>
+        <item>Tus</item>
+        <item>limba toscană</item>
+        <item>Tübingen</item>
+        <item>Republica Populară Ucraineană</item>
+        <item>Republica Sovietică Socialistă Ucraineană</item>
+        <item>Republica Arabă Unită</item>
+        <item>Principatele Unite ale Moldovei și Țării Românești</item>
+        <item>Provinciile Unite ale Italiei Centrale</item>
+        <item>Vancouver</item>
+        <item>venetă</item>
+        <item>Veneția</item>
+        <item>Vermont</item>
+        <item>Viena</item>
+        <item>Weimar</item>
+        <item>Germania de Vest</item>
+        <item>Western Han</item>
+        <item>Wisconsin</item>
+        <item>Xiang Chinese</item>
+        <item>Yorkshire</item>
+        <item>dinastia Zhou</item>
+        <item>Zürich</item>
+        <item>activist</item>
+        <item>amiral</item>
+        <item>persoană de publicitate</item>
+        <item>aviator</item>
+        <item>ambasador</item>
+        <item>anarhist</item>
+        <item>animator</item>
+        <item>antropolog</item>
+        <item>aforist</item>
+        <item>apologist</item>
+        <item>arheolog</item>
+        <item>arhitect</item>
+        <item>desenator tehnic arhitectură</item>
+        <item>istoric de arhitectură</item>
+        <item>architectural theoretician</item>
+        <item>colecționar de artă</item>
+        <item>critic de artă</item>
+        <item>istoric de artă</item>
+        <item>teoretician de artă</item>
+        <item>astrolog</item>
+        <item>astronom</item>
+        <item>astrofizician</item>
+        <item>sportiv</item>
+        <item>lider de trupă</item>
+        <item>bancher</item>
+        <item>avocat pledant</item>
+        <item>biochimist</item>
+        <item>biolog</item>
+        <item>librar</item>
+        <item>botanist</item>
+        <item>consultant de afaceri</item>
+        <item>proprietar de afacere</item>
+        <item>manager de afaceri</item>
+        <item>caligraf</item>
+        <item>caricaturist</item>
+        <item>ceramist</item>
+        <item>chimist</item>
+        <item>director general</item>
+        <item>coregraf</item>
+        <item>cronicar</item>
+        <item>istoric bisericesc</item>
+        <item>funcționar public</item>
+        <item>compozitor de muzică clasică</item>
+        <item>filolog clasic</item>
+        <item>filolog clasicist</item>
+        <item>cleric</item>
+        <item>activist pentru climă</item>
+        <item>colecționar</item>
+        <item>colecționar de basme</item>
+        <item>umorist</item>
+        <item>dirijor</item>
+        <item>conservaționist</item>
+        <item>corespondent</item>
+        <item>creator de costume</item>
+        <item>scriitor de literatură polițistă</item>
+        <item>criminolog</item>
+        <item>critic</item>
+        <item>cultorolog</item>
+        <item>curator de muzeu</item>
+        <item>dansator</item>
+        <item>designer</item>
+        <item>disident</item>
+        <item>docent</item>
+        <item>regizor de documentare</item>
+        <item>desenator</item>
+        <item>ecologist</item>
+        <item>istoric al economiei</item>
+        <item>economic journalist</item>
+        <item>editor asociat</item>
+        <item>educator</item>
+        <item>elegist</item>
+        <item>ecologist</item>
+        <item>epistemolog</item>
+        <item>aquafortist</item>
+        <item>etnolog</item>
+        <item>etolog</item>
+        <item>evangelist</item>
+        <item>biolog evoluționist</item>
+        <item>curator de muzeu sau de galerie de artă</item>
+        <item>existential therapist</item>
+        <item>fabulist</item>
+        <item>scriitor de literatură fantastică</item>
+        <item>feminist</item>
+        <item>actor de film</item>
+        <item>critic de film</item>
+        <item>cineast</item>
+        <item>finanțist</item>
+        <item>folclorist</item>
+        <item>corespondent extern</item>
+        <item>fondator</item>
+        <item>futurist</item>
+        <item>genetician</item>
+        <item>geograf</item>
+        <item>geolog</item>
+        <item>geopolitolog</item>
+        <item>guvernantă</item>
+        <item>grafician</item>
+        <item>grafician</item>
+        <item>chitarist</item>
+        <item>clavecinist</item>
+        <item>istoric al religiilor</item>
+        <item>istoric al epocii moderne</item>
+        <item>activist pentru drepturile omului</item>
+        <item>umorist</item>
+        <item>muzician de jazz</item>
+        <item>judecător</item>
+        <item>lexicograf</item>
+        <item>bibliotecar</item>
+        <item>redactor literar</item>
+        <item>istoric literar</item>
+        <item>litograf</item>
+        <item>logician</item>
+        <item>magazine writer</item>
+        <item>magician</item>
+        <item>manager</item>
+        <item>mangaka</item>
+        <item>autor de literatură medicală</item>
+        <item>medieval Italian</item>
+        <item>latina medievală</item>
+        <item>medievist</item>
+        <item>memorialist</item>
+        <item>negustor</item>
+        <item>istoric militar</item>
+        <item>militar</item>
+        <item>misionar</item>
+        <item>model</item>
+        <item>biolog molecular</item>
+        <item>călugăr</item>
+        <item>alpinist</item>
+        <item>aranjor muzical</item>
+        <item>critic muzical</item>
+        <item>profesor de muzică</item>
+        <item>istoric de muzică</item>
+        <item>jurnalist muzical</item>
+        <item>teoretician al muzicii</item>
+        <item>muzicolog</item>
+        <item>micolog</item>
+        <item>mistic</item>
+        <item>mitograf</item>
+        <item>naturalist</item>
+        <item>ofițer de marină</item>
+        <item>neurobiolog</item>
+        <item>fizician nuclear</item>
+        <item>ocultist</item>
+        <item>cântăreț de operă</item>
+        <item>opinion journalist</item>
+        <item>orator</item>
+        <item>organist</item>
+        <item>orientalist</item>
+        <item>ornitolog</item>
+        <item>paroh</item>
+        <item>pastor</item>
+        <item>protector al artelor</item>
+        <item>activist antirăzboi</item>
+        <item>pediatru</item>
+        <item>desenator de benzi desenate</item>
+        <item>farmacist</item>
+        <item>filantrop</item>
+        <item>filolog</item>
+        <item>filosof al științei</item>
+        <item>fotoreporter</item>
+        <item>medic scriitor</item>
+        <item>fiziolog</item>
+        <item>pianist</item>
+        <item>picture book writer</item>
+        <item>jurist-poet</item>
+        <item>explorator polar</item>
+        <item>activist politic</item>
+        <item>politolog</item>
+        <item>scriitor politic</item>
+        <item>designer de timbre</item>
+        <item>predicator</item>
+        <item>prezentator</item>
+        <item>preot</item>
+        <item>profesor de școală elementară</item>
+        <item>artist grafic</item>
+        <item>programator</item>
+        <item>psihanalist</item>
+        <item>figură publică</item>
+        <item>polemist</item>
+        <item>rabin</item>
+        <item>prezentator de radio</item>
+        <item>producător de discuri</item>
+        <item>artist de înregistrare</item>
+        <item>om de știință al religiilor</item>
+        <item>latina renascentistă</item>
+        <item>reporter</item>
+        <item>cercetător</item>
+        <item>luptător în rezistență</item>
+        <item>revoluționar</item>
+        <item>marinar</item>
+        <item>salonier</item>
+        <item>satirical novelist</item>
+        <item>scenograf</item>
+        <item>savant</item>
+        <item>profesor de liceu</item>
+        <item>science journalist</item>
+        <item>sculptor</item>
+        <item>profesor de liceu</item>
+        <item>educator sexual</item>
+        <item>cântăreț</item>
+        <item>cântăreț-compozitor</item>
+        <item>critic social</item>
+        <item>specialist în științe sociale</item>
+        <item>asistent social</item>
+        <item>dezvoltator de software</item>
+        <item>textier</item>
+        <item>spion</item>
+        <item>actor de teatru</item>
+        <item>om de stat</item>
+        <item>statistician</item>
+        <item>auditor statutar</item>
+        <item>strateg</item>
+        <item>artist stradal</item>
+        <item>chirurg</item>
+        <item>actor de televiziune</item>
+        <item>regizor de televiziune</item>
+        <item>prezentator de televiziune</item>
+        <item>theatre designer</item>
+        <item>regizor de teatru</item>
+        <item>director de teatru</item>
+        <item>teatrolog</item>
+        <item>fizician teoretician</item>
+        <item>sindicalist</item>
+        <item>călător</item>
+        <item>creator de caractere tipografice</item>
+        <item>ufolog</item>
+        <item>urbanist</item>
+        <item>violonist</item>
+        <item>artist vizual</item>
+        <item>activist pentru drepturile femeilor</item>
+        <item>călător în jurul lumii</item>
     </string-array>
 </resources>

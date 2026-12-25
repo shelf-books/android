@@ -692,6 +692,8 @@
     <string name="award_won">வென்றது</string>
     <string name="award_nominated">பரிந்துரைக்கப்பட்டது</string>
     <string name="award_shortlisted">இறுதிப் பட்டியலில்</string>
+    <string name="award_longlisted">நீண்ட பட்டியலில்</string>
+    <string name="award_listed">பட்டியலில்</string>
     <string name="adaptations">தழுவல்கள்</string>
     <string name="editions">பதிப்புகள்</string>
     <string name="characters">கதாபாத்திரங்கள்</string>
