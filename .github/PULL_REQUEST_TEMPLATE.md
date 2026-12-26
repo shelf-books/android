@@ -10,5 +10,6 @@
 
 - [ ] Focused on one topic
 - [ ] Builds and lints locally
+- [ ] Tests for every bug fix and major new feature
 - [ ] README updated if behaviour changed
 - [ ] Screenshots for UI changes

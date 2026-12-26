@@ -20,7 +20,53 @@ their SHA-256, and Android checks the signature of app updates.
 Relevant reports: data leaving the device, APK or catalogue integrity, file handling in
 the reader, unsafe intent or storage access.
 
+## What you can expect
+
+- No account, ads or tracking. Your library stays on your phone unless you use a feature
+  that sends it, such as backups or KOReader sync.
+- Offline mode blocks every request the app makes.
+- A book file, catalogue, source or backup cannot run code, read other files or change
+  books it does not belong to.
+- Sign-ins are left out of the backups you export and of Android's cloud backup.
+
+Shelf does not protect against someone who controls your unlocked phone or Android itself.
+It cannot judge whether an online library you add is honest.
+
+## How Shelf is protected
+
+Everything that comes from outside is untrusted:
+
+| From outside | What could go wrong | Protection |
+|---|---|---|
+| Book files | Crafted files crash the reader or fill the storage | Kotlin parsers with limits on unpacked size; Android itself draws PDFs. The RAR reader is C and is fuzzed with AddressSanitizer on every change |
+| Online libraries and sources | Endless answers, slow rules, passwords sent to the wrong server | Limits on size and time. Sign-ins go only to the server they belong to |
+| Catalogues and models | Replaced downloads | HTTPS and SHA-256 |
+| App updates | A foreign APK | Android installs an update only with the same signing key |
+| Backups and sync | Paths outside the library | File names are checked before use |
+| Other apps | Misuse of what Shelf opens to them | Only opening and sharing files, and media playback, are open to them |
+
+The design keeps the attack surface small: no server of our own is needed, no web view, no
+code loaded at runtime, and Android's sandbox around the whole app. Native code is built
+with stack protection, fortified functions and read-only relocations. CodeQL and Semgrep
+check every change, and Dependabot watches the dependencies.
+
+## Verify a release
+
+The APKs are signed with the key whose certificate has this SHA-256:
+
+```
+3e2d6f2866c8fa3ea8927ec59747aada5dfd52162fdf087568002095ab654a7d
+```
+
+```sh
+apksigner verify --print-certs shelf.apk
+```
+
+F-Droid also builds Shelf from source and publishes it only if the result matches ours.
+
 ## Known limits
+
+- Sign-ins are stored unencrypted in the app's private storage, which only Shelf can read.
 
 - KOReader sync and servers with HTTP digest sign-in require MD5, which is broken. Use
   them only over HTTPS, and choose a password you use nowhere else.

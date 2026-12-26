@@ -12,6 +12,7 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-856832?style=flat-square&labelColor=3a2a22" alt="Android 8.0 or newer, API 26">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5c6636?style=flat-square&labelColor=3a2a22" alt="MIT license"></a>
 <a href="https://github.com/shelf-books/android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shelf-books/android/ci.yml?style=flat-square&labelColor=3a2a22&branch=master&label=CI&color=55359c" alt="CI status"></a>
+<a href="https://www.bestpractices.dev/projects/18743"><img src="https://www.bestpractices.dev/projects/18743/badge" alt="OpenSSF Best Practices"></a>
 <a href="https://github.com/shelf-books/android/releases"><img src="https://dl.shlf.bid/badges/downloads.svg" alt="Downloads"></a>
 </p>
 
