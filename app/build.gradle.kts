@@ -5,6 +5,15 @@ import groovy.json.JsonSlurper
 import java.net.URI
 import java.security.MessageDigest
 
+// The Android plugin and lint bring versions with known vulnerabilities.
+buildscript {
+    dependencies {
+        constraints {
+            libs.bundles.build.tools.get().forEach { classpath(it) }
+        }
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -253,4 +262,8 @@ dependencies {
     implementation(libs.commons.compress)
     implementation(libs.xz)
     testImplementation(libs.junit)
+
+    constraints {
+        libs.bundles.build.tools.get().forEach { androidLintTool(it) }
+    }
 }
