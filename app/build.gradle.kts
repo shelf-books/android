@@ -213,6 +213,18 @@ tasks.register<JavaExec>("screenshotBooks") {
     mainClass = "dev.tn3w.shelf.data.ScreenshotBooksKt"
 }
 
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+        // Failures that do not matter are dropped with runCatching on purpose.
+        freeCompilerArgs.addAll(
+            "-Xwarning-level=RETURN_VALUE_NOT_USED:warning",
+            "-Xwarning-level=RETURN_VALUE_NOT_USED_COERCION:warning",
+            "-Xwarning-level=DEPRECATION:warning",
+        )
+    }
+}
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)

@@ -759,7 +759,8 @@ static void multiply(Speaker *speaker, const Tensor *weight, const float *input,
         quantize(input + (int64_t)token * weight->columns,
                  speaker->quantized + token * blocks, (int)weight->columns);
     }
-    Product product = {weight, speaker->quantized, output, count, NULL, (int)weight->rows};
+    Product product = {
+        weight, speaker->quantized, output, count, NULL, (int)weight->rows, 0};
     run(&speaker->pool, multiply_part, &product);
 }
 
@@ -936,7 +937,7 @@ static void run_layer(Speaker *speaker, int layer_index, int count, int position
     multiply(speaker, layer->key, speaker->normed, count, speaker->key);
     multiply(speaker, layer->value, speaker->normed, count, speaker->value);
     store_keys(speaker, layer, layer_index, count, position);
-    Attention attention = {speaker, layer_index, count, position};
+    Attention attention = {speaker, layer_index, count, position, 0};
     run(&speaker->pool, attend_part, &attention);
     multiply(speaker, layer->output, speaker->attended, count, speaker->normed);
     add(speaker->x, speaker->normed, width);
@@ -965,7 +966,8 @@ const float *speaker_logits(Speaker *speaker, const int32_t *allowed, int allowe
     quantize(speaker->normed, speaker->quantized, speaker->width);
     int rows = allowed ? allowed_count : speaker->vocabulary;
     float *scratch = allowed ? speaker->gate : speaker->logits;
-    Product product = {speaker->embedding, speaker->quantized, scratch, 1, allowed, rows};
+    Product product = {
+        speaker->embedding, speaker->quantized, scratch, 1, allowed, rows, 0};
     run(&speaker->pool, multiply_part, &product);
     if (!allowed) return speaker->logits;
     for (int index = 0; index < speaker->vocabulary; index++) speaker->logits[index] = -INFINITY;
