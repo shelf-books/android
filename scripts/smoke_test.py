@@ -29,7 +29,9 @@ def run(*arguments):
     runner = f"{PACKAGE}.test/{PACKAGE}.SmokeTest"
     report = adb("shell", "am", "instrument", "-w", *arguments, runner, check=False)
     if "INSTRUMENTATION_CODE: -1" not in report:
-        sys.exit(f"{report}\n{adb('logcat', '-d', '-t', '300', '*:W')}")
+        # Before the log, as fetching that hangs when the emulator does.
+        print(report, flush=True)
+        sys.exit(adb("logcat", "-d", "-t", "300", "*:W"))
 
 
 if __name__ == "__main__":
