@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 name: CI
 
 on:
@@ -57,6 +60,12 @@ jobs:
           echo "$KTLINT_SHA256  ktlint" | sha256sum -c -
           chmod +x ktlint
           ./ktlint "app/src/**/*.kt"
+
+      - name: License headers
+        if: matrix.check == 'lint'
+        run: |
+          ! git grep -L "SPDX-License-Identifier: MIT" -- "*.kt" "*.kts" "*.py" \
+            "*.c" "*.h" "*CMakeLists.txt" ".github/workflows" ":!*/libarchive/*" | grep .
 
       - run: ./gradlew ${{ matrix.tasks }}
 

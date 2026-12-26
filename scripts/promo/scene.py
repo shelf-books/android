@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 import math
 import os
 import sys

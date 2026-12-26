@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Build voices.json, the manifest of optional models the app can download.
 
 python -I manifest.py voices.json GGUF_FOLDER

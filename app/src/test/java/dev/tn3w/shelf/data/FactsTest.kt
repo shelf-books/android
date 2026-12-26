@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 package dev.tn3w.shelf.data
 
 import bid.shlf.bookinfo.LibraryRecord

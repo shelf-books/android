@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Covers for the screenshots: public domain paintings with the title set by us.
 
 The paintings come from Standard Ebooks (CC0). Only artists who died over 70 years ago.

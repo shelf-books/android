@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Drives the app on one emulator through adb, for the promo clips."""
 import io
 import os

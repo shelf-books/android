@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Convert OpenAI's Whisper tiny to the GGUF that app/src/main/cpp/whisper.c reads.
 
 uv run --with gguf --with numpy -- python -I convert_whisper.py OUT

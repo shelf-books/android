@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 #define PASTE(prefix, name) prefix##name
 #define VARIANT_NAME(prefix, name) PASTE(prefix, name)
 #define translator_open VARIANT_NAME(VARIANT, translator_open)

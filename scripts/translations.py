@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Texts for shlf.bid/translate, and what was translated there.
 
 translations.py export OUT.json   all texts of the app and its store page

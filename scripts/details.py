@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Draws the detail cards of the README from plain screenshots."""
 import argparse
 from pathlib import Path

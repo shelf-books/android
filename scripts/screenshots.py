@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Store screenshots: light in every language of the app, dark in English.
 
 Only classics, with covers drawn by covers.py: modern ones are protected by copyright.

@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Build Wiktionary dictionaries and add them to voices.json.
 
 python dictionary.py voices.json OUT_FOLDER
