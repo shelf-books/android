@@ -44,7 +44,7 @@ jobs:
         if: steps.apply.outputs.changed
         with:
           distribution: temurin
-          java-version: "25"
+          java-version: "21"
 
       - name: NDK and CMake
         if: steps.apply.outputs.changed
