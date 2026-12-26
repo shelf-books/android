@@ -1,0 +1,47 @@
+name: Dependencies
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Dependabot can only warn about libraries that Gradle reports to GitHub.
+  gradle:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          dependency-graph-include-configurations: .*ReleaseRuntimeClasspath
+
+  libarchive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Known vulnerabilities
+        run: |
+          commit=$(grep -A1 "repository: libarchive/libarchive" .github/workflows/ci.yml |
+            grep -oE "[0-9a-f]{40}")
+          curl -fsS --retry 5 -d "{\"commit\": \"$commit\"}" https://api.osv.dev/v1/query \
+            > osv.json
+          jq -r '.vulns[]? | "\(.id) \(.summary // .details // "")"' osv.json
+          jq -e '.vulns // [] | length == 0' osv.json

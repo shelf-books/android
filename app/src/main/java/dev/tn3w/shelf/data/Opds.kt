@@ -37,6 +37,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 private const val CATALOGS_FILE = "shelf-catalogs.json"
+private const val LOGINS_FILE = "shelf-logins.json"
 private const val MAX_FEED_BYTES = 8L * 1024 * 1024
 private const val ACCEPT = "application/atom+xml, application/opds+json;q=0.9, */*;q=0.8"
 private const val ACQUISITION = "http://opds-spec.org/acquisition"
@@ -570,17 +571,38 @@ private fun loginNeeded(response: Response, text: String): LoginNeeded {
 internal fun <T> List<T>.upserted(item: T, same: (T) -> Boolean) =
     if (any(same)) map { if (same(it)) item else it } else this + item
 
+internal class CatalogFiles(directory: File) {
+    private val catalogsFile = directory.resolve(CATALOGS_FILE)
+    private val loginsFile = directory.resolve(LOGINS_FILE)
+
+    fun read(): List<Catalog> {
+        val stored = readOrNull<List<Catalog>>(catalogsFile).orEmpty()
+        val logins = readOrNull<Map<String, Map<String, Login>>>(loginsFile).orEmpty()
+        val catalogs = stored.map { it.copy(logins = logins[it.id] ?: it.logins) }
+
+        // Older versions kept the logins with the catalogs.
+        if (stored.any { it.logins.isNotEmpty() }) runCatching { write(catalogs) }
+        return catalogs
+    }
+
+    fun write(catalogs: List<Catalog>) {
+        val logins = catalogs.associate { it.id to it.logins }
+        val bare = catalogs.map { it.copy(logins = emptyMap()) }
+        replaceFile(loginsFile) { it.writeText(json.encodeToString(logins)) }
+        replaceFile(catalogsFile) { it.writeText(json.encodeToString(bare)) }
+    }
+
+    private inline fun <reified T> readOrNull(file: File) =
+        runCatching { json.decodeFromString<T>(file.readText()) }.getOrNull()
+}
+
 class Catalogs(context: Context) {
-    private val file = context.filesDir.resolve(CATALOGS_FILE)
+    private val files = CatalogFiles(context.filesDir)
     private val writing = Mutex()
-    private var stored = read()
+    private var stored = files.read()
     private val _all = MutableStateFlow(merged(stored))
     val all = _all.asStateFlow()
     private val clients = ConcurrentHashMap<Catalog, CatalogClient>()
-
-    private fun read() =
-        runCatching { json.decodeFromString<List<Catalog>>(file.readText()) }
-            .getOrDefault(emptyList())
 
     fun client(catalog: Catalog) = clients.getOrPut(catalog) { CatalogClient(catalog) }
 
@@ -605,7 +627,7 @@ class Catalogs(context: Context) {
         writing.withLock {
             withContext(Dispatchers.IO) {
                 stored = change(stored)
-                replaceFile(file) { it.writeText(json.encodeToString(stored)) }
+                files.write(stored)
                 _all.value = merged(stored)
             }
         }
