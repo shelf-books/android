@@ -1,0 +1,83 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
+name: F-Droid
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to sign the F-Droid repository for, like v1.9.0
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    environment: fdroid
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Its texts and version belong to the release, not to the newest commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          path: release
+          persist-credentials: false
+
+      - run: apt-get update && apt-get install -y fdroidserver apksigner gh
+
+      - name: Sign the repository
+        working-directory: fdroid
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$FDROID_KEYSTORE_BASE64" | base64 -d > fdroid.keystore
+          mkdir repo
+          gh release download "$TAG" -p shelf-fdroid.apk -O "repo/shelf-${TAG#v}.apk"
+          cp -r ../release/app/fastlane/metadata/android metadata/dev.tn3w.shelf
+          cp metadata/dev.tn3w.shelf/en-US/images/icon.png .
+          # Only versions listed as builds show their changelog.
+          code=$(grep -oP 'versionCode = \K\d+' ../release/app/build.gradle.kts)
+          cat >> metadata/dev.tn3w.shelf.yml << EOF
+          Builds:
+            - versionName: ${TAG#v}
+              versionCode: $code
+          CurrentVersion: ${TAG#v}
+          CurrentVersionCode: $code
+          EOF
+          fdroid update
+          cd repo
+          tar -czf ../fdroid-repo.tar.gz \
+            entry.jar index-v1.jar index-v2.json icons dev.tn3w.shelf ./*.apk
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fdroid
+          path: fdroid/fdroid-repo.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  # Separate, so that no package of the signing job can change the repository.
+  attach:
+    needs: sign
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fdroid
+
+      - run: gh release upload "$TAG" fdroid-repo.tar.gz --clobber
