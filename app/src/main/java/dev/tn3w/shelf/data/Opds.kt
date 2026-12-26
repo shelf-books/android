@@ -68,6 +68,7 @@ private val MIME_FORMATS = mapOf(
     "text/rtf" to "rtf",
     "text/plain" to "txt",
     "application/xhtml+xml" to "xhtml",
+    "application/msword" to "doc",
     "application/vnd.oasis.opendocument.text" to "odt",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document" to "docx",
 )

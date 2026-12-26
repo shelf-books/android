@@ -14,6 +14,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 private val IMAGE = byteArrayOf(1, 2, 3)
 private val PAGES = mapOf("b.jpg" to byteArrayOf(2), "a.png" to byteArrayOf(1))
@@ -40,6 +41,55 @@ private fun palmDatabase(file: File, type: String, records: List<ByteArray>) =
         }
         writeBytes(records.fold(table.array(), ByteArray::plus))
     }
+
+private fun littleEndian(size: Int) =
+    ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN)
+
+private fun wordStreams(text: String, headingPrefix: String): List<ByteArray> {
+    val document = littleEndian(4096)
+    document.putShort(2, 193).putShort(10, 0x200).putInt(0x4C, text.length)
+    document.putInt(0x102, 100).putInt(0x106, 12).putInt(0x1A2, 0)
+    document.position(1024)
+    document.put(text.toByteArray(Charsets.UTF_16LE))
+    val page = 7 * 512
+    val paragraphs = text.split('\r').dropLast(1)
+    var offset = 1024
+    paragraphs.forEachIndexed { index, paragraph ->
+        document.putInt(page + index * 4, offset)
+        offset += (paragraph.length + 1) * 2
+        val isHeading = paragraph.startsWith(headingPrefix)
+        val properties = page + (paragraphs.size + 1) * 4 + index * 13
+        document.put(properties, if (isHeading) 100 else 0)
+    }
+    document.putInt(page + paragraphs.size * 4, offset)
+    document.put(page + 200, 1).putShort(page + 201, 1)
+    document.put(page + 511, paragraphs.size.toByte())
+    val table = littleEndian(4096)
+    table.put(0, 2).putInt(1, 16).putInt(9, text.length).putInt(15, 1024)
+    table.putInt(100, 1024).putInt(104, offset).putInt(108, 7)
+    return listOf(document.array(), table.array())
+}
+
+private fun wordDocument(file: File, text: String, headingPrefix: String) = file.apply {
+    val header = littleEndian(512)
+    header.putLong(0, 0xE11AB1A1E011CFD0uL.toLong()).putShort(30, 9)
+    header.putInt(48, 1).putInt(60, -2).putInt(68, -2)
+    repeat(109) { header.putInt(76 + it * 4, if (it == 0) 0 else -1) }
+    val allocation = littleEndian(512)
+    repeat(128) { allocation.putInt(it * 4, if (it in 2..17) it + 1 else -2) }
+    allocation.putInt(9 * 4, -2).putInt(17 * 4, -2)
+    val directory = littleEndian(512)
+    val entries = listOf("Root Entry" to -2, "WordDocument" to 2, "1Table" to 10)
+    entries.forEachIndexed { index, (name, start) ->
+        val entry = index * 128
+        directory.position(entry)
+        directory.put(name.toByteArray(Charsets.UTF_16LE))
+        directory.putShort(entry + 64, (name.length * 2 + 2).toShort())
+        directory.putInt(entry + 116, start).putInt(entry + 120, 4096)
+    }
+    val sectors = listOf(header.array(), allocation.array(), directory.array())
+    writeBytes((sectors + wordStreams(text, headingPrefix)).reduce(ByteArray::plus))
+}
 
 private fun palmDocHeader(compression: Int, textLength: Int, encryption: Int = 0) =
     ByteBuffer.allocate(16)
@@ -305,6 +355,84 @@ class FormatsTest {
                 assertArrayEquals(PAGES["a.png"], bytes)
                 assertEquals(file.extension != "cbr", page is File)
             }
+        }
+    }
+
+    @Test
+    fun wordDocumentsKeepHeadingsAndDropFieldCodes() {
+        val field = "\u0013 HYPERLINK \"x\" \u0014"
+        val text = "Chapter One\rOne\u000Btwo\r${field}Link\u0015 end\r" +
+            "Chapter Two\rLast\r"
+        val file = wordDocument(folder.newFile("old.doc"), text, "Chapter")
+        val document = openDocument(file) as TextDocument
+        assertEquals(
+            listOf("Chapter One", "One\ntwo", "Link end", "Chapter Two", "Last"),
+            text(document),
+        )
+        assertEquals(
+            listOf(Chapter("Chapter One", 0), Chapter("Chapter Two", 1)),
+            chapters(document),
+        )
+        assertTrue(isFormat(file, "doc"))
+    }
+
+    @Test
+    fun flatOpenDocumentReadsBodyImagesAndMetadata() {
+        val content = """
+            <office:document><office:meta><dc:title>Night Train</dc:title>
+            <dc:creator>Ann Author</dc:creator></office:meta>
+            <office:master-styles><text:p>Page header</text:p></office:master-styles>
+            <office:body><office:text><text:h text:outline-level="1">Start</text:h>
+            <text:p>Body<draw:frame><draw:image><office:binary-data>AQID
+            </office:binary-data></draw:image></draw:frame></text:p>
+            </office:text></office:body></office:document>
+        """
+        val file = folder.newFile("essay.fodt").apply { writeText(content) }
+        val document = openDocument(file) as TextDocument
+        val blocks = document.sections.flatten()
+        assertEquals(listOf("Start", "Body", ""), blocks.map { it.text })
+        assertArrayEquals(IMAGE, document.image(blocks[2].image!!))
+        assertEquals(EXPECTED, readMetadata(file))
+    }
+
+    @Test
+    fun savedWebPagesDecodeTextAndImages() {
+        val content = """
+            MIME-Version: 1.0
+            Content-Type: multipart/related;
+            	type="text/html"; boundary="--part--"
+
+            ----part--
+            Content-Type: text/html
+            Content-Transfer-Encoding: quoted-printable
+
+            <h1>Caf=C3=A9</h1><p>Long li=
+            ne</p><img src=3D"https://example.com/a.png"><img src=3D"cid:b">
+            ----part--
+            Content-Type: image/png
+            Content-Transfer-Encoding: base64
+            Content-Location: https://example.com/a.png
+
+            AQID
+            ----part--
+            Content-Type: image/png
+            Content-Transfer-Encoding: base64
+            Content-ID: <b>
+
+            AQID
+            ----part------
+        """.trimIndent().replace("\n", "\r\n")
+        val file = folder.newFile("page.mhtml").apply { writeText(content) }
+        val document = openDocument(file) as TextDocument
+        val blocks = document.sections.flatten()
+        assertEquals(listOf("Caf\u00E9", "Long line", "", ""), blocks.map { it.text })
+        blocks.drop(2).forEach { assertArrayEquals(IMAGE, document.image(it.image!!)) }
+    }
+
+    @Test
+    fun utf16TextIsDecoded() {
+        listOf(Charsets.UTF_16LE, Charsets.UTF_16BE).forEach { charset ->
+            assertEquals("Caf\u00E9", decodeText("\uFEFFCaf\u00E9".toByteArray(charset)))
         }
     }
 

@@ -52,7 +52,7 @@ const val MAX_ENTRY_BYTES = 64L * 1024 * 1024
 private const val MAX_EXTRACTED_BYTES = 2L * 1024 * 1024 * 1024
 const val EXTRACTED_PREFIX = "comic"
 private const val COMIC_INFO = "ComicInfo.xml"
-private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif")
+private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "bmp")
 private val HEADING = Regex("h([1-6])")
 private val FRONT_MATTER =
     Regex("(?<!\\p{L})(copyright|colophon|imprint|toc|contents|titlepage)(?!\\p{L})")
@@ -76,6 +76,7 @@ private val IMAGE_TAGS = setOf("img", "image")
 private val PARAGRAPH_TAGS = setOf("text:p", "text:h")
 private val SWITCHED_OFF = setOf("0", "false", "none")
 private val DOCX_HEADING = Regex("heading\\s*(\\d)")
+private val UTF_16_MARKS = setOf("\u00FF\u00FE", "\u00FE\u00FF")
 private val WINDOWS_1252 = Charset.forName("windows-1252")
 internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
 private val PAGED_FORMATS = setOf("pdf", "7z", "tar")
@@ -85,24 +86,28 @@ private const val CROP_WIDTH = 200
 private const val CROP_SAMPLES = 12
 private val PLAIN_TEXT = setOf("txt", "text", "md", "markdown")
 private val HTML = setOf("html", "htm", "xhtml")
+private val WEB_ARCHIVES = setOf("mhtml", "mht")
 private val SIGNATURES = mapOf(
     0 to "PK\u0003\u0004" to "zip",
     0 to "%PDF" to "pdf",
     0 to "7z\u00BC\u00AF\u0027\u001C" to "7z",
     0 to "{\\rtf" to "rtf",
+    0 to "\u00D0\u00CF\u0011\u00E0\u00A1\u00B1\u001A\u00E1" to "doc",
     60 to "BOOKMOBI" to "mobi",
     60 to "TEXtREAd" to "mobi",
     257 to "ustar" to "tar",
 )
 private val CONTAINERS = mapOf(
     "zip" to setOf(
-        "epub", "kepub", "cbz", "cbr", "fbz", "docx", "odt", "htmlz", "txtz", "zip",
+        "epub", "kepub", "cbz", "cbr", "fbz", "docx", "docm", "odt", "htmlz", "txtz",
+        "zip",
     ),
     "mobi" to setOf("mobi", "azw", "azw3", "kf8", "prc", "pdb"),
     "pdf" to setOf("pdf"),
     "7z" to setOf("cb7"),
     "tar" to setOf("cbt"),
     "rtf" to setOf("rtf"),
+    "doc" to setOf("doc"),
 )
 private val RTF_TOKEN = Regex(
     """\\([a-zA-Z]+)(-?\d+)? ?|\\'([0-9a-fA-F]{2})|\\([^a-zA-Z])""" +
@@ -123,7 +128,8 @@ private val RTF_SYMBOLS =
     mapOf("~" to "\u00A0", "-" to "", "_" to "\u2011", "\n" to "\n\n", "\r" to "\n\n")
 
 val BOOK_FORMATS = listOf("epub", "pdf", "fb2", "cbz", "txt")
-val READABLE_EXTENSIONS = CONTAINERS.values.flatten() + "fb2" + HTML + PLAIN_TEXT
+val READABLE_EXTENSIONS =
+    CONTAINERS.values.flatten() + "fb2" + "fodt" + HTML + WEB_ARCHIVES + PLAIN_TEXT
 
 data class Span(val start: Int, val end: Int, val bold: Boolean, val italic: Boolean)
 
@@ -523,6 +529,7 @@ fun readMetadata(file: File): Metadata? = runCatching {
         "zip" -> ZipBook(file).use(::zipMetadata)
         "mobi" -> mobiMetadata(file)
         "fb2" -> fictionBookMetadata(file.inputStream())
+        "fodt" -> documentMetadata(parseXml(file.inputStream()))
         else -> null
     }
 }.getOrNull()?.takeIf { it.title.isNotBlank() }
@@ -586,16 +593,20 @@ private fun zipMetadata(book: ZipBook): Metadata? {
         ?: book.find("opf")
         ?: listOf("docProps/core.xml", "meta.xml").firstOrNull(book::has)
         ?: return null
-    val xml = book.xml(path) ?: return null
-    return Metadata(
-        xml.selectFirst("dc|title")?.text().orEmpty(),
-        xml.selectFirst("dc|creator")?.text().orEmpty(),
-        languageCode(xml.selectFirst("dc|language")?.text().orEmpty()),
-    )
+    return book.xml(path)?.let(::documentMetadata)
 }
 
+private fun documentMetadata(xml: Element) = Metadata(
+    xml.selectFirst("dc|title")?.text().orEmpty(),
+    xml.selectFirst("dc|creator")?.text().orEmpty(),
+    languageCode(xml.selectFirst("dc|language")?.text().orEmpty()),
+)
+
+private fun parseXml(input: InputStream) =
+    input.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+
 private fun fictionBookMetadata(input: InputStream): Metadata? {
-    val document = input.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+    val document = parseXml(input)
     val info = document.selectFirst("title-info") ?: return null
     val author = info.selectFirst("author")?.let { author ->
         author.select("> first-name, > last-name").joinToString(" ") { it.text() }
@@ -616,7 +627,10 @@ fun openDocument(file: File): Document = when (val format = formatOf(file)) {
     "7z" -> sevenZipComic(file)
     "tar" -> tarComic(file)
     "rtf" -> textDocument(rtfText(file.readText(Charsets.ISO_8859_1)))
+    "doc" -> readWord(file)
     "fb2" -> readFictionBook(file.inputStream())
+    "fodt" -> readFlatOpenDocument(file)
+    in WEB_ARCHIVES -> readWebArchive(file)
     in HTML -> byHeadings(htmlBlocks(Jsoup.parse(file).body()) { null })
     in PLAIN_TEXT -> textDocument(decodeText(file.readBytes()))
     else -> error("unsupported format $format")
@@ -654,6 +668,8 @@ internal fun Regex.scan(input: CharSequence) = sequence {
 internal fun textDocument(text: String) = byHeadings(plainBlocks(text))
 
 internal fun decodeText(bytes: ByteArray): String = try {
+    val start = String(bytes, 0, minOf(2, bytes.size), Charsets.ISO_8859_1)
+    if (start in UTF_16_MARKS) return String(bytes, Charsets.UTF_16)
     val text = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
     text.removePrefix("\uFEFF")
 } catch (_: CharacterCodingException) {
@@ -921,8 +937,7 @@ internal class ZipBook(file: File) : Resources {
     fun copy(path: String, output: OutputStream) =
         zip.getInputStream(zip.getEntry(path)).use { it.copyTo(output) }
 
-    fun xml(path: String) =
-        stream(path)?.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+    fun xml(path: String) = stream(path)?.let(::parseXml)
 
     fun tableOfContents(
         items: List<Element>,
@@ -1139,7 +1154,23 @@ private fun appendRun(block: Element, run: Element, links: Map<String, String>) 
 }
 
 private fun readOpenDocument(book: ZipBook): TextDocument {
-    val document = checkNotNull(book.xml("content.xml"))
+    val body = openDocumentBody(checkNotNull(book.xml("content.xml")))
+    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
+}
+
+private fun readFlatOpenDocument(file: File): TextDocument {
+    val document = checkNotNull(parseXml(file.inputStream()).selectFirst("office|body"))
+    val images = document.select("draw|image > office|binary-data")
+        .mapIndexed { index, data ->
+            data.parent()?.attr("xlink:href", "$index")
+            data.remove()
+            "$index" to data.text()
+        }.toMap()
+    val blocks = htmlBlocks(openDocumentBody(document)) { it.takeIf(images::containsKey) }
+    return byHeadings(blocks) { images[it]?.let(Base64.getMimeDecoder()::decode) }
+}
+
+private fun openDocumentBody(document: Element): Element {
     document.select("office|annotation, text|tracked-changes").remove()
     document.select("text|s, text|tab, text|line-break").forEach {
         it.replaceWith(TextNode(" "))
@@ -1157,7 +1188,7 @@ private fun readOpenDocument(book: ZipBook): TextDocument {
             paragraph.select("draw|image")
                 .forEach { body.appendElement("img").attr("src", it.attr("xlink:href")) }
         }
-    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
+    return body
 }
 
 private fun windowsCharacter(hex: String) =
@@ -1206,7 +1237,7 @@ private fun rtfText(source: String): String {
 }
 
 private fun readFictionBook(input: InputStream): TextDocument {
-    val document = input.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+    val document = parseXml(input)
     val binaries = document.select("binary").associate { it.id() to it.text() }
     val images =
         Resources { path -> binaries[path]?.let { Base64.getMimeDecoder().decode(it) } }

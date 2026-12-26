@@ -65,7 +65,10 @@
                 <data android:mimeType="application/x-cb7" />
                 <data android:mimeType="application/x-cbt" />
                 <data android:mimeType="application/rtf" />
+                <data android:mimeType="application/msword" />
+                <data android:mimeType="application/vnd.ms-word.document.macroenabled.12" />
                 <data android:mimeType="application/vnd.oasis.opendocument.text" />
+                <data android:mimeType="application/vnd.oasis.opendocument.text-flat-xml" />
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
             </intent-filter>
             <intent-filter>
@@ -83,6 +86,8 @@
                 <data android:mimeType="text/html" />
                 <data android:mimeType="application/xhtml+xml" />
                 <data android:mimeType="text/rtf" />
+                <data android:mimeType="multipart/related" />
+                <data android:mimeType="application/x-mimearchive" />
             </intent-filter>
         </activity>
 

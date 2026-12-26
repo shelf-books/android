@@ -80,7 +80,7 @@ and voice search.
 
 ## Reads your files
 
-`EPUB` `MOBI` `AZW3` `PDF` `FB2` `CBZ` `CBR` `CB7` `DOCX` `ODT` `RTF` `HTML` `TXT` `MD`
+`EPUB` `MOBI` `AZW3` `PDF` `FB2` `CBZ` `CBR` `CB7` `DOC` `DOCX` `ODT` `RTF` `HTML` `MHTML` `TXT` `MD`
 · `MP3` `M4B` `M4A` `OGG` `Opus` `FLAC` `WAV`
 
 ## In your language
