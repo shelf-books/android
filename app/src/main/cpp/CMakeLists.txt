@@ -6,7 +6,11 @@ set(CMAKE_C_VISIBILITY_PRESET hidden)
 add_compile_definitions(_GNU_SOURCE)
 add_compile_options(-O2 -g0)
 
+# No engine uses every helper in engine.h.
+set(STRICT -Wall -Wextra -Werror -Wno-unused-function)
+
 add_library(shelf SHARED jni.c dispatch.c)
+target_compile_options(shelf PRIVATE ${STRICT})
 target_link_libraries(shelf PRIVATE m)
 target_link_options(shelf PRIVATE -s -Wl,--gc-sections)
 
@@ -22,7 +26,7 @@ target_link_libraries(shelf PRIVATE archive)
 function(engine_variant prefix)
     add_library(engine_${prefix} OBJECT speaker.c pocket.c whisper.c translator.c)
     target_compile_definitions(engine_${prefix} PRIVATE VARIANT=${prefix}_)
-    target_compile_options(engine_${prefix} PRIVATE ${ARGN})
+    target_compile_options(engine_${prefix} PRIVATE ${STRICT} ${ARGN})
     target_link_libraries(shelf PRIVATE engine_${prefix})
 endfunction()
 
