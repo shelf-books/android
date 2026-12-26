@@ -30,8 +30,9 @@ jobs:
           java-version: "25"
 
       - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          dependency-graph-include-configurations: .*ReleaseRuntimeClasspath
+        env:
+          # Labels build tools as development, so their alerts stand apart from the app's.
+          DEPENDENCY_GRAPH_RUNTIME_INCLUDE_CONFIGURATIONS: .*ReleaseRuntimeClasspath
 
   libarchive:
     runs-on: ubuntu-24.04
