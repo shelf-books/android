@@ -1,0 +1,19 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
+Categories:
+  - Audiobook
+  - Ebook Reader
+  - Reading
+License: MIT
+AuthorName: TN3W
+WebSite: https://shlf.bid
+SourceCode: https://github.com/shelf-books/android
+IssueTracker: https://github.com/shelf-books/android/issues
+Translation: https://shlf.bid/translate
+Changelog: https://github.com/shelf-books/android/releases
+Donate: https://buymeacoffee.com/tn3w
+
+AutoName: Shelf
+
+AllowedAPKSigningKeys: 3e2d6f2866c8fa3ea8927ec59747aada5dfd52162fdf087568002095ab654a7d

@@ -1,0 +1,14 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
+repo_url: https://shlf.bid/fdroid/repo
+mirrors:
+  - http://shlfbid237cbe77jqdrs37bj5iuws4b427sbvslxkhwhjgw3yeqxbmyd.onion/fdroid
+repo_name: Shelf
+repo_description: The newest version of Shelf, straight from its developers.
+repo_icon: icon.png
+
+repo_keyalias: fdroid
+keystore: fdroid.keystore
+keystorepass: {env: FDROID_KEYSTORE_PASSWORD}
+keypass: {env: FDROID_KEYSTORE_PASSWORD}
