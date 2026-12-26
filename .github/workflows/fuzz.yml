@@ -1,0 +1,88 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
+name: Fuzz
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    env:
+      FUZZ_SECONDS: ${{ github.event_name == 'schedule' && 3600 || 60 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: libarchive/libarchive
+          ref: 68acf70c1fb6e490e45bbd0c29590945c29a069d # v3.8.12
+          path: build/libarchive
+          sparse-checkout: libarchive/test
+
+      # The volumes of one archive are joined because the app reads a single file.
+      - name: Seeds
+        run: |
+          mkdir -p build/fuzz/{seeds,corpus,model_seeds,model_corpus}
+          cp app/src/test/samples/*.cbr build/fuzz/seeds
+          cd build/libarchive/libarchive/test
+          for file in *_rar*.rar.uu; do
+            perl -ne 'print unpack "u", $_ unless /^(begin|end)/' "$file" \
+              >> "$GITHUB_WORKSPACE/build/fuzz/seeds/${file%%.part*}"
+          done
+
+      # The app's libarchive configuration includes a header only Android has.
+      - name: Build
+        run: |
+          mkdir -p build/fuzz/android
+          touch build/fuzz/android/api-level.h
+          clang -g -O1 -w -fsanitize=fuzzer,address -D_GNU_SOURCE -D__ANDROID_API__=26 \
+            -D__LIBARCHIVE_BUILD -DPLATFORM_CONFIG_H='"android.h"' \
+            -DDONT_FAIL_ON_CRC_ERROR \
+            -Ibuild/fuzz -Iapp/src/main/cpp/libarchive \
+            app/src/main/cpp/fuzz_rar.c app/src/main/cpp/libarchive/*.c \
+            -lz -o build/fuzz/rar
+          clang -g -O1 -Wall -Wextra -Werror -Wno-unused-function -D_GNU_SOURCE \
+            -fsanitize=fuzzer,address app/src/main/cpp/fuzz_model.c -lm -lpthread \
+            -o build/fuzz/model
+          python3 scripts/fuzz_model.py build/fuzz/model_seeds/translator
+
+      # What earlier nights found, so that every run starts where they stopped.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            build/fuzz/corpus
+            build/fuzz/model_corpus
+          key: fuzz-${{ github.run_id }}
+          restore-keys: fuzz-
+
+      - name: Fuzz the RAR reader
+        run: >
+          build/fuzz/rar -max_total_time="$FUZZ_SECONDS" -timeout=20
+          build/fuzz/corpus build/fuzz/seeds
+
+      - name: Fuzz the model code
+        run: >
+          build/fuzz/model -max_total_time="$FUZZ_SECONDS" -timeout=20
+          build/fuzz/model_corpus build/fuzz/model_seeds
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.event_name == 'schedule'
+        with:
+          path: |
+            build/fuzz/corpus
+            build/fuzz/model_corpus
+          key: fuzz-${{ github.run_id }}

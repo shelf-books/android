@@ -52,10 +52,12 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "ndk;30.0.16248370" "cmake;3.31.6" > /dev/null
 
+      # Pushes with this token do not start CI, so its checks run here.
       - name: Test and commit them
         if: steps.apply.outputs.changed
         run: |
-          ./gradlew testGithubDebugUnitTest --tests '*TranslationsTest'
+          ./gradlew lintGithubDebug lintFdroidRelease testGithubDebugUnitTest \
+            testFdroidDebugUnitTest testUpdateDebugUnitTest
           git commit -m "Add translations from shlf.bid/translate"
           git push origin HEAD:master
 
