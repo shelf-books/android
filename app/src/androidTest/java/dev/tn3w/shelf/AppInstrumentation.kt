@@ -11,7 +11,8 @@ import android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT
 import android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK
 import android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_TEXT
 
-private const val WAIT_MILLIS = 20_000L
+// A slow emulator can take over 20 seconds to start its speech engine.
+private const val WAIT_MILLIS = 90_000L
 private const val POLL_MILLIS = 40L
 
 abstract class AppInstrumentation : Instrumentation() {
