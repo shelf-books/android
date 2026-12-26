@@ -691,8 +691,8 @@ static void multiply_packed(const Product *product, int first) {
             for (int item = 0; item < 4; item++) {
                 inputs[item] = input + (size_t)(token + item) * blocks;
             }
-            if (weight->type == TYPE_Q4_K) packed_q4_products4(packed_q4, inputs, sums + token);
-            else packed_q6_products4(packed_q6, inputs, sums + token);
+            if (weight->type == TYPE_Q4_K) packed_q4_products4(packed_q4, inputs, &sums[token]);
+            else packed_q6_products4(packed_q6, inputs, &sums[token]);
         }
 #else
         grouped = 0;

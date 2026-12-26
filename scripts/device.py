@@ -5,9 +5,9 @@ import re
 import subprocess
 import time
 from pathlib import Path
-from xml.etree import ElementTree
 
 import numpy
+from defusedxml import ElementTree
 from PIL import Image, ImageChops
 
 PACKAGE = "dev.tn3w.shelf"

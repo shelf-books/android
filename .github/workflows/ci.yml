@@ -32,6 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        if: matrix.check == 'lint'
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -56,6 +59,27 @@ jobs:
           ./ktlint "app/src/**/*.kt"
 
       - run: ./gradlew ${{ matrix.tasks }}
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The app's libarchive configuration includes a header only Android has.
+      - name: Build
+        run: |
+          mkdir -p build/fuzz/android build/fuzz/corpus
+          touch build/fuzz/android/api-level.h
+          clang -g -O1 -w -fsanitize=fuzzer,address -D_GNU_SOURCE -D__ANDROID_API__=26 \
+            -D__LIBARCHIVE_BUILD -DPLATFORM_CONFIG_H='"android.h"' \
+            -Ibuild/fuzz -Iapp/src/main/cpp/libarchive \
+            app/src/test/cpp/fuzz_rar.c app/src/main/cpp/libarchive/*.c \
+            -lz -o build/fuzz/rar
+
+      - name: Fuzz
+        run: >
+          build/fuzz/rar -max_total_time=60 -timeout=20
+          build/fuzz/corpus app/src/test/samples
 
   scan:
     runs-on: ubuntu-24.04

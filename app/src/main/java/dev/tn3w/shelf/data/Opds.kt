@@ -330,8 +330,10 @@ private fun jsonFeed(root: JsonObject, base: String): Feed {
     )
 }
 
-internal fun md5(text: String) =
-    MessageDigest.getInstance("MD5").digest(text.toByteArray()).toHexString()
+// HTTP digest and KOReader sign-in are defined with MD5.
+internal fun md5(text: String) = MessageDigest.getInstance("MD5") // nosemgrep
+    .digest(text.toByteArray())
+    .toHexString()
 
 internal fun digestAuthorization(
     login: Login,
