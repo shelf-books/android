@@ -21,7 +21,7 @@ jobs:
           - language: actions
             build-mode: none
           - language: c-cpp
-            build-mode: none
+            build-mode: manual
           - language: java-kotlin
             build-mode: manual
     name: analyze (${{ matrix.language }})
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        if: matrix.build-mode == 'manual'
+        if: matrix.language == 'java-kotlin'
         with:
           distribution: temurin
           java-version: "25"
@@ -40,10 +40,20 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
           queries: security-extended
 
+      # Without a build CodeQL misses android.h and reports code the app never compiles.
+      - if: matrix.language == 'c-cpp'
+        run: |
+          cmake -S app/src/main/cpp -B build/native \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=26
+          cmake --build build/native --parallel
+
       # CodeQL cannot read Kotlin 2.5 yet, so only this scan compiles with an older one.
-      - if: matrix.build-mode == 'manual'
+      - if: matrix.language == 'java-kotlin'
         run: |
           sed -i 's/^kotlin = .*/kotlin = "2.4.21"/' gradle/libs.versions.toml
           ./gradlew --no-daemon compileGithubDebugKotlin compileGithubDebugJavaWithJavac
 
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

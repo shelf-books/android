@@ -218,26 +218,27 @@ static void forward(Pocket *pocket, Stack *stack, float *x, int count) {
 
 static int load_stack(const Pocket *pocket, Stack *stack, const char *prefix, int heads,
                       int context) {
-    char format[160];
+    const Engine *engine = &pocket->engine;
     stack->heads = heads;
     stack->context = context;
     for (int index = 0; index < MAX_LAYERS; index++) {
         Layer *layer = &stack->layers[index];
-        snprintf(format, sizeof format, "%s.layers.%%d.self_attn.in_proj", prefix);
-        if (!load_linearf(&pocket->engine, &layer->in_proj, format, index)) break;
-        snprintf(format, sizeof format, "%s.layers.%%d.self_attn.out_proj", prefix);
-        if (!load_linearf(&pocket->engine, &layer->out_proj, format, index)) return 0;
-        snprintf(format, sizeof format, "%s.layers.%%d.linear1", prefix);
-        if (!load_linearf(&pocket->engine, &layer->up, format, index)) return 0;
-        snprintf(format, sizeof format, "%s.layers.%%d.linear2", prefix);
-        if (!load_linearf(&pocket->engine, &layer->down, format, index)) return 0;
+        if (!load_linearf(engine, &layer->in_proj, "%s.layers.%d.self_attn.in_proj", prefix,
+                          index)) {
+            break;
+        }
+        int loaded = load_linearf(engine, &layer->out_proj, "%s.layers.%d.self_attn.out_proj",
+                                  prefix, index) &&
+                     load_linearf(engine, &layer->up, "%s.layers.%d.linear1", prefix, index) &&
+                     load_linearf(engine, &layer->down, "%s.layers.%d.linear2", prefix, index);
+        if (!loaded) return 0;
         const char *names[] = {"norm1.weight", "norm1.bias", "norm2.weight", "norm2.bias",
                                "layer_scale_1.scale", "layer_scale_2.scale"};
         const float **fields[] = {&layer->norm1, &layer->norm1_bias, &layer->norm2,
                                   &layer->norm2_bias, &layer->scale1, &layer->scale2};
         for (int field = 0; field < 6; field++) {
-            snprintf(format, sizeof format, "%s.layers.%%d.%s", prefix, names[field]);
-            *fields[field] = vector(&pocket->engine, format, index);
+            *fields[field] =
+                vector(findf(engine, "%s.layers.%d.%s", prefix, index, names[field]));
         }
         if (!layer->norm1 || !layer->norm2) return 0;
         stack->count = index + 1;
@@ -493,8 +494,10 @@ static void decode(Pocket *pocket, const float *latent, float *samples) {
 }
 
 static void time_embedding(Pocket *pocket, int index, float time, float *output) {
-    const float *frequencies = vector(&pocket->engine, "flow_lm.flow_net.time_embed.%d.freqs", index);
-    const float *alpha = vector(&pocket->engine, "flow_lm.flow_net.time_embed.%d.mlp.3.alpha", index);
+    const float *frequencies = vector(
+        findf(&pocket->engine, "flow_lm.flow_net.time_embed.%d.freqs", index));
+    const float *alpha = vector(
+        findf(&pocket->engine, "flow_lm.flow_net.time_embed.%d.mlp.3.alpha", index));
     Linear first = {0}, second = {0};
     load_linearf(&pocket->engine, &first, "flow_lm.flow_net.time_embed.%d.mlp.0", index);
     load_linearf(&pocket->engine, &second, "flow_lm.flow_net.time_embed.%d.mlp.2", index);
@@ -530,23 +533,25 @@ static int load_flow(Pocket *pocket) {
                  load_linear(&pocket->engine, &pocket->final_modulation,
                              "flow_lm.flow_net.final_layer.adaLN_modulation.1") &&
                  load_linear(&pocket->engine, &pocket->final_linear, "flow_lm.flow_net.final_layer.linear");
-    pocket->bos = vector(&pocket->engine, "flow_lm.bos_emb", 0);
-    pocket->mean = vector(&pocket->engine, "flow_lm.emb_mean", 0);
-    pocket->deviation = vector(&pocket->engine, "flow_lm.emb_std", 0);
-    pocket->out_norm = vector(&pocket->engine, "flow_lm.out_norm.weight", 0);
-    pocket->out_norm_bias = vector(&pocket->engine, "flow_lm.out_norm.bias", 0);
+    pocket->bos = vector(find(&pocket->engine, "flow_lm.bos_emb"));
+    pocket->mean = vector(find(&pocket->engine, "flow_lm.emb_mean"));
+    pocket->deviation = vector(find(&pocket->engine, "flow_lm.emb_std"));
+    pocket->out_norm = vector(find(&pocket->engine, "flow_lm.out_norm.weight"));
+    pocket->out_norm_bias = vector(find(&pocket->engine, "flow_lm.out_norm.bias"));
     for (int index = 0; index < MAX_BLOCKS; index++) {
         Block *block = &pocket->blocks[index];
-        const char *prefix = "flow_lm.flow_net.res_blocks.%d";
-        char format[120];
-        snprintf(format, sizeof format, "%s.mlp.0", prefix);
-        if (!load_linearf(&pocket->engine, &block->first, format, index)) break;
-        snprintf(format, sizeof format, "%s.mlp.2", prefix);
-        load_linearf(&pocket->engine, &block->second, format, index);
-        snprintf(format, sizeof format, "%s.adaLN_modulation.1", prefix);
-        load_linearf(&pocket->engine, &block->modulation, format, index);
-        block->norm = vector(&pocket->engine, "flow_lm.flow_net.res_blocks.%d.in_ln.weight", index);
-        block->norm_bias = vector(&pocket->engine, "flow_lm.flow_net.res_blocks.%d.in_ln.bias", index);
+        if (!load_linearf(&pocket->engine, &block->first,
+                          "flow_lm.flow_net.res_blocks.%d.mlp.0", index)) {
+            break;
+        }
+        load_linearf(&pocket->engine, &block->second, "flow_lm.flow_net.res_blocks.%d.mlp.2",
+                     index);
+        load_linearf(&pocket->engine, &block->modulation,
+                     "flow_lm.flow_net.res_blocks.%d.adaLN_modulation.1", index);
+        block->norm = vector(
+            findf(&pocket->engine, "flow_lm.flow_net.res_blocks.%d.in_ln.weight", index));
+        block->norm_bias = vector(
+            findf(&pocket->engine, "flow_lm.flow_net.res_blocks.%d.in_ln.bias", index));
         pocket->block_count = index + 1;
     }
     if (!loaded || !pocket->bos || !pocket->mean || !pocket->deviation || !pocket->out_norm) {
@@ -671,9 +676,7 @@ void pocket_close(Pocket *pocket) {
 
 static int load_voice(Pocket *pocket, const char *voice, int extra) {
     Stack *flow = &pocket->flow;
-    char format[160];
-    snprintf(format, sizeof format, "voice.%s.%%d.offset", voice);
-    const Tensor *offset = findf(&pocket->engine, format, 0);
+    const Tensor *offset = findf(&pocket->engine, "voice.%s.0.offset", voice);
     if (!offset) return 0;
     int length;
     memcpy(&length, offset->data, 4);
@@ -682,8 +685,7 @@ static int load_voice(Pocket *pocket, const char *voice, int extra) {
     if (flow->voice == offset) return 1;
     flow->voice = NULL;
     for (int layer = 0; layer < flow->count; layer++) {
-        snprintf(format, sizeof format, "voice.%s.%%d.cache", voice);
-        const Tensor *cache = findf(&pocket->engine, format, layer);
+        const Tensor *cache = findf(&pocket->engine, "voice.%s.%d.cache", voice, layer);
         if (!cache || cache->type != TYPE_F16 || cache->shape[2] < length) return 0;
         size_t plane = (size_t)cache->shape[2] * flow->width;
         size_t at = (size_t)layer * flow->capacity * flow->width;

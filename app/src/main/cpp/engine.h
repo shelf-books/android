@@ -4,6 +4,7 @@
 
 #include <fcntl.h>
 #include <math.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -194,9 +195,13 @@ static const Tensor *find(const Engine *engine, const char *name) {
     return NULL;
 }
 
-static const Tensor *findf(const Engine *engine, const char *format, int number) {
+__attribute__((format(printf, 2, 3)))
+static const Tensor *findf(const Engine *engine, const char *format, ...) {
     char name[160];
-    snprintf(name, sizeof name, format, number);
+    va_list arguments;
+    va_start(arguments, format);
+    vsnprintf(name, sizeof name, format, arguments);
+    va_end(arguments);
     return find(engine, name);
 }
 
@@ -232,9 +237,13 @@ static int load_linear(const Engine *engine, Linear *linear, const char *prefix)
     return 1;
 }
 
-static int load_linearf(const Engine *engine, Linear *linear, const char *format, int number) {
+__attribute__((format(printf, 3, 4)))
+static int load_linearf(const Engine *engine, Linear *linear, const char *format, ...) {
     char prefix[160];
-    snprintf(prefix, sizeof prefix, format, number);
+    va_list arguments;
+    va_start(arguments, format);
+    vsnprintf(prefix, sizeof prefix, format, arguments);
+    va_end(arguments);
     return load_linear(engine, linear, prefix);
 }
 
@@ -250,8 +259,7 @@ static const float *load_norm(const Engine *engine, const char *name, int width)
     return (const float *)tensor->data;
 }
 
-static const float *vector(const Engine *engine, const char *format, int number) {
-    const Tensor *tensor = findf(engine, format, number);
+static const float *vector(const Tensor *tensor) {
     return tensor && tensor->type == TYPE_F32 ? (const float *)tensor->data : NULL;
 }
 
