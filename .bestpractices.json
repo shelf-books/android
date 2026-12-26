@@ -216,7 +216,7 @@
   "crypto_algorithm_agility_status": "Met",
   "crypto_algorithm_agility_justification": "TLS negotiates its algorithms, and OkHttp and Android support several.",
   "crypto_credential_agility_status": "Met",
-  "crypto_credential_agility_justification": "Logins and keys are kept in files of their own and can be changed in the app: https://github.com/shelf-books/android/blob/master/app/src/main/java/dev/tn3w/shelf/data/Opds.kt and https://github.com/shelf-books/android/blob/master/app/src/main/java/dev/tn3w/shelf/data/Library.kt",
+  "crypto_credential_agility_justification": "Logins and keys are kept in files of their own and can be changed in the app: https://github.com/shelf-books/android/blob/master/app/src/main/java/dev/tn3w/shelf/data/Opds.kt and https://github.com/shelf-books/android/blob/master/app/src/main/java/dev/tn3w/shelf/data/Stores.kt",
   "signed_releases_status": "Unmet",
   "signed_releases_justification": "Releases are signed and https://github.com/shelf-books/android/blob/master/.github/SECURITY.md#verify-a-release explains how to check them, but the key is kept as an encrypted GitHub Actions secret, and GitHub also distributes the releases.",
   "version_tags_signed_status": "Met",
