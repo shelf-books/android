@@ -63,6 +63,10 @@ The APKs are signed with the key whose certificate has this SHA-256:
 apksigner verify --print-certs shelf.apk
 ```
 
+Only the maintainer can create the version tags that start a release, and nobody can move
+or delete them. The signing key is available only to the job that builds the release, and
+that job cannot change the repository.
+
 F-Droid also builds Shelf from source and publishes it only if the result matches ours.
 
 ## Known limits
