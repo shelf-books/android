@@ -64,7 +64,8 @@ android {
         targetSdk = 37
         versionCode = 21
         versionName = "1.9.0"
-        testInstrumentationRunner = "dev.tn3w.shelf.Screenshots"
+        val runner = providers.gradleProperty("runner").getOrElse("Screenshots")
+        testInstrumentationRunner = "dev.tn3w.shelf.$runner"
         buildConfigField("int", "CATALOGUE_FORMAT", "$catalogueFormat")
         externalNativeBuild {
             cmake {
