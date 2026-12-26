@@ -5,6 +5,7 @@
 
 #include "pool.h"
 
+#include <assert.h>
 #include <fcntl.h>
 #include <math.h>
 #include <stdarg.h>
@@ -29,6 +30,7 @@ typedef struct {
     int type;
     int64_t shape[4];
     const uint8_t *data;
+    float *dense;
 } Tensor;
 
 typedef struct {
@@ -59,6 +61,7 @@ typedef struct {
 
 static const uint8_t *take(Reader *reader, uint64_t size) {
     const uint8_t *start = reader->at;
+    assert(start <= reader->end);
     if (reader->broken || size > (uint64_t)(reader->end - start)) {
         reader->broken = 1;
         return NULL;
@@ -166,6 +169,7 @@ static int parse(Engine *engine) {
         if (offsets[index] % 4 || offsets[index] > size) return 0;
         if (bytes_of(tensor) > size - offsets[index]) return 0;
         tensor->data = engine->file + data + offsets[index];
+        assert(tensor->data + bytes_of(tensor) <= engine->file + engine->file_size);
     }
     engine->tensor_count = (int)tensor_count;
     return 1;
@@ -187,10 +191,10 @@ static const char *setting(const Engine *engine, const char *wanted, uint64_t *s
     return NULL;
 }
 
-static const Tensor *find(const Engine *engine, const char *name) {
+static Tensor *find(const Engine *engine, const char *name) {
     int length = (int)strlen(name);
     for (int index = 0; index < engine->tensor_count; index++) {
-        const Tensor *tensor = &engine->tensors[index];
+        Tensor *tensor = &engine->tensors[index];
         if (tensor->name_length == length && memcmp(tensor->name, name, length) == 0) {
             return tensor;
         }
@@ -215,6 +219,7 @@ static float half(const uint8_t *bytes) {
 }
 
 static float *dense_copy(const Tensor *tensor) {
+    assert(tensor->type == TYPE_F32 || tensor->type == TYPE_F16);
     int64_t count = elements(tensor);
     float *values = calloc((size_t)count, sizeof(float));
     if (tensor->type == TYPE_F32) memcpy(values, tensor->data, (size_t)count * sizeof(float));
@@ -227,16 +232,20 @@ static float *dense_copy(const Tensor *tensor) {
 static int load_linear(const Engine *engine, Linear *linear, const char *prefix) {
     char name[160];
     snprintf(name, sizeof name, "%s.weight", prefix);
-    const Tensor *weight = find(engine, name);
-    if (!weight) return 0;
+    Tensor *weight = find(engine, name);
+    if (!weight || weight->type == TYPE_I8 || weight->type == TYPE_I32) return 0;
     snprintf(name, sizeof name, "%s.bias", prefix);
     const Tensor *bias = find(engine, name);
     linear->columns = (int)weight->shape[0];
     linear->rows = (int)(elements(weight) / weight->shape[0]);
     if (bias && (bias->type != TYPE_F32 || elements(bias) != linear->rows)) return 0;
     linear->bias = bias ? (const float *)bias->data : NULL;
-    if (weight->type == TYPE_Q8_0) linear->quantized = weight->data;
-    else linear->dense = dense_copy(weight);
+    if (weight->type == TYPE_Q8_0) {
+        linear->quantized = weight->data;
+        return 1;
+    }
+    if (!weight->dense) weight->dense = dense_copy(weight);
+    linear->dense = weight->dense;
     return 1;
 }
 
@@ -275,6 +284,7 @@ static void add_all(float *target, const float *update, size_t count) {
 }
 
 static int32_t likeliest(const float *scores, int32_t from, int32_t until) {
+    assert(from >= 0 && from < until);
     int32_t best = from;
     for (int32_t token = from; token < until; token++) {
         if (scores[token] > scores[best]) best = token;
@@ -295,6 +305,7 @@ static float sum_of(Lanes lanes) {
 }
 
 static float dot(const float *first, const float *second, int size) {
+    assert(size > 0);
     Lanes sums[4] = {{0}};
     int index = 0;
     for (; index + 16 <= size; index += 16) {
@@ -324,6 +335,7 @@ static float fast_exp(float value) {
 
 static float softmax(float *scores, int count) {
 #pragma clang fp reassociate(on)
+    assert(count > 0);
     float largest = scores[0], total = 0;
     for (int index = 1; index < count; index++) {
         largest = scores[index] > largest ? scores[index] : largest;
@@ -389,6 +401,7 @@ static void rows_q8(const uint8_t *row, size_t stride, const Quant *input, int b
 #endif
 
 static void quantize(const float *input, Quant *output, int size) {
+    assert(size > 0 && size % QBLOCK == 0);
     for (int block = 0; block < size / QBLOCK; block++, input += QBLOCK) {
         float largest = 0;
         for (int index = 0; index < QBLOCK; index++) largest = fmaxf(largest, fabsf(input[index]));
@@ -401,6 +414,7 @@ static void quantize(const float *input, Quant *output, int size) {
 }
 
 static void embed(const uint8_t *rows, int row, int width, float *output) {
+    assert(rows && row >= 0 && width % QBLOCK == 0);
     int blocks = width / QBLOCK;
     const uint8_t *at = rows + (size_t)row * blocks * Q8_BYTES;
     for (int block = 0; block < blocks; block++, at += Q8_BYTES) {
@@ -432,6 +446,7 @@ static void range_part(void *argument, int index) {
 }
 
 static void parallel(Engine *engine, int count, Body body, void *context) {
+    assert(count > 0);
     int chunks = (engine->pool.count + 1) * CHUNKS_PER_THREAD;
     Range range = {body, context, count, (count + chunks - 1) / chunks, 0};
     run(&engine->pool, range_part, &range);
@@ -461,6 +476,7 @@ static void product_quantized(const Product *product, int first, int rows, int t
     size_t stride = (size_t)blocks * Q8_BYTES;
     const Quant *input = product->quants + (size_t)token * blocks;
     float *output = product->output + (size_t)token * linear->rows + first;
+    assert(rows >= 1 && rows <= LANES && first + rows <= linear->rows);
     const uint8_t *weights = linear->quantized + first * stride;
     if (rows == LANES) return rows_q8(weights, stride, input, blocks, output);
     for (int row = 0; row < rows; row++) {
@@ -485,6 +501,8 @@ static void product_tile(void *context, int tile) {
 
 static void apply(Engine *engine, const Linear *linear, const float *input, int count,
                   float *output) {
+    assert(count > 0 && linear->rows > 0 && linear->columns > 0);
+    assert(!linear->quantized != !linear->dense);
     if (linear->quantized) {
         for (int token = 0; token < count; token++) {
             quantize(input + (size_t)token * linear->columns,
@@ -503,6 +521,7 @@ static void apply(Engine *engine, const Linear *linear, const float *input, int 
 static void layer_norm(const float *input, float *output, int size, const float *weight,
                        const float *bias, float epsilon) {
 #pragma clang fp reassociate(on)
+    assert(size > 0 && !weight == !bias);
     float mean = 0, variance = 0;
     for (int index = 0; index < size; index++) mean += input[index];
     mean /= size;
@@ -528,6 +547,7 @@ static int open_engine(Engine *engine, const char *path) {
 }
 
 static void start_engine(Engine *engine, size_t quants, int threads) {
+    assert(engine->file && engine->tensor_count > 0);
     engine->quants = calloc(quants / QBLOCK, sizeof(Quant));
     start_pool(&engine->pool, threads < 1 ? 1 : threads > MAX_THREADS ? MAX_THREADS : threads);
 }
@@ -535,6 +555,7 @@ static void start_engine(Engine *engine, size_t quants, int threads) {
 static void close_engine(Engine *engine) {
     if (engine->pool.count > 0) stop_pool(&engine->pool);
     free(engine->quants);
+    for (int index = 0; index < engine->tensor_count; index++) free(engine->tensors[index].dense);
     free(engine->tensors);
     if (engine->file && engine->file != MAP_FAILED) munmap(engine->file, engine->file_size);
 }

@@ -132,6 +132,9 @@ static int load(Translator *translator) {
 
 static void allocate(Translator *translator) {
     size_t size = (size_t)TOKENS * translator->width;
+    assert(translator->width > 0 && translator->width % HEADS == 0);
+    assert(translator->encoder_count > 0 && translator->encoder_count <= MAX_LAYERS);
+    assert(translator->decoder_count > 0 && translator->decoder_count <= MAX_LAYERS);
     translator->x = floats(size);
     translator->update = floats(size);
     translator->hidden = floats((size_t)TOKENS * HIDDEN);
@@ -158,12 +161,14 @@ static void add_position(float *x, int position, int width) {
 }
 
 static void embed_token(const Linear *table, int32_t token, float *x) {
+    assert(token >= 0 && token < table->rows);
     float scale = sqrtf((float)table->columns);
     embed(table->quantized, token, table->columns, x);
     for (int index = 0; index < table->columns; index++) x[index] *= scale;
 }
 
 static void add_update(Translator *translator, const Norm *norm, int count) {
+    assert(count >= 1 && count <= TOKENS);
     int width = translator->width;
     add_all(translator->x, translator->update, (size_t)count * width);
     for (int token = 0; token < count; token++) {
@@ -183,6 +188,7 @@ static void attend(void *context, int task) {
     int head = job->width / HEADS, offset = task % HEADS * head;
     size_t at = (size_t)(task / HEADS) * job->width + offset;
     float scores[TOKENS], *output = job->output + at;
+    assert(job->past >= 1 && job->past <= TOKENS);
     float scale = 1.0f / sqrtf((float)head);
     for (int past = 0; past < job->past; past++) {
         const float *key = job->keys + (size_t)past * job->width + offset;
@@ -254,6 +260,7 @@ static void remember(Translator *translator, const DecoderLayer *layer, float *s
 }
 
 static int32_t decode(Translator *translator, int position, int source_count) {
+    assert(position >= 0 && position < TOKENS);
     add_position(translator->x, position, translator->width);
     for (int index = 0; index < translator->decoder_count; index++) {
         const DecoderLayer *layer = &translator->decoder[index];
@@ -284,6 +291,7 @@ int translator_translate(Translator *translator, const int32_t *source, int coun
         embed_token(&translator->target, token, translator->x);
         target[found++] = token;
     }
+    assert(found <= TOKENS);
     return found;
 }
 

@@ -518,8 +518,6 @@ static void time_embedding(Pocket *pocket, int index, float time, float *output)
     for (int at = 0; at < 512; at++) variance += (output[at] - mean) * (output[at] - mean);
     float factor = 1.0f / sqrtf(variance / 511 + 1e-5f);
     for (int at = 0; at < 512; at++) output[at] *= alpha[at] * factor;
-    free(first.dense);
-    free(second.dense);
 }
 
 static int load_flow(Pocket *pocket) {
@@ -628,13 +626,6 @@ Pocket *pocket_open(const char *path, int threads) {
 }
 
 static void free_stack(Stack *stack) {
-    for (int index = 0; index < stack->count; index++) {
-        Layer *layer = &stack->layers[index];
-        free(layer->in_proj.dense);
-        free(layer->out_proj.dense);
-        free(layer->up.dense);
-        free(layer->down.dense);
-    }
     free(stack->keys);
     free(stack->values);
 }
@@ -648,18 +639,6 @@ void pocket_close(Pocket *pocket) {
     if (!pocket) return;
     free_stack(&pocket->flow);
     free_stack(&pocket->mimi);
-    Linear *linears[] = {&pocket->input_linear,    &pocket->out_eos,
-                         &pocket->cond_embed,      &pocket->input_proj,
-                         &pocket->final_modulation, &pocket->final_linear,
-                         &pocket->quantizer};
-    for (size_t index = 0; index < sizeof linears / sizeof *linears; index++) {
-        free(linears[index]->dense);
-    }
-    for (int index = 0; index < pocket->block_count; index++) {
-        free(pocket->blocks[index].first.dense);
-        free(pocket->blocks[index].second.dense);
-        free(pocket->blocks[index].modulation.dense);
-    }
     free_conv(&pocket->head);
     free_conv(&pocket->tail);
     for (int stage = 0; stage < 3; stage++) {
@@ -668,7 +647,8 @@ void pocket_close(Pocket *pocket) {
         free_conv(&pocket->residuals[stage].first);
         free_conv(&pocket->residuals[stage].second);
     }
-    float *buffers[] = {pocket->upsample, pocket->upsample_partial, pocket->x,
+    float *buffers[] = {pocket->quantizer.dense,
+                        pocket->upsample, pocket->upsample_partial, pocket->x,
                         pocket->normed,   pocket->attended,         pocket->mixed,
                         pocket->hidden,   pocket->buffer,           pocket->left,
                         pocket->right,    pocket->rotations};
