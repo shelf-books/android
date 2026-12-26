@@ -48,7 +48,8 @@ Everything that comes from outside is untrusted:
 The design keeps the attack surface small: no server of our own is needed, no web view, no
 code loaded at runtime, and Android's sandbox around the whole app. Native code is built
 with stack protection, fortified functions and read-only relocations. CodeQL and Semgrep
-check every change, and Dependabot watches the dependencies.
+check every change, and Dependabot proposes library
+updates every month.
 
 ## Verify a release
 

@@ -146,6 +146,8 @@ accepted when:
 
 ## Style
 
+- Kotlin follows the [official conventions](https://kotlinlang.org/docs/coding-conventions.html),
+  which ktlint enforces.
 - Follow the surrounding code. Less code beats more code.
 - Self-documenting names, early returns, shallow nesting, at most 90 characters per line.
 - No comments that repeat the code.
