@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="datastore/" />
+    <exclude domain="file" path="datastore/accounts.json" />
+    <include domain="file" path="books/" requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="shelf-sources.json" requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="shelf-catalogs.json" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

@@ -19,8 +19,10 @@ import android.webkit.MimeTypeMap
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStore
 import dev.tn3w.shelf.R
 import kotlinx.coroutines.*
@@ -47,6 +49,7 @@ import kotlin.time.Duration.Companion.minutes
 private const val RECENT_LIMIT = 8
 private const val LIBRARY_FILE = "library.json"
 private const val READING_FILE = "reading.json"
+private const val ACCOUNTS_FILE = "accounts.json"
 private const val BACKUP_ENTRY = "library.json"
 private const val BOOKS_PREFIX = "books/"
 private const val KEPT_BACKUPS = 7
@@ -364,6 +367,19 @@ data class Settings(
     val koreader: KoreaderAccount? = null,
 )
 
+@Serializable
+data class Accounts(
+    val coverProxyKey: String = "",
+    val koreader: KoreaderAccount? = null,
+)
+
+internal val Settings.accounts get() = Accounts(coverProxyKey, koreader)
+
+internal fun Settings.with(accounts: Accounts) =
+    copy(coverProxyKey = accounts.coverProxyKey, koreader = accounts.koreader)
+
+internal fun Settings.withoutAccounts() = with(Accounts())
+
 fun storedLanguage(chosen: String, system: String) = if (chosen == system) "" else chosen
 
 fun networkPermitted(context: Context) =
@@ -576,12 +592,33 @@ private val Context.readingStore by dataStore(
     JsonSerializer(ReadingState(), ReadingState.serializer()),
 )
 
+// Kept apart because cloud backups include the library but must not include keys.
+private val Context.accountsStore by dataStore(
+    ACCOUNTS_FILE,
+    JsonSerializer(Accounts(), Accounts.serializer()),
+    ReplaceFileCorruptionHandler { Accounts() },
+    produceMigrations = { listOf(AccountsMigration(it.libraryStore)) },
+)
+
+internal class AccountsMigration(private val library: DataStore<LibraryState>) :
+    DataMigration<Accounts> {
+    private suspend fun stored() =
+        library.data.orDefault(LibraryState()).first().settings.accounts
+
+    override suspend fun shouldMigrate(currentData: Accounts) = stored() != Accounts()
+
+    override suspend fun migrate(currentData: Accounts) = stored()
+
+    override suspend fun cleanUp() =
+        library.change { it.copy(settings = it.settings.withoutAccounts()) }
+}
+
 private fun <T> Flow<T>.orDefault(default: T) = catch {
     if (it !is IOException) throw it
     emit(default)
 }
 
-private suspend fun <T> DataStore<T>.change(transform: (T) -> T) {
+private suspend fun <T> DataStore<T>.change(transform: suspend (T) -> T) {
     try {
         updateData { transform(it) }
     } catch (error: CorruptionException) {
@@ -644,6 +681,7 @@ internal fun deleteOtherFormats(directory: File, work: Int, keep: String) = dire
 class Library(private val context: Context, private val scope: CoroutineScope) {
     private val libraryStore = context.libraryStore
     private val readingStore = context.readingStore
+    private val accountsStore = context.accountsStore
     private val state = libraryStore.data.orDefault(LibraryState())
     private val reading = readingStore.data.orDefault(ReadingState())
 
@@ -677,7 +715,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     val lastRead = reading.map { it.edited }.shared()
 
-    val settings = state.map { it.settings }.shared()
+    val settings = state.map { it.settings }
+        .combine(accountsStore.data.orDefault(Accounts()), Settings::with)
+        .shared()
 
     val habit = combine(activity, settings, dates()) { activity, settings, today ->
         habitOf(activity, settings.dailyGoal, today)
@@ -1288,7 +1328,15 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     }
 
     suspend fun updateSettings(change: (Settings) -> Settings) =
-        libraryStore.change { it.copy(settings = change(it.settings)) }
+        accountsStore.change { accounts ->
+            var updated = accounts
+            libraryStore.change { library ->
+                val settings = change(library.settings.with(accounts))
+                updated = settings.accounts
+                library.copy(settings = settings.withoutAccounts())
+            }
+            updated
+        }
 
     suspend fun remember(query: String) = libraryStore.change { library ->
         val trimmed = query.trim()
@@ -1626,7 +1674,7 @@ internal fun backupOf(library: LibraryState, reading: ReadingState) = Backup(
     reading.progress,
     reading.activity,
     library.dismissed,
-    library.settings.copy(coverProxyKey = "", koreader = null),
+    library.settings.withoutAccounts(),
     reading.bookmarks,
     reading.highlights,
     reading.edited,
