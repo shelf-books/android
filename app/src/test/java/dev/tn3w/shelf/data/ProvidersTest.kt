@@ -421,16 +421,16 @@ class ProvidersTest {
         assertTrue(lines.any { it.startsWith("  307 → http://localhost:$port/files/") })
     }
 
-    @Test
-    fun runawayRegexStopsWithAnError() = runBlocking<Unit> {
+    @Test(timeout = 10_000)
+    fun repeatedRegexFinishesQuickly() = runBlocking<Unit> {
         val recipe = htmlRecipe().copy(
             search = htmlRecipe().search.copy(
                 url = "http://127.0.0.1:$port/slow",
                 items = Pick(regex = "(.*a){20}$"),
             ),
         )
-        val error = runCatching { Provider(recipe).find(PRIDE_QUERY) }.exceptionOrNull()
-        assertTrue(error?.message.orEmpty().startsWith("regex ran over"))
+        assertTrue(recipe.problems().isEmpty())
+        assertTrue(Provider(recipe).find(PRIDE_QUERY).isEmpty())
     }
 
     private fun isbnRecipe() = htmlRecipe().copy(

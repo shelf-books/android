@@ -24,11 +24,13 @@
       "fields": {
         "file": {
           "json": "result",
-          "regex": "^(?!.*\"private\":\"true\").*\"name\":\"([^\"]+\\.epub)\""
+          "unless": "\"private\":\"true\"",
+          "regex": "\"name\":\"([^\"]+\\.epub)\""
         },
         "size": {
           "json": "result",
-          "regex": "^(?!.*\"private\":\"true\")(?=.*\"name\":\"[^\"]+\\.epub\").*\"size\":\"(\\d+)\""
+          "unless": "\"private\":\"true\"",
+          "regex": "\"name\":\"[^\"]+\\.epub\".*\"size\":\"(\\d+)\""
         }
       }
     }
