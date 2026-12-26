@@ -77,8 +77,9 @@ object Updater {
             throw ReleaseChanged()
         }
         val installer = context.packageManager.packageInstaller
-        val sessionId =
-            installer.createSession(SessionParams(SessionParams.MODE_FULL_INSTALL))
+        val parameters = SessionParams(SessionParams.MODE_FULL_INSTALL)
+        parameters.setAppPackageName(context.packageName)
+        val sessionId = installer.createSession(parameters)
         installer.openSession(sessionId).use { session ->
             try {
                 write(session, release.assetUrl(APK_NAME)) { copied, total ->

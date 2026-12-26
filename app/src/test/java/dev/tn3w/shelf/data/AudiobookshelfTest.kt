@@ -151,7 +151,8 @@ class AudiobookshelfTest {
         val client = CatalogClient(catalog)
 
         assertEquals(listOf("Audiobooks"), client.feed().entries.map { it.title })
-        assertEquals(mapOf("Authorization" to "Bearer secret"), client.streamHeaders())
+        val headers = client.streamHeaders(root)
+        assertEquals(mapOf("Authorization" to "Bearer secret"), headers)
     }
 
     @Test

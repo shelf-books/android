@@ -253,10 +253,19 @@ class OpdsTest {
     }
 
     @Test
+    fun loginOfASecureCatalogStaysOffPlainHttp() {
+        val logins = mapOf("books.example" to Login("reader", token = "secret"))
+        val client = CatalogClient(Catalog("Home", "https://books.example/opds", logins))
+        val file = "books.example/1.epub"
+        assertEquals("Bearer secret", client.authorization("https://$file"))
+        assertNull(client.authorization("http://$file"))
+    }
+
+    @Test
     fun basicLoginOpensTheFeedAndDownloads() = runBlocking {
         val client = client("secret")
         val book = client.feed().entries[1]
-        assertEquals(basic, client.authorization("127.0.0.1"))
+        assertEquals(basic, client.authorization(root))
         val target = folder.newFile()
         client.download(book.files.first(), target) {}
         assertTrue(target.readText().endsWith("test book"))

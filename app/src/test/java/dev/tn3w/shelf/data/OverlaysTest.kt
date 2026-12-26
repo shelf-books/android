@@ -2,11 +2,13 @@ package dev.tn3w.shelf.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.io.IOException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 
@@ -76,6 +78,18 @@ class OverlaysTest {
         AudioFile("file:a", "a.mp3", millis = 12_000),
         AudioFile("file:b", "b.mp3", millis = 4_000),
     )
+
+    @Test
+    fun limitsTheAudioOfAllTracksTogether() {
+        val overlay = checkNotNull(overlayOf(epub()))
+        overlay.remainingBytes = 10
+        val target = folder.newFile()
+        overlay.copyAudio("OPS/audio/a.mp3", target)
+        assertEquals("first", target.readText())
+        assertThrows(IOException::class.java) {
+            overlay.copyAudio("OPS/audio/b.mp3", target)
+        }
+    }
 
     @Test
     fun readsNestedOverlays() {

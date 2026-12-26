@@ -49,7 +49,7 @@ private const val SECTION_CHARACTERS = 40_000
 private const val TITLE_LENGTH = 80
 private val CHAPTER_HEADINGS = 1..3
 const val MAX_ENTRY_BYTES = 64L * 1024 * 1024
-private const val MAX_EXTRACTED_BYTES = 2L * 1024 * 1024 * 1024
+internal const val MAX_EXTRACTED_BYTES = 2L * 1024 * 1024 * 1024
 const val EXTRACTED_PREFIX = "comic"
 private const val COMIC_INFO = "ComicInfo.xml"
 private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "bmp")
@@ -949,8 +949,12 @@ internal class ZipBook(file: File) : Resources {
 
     fun stream(path: String) = bytes(path)?.inputStream()
 
-    fun copy(path: String, output: OutputStream) =
-        zip.getInputStream(zip.getEntry(path)).use { it.copyTo(output) }
+    fun copy(path: String, output: OutputStream, limit: Long) =
+        zip.getInputStream(zip.getEntry(path)).use { input ->
+            copyWithProgress(input, output) { bytes ->
+                if (bytes > limit) throw IOException("$path is too large")
+            }
+        }
 
     fun xml(path: String) = stream(path)?.let(::parseXml)
 
