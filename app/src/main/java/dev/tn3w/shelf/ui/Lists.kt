@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 package dev.tn3w.shelf.ui
 
 import androidx.compose.foundation.layout.*

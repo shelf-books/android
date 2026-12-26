@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 import groovy.json.JsonSlurper
 import java.net.URI
 import java.security.MessageDigest

@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 package dev.tn3w.shelf.data
 
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry

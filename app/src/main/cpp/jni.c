@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 #include <jni.h>
 #include <stdint.h>
 #include <stdlib.h>

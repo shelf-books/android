@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Convert Pocket TTS models plus their open-licensed voices to one GGUF each.
 
 uv run --with gguf --with numpy -- python -I convert_pocket.py OUT [CONFIG ...]

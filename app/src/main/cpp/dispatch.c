@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 #include "pocket.h"
 #include "speaker.h"
 #include "translator.h"

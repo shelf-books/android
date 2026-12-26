@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Convert Firefox translation models to the GGUF that app/src/main/cpp/translator.c reads
 and list them in voices.json.
 

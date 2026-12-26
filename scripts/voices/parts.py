@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 """Point voices.json at a download folder that holds files of at most 256 MiB.
 
 python -I parts.py voices.json SHA256SUMS https://dl.shlf.bid/voices-2026-12

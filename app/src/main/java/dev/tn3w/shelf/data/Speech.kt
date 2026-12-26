@@ -1,3 +1,6 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
 package dev.tn3w.shelf.data
 
 class Passage(val text: String, val section: Int, val offset: Int, val paragraph: Int = 0)

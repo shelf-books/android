@@ -1,3 +1,6 @@
+# Copyright the Shelf contributors
+# SPDX-License-Identifier: MIT
+
 cmake_minimum_required(VERSION 3.22)
 project(shelf C)
 
