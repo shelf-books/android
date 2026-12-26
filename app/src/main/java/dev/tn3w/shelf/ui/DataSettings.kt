@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Text
@@ -169,6 +171,12 @@ private fun BackupRows() {
         R.string.export_failed,
         viewModel.library::exportTo,
     )
+    RestoreRow()
+}
+
+@Composable
+private fun RestoreRow() {
+    val viewModel = settingsViewModel()
     FileRow(
         R.string.backup_import,
         SettingsAction.BackupImport,
@@ -265,5 +273,30 @@ private fun CsvReportDialog(report: CsvReport, onDismiss: () -> Unit) {
             }
         }
         Pill(stringResource(R.string.done), Modifier.fillMaxWidth(), onClick = onDismiss)
+    }
+}
+
+@Composable
+fun UnreadableLibrary() {
+    val viewModel = settingsViewModel()
+    var isSure by rememberSaveable { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .safeDrawingPadding()
+            .readable(),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        EmptyState(
+            Icons.Rounded.ErrorOutline, stringResource(R.string.library_unreadable),
+        )
+        RestoreRow()
+        val label = if (isSure) R.string.start_empty_sure else R.string.start_empty
+        Pill(
+            stringResource(label),
+            Modifier.fillMaxWidth().padding(horizontal = ScreenPadding, vertical = 16.dp),
+            kind = PillKind.Line,
+            danger = isSure,
+        ) { if (isSure) viewModel.startOver() else isSure = true }
     }
 }

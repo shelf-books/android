@@ -754,4 +754,7 @@
     <string name="more_count">+ ещё %d</string>
     <string name="book_api">API книг</string>
     <string name="book_api_hint">HTTPS-адрес сервера с тем же API, что и у shlf.bid. Оставьте пустым для значения по умолчанию.</string>
+    <string name="library_unreadable">Файл библиотеки повреждён, и его нельзя прочитать. Чтобы продолжить, восстановите резервную копию. До этого резервное копирование и синхронизация приостановлены.</string>
+    <string name="start_empty">Начать с пустой библиотеки</string>
+    <string name="start_empty_sure">Нажмите ещё раз, чтобы начать с пустой</string>
 </resources>

@@ -723,4 +723,7 @@
     <string name="more_count">+%d ಇನ್ನಷ್ಟು</string>
     <string name="book_api">ಪುಸ್ತಕ API</string>
     <string name="book_api_hint">shlf.bid ನಂತೆಯೇ API ಇರುವ ಸರ್ವರ್‌ನ HTTPS ವಿಳಾಸ. ಡೀಫಾಲ್ಟ್‌ಗಾಗಿ ಖಾಲಿ ಬಿಡಿ.</string>
+    <string name="library_unreadable">ನಿಮ್ಮ ಲೈಬ್ರರಿ ಫೈಲ್ ಹಾಳಾಗಿದೆ ಮತ್ತು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ. ಅಲ್ಲಿಯವರೆಗೆ ಬ್ಯಾಕಪ್ ಮತ್ತು ಸಿಂಕ್ ವಿರಾಮದಲ್ಲಿರುತ್ತವೆ.</string>
+    <string name="start_empty">ಖಾಲಿ ಲೈಬ್ರರಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="start_empty_sure">ಖಾಲಿಯಾಗಿ ಪ್ರಾರಂಭಿಸಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ</string>
 </resources>

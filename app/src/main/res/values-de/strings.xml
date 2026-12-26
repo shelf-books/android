@@ -724,4 +724,7 @@
     <string name="more_count">+%d weitere</string>
     <string name="book_api">Bücher-API</string>
     <string name="book_api_hint">HTTPS-Adresse eines Servers mit derselben API wie shlf.bid. Leer lassen für den Standard.</string>
+    <string name="library_unreadable">Deine Bibliotheksdatei ist beschädigt und nicht lesbar. Stelle eine Sicherung wieder her, um weiterzumachen. Bis dahin sind Sicherungen und Synchronisierung pausiert.</string>
+    <string name="start_empty">Mit leerer Bibliothek beginnen</string>
+    <string name="start_empty_sure">Noch einmal tippen, um leer zu beginnen</string>
 </resources>

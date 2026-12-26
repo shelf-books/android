@@ -723,4 +723,7 @@
     <string name="more_count">+%d और</string>
     <string name="book_api">पुस्तक API</string>
     <string name="book_api_hint">shlf.bid जैसे ही API वाले सर्वर का HTTPS पता। डिफ़ॉल्ट के लिए खाली छोड़ें।</string>
+    <string name="library_unreadable">आपकी लाइब्रेरी की फ़ाइल खराब है और पढ़ी नहीं जा सकती। आगे बढ़ने के लिए बैकअप बहाल करें। तब तक बैकअप और सिंक रुके हुए हैं।</string>
+    <string name="start_empty">खाली लाइब्रेरी से शुरू करें</string>
+    <string name="start_empty_sure">खाली शुरू करने के लिए फिर से टैप करें</string>
 </resources>

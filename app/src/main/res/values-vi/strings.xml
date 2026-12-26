@@ -709,4 +709,7 @@
     <string name="more_count">+%d nữa</string>
     <string name="book_api">API sách</string>
     <string name="book_api_hint">Địa chỉ HTTPS của máy chủ có cùng API với shlf.bid. Để trống để dùng mặc định.</string>
+    <string name="library_unreadable">Tệp thư viện của bạn bị hỏng và không thể đọc được. Hãy khôi phục một bản sao lưu để tiếp tục. Cho đến lúc đó, sao lưu và đồng bộ sẽ tạm dừng.</string>
+    <string name="start_empty">Bắt đầu với thư viện trống</string>
+    <string name="start_empty_sure">Chạm lần nữa để bắt đầu trống</string>
 </resources>

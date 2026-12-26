@@ -255,6 +255,8 @@ class SettingsViewModel(app: ShelfApp) : ShelfViewModel(app) {
         return true
     }
 
+    fun startOver() = detached { library.startOver() }
+
     fun chooseBackupFolder(folder: Uri?) = detached {
         val resolver = app.contentResolver
         val access = FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION

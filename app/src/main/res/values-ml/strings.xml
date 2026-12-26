@@ -723,4 +723,7 @@
     <string name="more_count">+%d കൂടി</string>
     <string name="book_api">പുസ്തക API</string>
     <string name="book_api_hint">shlf.bid-ന്റെ അതേ API ഉള്ള സെർവറിന്റെ HTTPS വിലാസം. ഡിഫോൾട്ടിനായി ശൂന്യമായി വിടുക.</string>
+    <string name="library_unreadable">നിങ്ങളുടെ ലൈബ്രറി ഫയൽ കേടായതിനാൽ വായിക്കാനാവില്ല. തുടരാൻ ഒരു ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക. അതുവരെ ബാക്കപ്പും സിങ്കും താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു.</string>
+    <string name="start_empty">ശൂന്യമായ ലൈബ്രറിയിൽ തുടങ്ങുക</string>
+    <string name="start_empty_sure">ശൂന്യമായി തുടങ്ങാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക</string>
 </resources>

@@ -739,4 +739,7 @@
     <string name="more_count">+%d de plus</string>
     <string name="book_api">API de livres</string>
     <string name="book_api_hint">Adresse HTTPS d’un serveur offrant la même API que shlf.bid. Laissez vide pour la valeur par défaut.</string>
+    <string name="library_unreadable">Le fichier de votre bibliothèque est endommagé et illisible. Restaurez une sauvegarde pour continuer. D’ici là, les sauvegardes et la synchronisation sont en pause.</string>
+    <string name="start_empty">Commencer avec une bibliothèque vide</string>
+    <string name="start_empty_sure">Touchez à nouveau pour repartir de zéro</string>
 </resources>

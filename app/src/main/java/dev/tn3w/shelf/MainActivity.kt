@@ -228,6 +228,9 @@ class MainViewModel(app: ShelfApp) : ShelfViewModel(app) {
         viewModelScope.launch { _update.value = dueUpdate() }
     }
 
+    val isUnreadable =
+        library.isUnreadable.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     fun openFile(uri: Uri) = app.openFile(uri)
 
     fun openWork(work: Int) = app.open(work)
@@ -276,7 +279,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition {
-            viewModel.settings.value == null
+            viewModel.settings.value == null || viewModel.isUnreadable.value == null
         }
         super.onCreate(savedInstanceState)
         transparentBars(SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT))
@@ -285,6 +288,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val current = settings ?: return@setContent
+            val unreadable by viewModel.isUnreadable.collectAsStateWithLifecycle()
+            val isUnreadable = unreadable ?: return@setContent
             val dark = isDark(current)
             LaunchedEffect(dark) {
                 val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) {
@@ -295,10 +300,10 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(LocalSettings provides current) {
                 ShelfTheme(current) {
                     Box(Modifier.fillMaxSize().background(Look.colors.paper)) {
-                        if (current.onboarded) {
-                            ShelfNavigation(current, viewModel)
-                        } else {
-                            OnboardingScreen()
+                        when {
+                            isUnreadable -> UnreadableLibrary()
+                            current.onboarded -> ShelfNavigation(current, viewModel)
+                            else -> OnboardingScreen()
                         }
                     }
                 }
