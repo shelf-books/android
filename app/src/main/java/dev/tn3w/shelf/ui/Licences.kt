@@ -9,7 +9,9 @@ import androidx.compose.ui.res.stringResource
 import dev.tn3w.shelf.R
 
 private const val CC0 = "CC0"
+private const val CC_BY = "CC BY 4.0"
 private const val PUBLIC_DOMAIN = "Public domain"
+private const val TAIWAN_LICENCE = "Open Government Data License 1.0"
 private val SHARED_LANGUAGES =
     setOf("da", "no", "hu", "ro", "tr", "hr", "ca", "el", "uk", "bg", "sr", "ar", "he")
 private val UNION_LANGUAGES = SHARED_LANGUAGES + "it"
@@ -94,7 +96,7 @@ private val SOURCES = listOf(
     CatalogueSource(
         "CiNii Books (NII)",
         R.string.provides_editions,
-        "CC BY 4.0",
+        CC_BY,
         "https://creativecommons.org/licenses/by/4.0/",
         setOf("ja"),
     ),
@@ -119,7 +121,7 @@ private val SOURCES = listOf(
     CatalogueSource(
         "National Central Library Taiwan (NCL)",
         R.string.provides_editions,
-        "Open Government Data License 1.0",
+        TAIWAN_LICENCE,
         "https://data.gov.tw/dataset/6730",
         setOf("zh"),
     ),
@@ -144,10 +146,171 @@ private val SOURCES = listOf(
         "https://wiki.k10plus.de/display/K10PLUS/Open+Data",
         UNION_LANGUAGES,
     ),
+    library(
+        "National Diet Library (NDL)",
+        "NDL Public Data License 1.0",
+        "https://www.ndl.go.jp/en/use/open_data/",
+        "ja",
+    ),
+    library(
+        "Bibliothèque et Archives nationales du Québec (BAnQ)",
+        CC_BY,
+        "https://www.donneesquebec.ca/recherche/dataset/documents_publies_quebec",
+        "fr",
+    ),
+    library(
+        "Swiss Book (Swiss National Library)",
+        "Open use",
+        "https://opendata.swiss/en/dataset/swiss-book-2001",
+        "de",
+        "fr",
+        "it",
+    ),
+    library(
+        "Austrian National Library (ÖNB Labs)",
+        CC0,
+        "https://labs.onb.ac.at/en/dataset/catalogue/",
+        "de",
+    ),
+    library(
+        "Norwegian national bibliography (Nasjonalbiblioteket via Sikt)",
+        "NLOD 2.0",
+        "https://data.norge.no/en/datasets/d1da7028-d509-3478-86ad-ea65b2089993",
+        "no",
+    ),
+    library(
+        "Hungarian National Museum library",
+        CC0,
+        "https://mnm.hu",
+        "hu",
+    ),
+    library(
+        "hbz (lobid)",
+        CC0,
+        "https://lobid.org/resources",
+    ),
+    library(
+        "Harvard Library",
+        CC0,
+        "https://library.harvard.edu/services-tools/harvard-library-apis-datasets",
+    ),
+    library(
+        "Yale University Library",
+        "CC0, WorldCat records of OCLC: ODC-By 1.0",
+        "https://metadata.library.yale.edu/",
+    ),
+    library(
+        "Columbia University Libraries",
+        CC0,
+        "https://lito.cul.columbia.edu/extracts/ColumbiaLibraryCatalog/",
+    ),
+    library(
+        "Princeton University Library",
+        CC0,
+        "https://library.princeton.edu",
+    ),
+    library(
+        "University of Michigan Library",
+        CC0,
+        "https://www.lib.umich.edu",
+    ),
+    library(
+        "HathiTrust",
+        "CC0 for its own records",
+        "https://www.hathitrust.org/",
+    ),
+    library(
+        "Seattle Public Library",
+        PUBLIC_DOMAIN,
+        "https://data.seattle.gov",
+    ),
+    library(
+        "DOAB open access books",
+        CC0,
+        "https://www.doabooks.org",
+    ),
+    library(
+        "Inventaire",
+        CC0,
+        "https://inventaire.io/",
+    ),
+    library(
+        "Universidade Federal de Goiás",
+        "CC BY",
+        "https://dados.ufg.br/dataset/8b2fe084-c02d-4af2-8ae8-a65eafb83b29",
+        "pt",
+    ),
+    library(
+        "National Central Library and union catalogue Taiwan",
+        TAIWAN_LICENCE,
+        "https://data.gov.tw/dataset/7502",
+        "zh",
+    ),
+    library(
+        "Polish ISBN agency (e-ISBN)",
+        "Open data (dane.gov.pl)",
+        "https://e-isbn.pl",
+        "pl",
+    ),
+    library(
+        "Biblioteche di Roma (Roma Capitale)",
+        "CC BY",
+        "https://dati.comune.roma.it/catalog/dataset/d879",
+        "it",
+    ),
+    library(
+        "Eudoxus university textbooks (ΕΔΥΤΕ)",
+        CC_BY,
+        "https://data.gov.gr/dataset/books-eudoxus",
+        "el",
+    ),
+    library(
+        "Drama Public Library",
+        CC_BY,
+        "https://data.gov.gr/dataset/katalogos-tekmirion-dramalibrary",
+        "el",
+    ),
+    library(
+        "Kilkis Public Library",
+        CC_BY,
+        "https://data.gov.gr/dataset/katalogos-tekmirion-vivliothikis",
+        "el",
+    ),
+    library(
+        "Pyrgos Public Library",
+        CC_BY,
+        "https://data.gov.gr/dataset/vivliografikos-katalogos-dimosias-kentrikis-vivliothikis-pyrgoy",
+        "el",
+    ),
+    library(
+        "Molaoi Public Library",
+        CC_BY,
+        "https://data.gov.gr/dataset/katalogos-tekmirion-dimosias-roymaneioy-vivliothikis-molaon",
+        "el",
+    ),
+    library(
+        "Areopoli Public Library",
+        CC_BY,
+        "https://data.gov.gr/dataset/katalogos-tekmirion-dimosias-vivliothikis-areopolis",
+        "el",
+    ),
+    library(
+        "Special libraries of Madrid (Ayuntamiento de Madrid)",
+        CC_BY,
+        "https://datos.madrid.es/dataset/300493-0-biblioteca-especializada-catalog",
+        "es",
+    ),
 )
 
+private fun library(
+    name: String,
+    licence: String,
+    url: String,
+    vararg languages: String,
+) = CatalogueSource(name, R.string.provides_editions, licence, url, languages.toSet())
+
 private fun nationalLibrary(name: String, url: String, vararg languages: String) =
-    CatalogueSource(name, R.string.provides_editions, CC0, url, languages.toSet())
+    library(name, CC0, url, *languages)
 
 private fun CatalogueSource.usedFor(language: String) =
     languages.isEmpty() || language.substringBefore('-') in languages
