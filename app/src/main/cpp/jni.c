@@ -1,7 +1,10 @@
 #include <jni.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
+#include "archive.h"
+#include "archive_entry.h"
 #include "pocket.h"
 #include "speaker.h"
 #include "translator.h"
@@ -190,4 +193,70 @@ JNIEXPORT jintArray JNICALL TRANSLATOR(translate)(JNIEnv *env, jclass type, jlon
     jintArray result = (*env)->NewIntArray(env, count);
     if (result) (*env)->SetIntArrayRegion(env, result, 0, count, found);
     return result;
+}
+
+#define RAR(name) Java_dev_tn3w_shelf_data_RarArchive_##name
+
+static struct archive *archive_of(jlong handle) {
+    return (struct archive *)(intptr_t)handle;
+}
+
+static void throw_archive_error(JNIEnv *env, const char *message) {
+    jclass type = (*env)->FindClass(env, "java/io/IOException");
+    if (type) (*env)->ThrowNew(env, type, message ? message : "broken archive");
+}
+
+JNIEXPORT jlong JNICALL RAR(open)(JNIEnv *env, jclass type, jstring path) {
+    (void)type;
+    struct archive *archive = archive_read_new();
+    if (!archive) return 0;
+    archive_read_support_format_rar(archive);
+    archive_read_support_format_rar5(archive);
+    const char *chars = (*env)->GetStringUTFChars(env, path, NULL);
+    int status = chars ? archive_read_open_filename(archive, chars, 1 << 16) : ARCHIVE_FATAL;
+    if (chars) (*env)->ReleaseStringUTFChars(env, path, chars);
+    if (status == ARCHIVE_OK) return (jlong)(intptr_t)archive;
+    archive_read_free(archive);
+    return 0;
+}
+
+JNIEXPORT void JNICALL RAR(release)(JNIEnv *env, jclass type, jlong handle) {
+    (void)env;
+    (void)type;
+    archive_read_free(archive_of(handle));
+}
+
+JNIEXPORT jbyteArray JNICALL RAR(next)(JNIEnv *env, jclass type, jlong handle) {
+    (void)type;
+    struct archive *archive = archive_of(handle);
+    struct archive_entry *entry;
+    int status = archive_read_next_header(archive, &entry);
+    if (status == ARCHIVE_EOF) return NULL;
+    if (status < ARCHIVE_WARN) {
+        throw_archive_error(env, archive_error_string(archive));
+        return NULL;
+    }
+    if (archive_entry_is_encrypted(entry)) {
+        throw_archive_error(env, "password protected");
+        return NULL;
+    }
+    const char *name = archive_entry_pathname_utf8(entry);
+    if (!name) name = archive_entry_pathname(entry);
+    if (!name) name = "";
+    jsize length = (jsize)strlen(name);
+    jbyteArray result = (*env)->NewByteArray(env, length);
+    if (result) (*env)->SetByteArrayRegion(env, result, 0, length, (const jbyte *)name);
+    return result;
+}
+
+JNIEXPORT jint JNICALL RAR(read)(JNIEnv *env, jclass type, jlong handle, jbyteArray out) {
+    (void)type;
+    struct archive *archive = archive_of(handle);
+    jsize capacity = (*env)->GetArrayLength(env, out);
+    jbyte *bytes = (*env)->GetByteArrayElements(env, out, NULL);
+    if (!bytes) return -1;
+    la_ssize_t count = archive_read_data(archive, bytes, (size_t)capacity);
+    (*env)->ReleaseByteArrayElements(env, out, bytes, 0);
+    if (count < 0) throw_archive_error(env, archive_error_string(archive));
+    return (jint)count;
 }

@@ -79,7 +79,7 @@ private val DOCX_HEADING = Regex("heading\\s*(\\d)")
 private val UTF_16_MARKS = setOf("\u00FF\u00FE", "\u00FE\u00FF")
 private val WINDOWS_1252 = Charset.forName("windows-1252")
 internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
-private val PAGED_FORMATS = setOf("pdf", "7z", "tar")
+private val PAGED_FORMATS = setOf("pdf", "7z", "tar", "rar")
 private val COVER_IMAGES = setOf("jpg", "jpeg", "png", "gif", "webp")
 private const val COVER_WIDTH = 600
 private const val CROP_WIDTH = 200
@@ -91,6 +91,7 @@ private val SIGNATURES = mapOf(
     0 to "PK\u0003\u0004" to "zip",
     0 to "%PDF" to "pdf",
     0 to "7z\u00BC\u00AF\u0027\u001C" to "7z",
+    0 to "Rar!\u001A\u0007" to "rar",
     0 to "{\\rtf" to "rtf",
     0 to "\u00D0\u00CF\u0011\u00E0\u00A1\u00B1\u001A\u00E1" to "doc",
     60 to "BOOKMOBI" to "mobi",
@@ -105,6 +106,7 @@ private val CONTAINERS = mapOf(
     "mobi" to setOf("mobi", "azw", "azw3", "kf8", "prc", "pdb"),
     "pdf" to setOf("pdf"),
     "7z" to setOf("cb7"),
+    "rar" to setOf("cbr"),
     "tar" to setOf("cbt"),
     "rtf" to setOf("rtf"),
     "doc" to setOf("doc"),
@@ -466,6 +468,18 @@ private fun tarComic(file: File): ComicDocument {
     ) { entry, output -> archive.getInputStream(entry).use { it.copyTo(output) } }
 }
 
+private fun rarComic(file: File): ComicDocument {
+    val archive = RarArchive(file)
+    return extractedComic(
+        archive,
+        { RarArchive(file).use { listing -> generateSequence(listing::next).toList() } },
+        { it },
+    ) { name, output ->
+        check(generateSequence(archive::next).any { it == name }) { "missing page" }
+        archive.copyTo(output)
+    }
+}
+
 private fun isComicPage(name: String): Boolean {
     val file = File(name)
     if (name.startsWith("__MACOSX/") || file.name.startsWith(".")) return false
@@ -520,8 +534,8 @@ private fun signatureOf(file: File): String? {
 internal fun formatOf(file: File) = signatureOf(file) ?: file.extension.lowercase()
 
 internal fun isFormat(file: File, format: String): Boolean {
-    val container = CONTAINERS.entries.firstOrNull { format in it.value } ?: return true
-    return signatureOf(file) == container.key
+    val containers = CONTAINERS.filterValues { format in it }.keys
+    return containers.isEmpty() || signatureOf(file) in containers
 }
 
 fun readMetadata(file: File): Metadata? = runCatching {
@@ -626,6 +640,7 @@ fun openDocument(file: File): Document = when (val format = formatOf(file)) {
     "mobi" -> readMobi(file)
     "7z" -> sevenZipComic(file)
     "tar" -> tarComic(file)
+    "rar" -> rarComic(file)
     "rtf" -> textDocument(rtfText(file.readText(Charsets.ISO_8859_1)))
     "doc" -> readWord(file)
     "fb2" -> readFictionBook(file.inputStream())

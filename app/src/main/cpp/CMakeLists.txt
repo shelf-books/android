@@ -10,6 +10,15 @@ add_library(shelf SHARED jni.c dispatch.c)
 target_link_libraries(shelf PRIVATE m)
 target_link_options(shelf PRIVATE -s -Wl,--gc-sections)
 
+file(GLOB ARCHIVE_SOURCES libarchive/*.c)
+add_library(archive STATIC ${ARCHIVE_SOURCES})
+target_include_directories(archive PUBLIC libarchive)
+target_compile_definitions(archive PRIVATE
+    __LIBARCHIVE_BUILD PLATFORM_CONFIG_H="android.h")
+target_compile_options(archive PRIVATE -w -ffunction-sections -fdata-sections)
+target_link_libraries(archive PRIVATE z)
+target_link_libraries(shelf PRIVATE archive)
+
 function(engine_variant prefix)
     add_library(engine_${prefix} OBJECT speaker.c pocket.c whisper.c translator.c)
     target_compile_definitions(engine_${prefix} PRIVATE VARIANT=${prefix}_)

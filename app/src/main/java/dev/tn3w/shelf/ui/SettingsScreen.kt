@@ -887,7 +887,7 @@ fun AddressSheet(
 fun SettingsGroup(
     title: String? = null,
     hint: String? = null,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val side = Modifier.padding(horizontal = ScreenPadding)
     Column(Modifier.fillMaxWidth().padding(top = 22.dp)) {

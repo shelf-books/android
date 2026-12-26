@@ -2,6 +2,8 @@ package dev.tn3w.shelf.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import dev.tn3w.shelf.R
@@ -160,6 +162,15 @@ fun CatalogueLicences() {
     SettingsGroup(nativeName(language)) { used.forEach { SourceRow(it) } }
     SettingsGroup(stringResource(R.string.other_catalogues)) {
         others.forEach { SourceRow(it) }
+    }
+    SettingsGroup("libarchive", hint = libarchiveLicence())
+}
+
+@Composable
+private fun libarchiveLicence(): String {
+    val assets = LocalContext.current.assets
+    return remember {
+        assets.open("licences/libarchive.txt").use { it.readBytes().decodeToString() }
     }
 }
 

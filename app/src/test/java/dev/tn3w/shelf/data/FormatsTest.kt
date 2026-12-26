@@ -437,12 +437,12 @@ class FormatsTest {
     }
 
     @Test
-    fun rarComicsAreRefused() {
+    fun comicDownloadsMayBeRarArchives() {
         val file = folder.newFile("comic.cbr").apply {
             writeText("Rar!\u001A\u0007\u0000")
         }
-        assertFalse(isFormat(file, "cbr"))
-        assertThrows(IllegalStateException::class.java) { openDocument(file) }
+        assertTrue(isFormat(file, "cbr"))
+        assertFalse(isFormat(file, "cbz"))
     }
 
     @Test

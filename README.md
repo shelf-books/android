@@ -176,7 +176,7 @@ flowchart LR
     app --> catalogue["Catalogue<br>search, recommendations"]
     app --> playback["Playback<br>audiobooks, read aloud"]
     packs["Packs<br>downloaded catalogue files"] --> catalogue
-    playback --> native["cpp/<br>voice and translation models"]
+    playback --> native["cpp/<br>voice and translation models, RAR"]
 ```
 
 | Start here | For |
@@ -263,4 +263,7 @@ Norway via Sikt (<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>) ·
 <a href="https://www.bib-bvb.de/web/b3kat/open-data">B3Kat</a> Germany (CC0) ·
 <a href="https://wiki.k10plus.de/display/K10PLUS/Open+Data">K10plus</a> Germany (CC0).
 Voice models list their own open licence and source in the app.
+<br><br>
+RAR comics are read with <a href="https://libarchive.org">libarchive</a>
+(<a href="app/src/main/cpp/libarchive/COPYING">BSD 2-Clause</a>).
 </sub>
