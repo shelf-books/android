@@ -77,8 +77,6 @@ class Koreader(private val account: KoreaderAccount) {
 
 internal fun koreaderDigest(file: File): String =
     RandomAccessFile(file, "r").use { input ->
-        // KOReader identifies books by this MD5, it protects nothing.
-        // nosemgrep: kotlin.lang.security.use-of-md5.use-of-md5
         val digest = MessageDigest.getInstance("MD5")
         val sample = ByteArray(SAMPLE_BYTES)
         SAMPLE_OFFSETS.takeWhile { it < input.length() }.forEach { offset ->

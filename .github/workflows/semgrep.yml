@@ -24,12 +24,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # HTTP digest and KOReader require MD5, and CodeQL still reports new uses.
       - run: >
           docker run --rm -v "$PWD:/src" "$IMAGE" semgrep scan --metrics off
           --config p/default --config p/kotlin --config p/github-actions --config p/secrets
           --severity WARNING --severity ERROR
           --exclude app/src/main/cpp/libarchive
           --exclude-rule python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+          --exclude-rule kotlin.lang.security.use-of-md5.use-of-md5
           --sarif --output semgrep.sarif
 
       # GitHub would open alerts for findings that a nosemgrep comment suppresses.
