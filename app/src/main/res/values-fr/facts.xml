@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="fact_labels">
-        <item>écrivain ou écrivaine</item>
-        <item>romancier ou romancière</item>
+        <item>écrivain</item>
+        <item>romancier</item>
         <item>scénariste</item>
-        <item>auteur ou autrice de littérature pour la jeunesse</item>
+        <item>auteur de littérature pour la jeunesse</item>
         <item>journaliste</item>
-        <item>poète ou poétesse</item>
-        <item>écrivain ou écrivaine de science-fiction</item>
+        <item>poète</item>
+        <item>écrivain de science-fiction</item>
         <item>dramaturge</item>
         <item>philosophe</item>
         <item>essayiste</item>
         <item>professeur d\'université</item>
-        <item>auteur ou autrice</item>
+        <item>auteur</item>
         <item>nouvelliste</item>
-        <item>prosateur ou prosatrice</item>
-        <item>enseignant ou enseignante</item>
-        <item>traducteur ou traductrice</item>
+        <item>prosateur</item>
+        <item>enseignant</item>
+        <item>traducteur</item>
         <item>autobiographe</item>
         <item>auteur de livres jeunesse</item>
-        <item>producteur ou productrice de cinéma</item>
-        <item>illustrateur ou illustratrice</item>
+        <item>producteur de cinéma</item>
+        <item>illustrateur</item>
         <item>critique littéraire</item>
-        <item>auteur ou autrice de non-fiction</item>
+        <item>auteur de non-fiction</item>
         <item>artiste peintre</item>
-        <item>blogueur ou blogueuse</item>
-        <item>avocat ou avocate</item>
+        <item>blogueur</item>
+        <item>avocat</item>
         <item>librettiste</item>
         <item>psychologue</item>
-        <item>acteur ou actrice</item>
+        <item>acteur</item>
         <item>personnalité politique</item>
-        <item>informaticien ou informaticienne</item>
+        <item>informaticien</item>
         <item>photographe</item>
-        <item>entrepreneur ou entrepreneuse</item>
+        <item>entrepreneur</item>
         <item>biographe</item>
         <item>médecin</item>
         <item>pédagogue</item>
@@ -41,58 +41,58 @@
         <item>personnalité du monde des affaires</item>
         <item>diariste</item>
         <item>scénariste de cinéma</item>
-        <item>réalisateur ou réalisatrice de cinéma</item>
+        <item>réalisateur de cinéma</item>
         <item>publiciste</item>
-        <item>ingénieur ou ingénieure</item>
+        <item>ingénieur</item>
         <item>motivateur</item>
         <item>professeur</item>
-        <item>correspondant ou correspondante de guerre</item>
-        <item>chargé ou chargée de cours</item>
-        <item>compositeur ou compositrice</item>
-        <item>mathématicien ou mathématicienne</item>
-        <item>producteur délégué ou productrice déléguée</item>
-        <item>musicien ou musicienne</item>
+        <item>correspondant de guerre</item>
+        <item>chargé de cours</item>
+        <item>compositeur</item>
+        <item>mathématicien</item>
+        <item>producteur délégué</item>
+        <item>musicien</item>
         <item>juriste</item>
         <item>psychothérapeute</item>
-        <item>historien ou historienne</item>
-        <item>éditeur ou éditrice</item>
-        <item>podcasteur ou podcasteuse</item>
-        <item>créateur ou créatrice de bandes dessinées</item>
+        <item>historien</item>
+        <item>éditeur</item>
+        <item>podcasteur</item>
+        <item>créateur de bandes dessinées</item>
         <item>linguiste</item>
-        <item>parolier ou parolière</item>
-        <item>producteur ou productrice de télévision</item>
-        <item>chroniqueur ou chroniqueuse de presse</item>
+        <item>parolier</item>
+        <item>producteur de télévision</item>
+        <item>chroniqueur de presse</item>
         <item>dramaturge</item>
         <item>soldat</item>
-        <item>écrivain ou écrivaine scientifique</item>
+        <item>écrivain scientifique</item>
         <item>satiriste</item>
         <item>coach de vie</item>
         <item>sociologue</item>
-        <item>vulgarisateur ou vulgarisatrice scientifique</item>
+        <item>vulgarisateur scientifique</item>
         <item>universitaire</item>
-        <item>physicien ou physicienne</item>
+        <item>physicien</item>
         <item>officier</item>
-        <item>conseiller ou conseillère</item>
+        <item>conseiller</item>
         <item>scénariste de télévision</item>
         <item>chroniqueur de voyage</item>
-        <item>éditeur ou éditrice</item>
-        <item>théologien ou théologienne</item>
-        <item>théoricien ou théoricienne politique</item>
+        <item>éditeur</item>
+        <item>théologien</item>
+        <item>théoricien politique</item>
         <item>diplomate</item>
         <item>psychiatre</item>
         <item>neurologue</item>
         <item>cosmologiste</item>
         <item>zoologiste</item>
         <item>scientifique</item>
-        <item>investisseur ou investisseuse</item>
-        <item>réalisateur ou réalisatrice</item>
+        <item>investisseur</item>
+        <item>réalisateur</item>
         <item>artiste</item>
         <item>militant des droits civiques</item>
-        <item>dessinateur ou dessinatrice humoristique</item>
+        <item>dessinateur humoristique</item>
         <item>inventeur</item>
-        <item>explorateur ou exploratrice</item>
-        <item>consultant ou consultante</item>
-        <item>acteur ou actrice de voix-off</item>
+        <item>explorateur</item>
+        <item>consultant</item>
+        <item>acteur de voix-off</item>
         <item>Autriche-Hongrie</item>
         <item>République populaire de Chine</item>
         <item>république socialiste fédérative soviétique de Russie</item>
@@ -417,29 +417,29 @@
         <item>Yorkshire</item>
         <item>dynastie Zhou</item>
         <item>Zurich</item>
-        <item>militant ou militante</item>
+        <item>militant</item>
         <item>amiral</item>
         <item>publicitaire</item>
-        <item>aviateur ou aviatrice</item>
+        <item>aviateur</item>
         <item>ambassadeur</item>
         <item>anarchiste</item>
-        <item>animateur ou animatrice</item>
+        <item>animateur</item>
         <item>anthropologue</item>
         <item>aphoriste</item>
         <item>apologète</item>
         <item>archéologue</item>
         <item>architecte</item>
         <item>dessinateur d\'architecture</item>
-        <item>historien ou historienne de l\'architecture</item>
-        <item>théoricien ou théoricienne de l\'architecture</item>
-        <item>collectionneur ou collectionneuse d\'œuvres d\'art</item>
+        <item>historien de l\'architecture</item>
+        <item>théoricien de l\'architecture</item>
+        <item>collectionneur d\'œuvres d\'art</item>
         <item>critique d\'art</item>
-        <item>historien ou historienne de l\'art</item>
-        <item>théoricien ou théoricienne de l\'art</item>
+        <item>historien de l\'art</item>
+        <item>théoricien de l\'art</item>
         <item>astrologue</item>
         <item>astronome</item>
-        <item>astrophysicien ou astrophysicienne</item>
-        <item>sportif ou sportive</item>
+        <item>astrophysicien</item>
+        <item>sportif</item>
         <item>chef de groupe musical</item>
         <item>banquier</item>
         <item>barrister</item>
@@ -448,45 +448,45 @@
         <item>libraire</item>
         <item>botaniste</item>
         <item>conseiller en affaires</item>
-        <item>chef ou cheffe d\'entreprise</item>
+        <item>chef d\'entreprise</item>
         <item>ingénieur d\'affaires</item>
         <item>calligraphe</item>
         <item>caricaturiste</item>
         <item>céramiste</item>
         <item>chimiste</item>
-        <item>directeur général ou directrice générale</item>
+        <item>directeur général</item>
         <item>chorégraphe</item>
-        <item>chroniqueur ou chroniqueuse</item>
-        <item>historien ou historienne de l\'Église</item>
+        <item>chroniqueur</item>
+        <item>historien de l\'Église</item>
         <item>fonctionnaire</item>
-        <item>compositeur ou compositrice de musique classique</item>
+        <item>compositeur de musique classique</item>
         <item>philologue classique</item>
         <item>érudit classique</item>
         <item>clerc</item>
-        <item>militant ou militante climatique</item>
-        <item>collectionneur ou collectionneuse</item>
-        <item>collecteur ou collectrice de textes traditionnels</item>
+        <item>militant climatique</item>
+        <item>collectionneur</item>
+        <item>collecteur de textes traditionnels</item>
         <item>humoriste</item>
-        <item>chef ou cheffe d\'orchestre ou de chœur</item>
+        <item>chef d\'orchestre ou de chœur</item>
         <item>conservationniste</item>
-        <item>correspondant local ou correspondante locale de presse</item>
-        <item>costumier ou costumière</item>
+        <item>correspondant local de presse</item>
+        <item>costumier</item>
         <item>auteur de roman policier</item>
         <item>criminologue</item>
         <item>critique</item>
         <item>culturologue</item>
-        <item>conservateur ou conservatrice de musée</item>
-        <item>danseur ou danseuse</item>
-        <item>designer ou designeuse</item>
+        <item>conservateur de musée</item>
+        <item>danseur</item>
+        <item>designer</item>
         <item>dissident</item>
-        <item>maître ou maîtresse de conférences</item>
-        <item>réalisateur ou réalisatrice de documentaire</item>
-        <item>dessinateur ou dessinatrice</item>
+        <item>maître de conférences</item>
+        <item>réalisateur de documentaire</item>
+        <item>dessinateur</item>
         <item>écologue</item>
-        <item>historien ou historienne de l\'économie</item>
+        <item>historien de l\'économie</item>
         <item>journaliste économique</item>
         <item>éditeur associé</item>
-        <item>éducateur ou éducatrice</item>
+        <item>éducateur</item>
         <item>élégiste</item>
         <item>écologiste</item>
         <item>épistémologue</item>
@@ -500,15 +500,15 @@
         <item>fabuliste</item>
         <item>écrivain de fantasy</item>
         <item>féministe</item>
-        <item>acteur ou actrice de cinéma</item>
+        <item>acteur de cinéma</item>
         <item>critique de cinéma</item>
         <item>cinéaste</item>
         <item>financier</item>
         <item>folkloriste</item>
         <item>correspondant à l\'étranger</item>
-        <item>fondateur ou fondatrice</item>
+        <item>fondateur</item>
         <item>futurologue</item>
-        <item>généticien ou généticienne</item>
+        <item>généticien</item>
         <item>géographe</item>
         <item>géologue</item>
         <item>géopolitologue</item>
@@ -517,41 +517,41 @@
         <item>graphiste</item>
         <item>guitariste</item>
         <item>claveciniste</item>
-        <item>historien ou historienne des religions</item>
+        <item>historien des religions</item>
         <item>historien moderniste</item>
-        <item>défenseur ou défenseuse des droits de l\'homme</item>
+        <item>défenseur des droits de l\'homme</item>
         <item>auteur comique</item>
-        <item>musicien ou musicienne de jazz</item>
+        <item>musicien de jazz</item>
         <item>juge</item>
         <item>lexicographe</item>
         <item>bibliothécaire</item>
         <item>directeur littéraire</item>
-        <item>historien ou historienne de la littérature</item>
+        <item>historien de la littérature</item>
         <item>lithographe</item>
-        <item>logicien ou logicienne</item>
+        <item>logicien</item>
         <item>rédacteur de magazine</item>
         <item>magicien</item>
-        <item>manager ou manageuse</item>
+        <item>manager</item>
         <item>mangaka</item>
         <item>rédacteur d\'ouvrages de médecine</item>
         <item>italien médiéval</item>
         <item>latin médiéval</item>
         <item>médiéviste</item>
         <item>mémorialiste</item>
-        <item>marchand ou marchande</item>
-        <item>historien ou historienne militaire</item>
+        <item>marchand</item>
+        <item>historien militaire</item>
         <item>militaire</item>
         <item>missionnaire</item>
         <item>mannequin</item>
         <item>biologiste moléculaire</item>
-        <item>moine ou moniale</item>
+        <item>moine</item>
         <item>alpiniste</item>
         <item>arrangeur musical</item>
         <item>critique de musique</item>
-        <item>professeur ou professeure de musique</item>
-        <item>historien ou historienne de la musique</item>
+        <item>professeur de musique</item>
+        <item>historien de la musique</item>
         <item>journaliste musical</item>
-        <item>théoricien ou théoricienne de la musique</item>
+        <item>théoricien de la musique</item>
         <item>musicologue</item>
         <item>mycologue</item>
         <item>mystique</item>
@@ -559,11 +559,11 @@
         <item>naturaliste</item>
         <item>officier de marine</item>
         <item>neurobiologiste</item>
-        <item>physicien ou physicienne nucléaire</item>
+        <item>physicien nucléaire</item>
         <item>occultiste</item>
         <item>artiste lyrique</item>
         <item>opinion journalist</item>
-        <item>orateur ou oratrice</item>
+        <item>orateur</item>
         <item>organiste</item>
         <item>orientaliste</item>
         <item>ornithologue</item>
@@ -572,8 +572,8 @@
         <item>mécène</item>
         <item>militant pour la paix</item>
         <item>pédiatre</item>
-        <item>dessinateur ou dessinatrice de bande dessinée</item>
-        <item>pharmacien ou pharmacienne</item>
+        <item>dessinateur de bande dessinée</item>
+        <item>pharmacien</item>
         <item>philanthrope</item>
         <item>philologue</item>
         <item>philosophe des sciences</item>
@@ -584,70 +584,70 @@
         <item>auteur de livres illustrés</item>
         <item>juriste-poète</item>
         <item>explorateur polaire</item>
-        <item>militant ou militante politique</item>
+        <item>militant politique</item>
         <item>politologue</item>
-        <item>écrivain ou écrivaine politique</item>
-        <item>dessinateur ou dessinatrice de timbres</item>
+        <item>écrivain politique</item>
+        <item>dessinateur de timbres</item>
         <item>prédicateur</item>
-        <item>animateur ou animatrice</item>
-        <item>prêtre ou prêtresse</item>
+        <item>animateur</item>
+        <item>prêtre</item>
         <item>maître d\'école élémentaire</item>
-        <item>graveur ou graveuse d\'estampes</item>
+        <item>graveur d\'estampes</item>
         <item>programmeur</item>
         <item>psychanalyste</item>
         <item>personnalité</item>
         <item>polémiste</item>
         <item>rabbin</item>
-        <item>animateur ou animatrice de radio</item>
-        <item>producteur ou productrice de disques</item>
+        <item>animateur de radio</item>
+        <item>producteur de disques</item>
         <item>artiste d\'enregistrement</item>
         <item>scientifique des religions</item>
         <item>latin humaniste</item>
         <item>reporter</item>
-        <item>chercheur ou chercheuse</item>
-        <item>résistant ou résistante</item>
+        <item>chercheur</item>
+        <item>résistant</item>
         <item>révolutionnaire</item>
         <item>marin</item>
-        <item>salonnier ou salonnière</item>
-        <item>romancier ou romancière satirique</item>
+        <item>salonnière</item>
+        <item>romancier satirique</item>
         <item>scénographe</item>
         <item>érudit</item>
         <item>instituteur</item>
         <item>journaliste scientifique</item>
-        <item>sculpteur ou sculptrice</item>
-        <item>enseignant ou enseignante du secondaire</item>
+        <item>sculpteur</item>
+        <item>enseignant du secondaire</item>
         <item>éducateur sexuel</item>
-        <item>chanteur ou chanteuse</item>
-        <item>auteur-compositeur-interprète ou auteure-compositrice-interprète</item>
+        <item>chanteur</item>
+        <item>auteur-compositeur-interprète</item>
         <item>critique social</item>
-        <item>chercheur ou chercheuse en sciences sociales</item>
+        <item>chercheur en sciences sociales</item>
         <item>travailleur social</item>
-        <item>développeur ou développeuse informatique</item>
-        <item>auteur-compositeur ou autrice-compositrice</item>
-        <item>espion ou espionne</item>
-        <item>acteur ou actrice de théâtre</item>
+        <item>développeur informatique</item>
+        <item>auteur-compositeur</item>
+        <item>espion</item>
+        <item>acteur de théâtre</item>
         <item>personne d\'État</item>
-        <item>statisticien ou statisticienne</item>
+        <item>statisticien</item>
         <item>commissaire aux comptes</item>
         <item>stratège</item>
         <item>artiste de rue</item>
-        <item>chirurgien ou chirurgienne</item>
-        <item>acteur ou actrice de télévision</item>
-        <item>réalisateur ou réalisatrice de télévision</item>
-        <item>animateur ou animatrice de télévision</item>
+        <item>chirurgien</item>
+        <item>acteur de télévision</item>
+        <item>réalisateur de télévision</item>
+        <item>animateur de télévision</item>
         <item>décorateur de théâtre</item>
-        <item>metteur ou metteuse en scène</item>
-        <item>directeur ou directrice de théâtre</item>
+        <item>metteur en scène</item>
+        <item>directeur de théâtre</item>
         <item>théâtrologue</item>
-        <item>physicien théoricien ou physicienne théoricienne</item>
+        <item>physicien théoricien</item>
         <item>syndicaliste</item>
-        <item>voyageur ou voyageuse</item>
+        <item>voyageur</item>
         <item>typographe</item>
         <item>ufologue</item>
         <item>urbaniste</item>
         <item>violoniste</item>
-        <item>artiste visuel ou artiste visuelle</item>
-        <item>militant ou militante pour les droits des femmes</item>
+        <item>artiste visuel</item>
+        <item>militant pour les droits des femmes</item>
         <item>globe-trotteur</item>
     </string-array>
 </resources>
