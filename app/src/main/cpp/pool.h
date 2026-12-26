@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <assert.h>
 #include <pthread.h>
 #include <sched.h>
 #include <stdatomic.h>
@@ -97,6 +98,8 @@ static int usable_workers(const Pool *pool) {
 
 static void run(Pool *pool, Job job, void *argument) {
     int usable = usable_workers(pool);
+    assert(usable >= 0 && usable < MAX_THREADS);
+    assert(!atomic_load(&pool->open));
     pool->job = job;
     pool->argument = argument;
     atomic_store(&pool->usable, usable);
@@ -112,6 +115,7 @@ static void run(Pool *pool, Job job, void *argument) {
 }
 
 static void start_pool(Pool *pool, int threads) {
+    assert(threads >= 1 && threads <= MAX_THREADS);
     pthread_mutex_init(&pool->lock, NULL);
     pthread_cond_init(&pool->done, NULL);
     pool->count = threads - 1;

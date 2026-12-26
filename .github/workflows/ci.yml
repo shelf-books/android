@@ -84,7 +84,7 @@ jobs:
       # The volumes of one archive are joined because the app reads a single file.
       - name: Seeds
         run: |
-          mkdir -p build/fuzz/seeds build/fuzz/corpus
+          mkdir -p build/fuzz/{seeds,corpus,model_seeds,model_corpus}
           cp app/src/test/samples/*.cbr build/fuzz/seeds
           cd build/libarchive/libarchive/test
           for file in *_rar*.rar.uu; do
@@ -103,11 +103,20 @@ jobs:
             -Ibuild/fuzz -Iapp/src/main/cpp/libarchive \
             app/src/main/cpp/fuzz_rar.c app/src/main/cpp/libarchive/*.c \
             -lz -o build/fuzz/rar
+          clang -g -O1 -Wall -Wextra -Werror -Wno-unused-function -D_GNU_SOURCE \
+            -fsanitize=fuzzer,address app/src/main/cpp/fuzz_model.c -lm -lpthread \
+            -o build/fuzz/model
+          python3 scripts/fuzz_model.py build/fuzz/model_seeds/translator
 
-      - name: Fuzz
+      - name: Fuzz the RAR reader
         run: >
           build/fuzz/rar -max_total_time=60 -timeout=20
           build/fuzz/corpus build/fuzz/seeds
+
+      - name: Fuzz the model code
+        run: >
+          build/fuzz/model -max_total_time=60 -timeout=20
+          build/fuzz/model_corpus build/fuzz/model_seeds
 
   scan:
     runs-on: ubuntu-24.04

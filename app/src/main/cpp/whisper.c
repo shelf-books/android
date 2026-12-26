@@ -460,7 +460,6 @@ Whisper *whisper_open(const char *path, int threads) {
 void whisper_close(Whisper *whisper) {
     if (!whisper) return;
     float *buffers[] = {whisper->encoder.positions, whisper->decoder.positions,
-                        whisper->first_conv.dense, whisper->second_conv.dense,
                         whisper->filters.dense, whisper->mel, whisper->windows, whisper->x,
                         whisper->normed, whisper->hidden, whisper->query, whisper->key,
                         whisper->value, whisper->attended, whisper->logits, whisper->focus,

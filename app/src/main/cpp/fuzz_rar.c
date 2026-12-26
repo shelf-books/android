@@ -1,13 +1,9 @@
 // Copyright the Shelf contributors
 // SPDX-License-Identifier: MIT
 
-#include <stdint.h>
-#include <stdio.h>
-#include <sys/mman.h>
-#include <unistd.h>
-
 #include "archive.h"
 #include "archive_entry.h"
+#include "fuzz.h"
 
 static int next(struct archive *archive, struct archive_entry **entry) {
     int status = archive_read_next_header(archive, entry);
@@ -15,13 +11,9 @@ static int next(struct archive *archive, struct archive_entry **entry) {
 }
 
 int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
-    static char path[32], page[1 << 16];
-    static int file = -1;
-    if (file < 0) {
-        file = memfd_create("comic", 0);
-        snprintf(path, sizeof path, "/proc/self/fd/%d", file);
-    }
-    if (ftruncate(file, 0) || pwrite(file, data, size, 0) != (ssize_t)size) return -1;
+    static char page[1 << 16];
+    const char *path = input_file(data, size);
+    if (!path) return -1;
 
     struct archive *archive = archive_read_new();
     archive_read_support_format_rar(archive);
