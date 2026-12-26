@@ -9,5 +9,6 @@
         <include domain="file" path="books/" />
         <include domain="file" path="shelf-sources.json" />
         <include domain="file" path="shelf-catalogs.json" />
+        <include domain="file" path="shelf-logins.json" />
     </device-transfer>
 </data-extraction-rules>

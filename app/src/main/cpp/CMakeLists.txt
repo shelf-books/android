@@ -4,7 +4,12 @@ project(shelf C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_VISIBILITY_PRESET hidden)
 add_compile_definitions(_GNU_SOURCE)
-add_compile_options(-O2 -g0)
+
+# CMake ignores these variables when it builds for another system.
+separate_arguments(COMPILER_FLAGS NATIVE_COMMAND "$ENV{CFLAGS}")
+separate_arguments(LINKER_FLAGS NATIVE_COMMAND "$ENV{LDFLAGS}")
+add_compile_options(-O2 -g0 ${COMPILER_FLAGS})
+add_link_options(${LINKER_FLAGS})
 
 # No engine uses every helper in engine.h.
 set(STRICT -Wall -Wextra -Werror -Wno-unused-function)

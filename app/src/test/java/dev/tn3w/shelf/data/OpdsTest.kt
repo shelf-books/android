@@ -262,6 +262,25 @@ class OpdsTest {
     }
 
     @Test
+    fun loginsMoveToTheirOwnFile() {
+        val logins = mapOf("books.example" to Login("reader", "secret"))
+        val catalog = Catalog("Home", "https://books.example/opds", logins)
+        val other = Catalog("Other", "https://other.example/opds")
+        val directory = folder.newFolder()
+        val catalogsFile = directory.resolve("shelf-catalogs.json")
+        catalogsFile.writeText(json.encodeToString(listOf(catalog, other)))
+
+        assertEquals(listOf(catalog, other), CatalogFiles(directory).read())
+        assertFalse("secret" in catalogsFile.readText())
+        assertTrue("secret" in directory.resolve("shelf-logins.json").readText())
+
+        assertEquals(listOf(catalog, other), CatalogFiles(directory).read())
+        CatalogFiles(directory).write(listOf(other))
+        assertFalse("secret" in directory.resolve("shelf-logins.json").readText())
+        assertEquals(listOf(other), CatalogFiles(directory).read())
+    }
+
+    @Test
     fun basicLoginOpensTheFeedAndDownloads() = runBlocking {
         val client = client("secret")
         val book = client.feed().entries[1]
