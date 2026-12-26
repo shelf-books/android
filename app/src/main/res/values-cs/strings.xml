@@ -754,4 +754,7 @@
     <string name="more_count">+%d dalších</string>
     <string name="book_api">API knih</string>
     <string name="book_api_hint">HTTPS adresa serveru se stejným API jako shlf.bid. Prázdné pole znamená výchozí.</string>
+    <string name="library_unreadable">Soubor vaší knihovny je poškozený a nelze ho přečíst. Pro pokračování obnovte zálohu. Do té doby jsou zálohy a synchronizace pozastaveny.</string>
+    <string name="start_empty">Začít s prázdnou knihovnou</string>
+    <string name="start_empty_sure">Klepněte znovu a začněte s prázdnou</string>
 </resources>

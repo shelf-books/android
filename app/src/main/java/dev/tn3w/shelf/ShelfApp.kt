@@ -193,6 +193,7 @@ class ShelfApp :
             next.catalogue.warmUp()
             ensureActive()
             _books.value = next
+            library.awaitReadable()
             library.redirect(next.catalogue::alias)
             library.linkToCatalogue(next.searcher::find)
         }
@@ -217,6 +218,7 @@ class ShelfApp :
     }
 
     fun importFromFolder() = scope.launch(Dispatchers.IO) {
+        library.awaitReadable()
         if (library.settings.first().watchFolder.isEmpty()) return@launch
         books.filterNotNull().first()
         val imported = folderImport.withLock {
@@ -306,6 +308,7 @@ class ShelfApp :
     }
 
     fun openFile(uri: Uri) = scope.launch {
+        library.awaitReadable()
         val content = uri.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
         books.filterNotNull().first()
         reloadJob?.join()

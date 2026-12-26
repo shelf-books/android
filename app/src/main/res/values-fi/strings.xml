@@ -724,4 +724,7 @@
     <string name="more_count">+%d lisää</string>
     <string name="book_api">Kirja-API</string>
     <string name="book_api_hint">HTTPS-osoite palvelimelle, jossa on sama API kuin shlf.bidissä. Jätä tyhjäksi käyttääksesi oletusta.</string>
+    <string name="library_unreadable">Kirjastotiedostosi on vioittunut, eikä sitä voi lukea. Jatka palauttamalla varmuuskopio. Siihen asti varmuuskopiointi ja synkronointi ovat tauolla.</string>
+    <string name="start_empty">Aloita tyhjällä kirjastolla</string>
+    <string name="start_empty_sure">Aloita tyhjästä napauttamalla uudelleen</string>
 </resources>

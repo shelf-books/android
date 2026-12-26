@@ -724,4 +724,7 @@
     <string name="more_count">+%d ακόμη</string>
     <string name="book_api">API βιβλίων</string>
     <string name="book_api_hint">Διεύθυνση HTTPS διακομιστή με το ίδιο API με το shlf.bid. Αφήστε κενό για την προεπιλογή.</string>
+    <string name="library_unreadable">Το αρχείο της βιβλιοθήκης σου έχει καταστραφεί και δεν μπορεί να διαβαστεί. Επανάφερε ένα αντίγραφο ασφαλείας για να συνεχίσεις. Μέχρι τότε, τα αντίγραφα και ο συγχρονισμός είναι σε παύση.</string>
+    <string name="start_empty">Ξεκίνα με κενή βιβλιοθήκη</string>
+    <string name="start_empty_sure">Πάτησε ξανά για να ξεκινήσεις με κενή</string>
 </resources>

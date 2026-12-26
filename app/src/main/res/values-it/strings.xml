@@ -739,4 +739,7 @@
     <string name="more_count">+%d altri</string>
     <string name="book_api">API dei libri</string>
     <string name="book_api_hint">Indirizzo HTTPS di un server con la stessa API di shlf.bid. Lascia vuoto per quello predefinito.</string>
+    <string name="library_unreadable">Il file della tua libreria è danneggiato e non può essere letto. Ripristina un backup per continuare. Fino ad allora, backup e sincronizzazione sono in pausa.</string>
+    <string name="start_empty">Inizia con una libreria vuota</string>
+    <string name="start_empty_sure">Tocca di nuovo per iniziare da zero</string>
 </resources>

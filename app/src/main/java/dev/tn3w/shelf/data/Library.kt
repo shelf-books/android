@@ -21,16 +21,9 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
-import androidx.datastore.core.CorruptionException
-import androidx.datastore.core.DataMigration
-import androidx.datastore.core.DataStore
-import androidx.datastore.core.Serializer
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.dataStore
 import dev.tn3w.shelf.R
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import java.io.File
 import java.io.IOException
@@ -50,9 +43,6 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
 private const val RECENT_LIMIT = 8
-private const val LIBRARY_FILE = "library.json"
-private const val READING_FILE = "reading.json"
-private const val ACCOUNTS_FILE = "accounts.json"
 private const val BACKUP_ENTRY = "library.json"
 private const val BOOKS_PREFIX = "books/"
 private const val KEPT_BACKUPS = 7
@@ -578,64 +568,6 @@ private fun ReadingState.touched(work: Int) =
 internal fun ReadingState.listeningSwitched(from: Int?, to: Int?) =
     copy(listening = listening - setOfNotNull(from) + setOfNotNull(to))
 
-internal class JsonSerializer<T>(
-    override val defaultValue: T,
-    private val serializer: KSerializer<T>,
-) : Serializer<T> {
-    override suspend fun readFrom(input: InputStream): T = try {
-        json.decodeFromString(serializer, input.readBytes().decodeToString())
-    } catch (error: IllegalArgumentException) {
-        throw CorruptionException("unreadable library data", error)
-    }
-
-    override suspend fun writeTo(t: T, output: OutputStream) =
-        output.write(json.encodeToString(serializer, t).toByteArray())
-}
-
-private val Context.libraryStore by dataStore(
-    LIBRARY_FILE,
-    JsonSerializer(LibraryState(), LibraryState.serializer()),
-)
-
-private val Context.readingStore by dataStore(
-    READING_FILE,
-    JsonSerializer(ReadingState(), ReadingState.serializer()),
-)
-
-// Kept apart because cloud backups include the library but must not include keys.
-private val Context.accountsStore by dataStore(
-    ACCOUNTS_FILE,
-    JsonSerializer(Accounts(), Accounts.serializer()),
-    ReplaceFileCorruptionHandler { Accounts() },
-    produceMigrations = { listOf(AccountsMigration(it.libraryStore)) },
-)
-
-internal class AccountsMigration(private val library: DataStore<LibraryState>) :
-    DataMigration<Accounts> {
-    private suspend fun stored() =
-        library.data.orDefault(LibraryState()).first().settings.accounts
-
-    override suspend fun shouldMigrate(currentData: Accounts) = stored() != Accounts()
-
-    override suspend fun migrate(currentData: Accounts) = stored()
-
-    override suspend fun cleanUp() =
-        library.change { it.copy(settings = it.settings.withoutAccounts()) }
-}
-
-private fun <T> Flow<T>.orDefault(default: T) = catch {
-    if (it !is IOException) throw it
-    emit(default)
-}
-
-private suspend fun <T> DataStore<T>.change(transform: suspend (T) -> T) {
-    try {
-        updateData { transform(it) }
-    } catch (error: CorruptionException) {
-        Log.w("Library", "kept unreadable data unchanged", error)
-    }
-}
-
 internal fun importedProgress(progress: Map<Int, Progress>, work: Int, name: String) =
     progress + (work to (progress[work]?.copy(file = name) ?: Progress(name)))
 
@@ -694,11 +626,19 @@ internal fun hasOtherContent(directory: File, work: Int, file: File) = directory
     .any { !sameContent(file, it) }
 
 class Library(private val context: Context, private val scope: CoroutineScope) {
-    private val libraryStore = context.libraryStore
-    private val readingStore = context.readingStore
+    private val libraryStore = context.libraryFile()
+    private val readingStore = context.readingFile()
     private val accountsStore = context.accountsStore
-    private val state = libraryStore.data.orDefault(LibraryState())
-    private val reading = readingStore.data.orDefault(ReadingState())
+    private val state = libraryStore.data
+    private val reading = readingStore.data
+
+    val isUnreadable =
+        combine(libraryStore.isUnreadable, readingStore.isUnreadable, Boolean::or)
+
+    /** Book files must not be moved or imported while their entries cannot be saved. */
+    suspend fun awaitReadable() {
+        isUnreadable.first { !it }
+    }
 
     private fun <T> Flow<T>.shared() = distinctUntilChanged()
         .flowOn(Dispatchers.Default)
@@ -1409,8 +1349,12 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun undismiss(works: Set<Int>) =
         libraryStore.change { it.copy(dismissed = it.dismissed - works) }
 
+    private suspend fun readBackup() = runSuspendCatching {
+        backupOf(libraryStore.read(), readingStore.read())
+    }.getOrNull()
+
     suspend fun exportTo(uri: Uri): Boolean {
-        val backup = backupOf(state.first(), reading.first())
+        val backup = readBackup() ?: return false
         return context.writeTo(uri) { writeArchive(it, backup) }
     }
 
@@ -1419,7 +1363,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val resolver = context.contentResolver
         val backups = context.documentsIn(tree)
         val name = automaticBackupName(LocalDate.now())
-        if (name in backups) return@withContext
+        if (name in backups || readBackup() == null) return@withContext
         val created = createDocument(resolver, rootOf(tree), "application/zip", name)
             ?: return@withContext
         if (!exportTo(created)) {
@@ -1433,6 +1377,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun syncFromFolder() = withContext(Dispatchers.IO) {
         val tree = backupTree() ?: return@withContext
+        if (readBackup() == null) return@withContext
         val own = syncFileName(context.deviceId())
         val peers = context.documentsIn(tree)
             .filterKeys { SYNC_FILE.matches(it) && it != own }
@@ -1482,12 +1427,13 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun syncToFolder() = withContext(Dispatchers.IO) {
         val tree = backupTree() ?: return@withContext
+        val backup = readBackup() ?: return@withContext
         val resolver = context.contentResolver
         val name = syncFileName(context.deviceId())
         val file = context.documentsIn(tree)[name]
             ?: createDocument(resolver, rootOf(tree), "application/json", name)
             ?: return@withContext
-        val text = json.encodeToString(backupOf(state.first(), reading.first()))
+        val text = json.encodeToString(backup)
         runCatching {
             resolver.openOutputStream(file, "wt")?.use { it.write(text.toByteArray()) }
         }
@@ -1544,10 +1490,23 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun importFrom(uri: Uri): Boolean {
         val backup = context.readFrom(uri) { readArchive(it, booksDir) } ?: return false
-        libraryStore.change { it.merge(backup) }
+        val isLost = libraryStore.isUnreadable.first()
+        startOver()
+        libraryStore.change {
+            val merged = it.merge(backup)
+            if (isLost) merged.withFoldersOf(backup.settings, ::hasAccess) else merged
+        }
         readingStore.change { it.merge(backup) }
         return true
     }
+
+    suspend fun startOver() = withContext(Dispatchers.IO) {
+        libraryStore.setAsideUnreadable()
+        readingStore.setAsideUnreadable()
+    }
+
+    private fun hasAccess(folder: String) =
+        context.contentResolver.persistedUriPermissions.any { "${it.uri}" == folder }
 }
 
 private fun rootOf(tree: Uri) = buildDocumentUriUsingTree(tree, getTreeDocumentId(tree))
@@ -1713,6 +1672,17 @@ internal fun LibraryState.merge(imported: Backup) = copy(
     dismissed = dismissed + imported.dismissed,
     covers = newestCovers(covers, imported.covers),
     settings = restoredSettings(imported.settings, settings),
+)
+
+internal fun LibraryState.withFoldersOf(
+    imported: Settings,
+    hasAccess: (String) -> Boolean,
+) = copy(
+    settings = settings.copy(
+        onboarded = imported.onboarded,
+        backupFolder = imported.backupFolder.takeIf(hasAccess).orEmpty(),
+        watchFolder = imported.watchFolder.takeIf(hasAccess).orEmpty(),
+    ),
 )
 
 internal fun ReadingState.merge(imported: Backup) = copy(

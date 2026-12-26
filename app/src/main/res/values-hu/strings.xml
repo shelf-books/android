@@ -724,4 +724,7 @@
     <string name="more_count">+%d további</string>
     <string name="book_api">Könyv-API</string>
     <string name="book_api_hint">Egy, a shlf.bid API-jával megegyező API-t nyújtó szerver HTTPS-címe. Az alapértelmezetthez hagyd üresen.</string>
+    <string name="library_unreadable">A könyvtárfájl megsérült, és nem olvasható. A folytatáshoz állíts vissza egy biztonsági mentést. Addig a mentés és a szinkronizálás szünetel.</string>
+    <string name="start_empty">Kezdés üres könyvtárral</string>
+    <string name="start_empty_sure">Koppints újra az üres kezdéshez</string>
 </resources>

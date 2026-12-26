@@ -754,4 +754,7 @@
     <string name="more_count">+%d więcej</string>
     <string name="book_api">API książek</string>
     <string name="book_api_hint">Adres HTTPS serwera z tym samym API co shlf.bid. Puste pole oznacza domyślny.</string>
+    <string name="library_unreadable">Plik biblioteki jest uszkodzony i nie można go odczytać. Aby kontynuować, przywróć kopię zapasową. Do tego czasu kopie zapasowe i synchronizacja są wstrzymane.</string>
+    <string name="start_empty">Zacznij od pustej biblioteki</string>
+    <string name="start_empty_sure">Dotknij ponownie, aby zacząć od pustej</string>
 </resources>

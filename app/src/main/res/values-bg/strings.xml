@@ -724,4 +724,7 @@
     <string name="more_count">+ още %d</string>
     <string name="book_api">API за книги</string>
     <string name="book_api_hint">HTTPS адрес на сървър със същия API като shlf.bid. Оставете празно за стандартния.</string>
+    <string name="library_unreadable">Файлът с библиотеката ти е повреден и не може да бъде прочетен. Възстанови резервно копие, за да продължиш. Дотогава резервните копия и синхронизирането са на пауза.</string>
+    <string name="start_empty">Започни с празна библиотека</string>
+    <string name="start_empty_sure">Докосни отново, за да започнеш с празна</string>
 </resources>

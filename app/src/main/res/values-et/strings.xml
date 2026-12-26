@@ -724,4 +724,7 @@
     <string name="more_count">+%d veel</string>
     <string name="book_api">Raamatute API</string>
     <string name="book_api_hint">Shlf.bid-iga sama API-ga serveri HTTPS-aadress. Vaikimisi jaoks jäta tühjaks.</string>
+    <string name="library_unreadable">Sinu raamatukogu fail on rikutud ja seda ei saa lugeda. Jätkamiseks taasta varukoopia. Seni on varundamine ja sünkroonimine peatatud.</string>
+    <string name="start_empty">Alusta tühja raamatukoguga</string>
+    <string name="start_empty_sure">Tühjalt alustamiseks puuduta uuesti</string>
 </resources>

@@ -724,4 +724,7 @@
     <string name="more_count">+%d mere</string>
     <string name="book_api">Bog-API</string>
     <string name="book_api_hint">HTTPS-adresse på en server med samme API som shlf.bid. Lad feltet være tomt for standard.</string>
+    <string name="library_unreadable">Din biblioteksfil er beskadiget og kan ikke læses. Gendan en sikkerhedskopi for at fortsætte. Indtil da er sikkerhedskopiering og synkronisering sat på pause.</string>
+    <string name="start_empty">Start med et tomt bibliotek</string>
+    <string name="start_empty_sure">Tryk igen for at starte tomt</string>
 </resources>
