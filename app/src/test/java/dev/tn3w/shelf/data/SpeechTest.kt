@@ -22,7 +22,105 @@ private fun document(vararg blocks: Block) = byHeadings(blocks.toList())
 
 private fun spoken(vararg blocks: Block) = speechOf(document(*blocks)).map { it.text }
 
+private fun chapters(numbers: IntRange, subject: String) =
+    numbers.flatMap { chapter("Chapter $it", "$subject$it") }
+
+private fun assertReadsToTheEnd(vararg blocks: Block) {
+    val text = spoken(*blocks)
+    val missing = blocks.map { sentences(it.text).first() }.filter { it !in text }
+    assertEquals(emptyList<String>(), missing)
+}
+
 class SpeechTest {
+    @Test
+    fun readsPartsThatCountTheirChaptersFromOneAgain() = assertReadsToTheEnd(
+        *chapters(1..9, "Ann").toTypedArray(),
+        Block("Part Two", heading = 1),
+        *chapters(1..9, "Bob").toTypedArray(),
+    )
+
+    @Test
+    fun readsEveryBookOfACollection() {
+        val text = spoken(
+            *chapters(1..5, "Ann").toTypedArray(),
+            Block("End of Book One"),
+            *chapter("Acknowledgements", "Zed").toTypedArray(),
+            Block("Contents", heading = 1),
+            *chapters(1..4, "Bob").toTypedArray(),
+        )
+        assertTrue(text.any { it.startsWith("Bob4") })
+    }
+
+    @Test
+    fun readsPastTheEndOfANumberedPart() {
+        for (marker in listOf("End of Book One", "*** END OF PART 1 ***")) {
+            assertReadsToTheEnd(
+                *chapters(1..6, "Ann").toTypedArray(),
+                Block(marker),
+                *chapters(7..10, "Bob").toTypedArray(),
+            )
+        }
+    }
+
+    @Test
+    fun readsPastChaptersNamedLikeBackMatter() = assertReadsToTheEnd(
+        *chapters(1..6, "Ann").toTypedArray(),
+        *chapter("About Time", "Cy").toTypedArray(),
+        *chapters(7..10, "Bob").toTypedArray(),
+    )
+
+    @Test
+    fun readsNumberedHeadingsThatAreNotCalledChapters() = assertReadsToTheEnd(
+        *(1..6).flatMap { chapter("Day $it", "Ann$it") }.toTypedArray(),
+        *chapter("About Time", "Cy").toTypedArray(),
+        *(7..12).flatMap { chapter("Day $it", "Bob$it") }.toTypedArray(),
+    )
+
+    @Test
+    fun readsChaptersOfShortDialogue() {
+        val dialogue = (1..12).map { Block("“Is it $it?” Ann asked.") }.toTypedArray()
+        val before = chapters(1..6, "Ann").toTypedArray()
+        val title = Block("Chapter 7", heading = 1)
+        assertReadsToTheEnd(*before, title, *dialogue)
+        assertReadsToTheEnd(
+            *before, title, *dialogue, *chapters(8..10, "Bob").toTypedArray(),
+        )
+    }
+
+    @Test
+    fun readsPlainWordsThatLookLikeBackMatterInTheLastChapter() {
+        for (word in listOf("Notes", "Index.", "Characters", "Dedicated.")) {
+            assertReadsToTheEnd(
+                *chapters(1..6, "Ann").toTypedArray(),
+                Block(word),
+                Block(prose("Bob").repeat(3)),
+            )
+        }
+    }
+
+    @Test
+    fun skipsPreviewsOfOtherBooks() {
+        for (title in listOf("Excerpt", "An Excerpt from The Lake", "The Lake")) {
+            val text = spoken(
+                *chapters(1..12, "Ann").toTypedArray(),
+                Block(title, heading = 1),
+                *chapter("Chapter 1", "Zed").toTypedArray(),
+            )
+            assertTrue(title, text.any { it.startsWith("Ann12") })
+            assertFalse(title, text.any { it.startsWith("Zed") })
+        }
+    }
+
+    @Test
+    fun skipsCapitalizedBackMatterWithoutHeadingMarkup() {
+        val text = spoken(
+            *chapters(1..6, "Ann").toTypedArray(),
+            Block("NOTES"),
+            Block(prose("Zed")),
+        )
+        assertFalse(text.any { it.startsWith("Zed") })
+    }
+
     @Test
     fun skipsFrontAndBackMatterAroundNumberedChapters() {
         val text = spoken(
