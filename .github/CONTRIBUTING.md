@@ -10,6 +10,22 @@ Bug reports, translations, ideas and code are all welcome.
 | Translate Shelf | [shlf.bid/translate](https://shlf.bid/translate), no account needed |
 | Change the code | [Setup](#setup), then [Workflow](#workflow) |
 
+New here? These small tasks need little or no knowledge of the code:
+
+- translate some texts or correct a book, see above
+- [add a source of free books](#special-tasks), a single JSON file
+- write a test for something in `data/` that has none
+- pick an issue marked
+  [good first issue](https://github.com/shelf-books/android/labels/good%20first%20issue)
+
+## Who decides
+
+[tn3w](https://github.com/tn3w) maintains Shelf alone: reviews and merges changes, makes the
+releases, holds the signing key and answers security reports. Decisions are made in the
+open, in issues and pull requests, and anyone can argue for a different one there.
+Contributors write code, report bugs and translate; that needs no special access. Everyone
+follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Setup
 
 You need:
@@ -102,7 +118,7 @@ And next to it:
 
 1. For a large feature, open an issue first so we can agree on it.
 2. Fork and branch off `master`. One topic per pull request.
-3. Make the change, with a test for every bug fix.
+3. Make the change. Every bug fix and every major new feature needs automated tests.
 4. Run the checks:
 
    ```sh
@@ -117,8 +133,21 @@ And next to it:
 
 A maintainer may push fixes to your branch before merging. You stay the author.
 
+### Review
+
+Pull requests from contributors are read line by line before they are merged. A change is
+accepted when:
+
+- it fits Shelf, covers one topic and is no larger than needed
+- it handles errors, edge cases and offline mode
+- it is safe: new dependencies, permissions, requests and workflow changes need a reason
+- its tests fail without the change and pass with it
+- all checks on GitHub pass
+
 ## Style
 
+- Kotlin follows the [official conventions](https://kotlinlang.org/docs/coding-conventions.html),
+  which ktlint enforces.
 - Follow the surrounding code. Less code beats more code.
 - Self-documenting names, early returns, shallow nesting, at most 90 characters per line.
 - No comments that repeat the code.
