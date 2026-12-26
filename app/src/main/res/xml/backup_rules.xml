@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 ignores requireFlags and would send every file listed here to the cloud. -->
 <full-backup-content>
     <include domain="file" path="datastore/" />
-    <include domain="file" path="books/" requireFlags="deviceToDeviceTransfer" />
-    <include domain="file" path="shelf-sources.json" requireFlags="deviceToDeviceTransfer" />
-    <include domain="file" path="shelf-catalogs.json" requireFlags="deviceToDeviceTransfer" />
+    <exclude domain="file" path="datastore/accounts.json" />
 </full-backup-content>
