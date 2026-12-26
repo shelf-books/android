@@ -224,11 +224,12 @@ private class Ranked(size: Int) {
 }
 
 class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ranks?) {
-    private val visible = visibility(segments)
+    // Only the current language is searched, the others just look up single books.
+    private val visible by lazy { visibility(segments) }
     private val order = segments.withIndex().associate { (index, it) -> it to index }
-    val workCount = visible.sumOf { it.cardinality() }
-    val tags = segments.maxByOrNull { it.tags.size }?.tags.orEmpty()
-    val tagBySlug = tags.associateBy { it.slug }
+    val workCount by lazy { visible.sumOf { it.cardinality() } }
+    val tags by lazy { segments.maxByOrNull { it.tagTotal }?.tags.orEmpty() }
+    val tagBySlug by lazy { tags.associateBy { it.slug } }
 
     private val maxScore by lazy {
         works.indices.maxOfOrNull(::scoreAt)?.takeIf { it > 0 }?.toDouble() ?: 1.0

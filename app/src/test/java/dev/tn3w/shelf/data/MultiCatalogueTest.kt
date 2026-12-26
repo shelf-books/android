@@ -8,6 +8,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 private val CRIME_TAGS = listOf("fiction", "crime")
 private val MAGIC_TAGS = listOf("fiction", "fantasy", "magic")
@@ -22,6 +24,13 @@ private fun language(
 ): Catalogue {
     val segment = Segment(segmentBuffer(books, tagTable = table))
     return Catalogue(code, listOf(segment), Ranks(ranksBuffer(books)))
+}
+
+private fun damage(buffer: ByteBuffer, section: String) {
+    val bytes = buffer.array()
+    val entry = String(bytes, Charsets.ISO_8859_1).indexOf(section + "\u0000")
+    val start = buffer.getInt(entry + 16)
+    bytes.fill(0x7F, start, start + buffer.getInt(entry + 20))
 }
 
 private val PRIMARY = (1..10).map { fixture(it, MAGIC_TAGS, score = 50) } +
@@ -76,6 +85,20 @@ class MultiCatalogueTest {
         assertNull(books.seedBook(-7))
         assertNotNull(books.recommender.rows(listOf(imported), 1))
         assertEquals(3, books.book(3)?.work)
+    }
+
+    @Test
+    fun lookingUpBooksReadsNoSearchIndex() {
+        val buffer = segmentBuffer(OTHER).order(ByteOrder.LITTLE_ENDIAN)
+        listOf("terms", "completions", "grams").forEach { damage(buffer, it) }
+        val unsearchable = Segment(buffer)
+        // More segments than can be indexed, so indexing all their books would fail.
+        val english = Catalogue("en", List(256) { unsearchable }, null)
+        val books = LocalBooks(primary) { listOf(english) }
+
+        assertEquals("Tale 101", books.book(101)?.title)
+        assertEquals("Tale 101", books.seedBook(101)?.title)
+        assertNull(books.book(100))
     }
 
     @Test
