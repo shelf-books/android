@@ -1,5 +1,6 @@
 package dev.tn3w.shelf
 
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -697,6 +698,7 @@ class ShareCoverActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val image = IntentCompat
             .getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+            ?.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
         lifecycleScope.launch {
             image?.let { sharedCover.value = keep(it) }
             startActivity(

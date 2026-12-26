@@ -20,6 +20,8 @@ import kotlinx.serialization.json.jsonObject
 import okhttp3.Challenge
 import okhttp3.Credentials
 import okhttp3.FormBody
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.coroutines.executeAsync
@@ -375,7 +377,7 @@ class CatalogClient(private val catalog: Catalog) {
     private val client = http.newBuilder()
         .addInterceptor { chain ->
             val request = chain.request()
-            val header = authorization(request.url.host)
+            val header = authorization(request.url)
                 ?: return@addInterceptor chain.proceed(request)
             chain.proceed(request.newBuilder().header("Authorization", header).build())
         }
@@ -386,17 +388,26 @@ class CatalogClient(private val catalog: Catalog) {
 
     private val downloads by lazy { client.forDownloads() }
 
-    fun authorization(host: String): String? {
-        val login = catalog.logins[host] ?: return null
+    fun authorization(link: String) = link.toHttpUrlOrNull()?.let { authorization(it) }
+
+    private fun authorization(url: HttpUrl): String? {
+        val host = url.host
+        val login = loginFor(url) ?: return null
         val token = tokens[host] ?: login.token
         if (token.isNotEmpty()) return "Bearer $token"
         if (host !in basicHosts) return null
         return Credentials.basic(login.username, login.password, Charsets.UTF_8)
     }
 
+    private fun loginFor(url: HttpUrl): Login? {
+        val exposed =
+            !url.isHttps && catalog.url.startsWith("https://", ignoreCase = true)
+        return if (exposed) null else catalog.logins[url.host]
+    }
+
     private fun answer(response: Response): Request? {
         val request = response.request
-        val login = catalog.logins[request.url.host] ?: return null
+        val login = loginFor(request.url) ?: return null
         if (catalog.isAudiobookshelf) return renewed(response, login)
         if (request.header("Authorization") != null) return null
         val challenges = response.challenges()
@@ -515,9 +526,9 @@ class CatalogClient(private val catalog: Catalog) {
         return Login(username, token = token)
     }
 
-    suspend fun streamHeaders(): Map<String, String> = withContext(Dispatchers.IO) {
+    suspend fun streamHeaders(url: String) = withContext(Dispatchers.IO) {
         runSuspendCatching { get(audiobookshelf.me).close() }
-        authorization(catalog.host)?.let { mapOf("Authorization" to it) }.orEmpty()
+        authorization(url)?.let { mapOf("Authorization" to it) }.orEmpty()
     }
 
     suspend fun download(file: Acquisition, target: File, onProgress: (Float) -> Unit) {
@@ -576,7 +587,7 @@ class Catalogs(context: Context) {
     suspend fun streamHeaders(url: String): Map<String, String> {
         val host = runCatching { URI(url).host }.getOrNull() ?: return emptyMap()
         val catalog = all.value.firstOrNull { it.isAudiobookshelf && it.host == host }
-        return catalog?.let { client(it).streamHeaders() }.orEmpty()
+        return catalog?.let { client(it).streamHeaders(url) }.orEmpty()
     }
 
     private fun merged(stored: List<Catalog>) = BUNDLED_CATALOGS.map { bundled ->

@@ -62,6 +62,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.UUID
 
 private const val CHANNEL = "narration"
 private const val NOTIFICATION = 2
@@ -72,8 +73,6 @@ private const val ICON_PREVIOUS = android.R.drawable.ic_media_previous
 private const val ICON_NEXT = android.R.drawable.ic_media_next
 private const val ICON_CLOSE = android.R.drawable.ic_menu_close_clear_cancel
 private const val CLOSE = "dev.tn3w.shelf.narration.CLOSE"
-private const val ROOT = "root"
-private const val BOOKS = "books"
 private const val HIDDEN = "hidden"
 private const val COVER_WIDTH = 256
 private const val COVER_QUALITY = 85
@@ -118,6 +117,10 @@ class NarrationService : MediaBrowserService() {
     private val scope = MainScope()
     private lateinit var session: MediaSession
     private val browsers = mutableSetOf<String>()
+
+    // Android lets every app load children by ID, so only trusted ones may learn the IDs.
+    private val rootId = UUID.randomUUID().toString()
+    private val booksId = UUID.randomUUID().toString()
     private var art: Pair<Int, Bitmap?> = 0 to null
     private var artUri: Uri? = null
     private var lastWork = 0
@@ -169,7 +172,7 @@ class NarrationService : MediaBrowserService() {
             listenableBooks().map { books -> books.map(Saved::work) }
                 .distinctUntilChanged()
                 .drop(1)
-                .collect { notifyChildrenChanged(BOOKS) }
+                .collect { notifyChildrenChanged(booksId) }
         }
     }
 
@@ -195,12 +198,12 @@ class NarrationService : MediaBrowserService() {
         val trusted = client == packageName || client in CAR_BROWSERS
         if (!trusted) return BrowserRoot(HIDDEN, null)
         browsers += client
-        return BrowserRoot(ROOT, null)
+        return BrowserRoot(rootId, null)
     }
 
     override fun onLoadChildren(parent: String, result: Result<MutableList<MediaItem>>) {
-        if (parent == ROOT) return result.sendResult(mutableListOf(folder()))
-        if (parent != BOOKS) return result.sendResult(mutableListOf())
+        if (parent == rootId) return result.sendResult(mutableListOf(folder()))
+        if (parent != booksId) return result.sendResult(mutableListOf())
         result.detach()
         scope.launch {
             val items = withContext(Dispatchers.Default) { books() }
@@ -210,7 +213,7 @@ class NarrationService : MediaBrowserService() {
 
     private fun folder(): MediaItem {
         val description = MediaDescription.Builder()
-            .setMediaId(BOOKS)
+            .setMediaId(booksId)
             .setTitle(getString(R.string.library))
             .build()
         return MediaItem(description, MediaItem.FLAG_BROWSABLE)

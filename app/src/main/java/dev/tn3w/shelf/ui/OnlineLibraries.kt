@@ -33,7 +33,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.io.File
-import java.net.URI
 
 private const val AUDIOBOOKSHELF = "Audiobookshelf"
 private val SERVER_PRESETS = listOf(
@@ -76,8 +75,7 @@ class CatalogViewModel(app: ShelfApp, private val id: String, private val url: S
 
     private fun client() = saved()?.let(catalogs::client)
 
-    fun authorization(link: String?) =
-        link?.toHttpHost()?.let { client()?.authorization(it) }
+    fun authorization(link: String?) = link?.let { client()?.authorization(it) }
 
     fun load() {
         val client = client() ?: return
@@ -189,8 +187,6 @@ private val Entry.audioKey
 
 private fun Feed.plus(page: Feed) =
     copy(entries = entries + page.entries, next = page.next)
-
-private fun String.toHttpHost() = runCatching { URI(this).host }.getOrNull()
 
 @Composable
 fun CatalogRows(
@@ -569,6 +565,7 @@ private fun SignInDialog(
     var username by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     Sheet(onDismiss, stringResource(R.string.sign_in_to, needed.realm)) {
+        Hint(needed.host)
         if (needed.failed) {
             Hint(stringResource(R.string.sign_in_failed), color = Look.colors.danger)
         }

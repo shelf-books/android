@@ -14,10 +14,12 @@ import dev.tn3w.shelf.data.Level
 import dev.tn3w.shelf.data.MP3
 import dev.tn3w.shelf.data.MP4
 import dev.tn3w.shelf.data.OPUS
+import dev.tn3w.shelf.data.OfflineException
 import dev.tn3w.shelf.data.Resampler
 import dev.tn3w.shelf.data.Sound
 import dev.tn3w.shelf.data.StreamCache
 import dev.tn3w.shelf.data.loudness
+import dev.tn3w.shelf.data.networkAllowed
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -32,17 +34,23 @@ class AudioSource(
     val cache: StreamCache? = null,
 ) {
     val isStreamed get() = uri.startsWith("http://") || uri.startsWith("https://")
+
+    fun checkNetwork() {
+        if (isStreamed && !networkAllowed) throw OfflineException()
+    }
 }
 
 fun MediaPlayer.setDataSource(context: Context, source: AudioSource) {
     val cache = source.cache
     if (cache != null) return setDataSource(cache.asMediaSource())
+    source.checkNetwork()
     setDataSource(context, source.uri.toUri(), source.headers)
 }
 
 private fun MediaExtractor.setDataSource(context: Context, source: AudioSource) {
     val cache = source.cache
     if (cache != null) return setDataSource(cache.asMediaSource())
+    source.checkNetwork()
     setDataSource(context, source.uri.toUri(), source.headers)
 }
 

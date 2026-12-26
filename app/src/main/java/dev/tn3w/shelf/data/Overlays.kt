@@ -33,8 +33,11 @@ class Overlay(
         sum + blocks.sumOf { it.text.length }
     }
 
+    internal var remainingBytes = MAX_EXTRACTED_BYTES
+
     fun copyAudio(path: String, target: File) = ZipBook(book).use { zip ->
-        target.outputStream().use { zip.copy(path, it) }
+        target.outputStream().use { zip.copy(path, it, remainingBytes) }
+        remainingBytes -= target.length()
     }
 
     fun timeline(audio: List<AudioFile>): Timeline {
