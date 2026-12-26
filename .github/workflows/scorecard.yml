@@ -17,6 +17,10 @@ permissions: read-all
 
 jobs:
   analyze:
+    # Scorecard scans the newest commit, whose own CI may still be running.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.head_sha == github.sha
     runs-on: ubuntu-24.04
     permissions:
       contents: read
