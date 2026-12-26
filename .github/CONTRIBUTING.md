@@ -85,7 +85,7 @@ And next to it:
 | `app/src/main/cpp/` | C engines for the voice, speaker and listening models |
 | `app/src/main/assets/` | Free book sources, voice list, scanner model |
 | `app/src/test/` | Unit tests, with real books in `samples/` |
-| `app/src/androidTest/` | Takes the store screenshots |
+| `app/src/androidTest/` | Smoke test on an emulator, store screenshots |
 | `app/fastlane/` | Store listing and changelogs |
 | `scripts/` | Scanner model, voices, screenshots, translations, promo video |
 
@@ -136,6 +136,9 @@ And next to it:
    ```
 
    For a single test: `./gradlew testGithubDebugUnitTest --tests '*SearchTest'`
+
+   CI also runs `scripts/smoke_test.py`, which imports, reads, restores and updates on an
+   emulator. It deletes the library there, so use one without your own books.
 
 5. Open the pull request. Say what changed and how you tested it, with light and dark
    screenshots if it is visible.
