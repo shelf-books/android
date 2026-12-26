@@ -161,7 +161,7 @@ python3 scripts/scan.py
 <summary><b>Redraw screenshots and README images</b></summary>
 
 Store screenshots, the year in books, the widgets and the social preview need an emulator,
-`ffmpeg`, and `pip install pillow numpy`:
+`ffmpeg`, and `pip install pillow numpy defusedxml`:
 
 ```sh
 python3 scripts/screenshots.py --locales en de
