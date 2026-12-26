@@ -37,7 +37,7 @@ ID and signing key, and people move their books over with a backup file.
 
 You need:
 
-- JDK 25
+- JDK 21
 - Android SDK 37.1, NDK `30.0.16248370` and CMake `3.31.6`, from the SDK Manager in
   Android Studio
 - [ktlint](https://github.com/pinterest/ktlint/releases) 1.8.0

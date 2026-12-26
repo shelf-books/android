@@ -194,7 +194,7 @@ all happen on the device.
 | | |
 |---|---|
 | **Android** | 8.0 or newer (`minSdk` 26), `targetSdk` 37 |
-| **Toolchain** | JDK 25, Android SDK 37.1, NDK 30, CMake 3.31.6 |
+| **Toolchain** | JDK 21, Android SDK 37.1, NDK 30, CMake 3.31.6 |
 | **Version** | [`app/build.gradle.kts`](app/build.gradle.kts) |
 
 ```sh
