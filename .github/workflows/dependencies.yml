@@ -43,7 +43,7 @@ jobs:
 
       - name: Known vulnerabilities
         run: |
-          commit=$(grep -A1 "repository: libarchive/libarchive" .github/workflows/ci.yml |
+          commit=$(grep -A1 "repository: libarchive/libarchive" .github/workflows/fuzz.yml |
             grep -oE "[0-9a-f]{40}")
           curl -fsS --retry 5 -d "{\"commit\": \"$commit\"}" https://api.osv.dev/v1/query \
             > osv.json
