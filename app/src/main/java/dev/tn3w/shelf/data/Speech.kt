@@ -29,6 +29,7 @@ private const val GARBAGE_LENGTH = 30
 private const val GARBAGE_RATIO = 0.4
 private const val REPEATED_HEADER = 5
 private const val BOILERPLATE_RATIO = 0.3
+private const val EXTRAS_RATIO = 0.1
 private const val SAMPLE_PASSAGES = 300
 private val OPTIONS = setOf(RegexOption.IGNORE_CASE)
 
@@ -64,11 +65,13 @@ private const val BACK_TITLES =
         "transcriber'?s? notes?|leseprobe\\w*|excerpt|sneak peek|newsletter|" +
         "discussion questions|credits|permissions|sources|appendix|anhang"
 private const val BACK_PHRASES =
-    "more from.*|notes? (on|to) .*|reading group.*|" +
+    "more from.*|(an? )?(excerpt|extract|preview) (from|of) .*|" +
+        "notes? (on|to) .*|reading group.*|" +
         "([uü]ber|about|sobre|[àa] propos|acerca) .*"
 private const val NUMBER =
     "(\\d+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|" +
         "twelve|first|second|third|eins|zwei|drei|un|une|deux|trois|uno|dos|tres)"
+private val PART_MARKER = pattern("\\b(start|begin\\w*|end) of (the )?\\w+ $NUMBER\\b")
 private const val BODY_TITLES =
     "prologue|prolog|pr[eé]lude|epilogue|epilog|[eé]pilogue|afterword|nachwort|" +
         "introduction|einleitung|vorher|danach|interlude|intermezzo|" +
@@ -128,7 +131,9 @@ private fun kindOf(piece: Piece): Kind? {
 
 private fun cut(pieces: List<Piece>, marker: Regex, from: Boolean): List<Piece> {
     val hits = pieces.indices.filter {
-        pieces[it].text.length <= MARKER_LENGTH && marker.containsMatchIn(pieces[it].text)
+        val text = pieces[it].text
+        text.length <= MARKER_LENGTH && marker.containsMatchIn(text) &&
+            !PART_MARKER.containsMatchIn(text)
     }
     val index = (if (from) hits.firstOrNull() else hits.lastOrNull()) ?: return pieces
     return when {
@@ -154,18 +159,29 @@ private fun tidy(pieces: List<Piece>) = pieces.mapNotNull { piece ->
 
 private fun withoutRunningHeaders(pieces: List<Piece>): List<Piece> {
     fun key(piece: Piece) = piece.text.lowercase().replace(DIGITS, "#")
-    fun short(piece: Piece) = piece.text.length <= TITLE_LENGTH &&
+    fun short(piece: Piece) = piece.heading == 0 && piece.text.length <= TITLE_LENGTH &&
         kindOf(piece) != Kind.Body && !SENTENCE_END.containsMatchIn(piece.text)
     val counts = pieces.filter(::short).groupingBy(::key).eachCount()
     val repeated = counts.filter { it.value >= REPEATED_HEADER }.keys
         .filterNot { key -> key.all { it in "#. " } }.toSet()
-    return pieces.filter { key(it) !in repeated || SENTENCE_END.containsMatchIn(it.text) }
+    return pieces.filter { !short(it) || key(it) !in repeated }
+}
+
+private fun isChapterText(piece: Piece, part: Part): Boolean {
+    if (piece.heading > 0 || piece.opens ||
+        piece.text == piece.text.uppercase()
+    ) {
+        return false
+    }
+    val inChapter = part.title?.let(::kindOf) in setOf(Kind.Body, Kind.Unknown)
+    return inChapter && part.content >= MIN_TITLED_CHARACTERS &&
+        kindOf(piece) != Kind.Body
 }
 
 private fun partsOf(pieces: List<Piece>): List<Part> {
     val parts = mutableListOf(Part(null, mutableListOf()))
     for (piece in pieces) {
-        if (kindOf(piece) != null) {
+        if (kindOf(piece) != null && !isChapterText(piece, parts.last())) {
             parts += Part(piece, mutableListOf(piece))
         } else {
             parts.last().pieces += piece
@@ -176,14 +192,17 @@ private fun partsOf(pieces: List<Piece>): List<Part> {
 
 private fun isContents(body: List<Piece>, titles: Set<String>): Boolean {
     if (body.size < 3) return false
-    val listed = body.count { it.text.lowercase() in titles || it.text.length < 40 }
+    val listed = body.count {
+        it.text.lowercase() in titles ||
+            (it.text.length < 40 && !SENTENCE_END.containsMatchIn(it.text))
+    }
     return listed.toDouble() / body.size > 0.8 && body.sumOf { it.text.length } < 3000
 }
 
-private fun kindsOf(parts: List<Part>): MutableList<Kind> {
+private fun kindsOf(parts: List<Part>): List<Kind> {
     val titles = parts.mapNotNull { it.title?.text?.lowercase() }.toSet()
     val seen = mutableSetOf<String>()
-    return parts.map { part ->
+    val kinds = parts.map { part ->
         val title = part.title ?: return@map Kind.Preamble
         val kind = when {
             isContents(part.pieces.drop(1), titles) -> Kind.Front
@@ -193,8 +212,15 @@ private fun kindsOf(parts: List<Part>): MutableList<Kind> {
         val repeated = key in seen && kind == Kind.Body
         if (part.content >= MIN_TITLED_CHARACTERS) seen += key
         if (repeated) Kind.Repeat else kind
-    }.toMutableList()
+    }
+    val repeats = parts.filterIndexed { index, _ -> kinds[index] == Kind.Repeat }
+    if (areExtras(repeats, parts)) return kinds
+    return kinds.map { if (it == Kind.Repeat) Kind.Body else it }
 }
+
+// Previews of other books are short; longer repeats are parts that count from one again.
+private fun areExtras(some: List<Part>, all: List<Part>) =
+    some.sumOf { it.characters } < all.sumOf { it.characters } * EXTRAS_RATIO
 
 private fun isBody(kind: Kind, part: Part, titled: Boolean): Boolean {
     if (kind == Kind.Front || kind == Kind.Back || kind == Kind.Repeat) return false
@@ -215,7 +241,12 @@ private fun backMatterStart(parts: List<Part>, kinds: List<Kind>, first: Int): I
     var passed = 0
     for ((index, part) in parts.withIndex()) {
         val matter = kinds[index] == Kind.Front || kinds[index] == Kind.Back
-        if (index > first && matter && passed > total / 2) return index
+        if (index > first && matter && passed > total / 2) {
+            val story = parts.indices.filter {
+                it > index && isMain(kinds[it], parts[it])
+            }
+            if (areExtras(story.map(parts::get), parts)) return index
+        }
         passed += part.characters
     }
     return parts.size
