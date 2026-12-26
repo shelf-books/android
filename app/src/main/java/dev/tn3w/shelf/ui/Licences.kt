@@ -55,7 +55,7 @@ private val SOURCES = listOf(
         "National Library of Estonia (ERB)",
         R.string.provides_editions,
         CC0,
-        "https://doi.org/10.5281/zenodo.8228805",
+        "https://data.digar.ee/",
         setOf("et"),
     ),
     CatalogueSource(
