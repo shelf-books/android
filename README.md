@@ -95,6 +95,39 @@ Dansk · Norsk · Magyar · Română · Türkçe · Hrvatski · Català · Ελ�
 Something sounds wrong, or your language is missing?
 [Translate Shelf on shlf.bid](https://shlf.bid/translate), no account needed.
 
+## Our own F-Droid repository
+
+<a href="https://fdroid.link/#https://shlf.bid/fdroid/repo?fingerprint=9D4AB99301BC7F7C99078DF59EED9539B6DDCE6372B9056A6A61EAEBE6524DD0"><img src=".github/assets/fdroid-repository.svg" width="160" align="right" alt="QR code that adds the Shelf repository to F-Droid"></a>
+
+New versions arrive here within minutes of their release, days before f-droid.org has
+them, and Shelf stays available where GitHub or f-droid.org are blocked.
+
+Scan the code with F-Droid, [open it on your phone](https://fdroid.link/#https://shlf.bid/fdroid/repo?fingerprint=9D4AB99301BC7F7C99078DF59EED9539B6DDCE6372B9056A6A61EAEBE6524DD0), or add the address under
+Settings › Repositories:
+
+```
+https://shlf.bid/fdroid/repo
+```
+
+<details>
+<summary><b>Fingerprint and Tor</b></summary>
+
+Compare the fingerprint before you add the repository:
+
+```
+9D4AB99301BC7F7C99078DF59EED9539B6DDCE6372B9056A6A61EAEBE6524DD0
+```
+
+If shlf.bid is blocked too, turn on Tor in F-Droid and use the onion address:
+
+```
+http://shlfbid237cbe77jqdrs37bj5iuws4b427sbvslxkhwhjgw3yeqxbmyd.onion/fdroid/repo
+```
+
+The app is the same as on f-droid.org, signed with the same key. You can switch between
+both and keep your library.
+</details>
+
 ## Questions
 
 <details>
@@ -120,7 +153,8 @@ details for the books and authors you open. Both are off until you switch them o
 <details>
 <summary><b>Which download should I pick?</b></summary>
 
-- **F-Droid**: if you already use the F-Droid store.
+- **F-Droid**: if you already use the F-Droid store. With
+  [our own repository](#our-own-f-droid-repository) updates arrive sooner.
 - **Obtainium**: automatic updates straight from this page.
 - **GitHub**: download the APK directly; Shelf tells you about updates itself.
 

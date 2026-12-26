@@ -53,7 +53,8 @@ The first build downloads the book catalogue, so it needs internet.
 | `fdroid` | F-Droid | Downloaded in the app | Bundled | No |
 
 F-Droid rebuilds the `fdroid` flavor from source and ships it only if it matches ours, so
-builds must stay reproducible.
+builds must stay reproducible. Each release also signs our own F-Droid repository
+([`fdroid/`](../fdroid)), which shlf.bid serves from the release file `fdroid-repo.tar.gz`.
 
 ## Code map
 
