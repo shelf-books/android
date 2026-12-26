@@ -1,7 +1,10 @@
 name: Scorecard
 
 on:
-  push:
+  # Scorecard trusts the Gradle wrapper only after CI has validated it for this commit.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [master]
   branch_protection_rule:
   schedule:

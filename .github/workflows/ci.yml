@@ -92,7 +92,7 @@ jobs:
             -D__LIBARCHIVE_BUILD -DPLATFORM_CONFIG_H='"android.h"' \
             -DDONT_FAIL_ON_CRC_ERROR \
             -Ibuild/fuzz -Iapp/src/main/cpp/libarchive \
-            app/src/test/cpp/fuzz_rar.c app/src/main/cpp/libarchive/*.c \
+            app/src/main/cpp/fuzz_rar.c app/src/main/cpp/libarchive/*.c \
             -lz -o build/fuzz/rar
 
       - name: Fuzz
