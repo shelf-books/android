@@ -26,6 +26,13 @@ open, in issues and pull requests, and anyone can argue for a different one ther
 Contributors write code, report bugs and translate; that needs no special access. Everyone
 follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+You never depend on one person: fork Shelf whenever you want to go another way or if it is
+no longer maintained. Everything is here under the [MIT license](../LICENSE): the code, the
+tests and the workflows that build it. The [catalogue](https://github.com/shelf-books/catalogue),
+the [website](https://github.com/shelf-books/site) and the
+[cover proxy](https://github.com/shelf-books/covers) are open too. A fork needs its own app
+ID and signing key, and people move their books over with a backup file.
+
 ## Setup
 
 You need:
