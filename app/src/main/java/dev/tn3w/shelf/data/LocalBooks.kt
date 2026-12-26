@@ -26,14 +26,17 @@ class LocalBooks(
     override val isOnline = false
     override val isEmpty = catalogue.workCount == 0
 
-    fun catalogueOf(work: Int) =
-        (listOf(catalogue) + others).firstOrNull { it.locate(work) != null }
+    // Loading every language takes most of the memory and none of them has local books.
+    private fun othersFor(work: Int) = if (work < 0) emptyList() else others
+
+    fun catalogueOf(work: Int) = catalogue.takeIf { it.locate(work) != null }
+        ?: othersFor(work).firstOrNull { it.locate(work) != null }
 
     fun book(work: Int) = catalogueOf(work)?.book(work)
 
     fun seedBook(work: Int) = catalogue.book(work) ?: foreignBook(work)
 
-    private fun foreignBook(work: Int) = others.firstNotNullOfOrNull { other ->
+    private fun foreignBook(work: Int) = othersFor(work).firstNotNullOfOrNull { other ->
         other.book(work)?.let { catalogue.adopt(it, other) }
     }
 

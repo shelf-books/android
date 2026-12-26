@@ -4,6 +4,8 @@
 package dev.tn3w.shelf.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -63,6 +65,17 @@ class MultiCatalogueTest {
         assertTrue(similar.isNotEmpty())
         assertTrue(similar.all { it in 11..20 })
         assertEquals(primary.book(3)?.work, loaded.seedBook(3)?.work)
+    }
+
+    @Test
+    fun booksOutsideTheCatalogueDoNotLoadOtherLanguages() {
+        val books = LocalBooks(primary) { error("loaded every language") }
+        val imported = Saved(-7, Shelf.Reading, 1, added = 1)
+
+        assertNull(books.book(-7))
+        assertNull(books.seedBook(-7))
+        assertNotNull(books.recommender.rows(listOf(imported), 1))
+        assertEquals(3, books.book(3)?.work)
     }
 
     @Test
