@@ -7,8 +7,10 @@ import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -92,6 +94,26 @@ class LibraryTest {
         )
         val merged = ReadingState().merge(Backup(progress = imported))
         assertEquals(mapOf(2 to Progress("-2.epub")), merged.progress)
+    }
+
+    @Test
+    fun importsKeepOnlyKnownCovers() {
+        val kept = mapOf(
+            1 to ChosenCover("1-cover-5", 2),
+            2 to ChosenCover("$COVERS/b/id/7-L.jpg", 2),
+            3 to ChosenCover("", 2),
+        )
+        val unknown = listOf(
+            "https://tracker.example/pixel.png",
+            "$COVERS.tracker.example/b/id/7-L.jpg",
+            "$COVERS@tracker.example/7-L.jpg",
+            "http://covers.openlibrary.org/b/id/7-L.jpg",
+            "../datastore/library",
+        ).mapIndexed { index, image -> index + 10 to ChosenCover(image, 2) }
+        val current = LibraryState(covers = mapOf(10 to ChosenCover("10-cover-1", 1)))
+        val backup = Backup(covers = kept + unknown)
+        assertEquals(current.covers + kept, current.merge(backup).covers)
+        assertEquals(current.covers + kept, current.synced(backup).covers)
     }
 
     @Test
@@ -438,6 +460,21 @@ class LibraryTest {
 
         val remaining = directory.list().orEmpty().sorted()
         assertEquals(listOf("7-cover-5", "7.pdf", "70.epub"), remaining)
+    }
+
+    @Test
+    fun otherContentIsFoundInAnyFormatOfTheSameWork() {
+        val directory = folder.newFolder()
+        val imported = directory.resolve("-3.epub").apply { writeText("new") }
+        directory.resolve("70.epub").writeText("other work")
+        directory.resolve("7-cover-5").writeText("cover")
+        assertFalse(hasOtherContent(directory, work = 7, imported))
+
+        directory.resolve("7.epub").writeText("new")
+        assertFalse(hasOtherContent(directory, work = 7, imported))
+
+        directory.resolve("7.pdf").writeText("old")
+        assertTrue(hasOtherContent(directory, work = 7, imported))
     }
 
     @Test

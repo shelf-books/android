@@ -14,6 +14,10 @@ const val COVERS = "https://covers.openlibrary.org"
 private const val DNB_COVERS = "https://portal.dnb.de"
 private const val DIGAR_COVERS = "https://www.digar.ee"
 const val BOOKBITES_COVERS = "https://bookbites-prod-se.covers.bookbites.com"
+private val COVER_HOSTS =
+    listOf(COVERS, DNB_COVERS, DIGAR_COVERS, BOOKBITES_COVERS, COVER_PROXY)
+
+internal fun isCoverAddress(url: String) = COVER_HOSTS.any { url.startsWith("$it/") }
 const val SYNTHETIC = 500_000_000
 const val DNB = 1
 const val DIGAR = 2

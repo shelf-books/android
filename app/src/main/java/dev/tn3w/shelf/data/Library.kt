@@ -534,10 +534,17 @@ private const val SHARED_COVER_PREFIX = "shelf-cover-"
 
 private fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
 
-private fun newestCovers(first: Map<Int, ChosenCover>, second: Map<Int, ChosenCover>) =
-    (first.keys + second.keys).associateWith { work ->
-        listOfNotNull(first[work], second[work]).maxBy { it.time }
+private fun isCover(image: String) = BOOK_FILE.matches(image) || isCoverAddress(image)
+
+private fun newestCovers(
+    current: Map<Int, ChosenCover>,
+    imported: Map<Int, ChosenCover>,
+): Map<Int, ChosenCover> {
+    val known = imported.filterValues { it.image.isEmpty() || isCover(it.image) }
+    return (current.keys + known.keys).associateWith { work ->
+        listOfNotNull(current[work], known[work]).maxBy { it.time }
     }
+}
 
 private fun <K, V : Comparable<V>> maxPerKey(first: Map<K, V>, second: Map<K, V>) =
     (first.keys + second.keys).associateWith { key ->
@@ -678,6 +685,11 @@ internal fun deleteOtherFormats(directory: File, work: Int, keep: String) = dire
     .orEmpty()
     .forEach { it.delete() }
 
+internal fun hasOtherContent(directory: File, work: Int, file: File) = directory
+    .listFiles { other -> other.nameWithoutExtension == "$work" }
+    .orEmpty()
+    .any { !sameContent(file, it) }
+
 class Library(private val context: Context, private val scope: CoroutineScope) {
     private val libraryStore = context.libraryStore
     private val readingStore = context.readingStore
@@ -696,7 +708,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     val dismissed = state.map { it.dismissed }.shared()
 
     val covers = state.map { state ->
-        state.covers.filterValues { it.image.isNotEmpty() }.mapValues { it.value.image }
+        state.covers.filterValues { isCover(it.image) }.mapValues { it.value.image }
     }.shared()
 
     val progress = reading.map { it.progress }.shared()
@@ -859,7 +871,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         author: String,
         find: BookFinder,
     ) = withContext(Dispatchers.IO) {
-        importBook("$title.${file.extension}", author, find) { output ->
+        importBook("$title.${file.extension}", author, find, replaces = true) { output ->
             file.inputStream().use { contentWork(it, output) }
         }
     }
@@ -868,6 +880,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         fileName: String,
         fallbackAuthor: String = "",
         find: BookFinder,
+        replaces: Boolean = false,
         write: suspend (OutputStream) -> Int?,
     ): Int? {
         val temporary = File.createTempFile("import", ".tmp", booksDir.apply { mkdirs() })
@@ -878,12 +891,18 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             temporary.delete()
             return null
         }
+        if (!opens(written)) {
+            written.delete()
+            return null
+        }
         val entries = saved.first()
         val known = entries.firstOrNull { it.work == hashed }
         val metadata = readMetadata(written)
         val (title, author) = importedName(known, metadata, fileName, fallbackAuthor)
         val cover = known?.cover?.takeIf { it != 0 }
-        val book = find(title, author)
+        val match = find(title, author)
+            ?.takeIf { replaces || !hasOtherContent(booksDir, it.work, written) }
+        val book = match
             ?: bookOf(hashed, title, author, cover ?: embeddedCover(hashed, written))
         val name = "${book.work}.$extension"
         if (book.work != hashed && !written.renameTo(bookFile(name))) {
@@ -1156,8 +1175,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         cover
     }
 
-    fun coverModel(choice: String): Any =
-        if (choice.startsWith("https://")) choice else bookFile(choice)
+    fun coverModel(choice: String, onlineCovers: Boolean): Any? {
+        if (!choice.startsWith("https://")) return bookFile(choice)
+        return choice.takeIf { onlineCovers }
+    }
 
     suspend fun chooseCover(work: Int, choice: String?) {
         withContext(Dispatchers.IO) { deleteCovers(work, keep = choice.orEmpty()) }

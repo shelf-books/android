@@ -116,7 +116,8 @@ private suspend fun coverSources(
     book: Book,
     settings: Settings,
 ): List<Any> {
-    val chosen = app.library.covers.first()[book.work]?.let(app.library::coverModel)
+    val chosen = app.library.covers.first()[book.work]
+        ?.let { app.library.coverModel(it, settings.onlineCovers) }
     if (book.isLocal && book.cover != 0) {
         return listOfNotNull(chosen, app.library.coverFile(book))
     }

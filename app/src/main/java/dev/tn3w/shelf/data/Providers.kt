@@ -2,6 +2,7 @@ package dev.tn3w.shelf.data
 
 import android.content.Context
 import android.net.Uri
+import com.google.re2j.Pattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -30,7 +31,6 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
 import java.io.File
-import java.io.IOException
 import java.net.ConnectException
 import java.net.URI
 import java.net.URLEncoder
@@ -38,7 +38,6 @@ import java.net.UnknownHostException
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
-import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlin.time.TimeSource.Monotonic.ValueTimeMark
 
@@ -71,7 +70,6 @@ private fun forwardedTo(response: Response): HttpUrl? {
 
 private val FORM = "application/x-www-form-urlencoded".toMediaType()
 private const val MAX_PAGE_BYTES = 5L * 1024 * 1024
-private val REGEX_TIME = 2.seconds
 private val PLACEHOLDER = Regex("""\{(\+?)(\w+)\}""")
 private val URL_ATTRIBUTES = setOf("href", "src", "url", "action", "poster")
 private val HOST = Regex("""://(?:\{\w+\}\.)?([^/:?#{]+)""")
@@ -113,6 +111,7 @@ data class Pick(
     val css: String? = null,
     val json: String? = null,
     val attr: String? = null,
+    val unless: String? = null,
     val regex: String? = null,
 )
 
@@ -456,30 +455,22 @@ private class Scope(
         return Scope(base, absolute.ifEmpty { element?.attr(name).orEmpty() })
     }
 
-    fun match(regex: Regex) = regex.scan(Deadline(source)).map { found ->
-        val text = if (found.groupCount() > 0) found.group(1).orEmpty() else found.group()
-        Scope(base, if (element == null) text else Parser.unescapeEntities(text, false))
-    }.toList()
+    fun contains(pattern: String) = Pattern.compile(pattern).matcher(source).find()
+
+    fun match(pattern: String): List<Scope> {
+        val matcher = Pattern.compile(pattern).matcher(source)
+        val group = minOf(matcher.groupCount(), 1)
+        val texts = buildList {
+            while (matcher.find()) add(matcher.group(group).orEmpty())
+        }
+        if (element == null) return texts.map { Scope(base, it) }
+        return texts.map { Scope(base, Parser.unescapeEntities(it, false)) }
+    }
 
     private fun parser(): Parser {
         val xml = source.trimStart().startsWith("<?xml")
         return if (xml) Parser.xmlParser() else Parser.htmlParser()
     }
-}
-
-private class Deadline(
-    private val text: CharSequence,
-    private val end: ValueTimeMark = TimeSource.Monotonic.markNow() + REGEX_TIME,
-) : CharSequence by text {
-    override fun get(index: Int): Char {
-        if (end.hasPassedNow()) throw IOException("regex ran over $REGEX_TIME")
-        return text[index]
-    }
-
-    override fun subSequence(startIndex: Int, endIndex: Int): CharSequence =
-        Deadline(text.subSequence(startIndex, endIndex), end)
-
-    override fun toString() = text.toString()
 }
 
 private fun JsonElement?.child(key: String) = when (this) {
@@ -493,7 +484,8 @@ private fun Pick.all(scope: Scope): List<Scope> {
     css?.let { selector -> scopes = scopes.flatMap { it.select(selector) } }
     json?.let { path -> scopes = scopes.flatMap { it.at(path) } }
     attr?.let { name -> scopes = scopes.map { it.attribute(name) } }
-    regex?.let { pattern -> scopes = scopes.flatMap { it.match(Regex(pattern)) } }
+    unless?.let { pattern -> scopes = scopes.filterNot { it.contains(pattern) } }
+    regex?.let { pattern -> scopes = scopes.flatMap { it.match(pattern) } }
     return scopes
 }
 
@@ -582,7 +574,7 @@ private fun Pick.problem(): String? {
     if (isEmpty) return "empty rule"
     val error = runCatching {
         css?.let { Jsoup.parse("").select(it) }
-        regex?.let { Regex(it) }
+        listOfNotNull(unless, regex).forEach(Pattern::compile)
     }.exceptionOrNull() ?: return null
     return "invalid rule: ${firstLine(error)}"
 }

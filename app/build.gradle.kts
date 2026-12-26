@@ -233,6 +233,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.jsoup)
+    implementation(libs.re2j)
     implementation(libs.zxing.core)
     implementation(libs.commons.compress)
     implementation(libs.xz)

@@ -205,9 +205,10 @@ private fun coverSource(book: Book): Any? {
     val online =
         settings?.onlineCovers == true && !settings.isOffline(LocalContext.current)
     val chosen = covers[book.work]
+        ?.let { viewModel.library.coverModel(it, settings?.onlineCovers == true) }
     return when {
         settings == null -> null
-        chosen != null -> viewModel.library.coverModel(chosen)
+        chosen != null -> chosen
         book.isLocal && book.cover != 0 -> viewModel.library.coverFile(book)
         else -> book.coverUrl("L").takeIf { online } ?: coverRequest(book, books)
     }
@@ -284,7 +285,7 @@ fun BookCover(
             .bound(),
     ) {
         if (settings == null) return@BoxWithConstraints
-        val own = chosen?.let(library::coverModel)
+        val own = chosen?.let { library.coverModel(it, settings.onlineCovers) }
             ?: image
             ?: library.coverFile(book).takeIf { book.isLocal && book.cover != 0 }
         if (own != null && !ownFailed) {

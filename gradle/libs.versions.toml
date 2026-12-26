@@ -12,6 +12,7 @@ serialization = "1.13.0"
 coil = "3.7.0"
 bookinfo = "2.0.0"
 jsoup = "1.24.1"
+re2j = "1.9"
 junit = "4.13.2"
 zxing = "3.6.0"
 commonsCompress = "1.28.0"
@@ -39,6 +40,7 @@ bookinfo = { group = "bid.shlf", name = "bookinfo", version.ref = "bookinfo" }
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
+re2j = { group = "com.google.re2j", name = "re2j", version.ref = "re2j" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commonsCompress" }
