@@ -32,9 +32,9 @@ import java.io.File
 import java.io.IOException
 import java.net.URI
 import java.security.MessageDigest
+import java.security.SecureRandom
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.random.Random
 
 private const val CATALOGS_FILE = "shelf-catalogs.json"
 private const val MAX_FEED_BYTES = 8L * 1024 * 1024
@@ -340,7 +340,7 @@ internal fun digestAuthorization(
     challenge: Challenge,
     method: String,
     path: String,
-    clientNonce: String = Random.nextLong().toULong().toString(16),
+    clientNonce: String = ByteArray(16).also(SecureRandom()::nextBytes).toHexString(),
 ): String {
     val parameters = challenge.authParams
     val realm = parameters["realm"].orEmpty()
