@@ -241,7 +241,7 @@ fun Modifier.wordSelection(
     }
 }
 
-private fun Modifier.floating(anchor: Rect, gap: Float, edge: Float) =
+internal fun Modifier.floating(anchor: Rect, gap: Float, edge: Float) =
     layout { measurable, limits ->
         val bar = measurable.measure(limits.copy(minWidth = 0, minHeight = 0))
         val above = anchor.top - gap - bar.height

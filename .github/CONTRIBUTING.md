@@ -93,9 +93,10 @@ And next to it:
 
 | To change | Start in |
 |---|---|
-| The reader | `ui/ReaderScreen.kt` |
+| The reader | `ui/ReaderScreen.kt` and the other `ui/Reader*.kt` |
 | A file format | `openDocument` in `data/Documents.kt` |
-| Shelves, progress, settings, backups | `data/Library.kt` |
+| Shelves, progress, settings | `data/Library.kt`, `data/Saved.kt`, `data/Settings.kt`, `data/Stores.kt` |
+| Backups and sync | `data/Backup.kt` |
 | Where books come from, on the phone or shlf.bid | `data/Books.kt`, `data/LocalBooks.kt`, `data/OnlineBooks.kt` |
 | Search | `data/Search.kt` |
 | Recommendations | `data/Recommend.kt` |
