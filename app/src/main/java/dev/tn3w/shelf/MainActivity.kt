@@ -170,6 +170,8 @@ class Navigator(
 
     fun scan() = controller.navigate(ScanRoute) { launchSingleTop = true }
 
+    fun devices() = controller.navigate(DevicesRoute) { launchSingleTop = true }
+
     fun search() = controller.navigate(SearchRoute) { launchSingleTop = true }
 
     fun stats() = controller.navigate(StatsRoute) { launchSingleTop = true }
@@ -338,6 +340,7 @@ class MainActivity : ComponentActivity() {
         with(application as ShelfApp) {
             importFromFolder()
             syncFromFolder()
+            startSync()
             syncWithKoreader()
         }
     }
@@ -346,6 +349,7 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         with(application as ShelfApp) {
             backUp()
+            stopSync()
             syncWithKoreader()
         }
     }

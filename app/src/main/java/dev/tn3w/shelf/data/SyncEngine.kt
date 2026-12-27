@@ -12,6 +12,7 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.io.File
 import java.io.IOException
 import java.util.Locale
 
@@ -69,6 +70,14 @@ data class Paired(val device: String, val libraries: List<SyncLibrary>)
 @Serializable
 internal data class SyncChanges(val changes: List<SyncItem>, val after: Map<String, Long>)
 
+fun SyncEngine.start() {
+    ask("start")
+}
+
+fun SyncEngine.stop() {
+    ask("stop")
+}
+
 fun SyncEngine.pair(code: String): Paired =
     json.decodeFromJsonElement(ask("pair", "code" to JsonPrimitive(code)))
 
@@ -76,6 +85,15 @@ fun SyncEngine.devices(): List<SyncDevice> = json.decodeFromJsonElement(ask("dev
 
 fun SyncEngine.remove(device: String) {
     ask("remove", "device" to JsonPrimitive(device))
+}
+
+fun SyncEngine.shareFile(file: File) {
+    ask("share_file", "path" to JsonPrimitive(file.path))
+}
+
+fun SyncEngine.fetchFile(sha256: String, target: File) {
+    val path = JsonPrimitive(target.path)
+    ask("fetch_file", "sha256" to JsonPrimitive(sha256), "target" to path)
 }
 
 internal fun SyncEngine.set(library: String, changes: List<SyncItem>) {

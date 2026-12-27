@@ -11,6 +11,11 @@ import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+
+private const val POLL_MILLIS = 20L
 
 private class Won(val value: JsonElement, val time: Long, val device: String, val at: Int)
 
@@ -18,7 +23,9 @@ private class Won(val value: JsonElement, val time: Long, val device: String, va
 class FakeNetwork {
     private val fields = mutableMapOf<Pair<String, String>, Won>()
     private var count = 0
+    val files = ConcurrentHashMap<String, ByteArray>()
 
+    @Synchronized
     internal fun set(device: String, items: List<SyncItem>) {
         for (change in items) {
             for ((field, value) in change.fields) {
@@ -37,6 +44,7 @@ class FakeNetwork {
         return value.jsonPrimitive.int > known.value.jsonPrimitive.int
     }
 
+    @Synchronized
     internal fun changes(device: String, after: Int): SyncChanges {
         val items = fields.entries
             .filter { it.value.at > after && it.value.device != device }
@@ -53,8 +61,15 @@ class FakeNetwork {
 internal class FakeSyncEngine(
     private val network: FakeNetwork,
     private val device: String,
+    private val mayWrite: Boolean = true,
 ) : SyncEngine {
     val sent = mutableListOf<SyncItem>()
+
+    @Volatile var isStarted = false
+        private set
+
+    @Volatile var wasStarted = false
+        private set
     private val paired = mutableListOf<SyncDevice>()
 
     override fun call(request: String): String {
@@ -70,7 +85,33 @@ internal class FakeSyncEngine(
                 JsonNull
             }
 
+            "start" -> {
+                wasStarted = true
+                isStarted = true
+                JsonNull
+            }
+
+            "stop" -> {
+                isStarted = false
+                JsonNull
+            }
+
+            "share_file" -> {
+                val file = File(text("path"))
+                network.files[StoredContents(file.parentFile!!).hashOf(file.name)] =
+                    file.readBytes()
+                JsonNull
+            }
+
+            "fetch_file" -> {
+                val bytes = network.files[text("sha256")]
+                    ?: return """{"error":"not_found"}"""
+                File(text("target")).writeBytes(bytes)
+                JsonNull
+            }
+
             "set" -> {
+                if (!mayWrite) return """{"error":"read_only"}"""
                 val changes = values.getValue("changes")
                 set(json.decodeFromJsonElement(changes))
                 JsonNull
@@ -78,7 +119,10 @@ internal class FakeSyncEngine(
 
             "changes" -> {
                 val after = values.getValue("after").jsonObject["all"]?.jsonPrimitive?.int
-                json.encodeToJsonElement(network.changes(device, after ?: 0))
+                val found = network.changes(device, after ?: 0)
+                val timeout = values.getValue("timeout").jsonPrimitive.long
+                if (found.changes.isEmpty()) Thread.sleep(minOf(timeout, POLL_MILLIS))
+                json.encodeToJsonElement(found)
             }
 
             else -> return """{"error":"storage"}"""

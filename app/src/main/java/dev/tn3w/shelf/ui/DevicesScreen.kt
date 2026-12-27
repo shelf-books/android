@@ -54,7 +54,7 @@ private val SyncError?.text
     }
 
 class DevicesViewModel(app: ShelfApp) : ShelfViewModel(app) {
-    private val engine = app.syncEngine
+    private val sync = app.librarySync
     var devices by mutableStateOf(emptyList<SyncDevice>())
         private set
     var code by mutableStateOf("")
@@ -96,7 +96,7 @@ class DevicesViewModel(app: ShelfApp) : ShelfViewModel(app) {
 
     fun remove(device: SyncDevice) {
         viewModelScope.launch {
-            error = failureOf { it.remove(device.id) }
+            error = failureOf { it.remove(device) }
             refresh()
         }
     }
@@ -112,10 +112,10 @@ class DevicesViewModel(app: ShelfApp) : ShelfViewModel(app) {
         failureOf { devices = it.devices() }
     }
 
-    private suspend fun failureOf(work: (SyncEngine) -> Unit) =
+    private suspend fun failureOf(work: suspend (LibrarySync) -> Unit) =
         withContext(Dispatchers.IO) {
             try {
-                engine?.let(work)
+                work(sync)
                 null
             } catch (failure: SyncException) {
                 failure.error.text

@@ -30,6 +30,7 @@ private const val AUTOMATIC_UPDATE_BYTES = 5L * 1024 * 1024
 private const val SCAN_MODEL = "scan.bin"
 private const val IMAGE_MEMORY = 0.15
 private const val ANSWER_MILLIS = 10_000L
+private const val SYNC_GRACE_MILLIS = 10_000L
 
 private data class Shown(
     val language: String,
@@ -57,7 +58,13 @@ class ShelfApp :
     val fonts by lazy { Fonts(this, models) }
     val sources by lazy { Sources(this) }
     val catalogs by lazy { Catalogs(this) }
-    val syncEngine: SyncEngine? = null
+    val librarySync by lazy {
+        val engine = lazy<SyncEngine> { NativeSyncEngine.open(this) }
+        val contents = StoredContents(filesDir.resolve("books"))
+        val record = filesDir.resolve("sync/library.json")
+        LibrarySync(engine, library.exchanged, contents, record)
+    }
+    private var syncJob: Job? = null
     private val scanCopy by lazy { filesDir.resolve(SCAN_MODEL) }
     val canScan get() = BuildConfig.BUNDLED_SCAN_MODEL || scanCopy.exists()
     val recognizer get() = Recognizer(scanModel())
@@ -204,6 +211,24 @@ class ShelfApp :
         backup.withLock {
             library.syncToFolder()
             library.backUpToFolder()
+        }
+    }
+
+    fun startSync() {
+        syncJob?.cancel()
+        syncJob = scope.launch(Dispatchers.IO) {
+            library.awaitReadable()
+            library.settings.map { it.isOffline(this@ShelfApp) }.distinctUntilChanged()
+                .collectLatest { if (!it) librarySync.run() }
+        }
+    }
+
+    /** What was just changed is still sent after the app is left. */
+    fun stopSync() {
+        val running = syncJob ?: return
+        scope.launch {
+            delay(SYNC_GRACE_MILLIS)
+            running.cancel()
         }
     }
 

@@ -1,0 +1,165 @@
+// Copyright the Shelf contributors
+// SPDX-License-Identifier: MIT
+
+package dev.tn3w.shelf.data
+
+import android.util.Log
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.Serializable
+import java.io.File
+import java.io.IOException
+import java.time.LocalDate
+import java.util.UUID
+
+// Waiting cannot be interrupted, so this is also how long stopping can take.
+private const val WAIT_MILLIS = 3_000L
+private const val RETRY_MILLIS = 30_000L
+private const val SETTLE_MILLIS = 1_000L
+
+@Serializable
+internal data class SyncRecord(
+    val library: String,
+    val memory: SyncMemory,
+    val after: Map<String, Long> = emptyMap(),
+    val shared: Set<String> = emptySet(),
+)
+
+internal interface SyncedLibrary {
+    val edits: Flow<Any>
+
+    fun bookFile(name: String): File
+
+    /** Replaces the library with what [change] makes of it. It can be called repeatedly. */
+    suspend fun exchange(change: (LibraryState, ReadingState) -> SyncState)
+}
+
+/** Keeps the library the same as on the paired devices. */
+class LibrarySync internal constructor(
+    openEngine: Lazy<SyncEngine>,
+    private val library: SyncedLibrary,
+    private val contents: BookContents,
+    private val file: File,
+) {
+    private val engine by openEngine
+    private val running = Mutex()
+    private val exchanging = Mutex()
+    private val record = MutableStateFlow(
+        runCatching { json.decodeFromString<SyncRecord>(file.readText()) }.getOrNull(),
+    )
+
+    fun devices() = engine.devices()
+
+    suspend fun remove(device: SyncDevice) = exchanging.withLock {
+        engine.remove(device.id)
+        if (engine.devices().isNotEmpty()) return@withLock
+        file.delete()
+        record.value = null
+    }
+
+    suspend fun pair(code: String) = withContext(Dispatchers.IO) {
+        val shared = engine.pair(code).libraries.firstOrNull()
+            ?: throw SyncException(SyncError.Refused.word)
+        exchanging.withLock {
+            if (record.value?.library == shared.id) return@withLock
+            val today = LocalDate.now().toString()
+            write(SyncRecord(shared.id, SyncMemory(UUID.randomUUID().toString(), today)))
+        }
+    }
+
+    /** Stays connected until it is cancelled. Never goes online without a paired device. */
+    suspend fun run() = running.withLock {
+        record.map { it?.library }.distinctUntilChanged()
+            .collectLatest { if (it != null) connected(it) }
+    }
+
+    private suspend fun connected(id: String) = withContext(Dispatchers.IO) {
+        retried { engine.start() }
+        try {
+            follow(id)
+        } finally {
+            engine.stop()
+        }
+    }
+
+    @OptIn(FlowPreview::class)
+    private suspend fun follow(id: String) = coroutineScope {
+        launch {
+            library.edits.debounce(SETTLE_MILLIS).collectLatest {
+                retried { exchange(id, null) }
+            }
+        }
+        while (isActive) {
+            retried {
+                val after = record.value?.after.orEmpty()
+                val found = engine.changes(id, after, WAIT_MILLIS)
+                if (found.changes.isNotEmpty()) exchange(id, found)
+            }
+        }
+    }
+
+    private suspend fun retried(work: suspend () -> Unit) {
+        while (true) {
+            try {
+                return work()
+            } catch (error: IOException) {
+                Log.w("LibrarySync", "Trying again later", error)
+                delay(RETRY_MILLIS)
+            }
+        }
+    }
+
+    private suspend fun exchange(id: String, found: SyncChanges?) =
+        withContext(NonCancellable) {
+            exchanging.withLock {
+                val known = record.value?.takeIf { it.library == id } ?: return@withLock
+                var result: Pair<SyncState, List<SyncItem>>? = null
+                library.exchange { library, reading ->
+                    SyncState(library, reading, known.memory)
+                        .exchanged(found?.changes.orEmpty(), contents)
+                        .also { result = it }
+                        .first
+                }
+                val (state, changes) = checkNotNull(result)
+                // Written last: after a crash the same changes are found and sent again.
+                if (changes.isNotEmpty()) send(id, changes)
+                val files = state.sharedFiles()
+                val shared = share(files, known.shared)
+                write(SyncRecord(id, state.memory, found?.after ?: known.after, shared))
+                fetchCovers(files)
+            }
+        }
+
+    private fun send(id: String, changes: List<SyncItem>) = try {
+        engine.set(id, changes)
+    } catch (error: SyncException) {
+        if (error.error != SyncError.ReadOnly) throw error
+        Log.i("LibrarySync", "This device may only read")
+    }
+
+    private fun share(files: Map<String, String>, known: Set<String>): Set<String> {
+        val here = files.filterValues { library.bookFile(it).exists() }
+        (here - known).values.forEach { engine.shareFile(library.bookFile(it)) }
+        return here.keys
+    }
+
+    private fun fetchCovers(files: Map<String, String>) = files
+        .filterValues { "-cover-" in it && !library.bookFile(it).exists() }
+        .forEach { (hash, name) ->
+            runCatching { engine.fetchFile(hash, library.bookFile(name)) }
+                .onFailure { Log.i("LibrarySync", "A cover is not available yet") }
+        }
+
+    private fun write(next: SyncRecord) {
+        file.parentFile?.mkdirs()
+        replaceFile(file) { it.writeText(json.encodeToString(next)) }
+        record.value = next
+    }
+}

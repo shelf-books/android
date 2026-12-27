@@ -447,6 +447,16 @@ internal fun SyncState.exchanged(
     return Receiver(sent, contents, now).apply(received, changes) to changes
 }
 
+/** The names of book files and chosen covers by the hash other devices know them by. */
+internal fun SyncState.sharedFiles() = buildMap {
+    for (entry in library.entries) {
+        val item = bookItem(entry.work)
+        val fields = memory.items[item].orEmpty()
+        reading.progress[entry.work]?.let { put(fields.text("file"), it.file) }
+        memory.sources["$item cover"]?.let { put(fields.text("cover"), it) }
+    }
+} - ""
+
 private class Receiver(
     private var state: SyncState,
     private val contents: BookContents,
