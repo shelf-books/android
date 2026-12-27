@@ -105,7 +105,7 @@ fun Saved.isHeldAs(format: BookFormat, files: Map<BookFormat, Set<Int>>) =
 private val Saved.searchText
     get() = listOf(title, author, review, notes, lentTo).plus(lists).joinToString(" ")
 
-private val Saved.since
+internal val Saved.since
     get() = added.takeIf { it > 0 } ?: updated
 
 fun List<Saved>.sorted(sort: LibrarySort, lastRead: (Int) -> Long = { 0 }): List<Saved> {

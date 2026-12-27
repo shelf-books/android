@@ -28,6 +28,7 @@ private const val FOUND_AUTHORS = 3
 private const val FACETS = 5
 private const val EDITION_SCORE = 5
 private const val DISLIKED = 2
+private const val MAX_VOLUMES = 100
 
 class OnlineBooks(
     private val api: BookApi,
@@ -168,6 +169,12 @@ class OnlineBooks(
 
     // Asking would send every finished book to the server.
     override suspend fun seriesAmong(works: Collection<Int>) = emptyList<SeriesBooks>()
+
+    override fun volumesBefore(work: Int) =
+        generateSequence(api.known.of(work)?.previous) { api.known.of(it)?.previous }
+            .take(MAX_VOLUMES)
+            .toList()
+            .asReversed()
 
     override suspend fun series(work: Int): SeriesPage? {
         val series = seriesOf(work)?.toBooks() ?: return null

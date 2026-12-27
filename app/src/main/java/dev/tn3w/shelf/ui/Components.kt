@@ -459,7 +459,12 @@ fun LargeTitle(
 }
 
 @Composable
-fun SectionHeader(title: String, subtitle: String? = null, onMore: (() -> Unit)? = null) {
+fun SectionHeader(
+    title: String,
+    subtitle: String? = null,
+    onMore: (() -> Unit)? = null,
+    more: String = stringResource(R.string.show_all),
+) {
     val clickable = if (onMore == null) Modifier else Modifier.clickable(onClick = onMore)
     Row(
         Modifier.fillMaxWidth()
@@ -472,7 +477,6 @@ fun SectionHeader(title: String, subtitle: String? = null, onMore: (() -> Unit)?
             Text(title, style = Look.type.heading, maxLines = 2, overflow = ellipsis)
             subtitle?.let { Hint(it, Modifier.padding(top = 2.dp)) }
         }
-        val more = stringResource(R.string.show_all)
         onMore?.let { Pill(more, kind = PillKind.Bare, onClick = it) }
     }
 }
@@ -1058,8 +1062,12 @@ fun BackBar(
 }
 
 @Composable
-private fun TileGrid(content: LazyGridScope.() -> Unit) = LazyVerticalGrid(
+private fun TileGrid(
+    state: LazyGridState = rememberLazyGridState(),
+    content: LazyGridScope.() -> Unit,
+) = LazyVerticalGrid(
     columns = GridCells.Adaptive(GridTileWidth),
+    state = state,
     contentPadding = PaddingValues(ScreenPadding, 14.dp, ScreenPadding, bottomSpace()),
     horizontalArrangement = Arrangement.spacedBy(14.dp),
     verticalArrangement = Arrangement.spacedBy(22.dp),
@@ -1094,11 +1102,12 @@ fun BookGrid(
     curated: Boolean = true,
     detail: (Book) -> String = Book::author,
     isCutOff: Boolean = false,
+    state: LazyGridState = rememberLazyGridState(),
     onEnd: () -> Unit = {},
     footer: LazyGridScope.() -> Unit = {},
 ) {
     val (shown, onDismiss) = curation(books, curated)
-    TileGrid {
+    TileGrid(state) {
         header()
         if (shown == null) skeletonTiles()
         shown?.let { bookTiles(it, origin, onOpen, selection, onDismiss, detail) }

@@ -22,6 +22,7 @@ data class KnownBook(
     val language: String,
     val tags: List<String> = emptyList(),
     val characters: List<String> = emptyList(),
+    val previous: Int? = null,
 )
 
 @Serializable
@@ -60,7 +61,12 @@ class KnownBooks(private val file: File) {
     fun of(work: Int) = load().books[work]
 
     fun remember(work: Work) = change { known ->
-        val book = KnownBook(work.language, work.tags.map { it.slug }, work.characters)
+        val book = KnownBook(
+            work.language,
+            work.tags.map { it.slug },
+            work.characters,
+            work.series?.previous,
+        )
         val books = known.books - work.id + (work.id to book)
         val dropped = books.keys.take((books.size - KNOWN_BOOKS).coerceAtLeast(0))
         known.copy(books = books - dropped.toSet())
