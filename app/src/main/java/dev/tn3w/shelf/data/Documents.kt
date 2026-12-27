@@ -132,6 +132,10 @@ private val RTF_TOKEN = Regex(
     """\\([a-zA-Z]+)(-?\d+)? ?|\\'([0-9a-fA-F]{2})|\\([^a-zA-Z])""" +
         """|([{}])|([\r\n]+)|[^\\{}\r\n]+""",
 )
+private val OWN_ENTITIES =
+    Regex("(<!DOCTYPE[^>\\[]*)\\[.*?]\\s*>", RegexOption.DOT_MATCHES_ALL)
+private val CHARACTER_DATA =
+    Regex("<!\\[CDATA\\[(.*?)]]>", RegexOption.DOT_MATCHES_ALL)
 private val RTF_SKIPPED = setOf(
     "fonttbl", "colortbl", "stylesheet", "info", "pict", "header", "footer", "object",
     "themedata", "datastore", "listtable", "listoverridetable", "rsidtbl", "xmlnstbl",
@@ -999,6 +1003,8 @@ internal class ZipBook(file: File) : Resources {
     val opfPath
         get() = xml("META-INF/container.xml")?.selectFirst("rootfile")?.attr("full-path")
 
+    fun sizeOf(path: String) = zip.getEntry(path)?.size ?: 0
+
     fun has(path: String) = zip.getEntry(path) != null
 
     fun find(vararg extensions: String) =
@@ -1071,11 +1077,42 @@ private fun noteOf(link: Element, path: String, page: (String) -> Element?): Str
     return note.text().trim().ifEmpty { null }
 }
 
-private fun parseXhtml(input: InputStream) = Parser.htmlParser()
+private fun xhtmlParser() = Parser.htmlParser()
     .tagSet(TagSet.Html().onNewTag { it.set(Tag.SelfClose) })
-    .let { Jsoup.parse(input, null, "", it) }
 
-private fun textPaths(parent: Element, path: String): Map<TextNode, String> = buildMap {
+private fun isUtf8(bytes: ByteArray) =
+    runCatching { Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)) }.isSuccess
+
+/** An HTML parser drops character data and takes own entities for text. */
+private fun xmlAsHtml(source: String) = source
+    .replaceFirst(OWN_ENTITIES, "$1>")
+    .replace(CHARACTER_DATA) {
+        it.groupValues[1].replace("&", "&amp;").replace("<", "&lt;")
+    }
+
+/** Many books declare an encoding they do not use, so valid UTF-8 comes first. */
+internal fun ZipBook.body(path: String, parser: Parser = xhtmlParser()): Element? {
+    val bytes = bytes(path) ?: return null
+    val charset = if (isUtf8(bytes)) "UTF-8" else null
+    val html = xmlAsHtml(String(bytes, Charsets.ISO_8859_1))
+        .toByteArray(Charsets.ISO_8859_1)
+    return Jsoup.parse(html.inputStream(), charset, "", parser).body()
+}
+
+/** Tables with mistakes are repaired by moving text, so this also tells where it was. */
+internal fun ZipBook.trackedBody(path: String) =
+    body(path, xhtmlParser().setTrackPosition(true))
+
+internal fun spineOf(opf: Element, opfPath: String): List<String> {
+    val manifest = opf.select("manifest > item").associateBy { it.attr("id") }
+    return opf.select("spine > itemref")
+        .mapNotNull { manifest[it.attr("idref")] }
+        .map { resolvePath(opfPath, it.attr("href")) }
+}
+
+internal fun fragmentPath(index: Int) = "/body/DocFragment[${index + 1}]/body"
+
+internal fun textPaths(parent: Element, path: String): Map<TextNode, String> = buildMap {
     val counts = mutableMapOf<String, Int>()
     for (node in parent.childNodes()) {
         val isText = node is TextNode
@@ -1097,16 +1134,13 @@ internal fun readEpub(
     texts: MutableList<Pair<String, Extent>>? = null,
 ): TextDocument {
     val opf = epub.xml(opfPath) ?: return assemble(emptyList(), epub)
-    val manifest = opf.select("manifest > item").associateBy { it.attr("id") }
+    val items = opf.select("manifest > item")
     val bookTitle = opf.selectFirst("dc|title")?.text().orEmpty()
-    val contents = epub.tableOfContents(manifest.values.toList(), opfPath)
+    val contents = epub.tableOfContents(items, opfPath)
         .map { (target, label) -> target to chapterLabel(label, bookTitle) }
     val noteFiles = mutableMapOf<String, Element?>()
-    fun page(path: String) = epub.bytes(path)?.let { parseXhtml(it.inputStream()).body() }
-    val spine = opf.select("spine > itemref").mapNotNull { manifest[it.attr("idref")] }
-    val parts = spine.flatMapIndexed { index, item ->
-        val path = resolvePath(opfPath, item.attr("href"))
-        val body = page(path) ?: return@flatMapIndexed emptyList()
+    val parts = spineOf(opf, opfPath).flatMapIndexed { index, path ->
+        val body = epub.body(path) ?: return@flatMapIndexed emptyList()
         val entries = contents.filter { it.first.substringBefore('#') == path }
             .map { it.first.substringAfter('#', "") to it.second }
         val title = entries.firstOrNull()?.second.orEmpty()
@@ -1126,14 +1160,15 @@ internal fun readEpub(
             },
             onTexts = texts?.let { all ->
                 { found ->
-                    val paths = textPaths(body, "/body/DocFragment[${index + 1}]/body")
+                    val paths = textPaths(body, fragmentPath(index))
                     all += found.map { (node, extent) -> paths.getValue(node) to extent }
                 }
             },
             imagePath = { resolvePath(path, it).takeIf(epub::has) },
             noteOf = { link ->
                 noteOf(link, path) { file ->
-                    if (file == path) body else noteFiles.getOrPut(file) { page(file) }
+                    if (file == path) return@noteOf body
+                    noteFiles.getOrPut(file) { epub.body(file) }
                 }
             },
         )
