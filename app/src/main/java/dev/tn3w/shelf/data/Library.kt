@@ -104,6 +104,7 @@ data class Bookmark(
     val offset: Int = 0,
     val page: Int = 0,
     val excerpt: String = "",
+    val id: String = "",
 ) {
     fun placedIn(document: TextDocument) =
         if (document.paged && section != page) copy(section = page, offset = 0) else this
@@ -165,7 +166,7 @@ data class LibraryState(
 @Serializable
 data class ChosenCover(val image: String = "", val time: Long = 0)
 
-private fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
+internal fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
 
 internal fun isCover(image: String) = BOOK_FILE.matches(image) || isCoverAddress(image)
 

@@ -17,6 +17,7 @@ data class Highlight(
     val color: HighlightColor = HighlightColor.Yellow,
     val chapter: String = "",
     val created: Long = 0,
+    val id: String = "",
 )
 
 data class BookNotes(

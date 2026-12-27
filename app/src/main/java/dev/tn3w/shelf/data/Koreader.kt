@@ -91,7 +91,7 @@ internal fun koreaderDigest(file: File): String =
 
 private val Progress.format get() = File(file).extension.lowercase()
 
-private val Progress.isPaged get() = format in PAGED_BOOKS
+internal val Progress.isPaged get() = format in PAGED_BOOKS
 
 internal val Progress.place get() = if (isPaged) page to 0 else section to offset
 
