@@ -155,26 +155,54 @@ private fun ListCollage(entries: List<Saved>, width: Dp, modifier: Modifier = Mo
 }
 
 @Composable
-fun ListsRow(lists: List<BookList>, onOpen: (String) -> Unit) {
+fun ListsRow(lists: List<BookList>, onOpen: (String) -> Unit) = FanRow(
+    stringResource(R.string.lists),
+    lists,
+    keyOf = { it.name },
+    booksOf = { list -> list.books.map(Saved::toBook) },
+    onOpen = { onOpen(it.name) },
+) { CardTitle(it.name, it.books.size, Look.type.subhead) }
+
+@Composable
+fun SeriesRow(series: List<StartedSeries>, onOpen: (Int) -> Unit) = FanRow(
+    stringResource(R.string.next_in_series),
+    series,
+    keyOf = { it.unread.first().work },
+    booksOf = { it.unread },
+    onOpen = { onOpen(it.unread.first().work) },
+) {
+    val read = stringResource(R.string.read_of_list, it.read)
+    CardTitle(it.name, it.books.size, Look.type.subhead, listOf(read))
+}
+
+@Composable
+private fun <Item> FanRow(
+    title: String,
+    items: List<Item>,
+    keyOf: (Item) -> Any,
+    booksOf: (Item) -> List<Book>,
+    onOpen: (Item) -> Unit,
+    label: @Composable (Item) -> Unit,
+) {
     Column(Modifier.padding(bottom = 10.dp)) {
         Text(
-            stringResource(R.string.lists),
+            title,
             Modifier.padding(start = ScreenPadding, top = 6.dp, bottom = 12.dp),
             style = Look.type.heading,
         )
-        val covers = lists.map { list -> list.books.map(Saved::toBook) }
+        val covers = items.map(booksOf)
         val tones = tileTones(covers)
         LazyRow(
             contentPadding = PaddingValues(horizontal = ScreenPadding),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            itemsIndexed(lists, key = { _, list -> list.name }) { index, list ->
+            itemsIndexed(items, key = { _, item -> keyOf(item) }) { index, item ->
                 FanCard(
                     covers[index],
                     tones[index],
                     Modifier.animateItem().width(ListCardWidth),
-                    { onOpen(list.name) },
-                ) { CardTitle(list.name, list.books.size, Look.type.subhead) }
+                    { onOpen(item) },
+                ) { label(item) }
             }
         }
     }

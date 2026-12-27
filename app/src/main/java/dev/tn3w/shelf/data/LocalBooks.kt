@@ -103,6 +103,11 @@ class LocalBooks(
         )
     }
 
+    override suspend fun seriesAmong(works: Collection<Int>) = works
+        .mapNotNull(catalogue::series)
+        .distinct()
+        .map { SeriesBooks(it.name, catalogue.books(it.members)) }
+
     override suspend fun moreByAuthor(author: Author, page: Int) = emptyList<Book>()
 
     override suspend fun author(author: Author): AuthorPage {

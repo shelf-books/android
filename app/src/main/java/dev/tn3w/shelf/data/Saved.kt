@@ -144,6 +144,9 @@ internal fun List<Saved>.renamedList(from: String, to: String?) = map { saved ->
     saved.copy(lists = to?.let { withList(others, it) } ?: others)
 }
 
+val Saved.isRead
+    get() = shelf == Shelf.Read || pastReads.isNotEmpty()
+
 val Saved.finishedAt
     get() = finished.takeIf { it > 0 } ?: updated
 

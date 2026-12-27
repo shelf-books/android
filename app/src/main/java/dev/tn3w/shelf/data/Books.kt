@@ -41,6 +41,31 @@ data class SeriesPage(
     val description: String,
 )
 
+data class StartedSeries(
+    val name: String,
+    val books: List<Book>,
+    val unread: List<Book>,
+) {
+    val read get() = books.size - unread.size
+}
+
+fun startedSeries(
+    series: List<SeriesBooks>,
+    saved: List<Saved>,
+    hidden: Set<Int>,
+): List<StartedSeries> {
+    val read = saved.filter { it.isRead }.map { it.work }.toSet()
+    val dropped = saved.filter { it.shelf == Shelf.Abandoned }.map { it.work } - read
+    return series
+        .filter { it.books.none { book -> book.work in dropped } }
+        .map { (name, volumes) ->
+            val books = volumes.filter { it.work !in hidden }
+            StartedSeries(name, books, books.filter { it.work !in read })
+        }
+        .filter { it.read > 0 && it.unread.isNotEmpty() }
+        .distinctBy { it.unread.first().work }
+}
+
 typealias AuthorFacts = bid.shlf.bookinfo.Author
 
 data class AuthorPage(
@@ -123,6 +148,8 @@ sealed interface Books {
     suspend fun related(page: BookPage): Related?
 
     suspend fun series(work: Int): SeriesPage?
+
+    suspend fun seriesAmong(works: Collection<Int>): List<SeriesBooks>
 
     suspend fun author(author: Author): AuthorPage
 
