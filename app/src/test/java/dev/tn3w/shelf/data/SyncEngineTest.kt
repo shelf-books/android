@@ -21,6 +21,7 @@ class SyncEngineTest {
         val wrong = listOf("", "K7QM-2XRD-9HT", "K7QM-2XRD-9HTAA", "K7QM-2XRD-9HTU")
         assertEquals(List(4) { null }, wrong.map(::pairingCodeIn))
         assertNull(pairingCodeIn("https://example.org/pair#K7QM2XRD9HTA"))
+        assertNull(pairingCodeIn("content://books/K7QM2XRD9HTA"))
     }
 
     @Test

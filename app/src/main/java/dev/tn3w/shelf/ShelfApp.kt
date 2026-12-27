@@ -79,6 +79,9 @@ class ShelfApp :
     private val downloadJobs = ConcurrentHashMap<String, Job>()
     private val _openedWork = MutableStateFlow<Int?>(null)
     val openedWork = _openedWork.asStateFlow()
+
+    /** From a link opened outside the app, until the devices screen takes it. */
+    val pairingCode = MutableStateFlow<String?>(null)
     private val _installConfirmation = MutableStateFlow<Intent?>(null)
     val installConfirmation = _installConfirmation.asStateFlow()
     private val _activeTransfers = MutableStateFlow(0)

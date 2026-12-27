@@ -226,6 +226,7 @@ private fun openedFile(intent: Intent): Uri? = when (intent.action) {
 class MainViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val settings = library.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val openedWork = app.openedWork
+    val pairingCode = app.pairingCode
     val installConfirmation = app.installConfirmation
     val messages = app.messages
     val narrator = app.narrator
@@ -332,6 +333,8 @@ class MainActivity : ComponentActivity() {
         if (intent.action == OPEN_PLAYER) viewModel.playerRequested = true
         val work = intent.getIntExtra(EXTRA_WORK, 0)
         if (intent.action == OPEN_BOOK) viewModel.openWork(work)
+        val pairingCode = pairingCodeIn(intent.dataString.orEmpty())
+        if (pairingCode != null) return viewModel.pairingCode.update { pairingCode }
         openedFile(intent)?.let(viewModel::openFile)
     }
 
@@ -381,6 +384,12 @@ private fun OpenFile(viewModel: MainViewModel, navigator: Navigator) {
         viewModel.show(work, navigator, "opened")
         viewModel.consumeOpenedWork()
     }
+}
+
+@Composable
+private fun OpenPairing(viewModel: MainViewModel, navigator: Navigator) {
+    val code by viewModel.pairingCode.collectAsStateWithLifecycle()
+    LaunchedEffect(code) { if (code != null) navigator.devices() }
 }
 
 @Composable
@@ -478,6 +487,7 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
 
     UpdatePrompt(viewModel)
     OpenFile(viewModel, navigator)
+    OpenPairing(viewModel, navigator)
     ConfirmInstall(viewModel)
     SupportPrompt(saved, settings) {
         viewModel.updateSettings { it.copy(supportAsked = true) }

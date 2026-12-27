@@ -24,6 +24,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import dev.tn3w.shelf.Navigator
@@ -55,6 +56,7 @@ private val SyncError?.text
 
 class DevicesViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val sync = app.librarySync
+    val linkedCode = app.pairingCode
     var devices by mutableStateOf(emptyList<SyncDevice>())
         private set
     var code by mutableStateOf("")
@@ -94,6 +96,13 @@ class DevicesViewModel(app: ShelfApp) : ShelfViewModel(app) {
         connect()
     }
 
+    /** Leaves connecting to the reader, as any website can open such a link. */
+    fun enterLinked(text: String) {
+        scanning = false
+        enter(text)
+        linkedCode.value = null
+    }
+
     fun remove(device: SyncDevice) {
         viewModelScope.launch {
             error = failureOf { it.remove(device) }
@@ -130,6 +139,8 @@ internal fun DevicesScreen(navigator: Navigator) {
         val refreshing = lifecycleScope.launch { viewModel.keepRefreshing() }
         onPauseOrDispose { refreshing.cancel() }
     }
+    val linkedCode by viewModel.linkedCode.collectAsStateWithLifecycle()
+    LaunchedEffect(linkedCode) { linkedCode?.let(viewModel::enterLinked) }
     if (viewModel.scanning) {
         return PairingScan({ viewModel.scanning = false }, viewModel::connectScanned)
     }
