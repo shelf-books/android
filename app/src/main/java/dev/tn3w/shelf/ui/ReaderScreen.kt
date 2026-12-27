@@ -242,6 +242,12 @@ internal class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
 
     suspend fun define(word: String, language: String) = withContext(Dispatchers.IO) {
         runCatching { app.define(word, language) }.getOrNull()
+            ?: savedMeaning(word, language)
+    }
+
+    private fun savedMeaning(word: String, language: String): String? {
+        val key = SavedWord(word, language).key
+        return words.value?.firstOrNull { it.key == key }?.definition?.ifEmpty { null }
     }
 
     suspend fun detectedLanguage() = languageOf(passages.await())
@@ -420,6 +426,7 @@ internal data class ReaderState(
     val title: String,
     val author: String,
     val book: Book?,
+    val bookLanguage: String,
     val navigator: Navigator,
     val onFontScale: ((Float) -> Unit)?,
     val volumeKeys: Boolean,
@@ -427,7 +434,7 @@ internal data class ReaderState(
 )
 
 internal fun ReaderState.language(settings: Settings) =
-    book?.language?.ifEmpty { null } ?: viewModel.bookLanguage(settings)
+    bookLanguage.ifEmpty { viewModel.bookLanguage(settings) }
 
 internal fun pageStep(key: Key, volumeKeys: Boolean, rightToLeft: Boolean) = when (key) {
     Key.PageDown -> 1
@@ -554,11 +561,14 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.sync() }
 
     val book = remember(entry) { entry?.toBook() }
+    val language = entry?.language.orEmpty()
     val volumeKeys = settings.volumeKeys
     val scroll = settings.scrollPages
-    val state = remember(viewModel, book, navigator, volumeKeys, scroll) {
+    val state = remember(viewModel, book, language, navigator, volumeKeys, scroll) {
         val font = viewModel::changeFont
-        ReaderState(viewModel, title, author, book, navigator, font, volumeKeys, scroll)
+        ReaderState(
+            viewModel, title, author, book, language, navigator, font, volumeKeys, scroll,
+        )
     }
     val page = Look.colors.page(settings.pageColor)
     Palette(page) {
@@ -735,7 +745,10 @@ private fun TextReader(
     val viewModel = state.viewModel
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val family = readerFontFamily(settings.font)
-    val style = readerStyle(settings, Look.colors.ink, family, state.language(settings))
+    val language = state.language(settings)
+    val style = readerStyle(settings, Look.colors.ink, family, language)
+    val words by viewModel.words.collectAsStateWithLifecycle()
+    val learning = remember(words, language) { LearningWords(words.orEmpty(), language) }
     val margin = settings.margin.dp
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
@@ -845,6 +858,9 @@ private fun TextReader(
             val space = spacePixels(spokenPage)
             scrolled.followText(spokenPage, offset, space, height, annotator)
         }
+        fun turnsPage(x: Float) = !scroll &&
+            tapAction(x, constraints.maxWidth, viewModel.chrome) != TapAction.Menu
+
         val zoom = remember { mutableStateOf(Zoom()) }
         LaunchedEffect(zoom.value.zoomed) { if (zoom.value.zoomed) annotator.clear() }
         fun pageProgress(index: Int): Progress {
@@ -907,12 +923,16 @@ private fun TextReader(
                 val spread = if (twoPages) first..first + 1 else first..first
                 val point = zoom.value.content(offset)
                 val (index, place) = placeIn(spread, point, pagePixels, rightToLeft)
-                annotator.tap(
+                val handled = annotator.tap(
                     index,
                     place,
                     highlights,
                     onNote = { viewModel.footnote = it },
                 ) { viewModel.editing = Editing(it.created) }
+                if (handled || turnsPage(offset.x)) return@Pages handled
+                val lookup = annotator.markedWordAt(index, place)
+                lookup?.let { viewModel.defining = it }
+                lookup != null
             },
             onListen = {
                 position = pageProgress(pager.currentPage)
@@ -940,7 +960,8 @@ private fun TextReader(
                             return@Box PageImage(document, page.image, size)
                         }
                         AnnotatedPage(
-                            state, index, page, annotator, style, gap, padding,
+                            state, index, page, learning, annotator, style, gap,
+                            padding,
                             selectable = !shown.zoomed,
                         )
                     }
@@ -1070,6 +1091,7 @@ internal class Annotator(
     var selection by mutableStateOf<TextSelection?>(null)
     var frame by mutableStateOf(Rect.Zero)
     val layouts = mutableMapOf<Int, SelectableText>()
+    val wordMarks = mutableStateMapOf<Int, List<WordMark>>()
     private val areas = mutableStateMapOf<Int, Rect>()
     private var anchor = TextRange.Zero
     private var source: Int? = null
@@ -1085,6 +1107,7 @@ internal class Annotator(
     fun forget(index: Int) {
         areas -= index
         layouts -= index
+        wordMarks -= index
         if (source == index) settle()
     }
 
@@ -1141,6 +1164,16 @@ internal class Annotator(
         val hit = highlights.at(page.section, page.start + char) ?: return false
         onEdit(hit)
         return true
+    }
+
+    fun markedWordAt(index: Int, offset: Offset): Lookup? {
+        val char = layouts[index]?.charAt(offset - origin) ?: return null
+        val (word, range) = wordMarks[index].orEmpty()
+            .firstOrNull { char in it.range.first..it.range.last + 1 } ?: return null
+        val page = pages[index]
+        val start = page.start + range.first
+        val chosen = TextSelection(page.section, TextRange(start, start + range.count()))
+        return Lookup(word, sentenceOf(chosen))
     }
 
     fun cursor(chosen: TextSelection, start: Boolean): Rect? {
@@ -1252,6 +1285,7 @@ private fun AnnotatedPage(
     state: ReaderState,
     index: Int,
     page: TextPage,
+    learning: LearningWords,
     annotator: Annotator,
     style: TextStyle,
     gap: Dp,
@@ -1275,6 +1309,11 @@ private fun AnnotatedPage(
     val text = remember(page, highlights, hits.query, selected, selectionColor) {
         page.marked(highlights, hits.query, selected, selectionColor)
     }
+    LaunchedEffect(annotator, index, page, learning) {
+        annotator.wordMarks[index] =
+            withContext(Dispatchers.Default) { page.wordMarks(learning) }
+    }
+    val wordColor = Look.colors.soft
     var layout by remember { mutableStateOf<StackedText?>(null) }
     DisposableEffect(annotator, index) { onDispose { annotator.forget(index) } }
     val selection = Modifier.annotating(viewModel, annotator, index) {
@@ -1293,6 +1332,8 @@ private fun AnnotatedPage(
             .drawBehind {
                 val shown = layout ?: return@drawBehind
                 spoken?.let { spokenMarks(shown, it, spokenColor) }
+                annotator.wordMarks[index].orEmpty()
+                    .forEach { wordMark(shown, it.range, wordColor) }
             }
             .onGloballyPositioned { annotator.place(index, it) }
             .then(if (selectable) selection else Modifier),

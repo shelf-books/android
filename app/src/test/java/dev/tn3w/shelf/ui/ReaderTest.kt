@@ -15,14 +15,18 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import dev.tn3w.shelf.data.Block
+import dev.tn3w.shelf.data.LearningWords
 import dev.tn3w.shelf.data.PageText
+import dev.tn3w.shelf.data.SavedWord
 import dev.tn3w.shelf.data.Settings
+import dev.tn3w.shelf.data.WordMark
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -146,6 +150,13 @@ class ReaderTest {
         val style = readerStyle(Settings(), Color.Black, FontFamily.Serif)
 
         assertEquals(LineHeightStyle.Trim.None, style.lineHeightStyle?.trim)
+    }
+
+    @Test
+    fun takesTheTextDirectionFromTheText() {
+        val style = readerStyle(Settings(), Color.Black, FontFamily.Serif)
+
+        assertEquals(TextDirection.Content, style.textDirection)
     }
 
     @Test
@@ -435,5 +446,18 @@ class ReaderTest {
         assertEquals(5 to left, placeIn(4..5, right, 100, rightToLeft = false))
         assertEquals(4 to left, placeIn(4..5, right, 100, rightToLeft = true))
         assertEquals(4 to right, placeIn(4..4, right, 200, rightToLeft = true))
+    }
+
+    @Test
+    fun savedWordsAreMarkedOncePerPageAndNotAcrossParagraphs() {
+        val text = buildAnnotatedString {
+            listOf("Old mo", "ss and fern.", "Moss, moss.").forEach {
+                withStyle(ParagraphStyle()) { append(it) }
+            }
+        }
+        val saved = listOf("moss", "fern").map { SavedWord(it, "en") }
+        val learning = LearningWords(saved, "en")
+        val marks = TextPage(section = 0, start = 0, text).wordMarks(learning)
+        assertEquals(listOf(WordMark("fern", 13..16), WordMark("moss", 18..21)), marks)
     }
 }

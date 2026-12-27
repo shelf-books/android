@@ -4,12 +4,17 @@
 package dev.tn3w.shelf.data
 
 import kotlinx.serialization.Serializable
+import java.text.BreakIterator
+import java.text.Normalizer
+import java.util.Locale
 
 private val REVIEW_DAYS = listOf(1, 3, 7, 21, 60)
 private val SENTENCE_END = Regex(
     "[.!?…]+[”“\"’‘'»«)]*\\s+(?=\\P{Ll})|[。！？।۔؟]+[”’」』）]*\\s*",
 )
 private val SHORT_FORM = Regex("\\b(\\p{L}|\\d{1,2})\\.$")
+private const val MOST_PARTS = 5
+private val DOTLESS_I = setOf("tr", "az")
 private const val ANKI_HEADER =
     "#separator:Comma\n#html:true\n#columns:Word,Sentence,Definition,Book\n"
 
@@ -27,7 +32,16 @@ data class SavedWord(
     val dueDay: Long = 0,
     val removed: Boolean = false,
 ) {
-    val key get() = "$language:${word.lowercase()}"
+    val key get() = wordKey(word, language)
+}
+
+private fun wordKey(word: String, language: String): String {
+    val locale = Locale.forLanguageTag(language)
+        .takeIf { it.language in DOTLESS_I } ?: Locale.ROOT
+    val plain = Normalizer.normalize(word, Normalizer.Form.NFC)
+        .replace("\u00AD", "")
+        .replace('’', '\'')
+    return "$language:${plain.lowercase(locale)}"
 }
 
 fun SavedWord.reviewed(knewIt: Boolean, today: Long): SavedWord {
@@ -35,8 +49,41 @@ fun SavedWord.reviewed(knewIt: Boolean, today: Long): SavedWord {
     return copy(step = next, dueDay = today + REVIEW_DAYS[next - 1])
 }
 
+// Older versions could save two spellings of a word that now share a key.
+internal fun List<SavedWord>.kept() = filterNot { it.removed }
+    .sortedByDescending { it.added }
+    .distinctBy { it.key }
+
 fun List<SavedWord>.due(today: Long) =
     filter { it.dueDay <= today }.sortedWith(compareBy({ it.dueDay }, { it.added }))
+
+data class WordMark(val word: String, val range: IntRange)
+
+class LearningWords(saved: List<SavedWord>, private val language: String) {
+    private val words = saved
+        .filter { it.language == language && it.step < REVIEW_DAYS.size }
+        .associate { it.key to it.word }
+
+    // Saved words like "arc-en-ciel" or "青苔" can span several breaks.
+    fun marksIn(text: String): List<WordMark> {
+        if (words.isEmpty()) return emptyList()
+        val iterator = BreakIterator.getWordInstance(Locale.forLanguageTag(language))
+        iterator.setText(text)
+        val breaks = generateSequence(iterator.first()) {
+            iterator.next().takeIf { it != BreakIterator.DONE }
+        }
+        return breaks.windowed(MOST_PARTS + 1, partialWindows = true)
+            .filter { text.getOrNull(it.first())?.isLetterOrDigit() == true }
+            .mapNotNull { mark(text, it.first(), it.drop(1)) }
+            .toList()
+    }
+
+    private fun mark(text: String, start: Int, ends: List<Int>) =
+        ends.asReversed().firstNotNullOfOrNull { end ->
+            words[wordKey(text.substring(start, end), language)]
+                ?.let { WordMark(it, start until end) }
+        }
+}
 
 fun List<SavedWord>.matching(query: String) = filter { word ->
     listOf(word.word, word.sentence, word.title)

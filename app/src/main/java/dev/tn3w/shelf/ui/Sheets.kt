@@ -116,7 +116,8 @@ private fun SheetHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 8.dp)) {
-            Text(title, style = Look.type.title)
+            // Its measured width is too narrow for joined letters such as Arabic.
+            Text(title, Modifier.fillMaxWidth(), style = Look.type.title)
             subtitle?.let {
                 Text(
                     it,
