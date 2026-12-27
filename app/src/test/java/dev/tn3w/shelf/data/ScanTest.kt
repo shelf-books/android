@@ -786,4 +786,22 @@ class ScanTest {
         assertEquals(0.8427007929, erf(1.0), 1e-9)
         assertTrue(abs(erf(-0.5) + 0.5204998778) < 1e-9)
     }
+
+    @Test
+    fun bookStillInViewIsARepeatUntilItWasGoneForAWhile() {
+        var now = 100_000L
+        val repeats = RepeatFilter { now }
+
+        assertFalse(repeats.isRepeat(1))
+        now += 60_000
+        repeats.resume()
+        repeat(3) {
+            now += 4_000
+            assertTrue(repeats.isRepeat(1))
+        }
+        assertFalse(repeats.isRepeat(2))
+        assertFalse(repeats.isRepeat(1))
+        now += 6_000
+        assertFalse(repeats.isRepeat(1))
+    }
 }

@@ -32,6 +32,7 @@ private const val SUBSUMED = 0.5
 private const val CANDIDATES = 400
 private const val COMMON_WORD = 60
 private const val CACHE_SIZE = 4096
+private const val REPEAT_MILLIS = 5000L
 private const val POPULARITY_BONUS = 0.08
 private val STOP_PHRASES = listOf(
     "a novel", "novel", "new york times", "bestseller", "bestselling", "international",
@@ -536,6 +537,22 @@ class BarcodeReader {
 class Look(val work: Int?, val lines: List<TextLine>, val scores: Map<Int, Double>)
 
 class Step<T>(val found: T?, val dots: List<Dot> = emptyList())
+
+class RepeatFilter(private val now: () -> Long = System::currentTimeMillis) {
+    private var last: Int? = null
+    private var seenAt = 0L
+
+    fun isRepeat(work: Int): Boolean {
+        val isRepeat = work == last && now() - seenAt < REPEAT_MILLIS
+        last = work
+        resume()
+        return isRepeat
+    }
+
+    fun resume() {
+        seenAt = now()
+    }
+}
 
 interface CoverScanner {
     fun next(frame: Gray, tapped: Boolean = false): Step<Int>

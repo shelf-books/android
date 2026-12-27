@@ -792,6 +792,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         it.withPlaced(book, shelf, System.currentTimeMillis())
     }
 
+    suspend fun addPaper(book: Book, shelf: Shelf) = libraryStore.change {
+        it.withPaper(book, shelf, System.currentTimeMillis())
+    }
+
     suspend fun edit(work: Int, change: (Saved) -> Saved) = libraryStore.change {
         it.copy(entries = it.entries.edited(work, System.currentTimeMillis(), change))
     }

@@ -189,6 +189,15 @@ internal fun LibraryState.withPlaced(book: Book, shelf: Shelf?, now: Long): Libr
     return copy(entries = others, removed = removed + (book.work to now))
 }
 
+internal fun LibraryState.withPaper(book: Book, shelf: Shelf, now: Long): LibraryState {
+    val isSaved = entries.any { it.work == book.work }
+    val placed = if (isSaved) this else withPlaced(book, shelf, now)
+    val entries = placed.entries.edited(book.work, now) {
+        it.copy(formats = (it.formats + BookFormat.Paper).distinct())
+    }
+    return placed.copy(entries = entries)
+}
+
 internal fun shelfOnRead(shelf: Shelf) = if (shelf == Shelf.Want) Shelf.Reading else shelf
 
 internal fun placed(book: Book, shelf: Shelf, previous: Saved?, now: Long): Saved {

@@ -168,6 +168,8 @@ class Navigator(
 
     fun scan() = controller.navigate(ScanRoute) { launchSingleTop = true }
 
+    fun search() = controller.navigate(SearchRoute) { launchSingleTop = true }
+
     fun stats() = controller.navigate(StatsRoute) { launchSingleTop = true }
 
     fun notes() = controller.navigate(NotesRoute) { launchSingleTop = true }

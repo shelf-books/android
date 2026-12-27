@@ -271,7 +271,14 @@ fun Notice(
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(message, color = colors.paper, style = Look.type.label)
+        Text(
+            message,
+            Modifier.weight(1f, fill = false),
+            colors.paper,
+            style = Look.type.label,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
         CompositionLocalProvider(
             LocalColors provides colors.copy(accent = colors.paper),
         ) { Pill(action, kind = PillKind.Bare, onClick = onAction) }
