@@ -166,6 +166,9 @@ class OnlineBooks(
             .orEmpty()
             .map { it.toBook() }
 
+    // Asking would send every finished book to the server.
+    override suspend fun seriesAmong(works: Collection<Int>) = emptyList<SeriesBooks>()
+
     override suspend fun series(work: Int): SeriesPage? {
         val series = seriesOf(work)?.toBooks() ?: return null
         val first = series.books.firstOrNull()?.let { api.work(it.work, language) }

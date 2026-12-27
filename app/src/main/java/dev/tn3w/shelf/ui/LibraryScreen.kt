@@ -45,6 +45,11 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val languagesByWork = bookState(library.saved) { saved ->
         saved.associate { it.work to it.language.ifEmpty { languageOf(it.work) } }
     }
+    val series =
+        bookState(combine(library.saved, library.dismissed, ::Pair)) { (saved, hidden) ->
+            val read = saved.filter { it.isRead }.map { it.work }
+            startedSeries(seriesAmong(read), saved, hidden)
+        }
     val lastRead = library.lastRead.asState()
     val words = library.words.asState()
 
@@ -96,6 +101,7 @@ fun LibraryScreen(navigator: Navigator) {
         .mapNotNull { catalogueTags?.getOrNull(it) }
     val sort = settings?.librarySort ?: LibrarySort.Added
     val listView = settings?.libraryList == true
+    val series by viewModel.series.collectAsStateWithLifecycle()
     val words by viewModel.words.collectAsStateWithLifecycle()
     val lastRead by viewModel.lastRead.collectAsStateWithLifecycle()
     val shown = saved
@@ -159,7 +165,14 @@ fun LibraryScreen(navigator: Navigator) {
         }
         val filtering = query.isNotBlank() || shelf != null || tag != null ||
             onlyReadable || onlyLent || language != null
-        val showLists = lists.isNotEmpty() && !filtering
+        val started = series.orEmpty()
+        val showRows = !filtering && (lists.isNotEmpty() || started.isNotEmpty())
+        val rows = @Composable {
+            Column {
+                if (lists.isNotEmpty()) ListsRow(lists, navigator::list)
+                if (started.isNotEmpty()) SeriesRow(started, navigator::series)
+            }
+        }
         if (empty && shown != null) {
             EmptyLibrary(navigator::explore, import)
         } else if (shown?.isEmpty() == true) {
@@ -168,7 +181,7 @@ fun LibraryScreen(navigator: Navigator) {
         }
         if (listView) {
             LibraryList(shown.orEmpty(), navigator, selection) {
-                if (showLists) fullWidth { ListsRow(lists, navigator::list) }
+                if (showRows) fullWidth(rows)
             }
         } else {
             BookGrid(
@@ -176,9 +189,7 @@ fun LibraryScreen(navigator: Navigator) {
                 "library",
                 navigator::book,
                 selection,
-                header = {
-                    if (showLists) fullBleed { ListsRow(lists, navigator::list) }
-                },
+                header = { if (showRows) fullBleed(rows) },
                 curated = false,
             )
         }

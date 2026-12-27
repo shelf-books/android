@@ -44,6 +44,7 @@ private const val MORE_BOOKS = 12
 private const val CARD_FAN = 3
 private val HeroCover = 84.dp
 private val CardCover = 56.dp
+private val ProgressWidth = 160.dp
 
 private val SECTIONS = listOf(
     "audience" to R.string.audience,
@@ -400,6 +401,12 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
     val after by viewModel.after.collectAsStateWithLifecycle()
     val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val series = page?.series
+    val saved by viewModel.saved.collectAsStateWithLifecycle()
+    val hidden = LocalHiding.current.works
+    val books = series?.books?.filterNot { it.work in hidden }.orEmpty()
+    val entries = saved.orEmpty().associateBy { it.work }
+    val read = books.count { entries[it.work]?.isRead == true }
+    val labels = Shelf.entries.associateWith { stringResource(it.label) }
     ScreenTheme(coverTone(series?.books?.firstOrNull())) {
         Column(Modifier.glow().padding(top = statusBarHeight())) {
             BackBar(navigator::back) {
@@ -414,14 +421,17 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
                 "series-$work",
                 navigator::book,
                 header = {
-                    val (name, books) = series ?: return@BookGrid
+                    val name = series?.name ?: return@BookGrid
                     val count = books.size
                     fullWidth {
                         val summary = listOf(
                             pluralStringResource(R.plurals.books_in_series, count, count),
                             yearSpan(books),
+                            stringResource(R.string.read_of_list, read)
+                                .takeIf { read > 0 }.orEmpty(),
                         ).filter { it.isNotEmpty() }.joinToString(" · ")
-                        PageHeader(name, summary)
+                        val progress = if (read > 0) read.toFloat() / count else 0f
+                        PageHeader(name, summary, progress)
                     }
                     tagsRow(page?.tags, navigator)
                     val about = page?.description?.takeIf { it.isNotBlank() }
@@ -431,6 +441,7 @@ fun SeriesScreen(work: Int, navigator: Navigator) {
                     val route = SimilarRoute(SimilarKind.Saga, listOf(work))
                     moreRow(R.string.after_series, after, route, navigator)
                 },
+                detail = { labels[entries[it.work]?.shelf] ?: it.author },
             )
         }
     }
@@ -454,7 +465,12 @@ private fun About(text: String) {
 }
 
 @Composable
-private fun PageHeader(title: String, summary: String, top: @Composable () -> Unit = {}) {
+private fun PageHeader(
+    title: String,
+    summary: String,
+    progress: Float = 0f,
+    top: @Composable () -> Unit = {},
+) {
     Column(
         Modifier.fillMaxWidth().padding(bottom = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -463,6 +479,8 @@ private fun PageHeader(title: String, summary: String, top: @Composable () -> Un
         top()
         Text(title, style = Look.type.display, textAlign = TextAlign.Center)
         Hint(summary)
+        if (progress <= 0) return@Column
+        Meter(progress, Modifier.padding(top = 4.dp).width(ProgressWidth))
     }
 }
 

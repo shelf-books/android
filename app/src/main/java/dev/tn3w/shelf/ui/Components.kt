@@ -1085,6 +1085,7 @@ fun BookGrid(
     selection: Selection? = null,
     header: LazyGridScope.() -> Unit = {},
     curated: Boolean = true,
+    detail: (Book) -> String = Book::author,
     isCutOff: Boolean = false,
     onEnd: () -> Unit = {},
     footer: LazyGridScope.() -> Unit = {},
@@ -1093,7 +1094,7 @@ fun BookGrid(
     TileGrid {
         header()
         if (shown == null) skeletonTiles()
-        shown?.let { bookTiles(it, origin, onOpen, selection, onDismiss) }
+        shown?.let { bookTiles(it, origin, onOpen, selection, onDismiss, detail) }
         books?.let { end(it, isCutOff, onEnd) }
         footer()
     }
