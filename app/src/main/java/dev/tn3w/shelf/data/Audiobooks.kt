@@ -27,12 +27,15 @@ data class Track(
 @Serializable
 data class AudioBookmark(val second: Int, val note: String = "")
 
+fun Collection<Audiobook>.lastRate() = lastOrNull { it.rate != null }?.rate
+
 @Serializable
 data class Audiobook(
     val tracks: List<Track>,
     val track: Int = 0,
     val millis: Long = 0,
     val bookmarks: List<AudioBookmark> = emptyList(),
+    val rate: Float? = null,
 ) {
     val seconds get() = secondAt(tracks.size, 0)
 
@@ -42,8 +45,12 @@ data class Audiobook(
         return copy(bookmarks = (others + bookmark).sortedBy { it.second })
     }
 
-    fun keepingBookmarks(previous: Audiobook?) =
-        copy(bookmarks = previous?.bookmarks.orEmpty().filter { it.second <= seconds })
+    fun keepingChoicesOf(previous: Audiobook?) = copy(
+        bookmarks = previous?.bookmarks.orEmpty().filter { it.second <= seconds },
+        rate = previous?.rate,
+    )
+
+    fun withRate(default: Float) = copy(rate = rate ?: default)
 
     fun unbookmarked(second: Int) =
         copy(bookmarks = bookmarks.filter { it.second != second })

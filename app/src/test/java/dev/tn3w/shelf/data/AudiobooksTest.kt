@@ -194,10 +194,39 @@ class AudiobooksTest {
         val previous = book.bookmarked(30, "Early").bookmarked(150, "Late")
         val shorter = Audiobook(listOf(Track("d", "Only", 60_000)))
 
-        val kept = shorter.keepingBookmarks(previous).bookmarks
+        val kept = shorter.keepingChoicesOf(previous).bookmarks
 
         assertEquals(listOf(AudioBookmark(30, "Early")), kept)
-        assertEquals(emptyList<AudioBookmark>(), shorter.keepingBookmarks(null).bookmarks)
+        assertEquals(emptyList<AudioBookmark>(), shorter.keepingChoicesOf(null).bookmarks)
+    }
+
+    @Test
+    fun everyAudiobookKeepsItsOwnSpeed() {
+        val slowed = book.withRate(1.5f).copy(rate = 0.75f)
+        val stored = json.encodeToString(ReadingState(audiobooks = mapOf(1 to slowed)))
+        val restored = json.decodeFromString<ReadingState>(stored).audiobooks.getValue(1)
+
+        assertEquals(1.5f, book.withRate(1.5f).rate)
+        assertEquals(0.75f, restored.withRate(2f).rate)
+        assertEquals(0.75f, restored.at(70).rate)
+        assertEquals(0.75f, book.keepingChoicesOf(restored).rate)
+    }
+
+    @Test
+    fun newAudiobooksStartAtTheSpeedOfTheLastOne() {
+        val slow = book.copy(rate = 0.75f)
+        val fast = book.copy(rate = 1.5f)
+
+        assertEquals(1.5f, listOf(slow, fast, book).lastRate())
+        assertNull(listOf(book).lastRate())
+    }
+
+    @Test
+    fun audiobooksStoredBeforeHaveNoSpeedOfTheirOwn() {
+        val restored = json.decodeFromString<Audiobook>("""{"tracks":[],"millis":5}""")
+
+        assertEquals(Audiobook(emptyList(), millis = 5), restored)
+        assertNull(restored.rate)
     }
 
     @Test

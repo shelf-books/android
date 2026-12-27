@@ -12,6 +12,7 @@ import dev.tn3w.shelf.data.StreamCache
 import dev.tn3w.shelf.data.Timeline
 import dev.tn3w.shelf.data.heardSeconds
 import dev.tn3w.shelf.data.httpChunks
+import dev.tn3w.shelf.data.lastRate
 import dev.tn3w.shelf.data.pagesHeard
 import dev.tn3w.shelf.data.secondsOfPages
 import dev.tn3w.shelf.data.silences
@@ -54,6 +55,9 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
         val now = current.value
         if (now.work == work && now.active && !now.failed) return true
         val settings = app.library.settings.first()
+        val usual = app.library.audiobooks.first().values.lastRate()
+        val rate = audiobook.rate ?: usual ?: settings.speechRate
+        app.library.changeAudiobook(work) { it.withRate(rate) }
         withContext(Dispatchers.Main) {
             stop()
             app.stopOthers(this@AudiobookPlayer)
@@ -63,7 +67,7 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
                 title,
                 count = book.seconds + 1,
                 loading = true,
-                rate = settings.speechRate,
+                rate = rate,
                 skipSilence = settings.skipSilence,
                 boost = settings.volumeBoost,
             )
@@ -343,7 +347,8 @@ class AudiobookPlayer(app: ShelfApp) : Playback(app) {
             media.playbackParams = media.playbackParams.setSpeed(rate)
         }
         moved()
-        saveSettings { it.copy(speechRate = rate) }
+        val work = current.value.work
+        app.scope.launch { app.library.changeAudiobook(work) { it.copy(rate = rate) } }
     }
 
     fun addBookmark(note: String) {
