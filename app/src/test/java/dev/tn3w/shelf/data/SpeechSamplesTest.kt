@@ -24,7 +24,7 @@ class SpeechSamplesTest {
 
     @Test
     fun otherSamples() {
-        check("the-vampire.azw3", "Introduction", "vampire!")
+        check("the-vampire.azw3", "Extract of a Letter", "vampire!")
         check("the-waste-land.fb2", "I. THE BURIAL", "Shantih shantih shantih")
     }
 }
