@@ -78,7 +78,8 @@ class BookViewModel(app: ShelfApp, work: Int) : ShelfViewModel(app) {
     fun edit(work: Int, change: (Saved) -> Saved) =
         detached { library.edit(work, change) }
 
-    fun logPage(work: Int, page: Int) = detached { library.logPage(work, page) }
+    fun logPage(work: Int, page: Int, pages: Int) =
+        detached { library.logPage(work, page, pages) }
 
     fun changeHighlight(work: Int, highlight: Highlight, removed: Boolean = false) =
         detached { library.changeHighlights(work) { it.edited(highlight, removed) } }
@@ -224,7 +225,9 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                         entry,
                         saved.listNames(),
                         navigator::list,
-                        onLogPage = { viewModel.logPage(work, it) },
+                        onLogPage = { page, pages ->
+                            viewModel.logPage(work, page, pages)
+                        },
                     ) { viewModel.edit(work, it) }
                 }
             }

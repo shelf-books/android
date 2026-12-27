@@ -12,6 +12,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -548,6 +549,35 @@ class LibraryTest {
         assertEquals(12, pagesTurned(30, 42))
         assertEquals(0, pagesTurned(42, 30))
         assertEquals(42, pagesTurned(0, 42))
+    }
+
+    @Test
+    fun paperBooksShowProgressOnceTheirPageCountIsKnown() {
+        val paper = Saved(1, Shelf.Reading, 1, formats = listOf(BookFormat.Paper))
+        assertNull(paper.copy(page = 50).fraction(null))
+        assertNull(paper.copy(pages = 200).fraction(null))
+        val quarter = paper.copy(page = 50, pages = 200)
+        assertEquals(0.25f, quarter.fraction(null))
+        assertNull(quarter.copy(formats = emptyList()).fraction(null))
+        assertEquals(1f, paper.copy(page = 200, pages = 200).fraction(null))
+        assertEquals(1f, paper.copy(page = 210, pages = 200).fraction(null))
+    }
+
+    @Test
+    fun furthestOfFileAndPaperCounts() {
+        val formats = listOf(BookFormat.Paper)
+        val paper = Saved(1, Shelf.Reading, 1, formats = formats, page = 50, pages = 200)
+        assertEquals(0.25f, paper.fraction(Progress("1.epub")))
+        assertEquals(0.25f, paper.fraction(Progress("1.epub", page = 9, pages = 100)))
+        assertEquals(0.5f, paper.fraction(Progress("1.epub", page = 49, pages = 100)))
+    }
+
+    @Test
+    fun rereadingKeepsThePageCount() {
+        val book = Book(SYNTHETIC + 1, "T")
+        val read = placed(book, Shelf.Read, null, now = 1).copy(page = 200, pages = 200)
+        val again = placed(book, Shelf.Reading, read, now = 2)
+        assertEquals(0 to 200, again.page to again.pages)
     }
 
     @Test

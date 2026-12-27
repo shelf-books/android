@@ -12,8 +12,8 @@ import kotlin.math.roundToInt
 
 private val DATE = DateTimeFormatter.ofPattern("yyyy/MM/dd")
 private val EXPORT_COLUMNS = listOf(
-    "Title", "Author", "ISBN", "My Rating", "Date Read", "Date Added", "Exclusive Shelf",
-    "Bookshelves", "My Review", "Private Notes",
+    "Title", "Author", "ISBN", "My Rating", "Number of Pages", "Date Read", "Date Added",
+    "Exclusive Shelf", "Bookshelves", "My Review", "Private Notes",
 )
 private val READWISE_COLUMNS =
     listOf("Highlight", "Title", "Author", "Note", "Location", "Date")
@@ -39,6 +39,7 @@ data class CsvBook(
     val review: String = "",
     val notes: String = "",
     val lists: List<String> = emptyList(),
+    val pages: Int = 0,
 )
 
 data class CsvReport(val total: Int, val missing: List<String>)
@@ -97,6 +98,7 @@ fun csvBooks(text: String): List<CsvBook> {
     val addedOf = column("date added")
     val authorOf = column("author", "authors")
     val ratingOf = column("my rating", "star rating")
+    val pagesOf = column("number of pages")
     val isbnColumns = listOf(column("isbn13"), column("isbn"), column("isbn/uid"))
     val reviewOf = column("my review", "review")
     val notesOf = column("private notes")
@@ -116,6 +118,7 @@ fun csvBooks(text: String): List<CsvBook> {
             reviewOf(row).replace(LINE_BREAK, "\n").trim(),
             notesOf(row),
             listsIn(listsOf(row)),
+            pagesOf(row).toIntOrNull()?.coerceAtLeast(0) ?: 0,
         )
     }
 }
@@ -177,6 +180,7 @@ fun csvOf(entries: List<Saved>): String {
             saved.author,
             saved.isbn,
             saved.rating.toString(),
+            saved.pages.takeIf { it > 0 }?.toString().orEmpty(),
             if (saved.shelf == Shelf.Read) formatDate(saved.finishedAt) else "",
             formatDate(saved.added.takeIf { it > 0 } ?: saved.updated),
             SHELF_NAMES.getValue(saved.shelf),

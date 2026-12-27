@@ -60,7 +60,7 @@ suspend fun loadWidgetState(context: Context, limit: Int, width: Int) = coroutin
         .filter { it.shelf == Shelf.Reading }
         .take(limit)
         .map { saved ->
-            val fraction = progress[saved.work]?.fraction ?: 0f
+            val fraction = saved.fraction(progress[saved.work]) ?: 0f
             async { widgetBook(app, saved, fraction, settings, width) }
         }
         .awaitAll()
