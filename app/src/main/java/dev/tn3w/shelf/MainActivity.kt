@@ -98,6 +98,8 @@ data class SimilarRoute(val kind: SimilarKind, val ids: List<Int>, val name: Str
 
 @Serializable object ScanRoute
 
+@Serializable object DevicesRoute
+
 @Serializable object StatsRoute
 
 @Serializable object NotesRoute
@@ -396,7 +398,7 @@ private fun UpdatePrompt(viewModel: MainViewModel) {
 }
 
 private val FULL_SCREEN =
-    listOf(ReaderRoute::class, ScanRoute::class, WrappedRoute::class)
+    listOf(ReaderRoute::class, ScanRoute::class, DevicesRoute::class, WrappedRoute::class)
 
 private fun NavBackStackEntry.isReading() = FULL_SCREEN.any { destination.hasRoute(it) }
 
@@ -677,6 +679,7 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
             ReaderScreen(route.work, route.listen, navigator)
         }
         screen<ScanRoute> { ScanScreen(navigator) }
+        screen<DevicesRoute> { DevicesScreen(navigator) }
         screen<StatsRoute>(scrim = true) { Readable { StatsScreen(navigator) } }
         screen<NotesRoute>(scrim = true) { Readable { NotesScreen(navigator) } }
         screen<WordsRoute>(scrim = true) { Readable { WordsScreen(navigator) } }

@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Thư mục nhập sách</string>
     <string name="koreader_sync">Đồng bộ với KOReader</string>
     <string name="koreader_sync_hint">Đọc tiếp cùng một tệp sách từ chỗ bạn dừng trong KOReader và ngược lại. Dùng được với EPUB, PDF và truyện tranh. Chỉ gửi mã kiểm tra của tệp và vị trí của bạn đến máy chủ bạn chọn. Đăng nhập như trong KOReader.</string>
+    <string name="connect_computer">Kết nối máy tính</string>
+    <string name="scan_code">Quét mã</string>
+    <string name="pairing_code">Mã hiển thị trên máy tính</string>
+    <string name="pairing_code_wrong">Mã này sai hoặc đã hết hạn.</string>
+    <string name="clock_wrong">Kiểm tra ngày và giờ trên cả hai thiết bị.</string>
+    <string name="device_connected">Đã kết nối</string>
+    <string name="sync_credit">Các thiết bị của bạn kết nối trực tiếp. Để tìm thấy nhau, chúng dùng iroh và các máy chủ chuyển tiếp công cộng miễn phí của n0. Nếu không có đường trực tiếp, một máy chủ chuyển tiếp sẽ chuyển dữ liệu đã mã hóa. Nó thấy địa chỉ mạng, không bao giờ thấy sách của bạn.</string>
     <string name="scan_folder_now">Quét thư mục ngay</string>
     <string name="watch_imported">Sách mới từ thư mục theo dõi đã có trong thư viện của bạn</string>
     <string name="born">Sinh năm %d</string>

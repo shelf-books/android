@@ -28,6 +28,13 @@
     <string name="watch_folder_row">Složka pro import</string>
     <string name="koreader_sync">Synchronizace s KOReaderem</string>
     <string name="koreader_sync_hint">Pokračujte ve stejném souboru tam, kde jste skončili v KOReaderu, a naopak. Funguje s EPUB, PDF a komiksy. Na zvolený server se posílá jen kontrolní součet souboru a vaše pozice. Přihlaste se jako v KOReaderu.</string>
+    <string name="connect_computer">Připojit počítač</string>
+    <string name="scan_code">Skenovat kód</string>
+    <string name="pairing_code">Kód zobrazený v počítači</string>
+    <string name="pairing_code_wrong">Tento kód je nesprávný nebo vypršel.</string>
+    <string name="clock_wrong">Zkontrolujte datum a čas na obou zařízeních.</string>
+    <string name="device_connected">Připojeno</string>
+    <string name="sync_credit">Vaše zařízení se spojují přímo. K vzájemnému nalezení používají iroh a bezplatné veřejné relay servery n0. Pokud přímá cesta neexistuje, předává šifrovaná data relay server. Vidí síťové adresy, nikdy vaše knihy.</string>
     <string name="scan_folder_now">Prohledat složku</string>
     <string name="watch_imported">Nové knihy ze sledované složky jsou v knihovně</string>
     <string name="born">Nar. %d</string>

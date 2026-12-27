@@ -122,6 +122,13 @@
     <string name="watch_folder_hint">Os livros adicionados a esta pasta entram na sua biblioteca quando abre o Shelf.</string>
     <string name="watch_folder_row">Pasta de importação</string>
     <string name="koreader_sync_hint">Continue o mesmo ficheiro onde parou no KOReader, e vice-versa. Funciona com EPUB, PDF e banda desenhada. Só são enviadas uma soma de verificação do ficheiro e a sua posição, ao servidor que escolher. Inicie sessão como no KOReader.</string>
+    <string name="connect_computer">Ligar um computador</string>
+    <string name="scan_code">Digitalizar código</string>
+    <string name="pairing_code">Código mostrado no computador</string>
+    <string name="pairing_code_wrong">Este código está errado ou expirou.</string>
+    <string name="clock_wrong">Verifique a data e a hora nos dois dispositivos.</string>
+    <string name="device_connected">Ligado</string>
+    <string name="sync_credit">Os seus dispositivos ligam-se diretamente. Para se encontrarem, usam o iroh e os relays públicos gratuitos da n0. Se não houver um caminho direto, um relay encaminha os dados encriptados. Vê endereços de rede, nunca os seus livros.</string>
     <string name="scan_folder_now">Analisar pasta agora</string>
     <string name="watch_imported">Os livros novos da pasta vigiada estão na sua biblioteca</string>
     <string name="born">Nascimento: %d</string>

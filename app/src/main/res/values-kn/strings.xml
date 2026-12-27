@@ -29,6 +29,13 @@
     <string name="watch_folder_row">ಆಮದು ಫೋಲ್ಡರ್</string>
     <string name="koreader_sync">KOReader ಸಿಂಕ್</string>
     <string name="koreader_sync_hint">KOReader ನಲ್ಲಿ ನಿಲ್ಲಿಸಿದ ಸ್ಥಳದಿಂದಲೇ ಅದೇ ಪುಸ್ತಕದ ಫೈಲ್ ಅನ್ನು ಮುಂದುವರಿಸಿ, ಇಲ್ಲಿಂದ ಅಲ್ಲಿಗೂ ಸಾಧ್ಯ. EPUB, PDF ಮತ್ತು ಕಾಮಿಕ್ಸ್‌ಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನೀವು ಆರಿಸಿದ ಸರ್ವರ್‌ಗೆ ಫೈಲ್‌ನ ಚೆಕ್‌ಸಮ್ ಮತ್ತು ನಿಮ್ಮ ಸ್ಥಾನ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. KOReader ನಲ್ಲಿರುವಂತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="connect_computer">ಕಂಪ್ಯೂಟರ್ ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="scan_code">ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="pairing_code">ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ತೋರಿಸಿದ ಕೋಡ್</string>
+    <string name="pairing_code_wrong">ಈ ಕೋಡ್ ತಪ್ಪಾಗಿದೆ ಅಥವಾ ಅವಧಿ ಮುಗಿದಿದೆ.</string>
+    <string name="clock_wrong">ಎರಡೂ ಸಾಧನಗಳಲ್ಲಿ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="device_connected">ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
+    <string name="sync_credit">ನಿಮ್ಮ ಸಾಧನಗಳು ನೇರವಾಗಿ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತವೆ. ಪರಸ್ಪರ ಹುಡುಕಲು ಅವು iroh ಮತ್ತು n0 ನ ಉಚಿತ ಸಾರ್ವಜನಿಕ ರಿಲೇಗಳನ್ನು ಬಳಸುತ್ತವೆ. ನೇರ ಮಾರ್ಗವಿಲ್ಲದಿದ್ದರೆ, ರಿಲೇ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ರವಾನಿಸುತ್ತದೆ. ಅದಕ್ಕೆ ನೆಟ್‌ವರ್ಕ್ ವಿಳಾಸಗಳು ಕಾಣುತ್ತವೆ, ನಿಮ್ಮ ಪುಸ್ತಕಗಳು ಎಂದಿಗೂ ಇಲ್ಲ.</string>
     <string name="scan_folder_now">ಈಗ ಫೋಲ್ಡರ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="watch_imported">ವೀಕ್ಷಿಸುವ ಫೋಲ್ಡರ್‌ನ ಹೊಸ ಪುಸ್ತಕಗಳು ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲಿವೆ</string>
     <string name="born">ಜನನ %d</string>

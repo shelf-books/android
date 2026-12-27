@@ -30,6 +30,13 @@
     <string name="watch_folder_row">תיקיית ייבוא</string>
     <string name="koreader_sync">סנכרון עם KOReader</string>
     <string name="koreader_sync_hint">המשיכו באותו קובץ ספר מהמקום שבו עצרתם ב-KOReader, ולהפך. עובד עם EPUB, ‏PDF וקומיקס. לשרת שבחרתם נשלחים רק סיכום ביקורת של הקובץ והמיקום שלכם. התחברו כמו ב-KOReader.</string>
+    <string name="connect_computer">חיבור מחשב</string>
+    <string name="scan_code">סריקת קוד</string>
+    <string name="pairing_code">הקוד שמוצג במחשב</string>
+    <string name="pairing_code_wrong">הקוד שגוי או שפג תוקפו.</string>
+    <string name="clock_wrong">יש לבדוק את התאריך והשעה בשני המכשירים.</string>
+    <string name="device_connected">מחובר</string>
+    <string name="sync_credit">המכשירים שלך מתחברים ישירות. כדי למצוא זה את זה הם משתמשים ב-iroh ובממסרים הציבוריים החינמיים של n0. אם אין דרך ישירה, ממסר מעביר את הנתונים המוצפנים. הוא רואה כתובות רשת, אף פעם לא את הספרים שלך.</string>
     <string name="scan_folder_now">סריקת התיקייה עכשיו</string>
     <string name="watch_imported">ספרים חדשים מהתיקייה שבמעקב נמצאים בספרייה שלך</string>
     <string name="born">נולד/ה ב־%d</string>

@@ -29,6 +29,13 @@
     <string name="watch_folder_row">దిగుమతి ఫోల్డర్</string>
     <string name="koreader_sync">KOReader సమకాలీకరణ</string>
     <string name="koreader_sync_hint">KOReaderలో ఆపిన చోటు నుంచే అదే పుస్తక ఫైల్‌ను కొనసాగించండి, అలాగే ఇక్కడి నుంచి అక్కడ కూడా. EPUB, PDF, కామిక్స్‌తో పనిచేస్తుంది. మీరు ఎంచుకున్న సర్వర్‌కు ఫైల్ చెక్‌సమ్, మీ స్థానం మాత్రమే పంపబడతాయి. KOReaderలో లాగే సైన్ ఇన్ చేయండి.</string>
+    <string name="connect_computer">కంప్యూటర్‌ను కనెక్ట్ చేయండి</string>
+    <string name="scan_code">కోడ్‌ను స్కాన్ చేయండి</string>
+    <string name="pairing_code">కంప్యూటర్‌లో చూపిన కోడ్</string>
+    <string name="pairing_code_wrong">ఈ కోడ్ తప్పు లేదా గడువు ముగిసింది.</string>
+    <string name="clock_wrong">రెండు పరికరాల్లో తేదీ, సమయాన్ని తనిఖీ చేయండి.</string>
+    <string name="device_connected">కనెక్ట్ అయింది</string>
+    <string name="sync_credit">మీ పరికరాలు నేరుగా కనెక్ట్ అవుతాయి. ఒకదానినొకటి కనుగొనడానికి అవి iroh ను, n0 యొక్క ఉచిత పబ్లిక్ రిలేలను ఉపయోగిస్తాయి. నేరుగా మార్గం లేకపోతే, రిలే ఎన్‌క్రిప్ట్ చేసిన డేటాను పంపిస్తుంది. దానికి నెట్‌వర్క్ చిరునామాలు కనిపిస్తాయి, మీ పుస్తకాలు ఎప్పుడూ కనిపించవు.</string>
     <string name="scan_folder_now">ఫోల్డర్‌ను ఇప్పుడు స్కాన్ చేయండి</string>
     <string name="watch_imported">మీ గమనించే ఫోల్డర్ నుండి కొత్త పుస్తకాలు మీ లైబ్రరీలో ఉన్నాయి</string>
     <string name="born">జననం %d</string>

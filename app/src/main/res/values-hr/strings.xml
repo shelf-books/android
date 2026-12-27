@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Mapa za uvoz</string>
     <string name="koreader_sync">Sinkronizacija s KOReaderom</string>
     <string name="koreader_sync_hint">Nastavi istu datoteku knjige ondje gdje si stao u KOReaderu, i obrnuto. Radi s EPUB-om, PDF-om i stripovima. Na poslužitelj koji odabereš šalju se samo kontrolni zbroj datoteke i tvoj položaj. Prijavi se kao u KOReaderu.</string>
+    <string name="connect_computer">Poveži računalo</string>
+    <string name="scan_code">Skeniraj kod</string>
+    <string name="pairing_code">Kod prikazan na računalu</string>
+    <string name="pairing_code_wrong">Ovaj je kod pogrešan ili je istekao.</string>
+    <string name="clock_wrong">Provjeri datum i vrijeme na oba uređaja.</string>
+    <string name="device_connected">Povezano</string>
+    <string name="sync_credit">Tvoji se uređaji povezuju izravno. Da bi se pronašli, koriste iroh i besplatne javne releje tvrtke n0. Ako nema izravnog puta, relej prosljeđuje šifrirane podatke. Vidi mrežne adrese, a nikad tvoje knjige.</string>
     <string name="scan_folder_now">Pregledaj mapu sada</string>
     <string name="watch_imported">Nove knjige iz praćene mape nalaze se u tvojoj knjižnici</string>
     <string name="born">Rođen(a) %d</string>

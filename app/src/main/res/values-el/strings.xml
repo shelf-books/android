@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Φάκελος εισαγωγής</string>
     <string name="koreader_sync">Συγχρονισμός με KOReader</string>
     <string name="koreader_sync_hint">Συνέχισε το ίδιο αρχείο βιβλίου από εκεί που σταμάτησες στο KOReader, και αντίστροφα. Λειτουργεί με EPUB, PDF και κόμικς. Στον διακομιστή που επιλέγεις στέλνονται μόνο ένα άθροισμα ελέγχου του αρχείου και η θέση σου. Συνδέσου όπως στο KOReader.</string>
+    <string name="connect_computer">Σύνδεση υπολογιστή</string>
+    <string name="scan_code">Σάρωση κωδικού</string>
+    <string name="pairing_code">Κωδικός που δείχνει ο υπολογιστής</string>
+    <string name="pairing_code_wrong">Ο κωδικός είναι λάθος ή έχει λήξει.</string>
+    <string name="clock_wrong">Έλεγξε την ημερομηνία και την ώρα και στις δύο συσκευές.</string>
+    <string name="device_connected">Συνδεδεμένο</string>
+    <string name="sync_credit">Οι συσκευές σου συνδέονται απευθείας. Για να βρουν η μία την άλλη χρησιμοποιούν το iroh και τους δωρεάν δημόσιους αναμεταδότες της n0. Αν δεν υπάρχει άμεση διαδρομή, ένας αναμεταδότης προωθεί τα κρυπτογραφημένα δεδομένα. Βλέπει διευθύνσεις δικτύου, ποτέ τα βιβλία σου.</string>
     <string name="scan_folder_now">Σάρωση φακέλου τώρα</string>
     <string name="watch_imported">Νέα βιβλία από τον παρακολουθούμενο φάκελο είναι στη βιβλιοθήκη σου</string>
     <string name="born">Γεννήθηκε το %d</string>

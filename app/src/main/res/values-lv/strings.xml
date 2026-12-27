@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Importa mape</string>
     <string name="koreader_sync">KOReader sinhronizācija</string>
     <string name="koreader_sync_hint">Turpini to pašu grāmatas failu tur, kur beidzi KOReader, un otrādi. Darbojas ar EPUB, PDF un komiksiem. Tavam izvēlētajam serverim nosūta tikai faila kontrolsummu un tavu vietu. Pieraksties tāpat kā KOReader.</string>
+    <string name="connect_computer">Savienot datoru</string>
+    <string name="scan_code">Skenēt kodu</string>
+    <string name="pairing_code">Datorā redzamais kods</string>
+    <string name="pairing_code_wrong">Šis kods ir nepareizs vai tam beidzies derīgums.</string>
+    <string name="clock_wrong">Pārbaudiet datumu un laiku abās ierīcēs.</string>
+    <string name="device_connected">Savienots</string>
+    <string name="sync_credit">Jūsu ierīces savienojas tieši. Lai atrastu cita citu, tās izmanto iroh un n0 bezmaksas publiskos retranslatorus. Ja tieša ceļa nav, šifrētos datus pārsūta retranslators. Tas redz tīkla adreses, bet nekad jūsu grāmatas.</string>
     <string name="scan_folder_now">Skenēt mapi tagad</string>
     <string name="watch_imported">Jaunās grāmatas no uzraudzītās mapes ir jūsu bibliotēkā</string>
     <string name="born">Dzimis %d</string>

@@ -57,6 +57,7 @@ class ShelfApp :
     val fonts by lazy { Fonts(this, models) }
     val sources by lazy { Sources(this) }
     val catalogs by lazy { Catalogs(this) }
+    val syncEngine: SyncEngine? = null
     private val scanCopy by lazy { filesDir.resolve(SCAN_MODEL) }
     val canScan get() = BuildConfig.BUNDLED_SCAN_MODEL || scanCopy.exists()
     val recognizer get() = Recognizer(scanModel())

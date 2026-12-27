@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Import folder</string>
     <string name="koreader_sync">KOReader sync</string>
     <string name="koreader_sync_hint">Continue the same book file where you stopped in KOReader, and the other way round. Works with EPUB, PDF and comics. Sends only a checksum of the file and your position, to the server you choose. Sign in as in KOReader.</string>
+    <string name="connect_computer">Connect a computer</string>
+    <string name="scan_code">Scan code</string>
+    <string name="pairing_code">Code shown on the computer</string>
+    <string name="pairing_code_wrong">This code is wrong or has expired.</string>
+    <string name="clock_wrong">Check the date and time on both devices.</string>
+    <string name="device_connected">Connected</string>
+    <string name="sync_credit">Your devices connect directly. To find each other they use iroh and the free public relays of n0. If no direct way exists, a relay passes on the encrypted data. It sees network addresses, never your books.</string>
     <string name="scan_folder_now">Scan folder now</string>
     <string name="watch_imported">New books from your watched folder are in your library</string>
     <string name="born">Born %d</string>

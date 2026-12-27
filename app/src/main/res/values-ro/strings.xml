@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Dosar de import</string>
     <string name="koreader_sync">Sincronizare cu KOReader</string>
     <string name="koreader_sync_hint">Continuă același fișier de unde ai rămas în KOReader și invers. Funcționează cu EPUB, PDF și benzi desenate. Trimite doar o sumă de control a fișierului și poziția ta, la serverul ales de tine. Conectează-te ca în KOReader.</string>
+    <string name="connect_computer">Conectează un computer</string>
+    <string name="scan_code">Scanează codul</string>
+    <string name="pairing_code">Codul afișat pe computer</string>
+    <string name="pairing_code_wrong">Acest cod este greșit sau a expirat.</string>
+    <string name="clock_wrong">Verifică data și ora pe ambele dispozitive.</string>
+    <string name="device_connected">Conectat</string>
+    <string name="sync_credit">Dispozitivele tale se conectează direct. Ca să se găsească, folosesc iroh și releele publice gratuite ale n0. Dacă nu există o cale directă, un releu transmite datele criptate. Acesta vede adrese de rețea, niciodată cărțile tale.</string>
     <string name="scan_folder_now">Scanează dosarul acum</string>
     <string name="watch_imported">Cărțile noi din dosarul urmărit sunt în biblioteca ta</string>
     <string name="born">Născut în %d</string>

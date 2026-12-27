@@ -28,6 +28,13 @@
     <string name="watch_folder_row">Папка импорта</string>
     <string name="koreader_sync">Синхронизация с KOReader</string>
     <string name="koreader_sync_hint">Продолжайте тот же файл книги с места, где остановились в KOReader, и наоборот. Работает с EPUB, PDF и комиксами. На выбранный вами сервер отправляются только контрольная сумма файла и ваша позиция. Войдите так же, как в KOReader.</string>
+    <string name="connect_computer">Подключить компьютер</string>
+    <string name="scan_code">Сканировать код</string>
+    <string name="pairing_code">Код на экране компьютера</string>
+    <string name="pairing_code_wrong">Код неверный или устарел.</string>
+    <string name="clock_wrong">Проверьте дату и время на обоих устройствах.</string>
+    <string name="device_connected">Подключено</string>
+    <string name="sync_credit">Ваши устройства соединяются напрямую. Чтобы найти друг друга, они используют iroh и бесплатные публичные ретрансляторы n0. Если прямого пути нет, зашифрованные данные передаёт ретранслятор. Он видит сетевые адреса, но никогда не видит ваши книги.</string>
     <string name="scan_folder_now">Проверить папку сейчас</string>
     <string name="watch_imported">Новые книги из отслеживаемой папки добавлены в библиотеку</string>
     <string name="born">Род. %d</string>
