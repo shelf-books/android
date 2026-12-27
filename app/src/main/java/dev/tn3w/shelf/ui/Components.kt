@@ -1155,7 +1155,8 @@ fun LazyGridScope.fullWidth(content: @Composable () -> Unit) =
 
 private fun Modifier.bleed(padding: Dp) = layout { measurable, constraints ->
     val extra = padding.roundToPx() * 2
-    val wider = constraints.copy(maxWidth = constraints.maxWidth + extra)
+    val width = constraints.maxWidth + extra
+    val wider = constraints.copy(minWidth = width, maxWidth = width)
     val placeable = measurable.measure(wider)
     layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
 }
