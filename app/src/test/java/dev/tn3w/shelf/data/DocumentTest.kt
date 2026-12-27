@@ -104,6 +104,27 @@ class DocumentTest {
     }
 
     @Test
+    fun picturesInsteadOfChapterTitlesAreReadAloud() {
+        val image = "<a id=\"c\"></a><img src=\"../images/first.png\""
+        val story = "Ann walked along the river until the light had faded. ".repeat(20)
+        val body = """
+            <p>Copyright 1967 by Mira Oldenkamp. All rights reserved.</p>
+            <h2>$image alt="One: Harbour Day. Dawn"/></h2><p>$story</p>
+            <h2>$image alt="Ornament"/>Two: The Quiet Fen</h2><p>$story</p>
+            <h2>$image alt="00004.jpeg"/></h2><p>$story</p>
+            <p>$image alt="A map"/></p><p>$story</p>
+        """
+        val document = openDocument(epub(folder.newFile("titles.epub"), body))
+        val spoken = speechOf(document as TextDocument)
+        val titles = spoken.map { it.text }.filterNot { it.startsWith("Ann") }
+
+        assertEquals("One: Harbour Day. Dawn", spoken.first().text)
+        assertEquals(listOf(spoken.first().text, "Two: The Quiet Fen"), titles)
+        assertEquals(spoken[0].offset + 1, spoken[1].offset)
+        assertFalse(allPassages(document).any { "Harbour" in it.text })
+    }
+
+    @Test
     fun epubKeepsInlineStyles() {
         val body = "<p>Plain <b>bold</b> and <em>soft</em></p>"
         val file = epub(folder.newFile("styled.epub"), body)
