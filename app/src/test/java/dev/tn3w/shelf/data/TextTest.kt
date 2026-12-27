@@ -103,6 +103,7 @@ class TextTest {
                     Shelf.Read,
                     4,
                     millis("2020-01-02"),
+                    finished = millis("2020-01-02"),
                 ),
                 CsvBook("Circe", "Madeline Miller", Shelf.Want, 0, millis("2021-03-04")),
             ),
@@ -124,6 +125,15 @@ class TextTest {
         assertEquals(listOf(5, 0, 0), books.map { it.rating })
         assertTrue(books[0].date >= before)
         assertEquals(millis("2022-12-31"), books[2].date)
+    }
+
+    @Test
+    fun finishedBooksWithoutADateStayUndated() {
+        val csv = "Title,Exclusive Shelf,Date Read,Date Added\n" +
+            "Harbour of Glass,read,,2021/03/04\nThe Quiet Fen,to-read,,2021/03/04"
+        val books = csvBooks(csv)
+        assertEquals(listOf(UNKNOWN_DATE, 0L), books.map { it.finished })
+        assertEquals(millis("2021-03-04"), books[0].date)
     }
 
     @Test
@@ -161,7 +171,7 @@ class TextTest {
             listOf(
                 CsvBook(
                     "Say \"hi\", world", "Ann Author", Shelf.Read, 5, updated,
-                    "9780441013593",
+                    "9780441013593", finished = updated,
                 ),
                 CsvBook("Later", "Bob", Shelf.Want, 0, updated),
             ),

@@ -792,6 +792,10 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         it.withPlaced(book, shelf, System.currentTimeMillis())
     }
 
+    suspend fun placeUndated(book: Book, shelf: Shelf) = libraryStore.change {
+        it.withPlaced(book, shelf, System.currentTimeMillis(), UNKNOWN_DATE)
+    }
+
     suspend fun addPaper(book: Book, shelf: Shelf) = libraryStore.change {
         it.withPaper(book, shelf, System.currentTimeMillis())
     }
@@ -836,6 +840,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
                         rating = row.rating,
                         isbn = row.isbn,
                         added = row.date,
+                        finished = row.finished,
                         review = row.review,
                         notes = row.notes,
                         lists = row.lists,

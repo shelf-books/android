@@ -142,7 +142,8 @@ class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
         val current = found ?: return
         shelf = chosen
         changed = current
-        place(current.book, chosen)
+        if (current.savedBefore != null) return place(current.book, chosen)
+        detached { library.placeUndated(current.book, chosen) }
     }
 
     fun addPaper() {

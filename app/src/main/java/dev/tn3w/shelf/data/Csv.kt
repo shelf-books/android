@@ -40,11 +40,12 @@ data class CsvBook(
     val notes: String = "",
     val lists: List<String> = emptyList(),
     val pages: Int = 0,
+    val finished: Long = 0,
 )
 
 data class CsvReport(val total: Int, val missing: List<String>)
 
-private fun parseCsv(text: String): List<List<String>> {
+internal fun parseCsv(text: String): List<List<String>> {
     val rows = mutableListOf<List<String>>()
     val row = mutableListOf<String>()
     val field = StringBuilder()
@@ -119,6 +120,7 @@ fun csvBooks(text: String): List<CsvBook> {
             notesOf(row),
             listsIn(listsOf(row)),
             pagesOf(row).toIntOrNull()?.coerceAtLeast(0) ?: 0,
+            if (shelf == Shelf.Read) read ?: UNKNOWN_DATE else 0,
         )
     }
 }
@@ -181,7 +183,7 @@ fun csvOf(entries: List<Saved>): String {
             saved.isbn,
             saved.rating.toString(),
             saved.pages.takeIf { it > 0 }?.toString().orEmpty(),
-            if (saved.shelf == Shelf.Read) formatDate(saved.finishedAt) else "",
+            saved.finishedOn()?.let(DATE::format).orEmpty(),
             formatDate(saved.added.takeIf { it > 0 } ?: saved.updated),
             SHELF_NAMES.getValue(saved.shelf),
             saved.lists.joinToString(", "),

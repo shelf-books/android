@@ -160,8 +160,11 @@ internal fun List<Saved>.renamedList(from: String, to: String?) = map { saved ->
 val Saved.isRead
     get() = shelf == Shelf.Read || pastReads.isNotEmpty()
 
+// Books saved before finish dates existed have 0 and count from their last change.
+const val UNKNOWN_DATE = -1L
+
 val Saved.finishedAt
-    get() = finished.takeIf { it > 0 } ?: updated
+    get() = if (finished == 0L) updated else finished
 
 fun Saved.dated() = if (shelf == Shelf.Read) copy(finished = finishedAt) else this
 
@@ -181,17 +184,24 @@ private fun Saved.reread() = copy(
     page = 0,
 )
 
-internal fun LibraryState.withPlaced(book: Book, shelf: Shelf?, now: Long): LibraryState {
+internal fun LibraryState.withPlaced(
+    book: Book,
+    shelf: Shelf?,
+    now: Long,
+    finished: Long = now,
+): LibraryState {
     val previous = entries.firstOrNull { it.work == book.work }
     val others = entries.filter { it.work != book.work }
-    if (shelf != null) return copy(entries = others + placed(book, shelf, previous, now))
+    if (shelf != null) {
+        return copy(entries = others + placed(book, shelf, previous, now, finished))
+    }
     if (previous == null) return this
     return copy(entries = others, removed = removed + (book.work to now))
 }
 
 internal fun LibraryState.withPaper(book: Book, shelf: Shelf, now: Long): LibraryState {
     val isSaved = entries.any { it.work == book.work }
-    val placed = if (isSaved) this else withPlaced(book, shelf, now)
+    val placed = if (isSaved) this else withPlaced(book, shelf, now, UNKNOWN_DATE)
     val entries = placed.entries.edited(book.work, now) {
         it.copy(formats = (it.formats + BookFormat.Paper).distinct())
     }
@@ -200,7 +210,13 @@ internal fun LibraryState.withPaper(book: Book, shelf: Shelf, now: Long): Librar
 
 internal fun shelfOnRead(shelf: Shelf) = if (shelf == Shelf.Want) Shelf.Reading else shelf
 
-internal fun placed(book: Book, shelf: Shelf, previous: Saved?, now: Long): Saved {
+internal fun placed(
+    book: Book,
+    shelf: Shelf,
+    previous: Saved?,
+    now: Long,
+    finishedNow: Long = now,
+): Saved {
     val dated = previous?.dated()
     val rereading = shelf == Shelf.Reading && previous?.shelf != Shelf.Reading
     val kept = if (rereading && (dated?.finished ?: 0) > 0) dated?.reread() else dated
@@ -211,7 +227,7 @@ internal fun placed(book: Book, shelf: Shelf, previous: Saved?, now: Long): Save
     val finished = when {
         shelf != Shelf.Read -> kept?.finished ?: 0
         kept?.shelf == Shelf.Read -> kept.finished
-        else -> now
+        else -> finishedNow
     }
     return (kept ?: book.toSaved(shelf)).copy(
         shelf = shelf,
