@@ -280,9 +280,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     val highlights = reading.map { it.highlights }.shared()
 
-    val words = reading.map { state ->
-        state.words.filterNot { it.removed }.sortedByDescending { it.added }
-    }.shared()
+    val words = reading.map { it.words.kept() }.shared()
 
     val audiobooks = reading.map { it.audiobooks }.shared()
 

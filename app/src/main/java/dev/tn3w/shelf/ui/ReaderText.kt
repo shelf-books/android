@@ -149,6 +149,7 @@ fun readerStyle(
         LineHeightStyle.Trim.None,
     ),
     textAlign = if (settings.justify) TextAlign.Justify else TextAlign.Start,
+    textDirection = TextDirection.Content,
     color = color,
     lineBreak = LineBreak.Paragraph,
     hyphens = if (settings.hyphenate) Hyphens.Auto else Hyphens.None,
@@ -375,6 +376,15 @@ internal fun TextPage.marked(
     }
 }
 
+// Paragraphs follow each other without a break: words must not join across them.
+internal fun TextPage.wordMarks(learning: LearningWords) = paragraphRanges(text)
+    .flatMap { paragraph ->
+        learning.marksIn(text.text.substring(paragraph)).map { (word, range) ->
+            WordMark(word, paragraph.first + range.first..paragraph.first + range.last)
+        }
+    }
+    .distinctBy { it.word }
+
 internal fun TextPage.spokenRange(section: Int, offset: Int, length: Int): IntRange? {
     if (section != this.section) return null
     val from = offset - start
@@ -383,20 +393,41 @@ internal fun TextPage.spokenRange(section: Int, offset: Int, length: Int): IntRa
 }
 
 internal fun DrawScope.spokenMarks(text: StackedText, range: IntRange, color: Color) {
-    text.parts.filter { it.start <= range.last && it.end > range.first }.forEach { part ->
-        val first = maxOf(range.first, part.start) - part.start
-        val last = minOf(range.last, part.end - 1) - part.start
-        translate(top = part.top) { spokenMark(part.layout, first..last, color) }
+    val reach = 4.dp.toPx()
+    val corner = CornerRadius(6.dp.toPx())
+    eachLine(text, range) { layout, line, left, right ->
+        val top = layout.getLineTop(line)
+        val size = Size(right - left + 2 * reach, layout.getLineBottom(line) - top)
+        drawRoundRect(color, Offset(left - reach, top), size, corner)
     }
 }
 
-private fun DrawScope.spokenMark(
+internal fun DrawScope.wordMark(text: StackedText, range: IntRange, color: Color) {
+    val dots = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 2.dp.toPx()))
+    eachLine(text, range) { layout, line, left, right ->
+        val y = layout.getLineBaseline(line) + 4.dp.toPx()
+        val thickness = 1.5.dp.toPx()
+        drawLine(color, Offset(left, y), Offset(right, y), thickness, pathEffect = dots)
+    }
+}
+
+private fun DrawScope.eachLine(
+    text: StackedText,
+    range: IntRange,
+    draw: DrawScope.(TextLayoutResult, line: Int, left: Float, right: Float) -> Unit,
+) {
+    text.parts.filter { it.start <= range.last && it.end > range.first }.forEach { part ->
+        val first = maxOf(range.first, part.start) - part.start
+        val last = minOf(range.last, part.end - 1) - part.start
+        translate(top = part.top) { eachLine(part.layout, first..last, draw) }
+    }
+}
+
+private fun DrawScope.eachLine(
     layout: TextLayoutResult,
     range: IntRange,
-    color: Color,
+    draw: DrawScope.(TextLayoutResult, line: Int, left: Float, right: Float) -> Unit,
 ) {
-    val reach = 4.dp.toPx()
-    val corner = CornerRadius(6.dp.toPx())
     val first = layout.getLineForOffset(range.first)
     val last = layout.getLineForOffset(range.last)
     for (line in first..last) {
@@ -404,11 +435,7 @@ private fun DrawScope.spokenMark(
         val end = if (line == last) range.last else layout.getLineEnd(line, true) - 1
         if (end < start) continue
         val edges = listOf(layout.getBoundingBox(start), layout.getBoundingBox(end))
-        val left = edges.minOf { it.left } - reach
-        val right = edges.maxOf { it.right } + reach
-        val top = layout.getLineTop(line)
-        val size = Size(right - left, layout.getLineBottom(line) - top)
-        drawRoundRect(color, Offset(left, top), size, corner)
+        draw(layout, line, edges.minOf { it.left }, edges.maxOf { it.right })
     }
 }
 

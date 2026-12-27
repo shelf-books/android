@@ -95,6 +95,65 @@ class WordsTest {
         assertNull(art.copy(sentence = "Nothing").rangeInSentence())
     }
 
+    private fun marked(
+        text: String,
+        language: String,
+        vararg words: String,
+    ): List<String> {
+        val saved = words.map { SavedWord(it, language) }
+        return LearningWords(saved, language).marksIn(text).map {
+            text.substring(it.range)
+        }
+    }
+
+    @Test
+    fun marksLeaveOutLearnedWordsAndOtherLanguages() {
+        val steps = generateSequence(moss) { it.reviewed(knewIt = true, TODAY) }
+        fun marks(word: SavedWord) =
+            LearningWords(listOf(word), "en").marksIn("Old moss.")
+        assertEquals(listOf(WordMark("moss", 4..7)), marks(moss))
+        assertEquals(1, marks(steps.elementAt(4)).size)
+        assertEquals(emptyList<WordMark>(), marks(steps.elementAt(5)))
+        assertEquals(emptyList<WordMark>(), marks(moss.copy(language = "de")))
+        assertEquals(emptyList<String>(), marked("", "en", "moss"))
+    }
+
+    @Test
+    fun marksOnlyWholeWordsHoweverTheyAreWritten() {
+        assertEquals(listOf("MOSS"), marked("Mossy MOSS", "en", "Moss"))
+        assertEquals(listOf("mo\u00ADss"), marked("The mo\u00ADss.", "en", "moss"))
+        assertEquals(listOf("moss"), marked("The moss.", "en", "mo\u00ADss"))
+        assertEquals(listOf("Don’t"), marked("“Don’t!”", "en", "don't"))
+        assertEquals(listOf("IŞIK"), marked("Bir IŞIK yandı.", "tr", "ışık"))
+        assertEquals(listOf("الطحلب"), marked("نما الطحلب.", "ar", "الطحلب"))
+    }
+
+    @Test
+    fun differentSpellingsOfAWordAreTheSame() {
+        fun key(word: String, language: String) = SavedWord(word, language).key
+        assertEquals(key("don't", "en"), key("Don’t", "en"))
+        assertEquals(key("moss", "en"), key("mo\u00ADss", "en"))
+        assertEquals(key("ışık", "tr"), key("IŞIK", "tr"))
+        assertEquals(key("ışık", "tr-TR"), key("IŞIK", "tr-TR"))
+        assertEquals("fr:\u00E9t\u00E9", key("E\u0301te\u0301", "fr"))
+        assertEquals("lt:\u00EC", key("\u00CC", "lt"))
+    }
+
+    @Test
+    fun wordsSavedInTwoSpellingsAreShownOnce() {
+        val older = SavedWord("don't", "en", added = 1)
+        val newer = SavedWord("Don’t", "en", added = 2)
+        val removed = SavedWord("fern", "en", added = 3, removed = true)
+        assertEquals(listOf(newer), listOf(older, newer, removed).kept())
+    }
+
+    @Test
+    fun marksWordsMadeOfSeveralParts() {
+        val rainbow = "arc-en-ciel"
+        assertEquals(listOf(rainbow), marked("Un $rainbow.", "fr", rainbow))
+        assertEquals(listOf("苔が生えた"), marked("雨。苔が生えた。", "ja", "苔が生えた"))
+    }
+
     @Test
     fun savingAgainReplacesTheSameWordOfTheSameLanguage() {
         val again = moss.copy(word = "Moss", updated = 20)
