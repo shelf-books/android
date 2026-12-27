@@ -120,6 +120,31 @@ class NotesTest {
     }
 
     @Test
+    fun bookNotesKeepTheirBookAndReadingOrder() {
+        val earlier = quote.copy(section = 0, created = 5)
+        val saved = listOf(Saved(4, Shelf.Read, 0, "Fen"))
+        val book = bookNotes(saved, mapOf(4 to listOf(quote, earlier))).single()
+        assertEquals(4, book.work)
+        assertEquals(listOf(earlier, quote), book.highlights)
+    }
+
+    @Test
+    fun searchFindsPassagesNotesAndWholeBooks() {
+        val noted = Highlight(2, 0, 4, "Rain", note = "Like the marsh", created = 2)
+        val night = BookNotes("Night", "Ann Lee", listOf(quote, noted), work = 1)
+        val fen = BookNotes("The Quiet Fen", "Ida Moor", listOf(quote), work = 2)
+        val books = listOf(night, fen)
+
+        assertEquals(books, books.matching(" "))
+        assertEquals(listOf(night), books.matching("ann lee"))
+        assertEquals(listOf(fen), books.matching(" QUIET "))
+        val onlyNoted = night.copy(highlights = listOf(noted))
+        assertEquals(listOf(onlyNoted), books.matching("marsh"))
+        assertEquals(listOf(onlyNoted), books.matching("rain"))
+        assertEquals(emptyList<BookNotes>(), books.matching("lark"))
+    }
+
+    @Test
     fun quoteTextCitesSourceAndNote() {
         val noted = quote.copy(note = "Mood.")
         assertEquals(

@@ -100,6 +100,8 @@ data class SimilarRoute(val kind: SimilarKind, val ids: List<Int>, val name: Str
 
 @Serializable object StatsRoute
 
+@Serializable object NotesRoute
+
 @Serializable object WordsRoute
 
 @Serializable object WordReviewRoute
@@ -167,6 +169,8 @@ class Navigator(
     fun scan() = controller.navigate(ScanRoute) { launchSingleTop = true }
 
     fun stats() = controller.navigate(StatsRoute) { launchSingleTop = true }
+
+    fun notes() = controller.navigate(NotesRoute) { launchSingleTop = true }
 
     fun words() = controller.navigate(WordsRoute) { launchSingleTop = true }
 
@@ -672,6 +676,7 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
         }
         screen<ScanRoute> { ScanScreen(navigator) }
         screen<StatsRoute>(scrim = true) { Readable { StatsScreen(navigator) } }
+        screen<NotesRoute>(scrim = true) { Readable { NotesScreen(navigator) } }
         screen<WordsRoute>(scrim = true) { Readable { WordsScreen(navigator) } }
         screen<WordReviewRoute> { Readable { WordReviewScreen(navigator) } }
         screen<CatalogRoute> { CatalogScreen(it.toRoute<CatalogRoute>(), navigator) }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
@@ -434,7 +435,12 @@ fun Hint(
 ) = Text(text, modifier, color, style = Look.type.note, textAlign = textAlign)
 
 @Composable
-fun LargeTitle(text: String, action: @Composable RowScope.() -> Unit = {}) {
+fun LargeTitle(
+    text: String,
+    maxLines: Int = 2,
+    action: @Composable RowScope.() -> Unit = {},
+) {
+    val type = Look.type
     Row(
         Modifier.fillMaxWidth()
             .padding(start = ScreenPadding, end = 10.dp, top = 28.dp, bottom = 10.dp),
@@ -443,9 +449,10 @@ fun LargeTitle(text: String, action: @Composable RowScope.() -> Unit = {}) {
         Text(
             text,
             Modifier.weight(1f),
-            style = Look.type.display,
-            maxLines = 2,
+            style = type.display,
+            maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(type.title.fontSize, type.display.fontSize),
         )
         action()
     }
@@ -507,7 +514,7 @@ fun SelectableTitle(
     selectionActions: @Composable RowScope.() -> Unit = {},
     action: @Composable RowScope.() -> Unit = {},
 ) {
-    if (!selection.active) return LargeTitle(text, action)
+    if (!selection.active) return LargeTitle(text, maxLines = 1, action)
     SelectionBar(selection, navigator, selectionActions)
 }
 

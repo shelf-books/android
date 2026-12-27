@@ -540,7 +540,7 @@ fun BookHighlights(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         highlights.forEach { highlight ->
-            BookHighlight(highlight) { open = highlight }
+            HighlightRow(highlight) { open = highlight }
         }
     }
     val highlight = open ?: return
@@ -558,9 +558,16 @@ fun BookHighlights(
 }
 
 @Composable
-private fun BookHighlight(highlight: Highlight, onClick: () -> Unit) {
+fun HighlightRow(
+    highlight: Highlight,
+    padding: PaddingValues = PaddingValues(),
+    onClick: () -> Unit,
+) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).height(IntrinsicSize.Min),
+        Modifier.fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(padding)
+            .height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         ColorStrip(highlight.color)

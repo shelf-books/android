@@ -52,6 +52,7 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
         }
     val lastRead = library.lastRead.asState()
     val words = library.words.asState()
+    val highlights = library.highlights.asState()
 
     fun importFile(uri: Uri) = app.openFile(uri)
 
@@ -103,6 +104,7 @@ fun LibraryScreen(navigator: Navigator) {
     val listView = settings?.libraryList == true
     val series by viewModel.series.collectAsStateWithLifecycle()
     val words by viewModel.words.collectAsStateWithLifecycle()
+    val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val lastRead by viewModel.lastRead.collectAsStateWithLifecycle()
     val shown = saved
         ?.filtered(
@@ -138,6 +140,10 @@ fun LibraryScreen(navigator: Navigator) {
                 }
             },
         ) {
+            if (saved.orEmpty().any { it.work in highlights.orEmpty() }) {
+                val label = stringResource(R.string.notes)
+                IconAction(Icons.Rounded.BorderColor, label, onClick = navigator::notes)
+            }
             if (!words.isNullOrEmpty()) {
                 val label = stringResource(R.string.words)
                 IconAction(Icons.Rounded.School, label, onClick = navigator::words)
