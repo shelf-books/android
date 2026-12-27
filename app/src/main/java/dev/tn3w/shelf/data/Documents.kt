@@ -5,6 +5,7 @@ package dev.tn3w.shelf.data
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapRegionDecoder
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
@@ -85,6 +86,15 @@ internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
 private val PAGED_FORMATS = setOf("pdf", "7z", "tar", "rar")
 private val COVER_IMAGES = setOf("jpg", "jpeg", "png", "gif", "webp")
 private const val COVER_WIDTH = 600
+private const val TALL_PAGE = 3
+private const val STRIP_SAMPLES = 5
+
+// Coil shrinks taller images to this height.
+private const val MAX_IMAGE_HEIGHT = 4096
+
+// Compose cannot lay out anything taller than 18 bits of pixels.
+private const val MAX_LAYOUT_HEIGHT = 250_000L
+private const val SLICE_HEIGHT = 1024
 private const val CROP_WIDTH = 200
 private const val CROP_SAMPLES = 12
 private val PLAIN_TEXT = setOf("txt", "text", "md", "markdown")
@@ -376,6 +386,36 @@ private fun boxes(buffer: ByteBuffer, start: Int, end: Int) =
             Box(String(type), it, it + buffer.getInt(it))
         }
 
+data class ImageSize(val width: Int, val height: Int) {
+    val isTall get() = height > width * TALL_PAGE
+    val needsSlices get() = height > MAX_IMAGE_HEIGHT
+
+    fun heightAt(shownWidth: Int) = (shownWidth.toLong() * height / width)
+        .coerceIn(1, MAX_LAYOUT_HEIGHT).toInt()
+}
+
+internal fun isStrip(samples: List<ImageSize?>) =
+    samples.count { it?.isTall == true } * 2 >= maxOf(1, samples.size)
+
+internal fun sampleSize(width: Int, shownWidth: Int) =
+    (width / shownWidth.coerceAtLeast(1)).coerceAtLeast(1).takeHighestOneBit()
+
+class PageSlices(image: ByteArray) {
+    @Suppress("DEPRECATION")
+    private val decoder =
+        checkNotNull(BitmapRegionDecoder.newInstance(image, 0, image.size, false))
+    val count = (decoder.height + SLICE_HEIGHT - 1) / SLICE_HEIGHT
+
+    fun slice(index: Int, shownWidth: Int): Bitmap? {
+        val top = decoder.height * index / count
+        val bottom = decoder.height * (index + 1) / count
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize(decoder.width, shownWidth)
+        }
+        return decoder.decodeRegion(Rect(0, top, decoder.width, bottom), options)
+    }
+}
+
 class ComicDocument(names: List<String>, private val resources: Resources) :
     PagedDocument {
     private val pages = names.filter(::isComicPage).sortedBy(::naturalSortKey)
@@ -388,11 +428,19 @@ class ComicDocument(names: List<String>, private val resources: Resources) :
     override fun page(index: Int, width: Int, height: Int, whole: Boolean) =
         checkNotNull(resources.image(pages[index])) { "missing page" }
 
-    override fun isWide(index: Int): Boolean {
+    fun sizeOf(index: Int) = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resources.open(pages[index])?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        return bounds.outWidth > bounds.outHeight
-    }
+        ImageSize(bounds.outWidth, bounds.outHeight)
+            .takeIf { it.width > 0 && it.height > 0 }
+    }.getOrNull()
+
+    override fun isWide(index: Int) = sizeOf(index)?.let { it.width > it.height } == true
+
+    fun isStrip() = isStrip(List(minOf(pageCount, STRIP_SAMPLES), ::sizeOf))
+
+    fun slices(index: Int) =
+        PageSlices(checkNotNull(resources.bytes(pages[index])) { "missing page" })
 
     override fun close() = resources.close()
 }

@@ -26,15 +26,22 @@ import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.annotation.StringRes
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.rememberScrollableState
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -66,6 +73,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -164,15 +176,65 @@ internal fun Modifier.zoomed(zoom: Zoom) = graphicsLayer {
 }
 
 @Composable
+private fun Modifier.stripZoom(zoom: MutableState<Zoom>): Modifier {
+    var area by remember { mutableStateOf(Size.Zero) }
+    fun pan(distance: Offset): Offset {
+        val before = zoom.value
+        zoom.value = before.by(Offset.Zero, 1f, distance * before.scale, area)
+        return (zoom.value.offset - before.offset) / before.scale
+    }
+
+    val sideways = rememberScrollableState { pan(Offset(it, 0f)).x }
+    val pastEnds = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ) = pan(Offset(0f, available.y))
+        }
+    }
+    return onSizeChanged { area = it.toSize() }
+        .clipToBounds()
+        .pointerInput(zoom) {
+            detectPinches { centroid, pan, factor ->
+                zoom.value = zoom.value.by(centroid, factor, pan, area)
+            }
+        }
+        .zoomed(zoom.value)
+        .scrollable(sideways, Orientation.Horizontal, enabled = zoom.value.zoomed)
+        .nestedScroll(pastEnds)
+}
+
+// Fingers may rest on two pages, so the list has to see them before its pages do.
+private suspend fun PointerInputScope.detectPinches(
+    onPinch: (centroid: Offset, pan: Offset, factor: Float) -> Unit,
+) = awaitEachGesture {
+    do {
+        val event = awaitPointerEvent(PointerEventPass.Initial)
+        if (event.changes.count { it.pressed && it.previousPressed } < 2) continue
+        onPinch(event.calculateCentroid(), event.calculatePan(), event.calculateZoom())
+        event.changes.forEach { it.consume() }
+    } while (event.changes.any { it.pressed })
+}
+
+@Composable
 internal fun rememberStoredPager(initial: Int, spreads: List<IntRange>): PageState =
     remember(spreads) {
         SnappedPages(PagerState(spreads.indexOfPage(initial)) { spreads.size }, spreads)
     }
 
 @Composable
-internal fun rememberScrolledPages(initial: Int, count: Int): ScrolledPages {
+internal fun rememberScrolledPages(
+    initial: Int,
+    count: Int,
+    offset: Int = 0,
+    strip: Boolean = false,
+): ScrolledPages {
     val pageCount by rememberUpdatedState(count)
-    val pages = remember { ScrolledPages(LazyListState(initial)) { pageCount } }
+    val pages = remember {
+        ScrolledPages(LazyListState(initial, offset), strip) { pageCount }
+    }
     LaunchedEffect(pages) {
         snapshotFlow { pages.currentPage to pages.list.isScrollInProgress }
             .collect { (page, moving) -> if (!moving) pages.settledPage = page }
@@ -234,12 +296,20 @@ private class SnappedPages(val pager: PagerState, val spreads: List<IntRange>) :
         pager.animateScrollToPage(spreads.indexOfPage(page))
 }
 
-internal class ScrolledPages(val list: LazyListState, private val count: () -> Int) :
-    PageState {
-    override val currentPage by derivedStateOf { existing(list.firstVisibleItemIndex) }
+internal class ScrolledPages(
+    val list: LazyListState,
+    val strip: Boolean,
+    private val count: () -> Int,
+) : PageState {
+    override val currentPage by derivedStateOf {
+        existing(if (strip && atEnd) count() - 1 else list.firstVisibleItemIndex)
+    }
     override var settledPage by mutableIntStateOf(list.firstVisibleItemIndex)
     override val pageCount get() = count()
     override val scrollable get() = list
+
+    private val atEnd
+        get() = list.layoutInfo.totalItemsCount > 0 && !list.canScrollForward
 
     private fun existing(page: Int) = page.coerceIn(0, maxOf(0, count() - 1))
 
@@ -248,10 +318,14 @@ internal class ScrolledPages(val list: LazyListState, private val count: () -> I
     override suspend fun animateScrollToPage(page: Int) =
         list.animateScrollToItem(existing(page))
 
-    suspend fun turn(step: Int, reduced: Boolean) {
+    fun topOf(page: Int) =
+        list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == page }?.offset
+
+    suspend fun turn(step: Float, reduced: Boolean) {
         val layout = list.layoutInfo
-        val screen = layout.viewportSize.height - 2 * layout.beforeContentPadding
-        val distance = (step * screen).toFloat()
+        val hidden =
+            if (strip) layout.afterContentPadding else 2 * layout.beforeContentPadding
+        val distance = step * (layout.viewportSize.height - hidden)
         if (reduced) list.scrollBy(distance) else list.animateScrollBy(distance)
     }
 
@@ -401,7 +475,9 @@ internal fun Pages(
     }
 
     fun step(direction: Int) = scope.launch {
-        if (pager is ScrolledPages) return@launch pager.turn(direction, reduced)
+        if (pager is ScrolledPages) {
+            return@launch pager.turn(direction / zoom.value.scale, reduced)
+        }
         turn(if (direction > 0) pager.shown.last + 1 else pager.shown.first - 1)
     }
 
@@ -451,7 +527,10 @@ internal fun Pages(
         autoScroll = AutoScroll.Off
     }
 
-    LaunchedEffect(pager.currentPage, translated) { zoom.value = Zoom() }
+    val strip = (pager as? ScrolledPages)?.takeIf { it.strip }
+    LaunchedEffect(pager.currentPage.takeIf { strip == null }, translated) {
+        zoom.value = Zoom()
+    }
 
     val pageSizes = remember { mutableMapOf<Int, Size>() }
     val transform = rememberTransformableState { centroid, factor, pan, _ ->
@@ -510,7 +589,10 @@ internal fun Pages(
     fun Modifier.pageTaps(pages: IntRange) =
         pointerInput(pages, rightToLeft, zoom, translated) {
             val toggleZoom = { at: Offset ->
-                zoom.value = zoom.value.toggled(at, size.toSize())
+                val top = strip?.topOf(pages.first) ?: 0
+                val area = strip?.list?.layoutInfo?.viewportSize ?: size
+                val point = if (strip == null) at else at + Offset(0f, top.toFloat())
+                zoom.value = zoom.value.toggled(point, area.toSize())
             }
             detectTapGestures(
                 onDoubleTap = toggleZoom.takeIf { doubleTapZoom && !translated },
@@ -544,7 +626,8 @@ internal fun Pages(
                 pager,
                 state.scroll,
                 scrollPage,
-                userScrollEnabled = !zoom.value.zoomed,
+                userScrollEnabled = strip != null || !zoom.value.zoomed,
+                if (strip == null) Modifier else Modifier.stripZoom(zoom),
             ) { pages ->
                 Box(
                     Modifier.fillMaxSize()
@@ -553,7 +636,7 @@ internal fun Pages(
                         .transformable(
                             transform,
                             canPan = { zoom.value.zoomed },
-                            enabled = !translated,
+                            enabled = !translated && strip == null,
                         )
                         .pageTaps(pages),
                 ) {
@@ -691,10 +774,11 @@ private fun ReaderPager(
     scroll: Boolean,
     scrollPage: ScrollPage,
     userScrollEnabled: Boolean,
+    listModifier: Modifier,
     page: @Composable (IntRange) -> Unit,
 ) = when (pager) {
     is ScrolledPages -> LazyColumn(
-        Modifier.fillMaxSize(),
+        listModifier.fillMaxSize(),
         pager.list,
         contentPadding = scrollPage.padding,
         userScrollEnabled = userScrollEnabled,

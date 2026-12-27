@@ -33,6 +33,34 @@ private val SCREEN = Size(1000f, 2000f)
 
 class ReaderTest {
     @Test
+    fun placeInsideATallPageFitsEveryScreenWidth() {
+        val part = partOf(offset = 6000, height = 20_000)
+
+        assertEquals(6000, offsetOf(part, height = 20_000))
+        assertEquals(12_000, offsetOf(part, height = 40_000))
+        assertEquals(20_000, offsetOf(part = 90_000, height = 20_000))
+    }
+
+    @Test
+    fun placeInsideATallPageDoesNotDrift() {
+        val height = 20_250
+        for (offset in 0..height step 7) {
+            val restored = offsetOf(partOf(offset, height), height)
+            assertEquals(restored, offsetOf(partOf(restored, height), height))
+        }
+    }
+
+    @Test
+    fun onlySlicesNearTheScreenAreShown() {
+        fun near(hidden: Int) = nearSlices(hidden, screen = 2000, 20_000, count = 20)
+
+        assertEquals(0..3, near(hidden = 0))
+        assertEquals(9..13, near(hidden = 10_000))
+        assertEquals(0..1, near(hidden = -2000))
+        assertEquals(19..19, near(hidden = 20_000))
+    }
+
+    @Test
     fun splitsPagesIntoParagraphs() {
         val text = buildAnnotatedString {
             append("end of a paragraph")
