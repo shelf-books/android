@@ -30,6 +30,7 @@ private const val GARBAGE_RATIO = 0.4
 private const val REPEATED_HEADER = 5
 private const val BOILERPLATE_RATIO = 0.3
 private const val EXTRAS_RATIO = 0.1
+private const val MAX_FILE_HEADER = 3000
 private const val SAMPLE_PASSAGES = 300
 private val OPTIONS = setOf(RegexOption.IGNORE_CASE)
 
@@ -137,10 +138,15 @@ private fun cut(pieces: List<Piece>, marker: Regex, from: Boolean): List<Piece> 
     }
     val index = (if (from) hits.firstOrNull() else hits.lastOrNull()) ?: return pieces
     return when {
-        from && index < pieces.size * 0.5 -> pieces.drop(index + 1)
+        from && isFileHeader(pieces.take(index), pieces) -> pieces.drop(index + 1)
         !from && index >= pieces.size * 0.5 -> pieces.take(index)
         else -> pieces
     }
+}
+
+private fun isFileHeader(some: List<Piece>, all: List<Piece>): Boolean {
+    val allowed = all.sumOf { it.text.length } * EXTRAS_RATIO
+    return some.sumOf { it.text.length } <= maxOf(allowed, MAX_FILE_HEADER.toDouble())
 }
 
 private fun isGarbage(text: String): Boolean {
@@ -254,8 +260,12 @@ private fun backMatterStart(parts: List<Part>, kinds: List<Kind>, first: Int): I
 
 private fun trimmed(parts: List<Part>): List<Part> {
     val kinds = kindsOf(parts)
-    val titled = parts.indices.any { isBody(kinds[it], parts[it], true) }
-    val first = parts.indices.firstOrNull { isBody(kinds[it], parts[it], titled) }
+    val titled = parts.indices.firstOrNull { isBody(kinds[it], parts[it], true) }
+    val first = titled?.takeIf { areExtras(parts.take(it), parts) }
+        ?: parts.indices.firstOrNull {
+            it == titled || isBody(kinds[it], parts[it], false) ||
+                !areExtras(listOf(parts[it]), parts)
+        }
         ?: return parts
     val main = parts.indices.lastOrNull { isMain(kinds[it], parts[it]) } ?: first
     val last = minOf(main, backMatterStart(parts, kinds, first) - 1)

@@ -98,6 +98,49 @@ class SpeechTest {
         }
     }
 
+    private fun assertReadsFromTheStart(vararg opening: Block) {
+        val later = arrayOf(
+            Block("Part Two", 1),
+            Block(prose("Bob").repeat(10)),
+            Block(prose("Cleo").repeat(10)),
+        )
+        val text = spoken(*opening, *later)
+        assertTrue(text.first(), text.first().startsWith("Ann"))
+        assertTrue(text.any { it.startsWith("Cleo") })
+    }
+
+    @Test
+    fun readsNamedChaptersBeforeTheFirstNumberedPart() = assertReadsFromTheStart(
+        Block(prose("Ann").repeat(10)),
+        Block("The Lighthouse", 2),
+        Block(prose("Ann").repeat(10)),
+    )
+
+    @Test
+    fun readsUntitledTextBeforeTheFirstNumberedPart() =
+        assertReadsFromTheStart(Block(prose("Ann").repeat(20)))
+
+    @Test
+    fun readsAStoryWithoutTitlesAfterFrontMatter() {
+        val story = List(20) { Block(prose("Ann")) }
+        val text = spoken(
+            Block("Dedication", 1),
+            *story.toTypedArray(),
+            Block("Epilogue", 1),
+            Block(prose("Bob").repeat(3)),
+        )
+        assertTrue(text.any { it.startsWith("Ann") })
+        assertTrue(text.any { it.startsWith("Bob") })
+    }
+
+    @Test
+    fun keepsTextBeforeABannerInTheMiddle() {
+        val story = List(20) { Block(prose("Ann")) }.toTypedArray()
+        val rest = List(30) { Block(prose("Bob")) }.toTypedArray()
+        val text = spoken(*story, Block("*** A new beginning ***"), *rest)
+        assertTrue(text.first(), text.first().startsWith("Ann"))
+    }
+
     @Test
     fun skipsPreviewsOfOtherBooks() {
         for (title in listOf("Excerpt", "An Excerpt from The Lake", "The Lake")) {
