@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
@@ -564,6 +565,7 @@ private fun Options(state: Narration, playback: Playback) {
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
+        if (playback is AudiobookPlayer) ContentsTag(state, playback)
         val speed = choosing == Choosing.Speed
         Tag(rateLabel(state.rate), selected = speed, icon = Icons.Rounded.Speed) {
             toggle(Choosing.Speed)
@@ -624,6 +626,24 @@ private fun audiobookOf(work: Int): Audiobook? {
     val audiobooks by shelfViewModel().library.audiobooks
         .collectAsStateWithLifecycle(emptyMap())
     return audiobooks[work]
+}
+
+@Composable
+private fun ContentsTag(state: Narration, player: AudiobookPlayer) {
+    val audiobook = audiobookOf(state.work) ?: return
+    val chapters = audiobook.contents
+    if (chapters.size < 2) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    val contents = stringResource(R.string.contents)
+    Tag(contents, icon = Icons.AutoMirrored.Rounded.Toc) { open = true }
+    if (!open) return
+    val current = chapters.getOrNull(audiobook.chapterAt(state.index))
+    Sheet({ open = false }, contents, padded = false, scroll = false) {
+        ChapterList(chapters, current, ::elapsed) {
+            open = false
+            player.seek(it)
+        }
+    }
 }
 
 @Composable

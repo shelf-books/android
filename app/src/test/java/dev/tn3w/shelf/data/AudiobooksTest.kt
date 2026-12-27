@@ -169,6 +169,29 @@ class AudiobooksTest {
     }
 
     @Test
+    fun contentsNumberUntitledChapters() {
+        val marks = listOf(Mark("Dawn", 0), Mark(" ", 600_000))
+        val long = Track("a", "Book", 37_000_000, marks)
+        val tracks = listOf(long, Track("b", "", 60_000))
+
+        val expected = listOf("Dawn" to 0, "2" to 600, "3" to 37_000)
+        assertEquals(expected, Audiobook(tracks).contents)
+        assertTrue(Audiobook(emptyList()).contents.isEmpty())
+    }
+
+    @Test
+    fun chapterStartingWithinASecondOpensItsOwnFile() {
+        val tracks = listOf(Track("a", "One", 60_500), Track("b", "Two", 60_000))
+        val book = Audiobook(tracks)
+
+        val opened = book.at(book.contents.last().second)
+
+        assertEquals(1, opened.track)
+        assertEquals(0, opened.millis)
+        assertEquals(0, book.at(59).track)
+    }
+
+    @Test
     fun repairsUtf8TagsReadAsWindows1252() {
         assertEquals("Fox Runner – Die Macht", repairedText("Fox Runner â€“ Die Macht"))
         assertEquals("Grüße", repairedText("GrÃ¼ÃŸe"))
