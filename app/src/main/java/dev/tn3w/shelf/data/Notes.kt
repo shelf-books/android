@@ -23,6 +23,7 @@ data class BookNotes(
     val title: String,
     val author: String,
     val highlights: List<Highlight>,
+    val work: Int = 0,
 )
 
 enum class NotesFormat(val mimeType: String, val extension: String) {
@@ -82,9 +83,21 @@ fun selectedText(pages: List<PageText>, start: Int, end: Int): String {
 
 internal fun bookNotes(saved: List<Saved>, highlights: Map<Int, List<Highlight>>) = saved
     .mapNotNull { entry ->
-        highlights[entry.work]?.let { BookNotes(entry.title, entry.author, it) }
+        highlights[entry.work]?.let {
+            BookNotes(entry.title, entry.author, it.inReadingOrder(), entry.work)
+        }
     }
     .sortedBy { it.title.lowercase() }
+
+fun List<BookNotes>.matching(query: String): List<BookNotes> {
+    val wanted = query.trim()
+    fun String.matches() = contains(wanted, ignoreCase = true)
+    return mapNotNull { book ->
+        if (book.title.matches() || book.author.matches()) return@mapNotNull book
+        val found = book.highlights.filter { it.text.matches() || it.note.matches() }
+        book.copy(highlights = found).takeIf { found.isNotEmpty() }
+    }
+}
 
 fun notesMarkdown(books: List<BookNotes>) = books.joinToString("\n") { it.markdown() }
 
