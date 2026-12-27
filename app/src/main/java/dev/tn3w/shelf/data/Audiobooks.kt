@@ -66,6 +66,11 @@ data class Audiobook(
                 .map { secondAt(index, it.millis) to it.title }
         }
 
+    val contents
+        get() = chapters.mapIndexed { index, (second, title) ->
+            title.ifBlank { "${index + 1}" } to second
+        }
+
     fun chapterAt(second: Int) = chapters.indexOfLast { it.first <= second }
 
     fun millisAt(track: Int, millis: Long) =
@@ -75,7 +80,11 @@ data class Audiobook(
 
     fun secondAt(track: Int, millis: Long) = (millisAt(track, millis) / 1000).toInt()
 
-    fun at(second: Int) = atMillis(second * 1000L)
+    fun at(second: Int): Audiobook {
+        val starting = tracks.indices.lastOrNull { secondAt(it, 0) == second }
+            ?: return atMillis(second * 1000L)
+        return copy(track = starting, millis = 0)
+    }
 
     fun atMillis(position: Long): Audiobook {
         var left = position.coerceAtLeast(0)

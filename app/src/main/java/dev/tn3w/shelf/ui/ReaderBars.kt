@@ -39,6 +39,7 @@ import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.pager.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.material.icons.Icons
@@ -77,6 +78,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
@@ -349,7 +351,7 @@ internal fun ContentsSheet(
             Segments(tabs, selected, side, { selected = it }) { stringResource(it.label) }
         }
         if (selected == SheetTab.Contents) {
-            return@Sheet ChapterList(listed, current, onSelect)
+            return@Sheet ChapterList(listed, current, ::pageNumber, onSelect)
         }
         if (selected == SheetTab.People) return@Sheet people?.invoke() ?: Unit
         var kind by rememberSaveable { mutableStateOf(SavedKind.Bookmarks) }
@@ -369,9 +371,10 @@ internal fun ContentsSheet(
 }
 
 @Composable
-private fun ChapterList(
+internal fun ChapterList(
     chapters: List<Pair<String, Int>>,
     current: Pair<String, Int>?,
+    place: (Int) -> String,
     onSelect: (Int) -> Unit,
 ) {
     val start = chapters.indexOf(current).coerceAtLeast(0)
@@ -380,7 +383,7 @@ private fun ChapterList(
             val here = chapter == current
             Row(
                 Modifier.fillMaxWidth()
-                    .clickable { onSelect(chapter.second) }
+                    .selectable(here, role = Role.Button) { onSelect(chapter.second) }
                     .padding(horizontal = ScreenPadding, vertical = 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -390,15 +393,17 @@ private fun ChapterList(
                     if (here) Look.colors.accent else Look.colors.ink,
                     style = if (here) Look.type.subhead else Look.type.body,
                 )
-                PageNumber(chapter.second, Modifier.alignByBaseline())
+                val end = Modifier.alignByBaseline()
+                Hint(place(chapter.second), end, Look.colors.faint)
             }
         }
     }
 }
 
+private fun pageNumber(index: Int) = "${index + 1}"
+
 @Composable
-fun PageNumber(index: Int, modifier: Modifier = Modifier) =
-    Hint("${index + 1}", modifier, Look.colors.faint)
+fun PageNumber(index: Int) = Hint(pageNumber(index), color = Look.colors.faint)
 
 private val Bookmark.key
     get() = "$section:$offset:$page"
