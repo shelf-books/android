@@ -34,7 +34,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CenterFocusWeak
+import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -49,6 +53,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -75,7 +80,12 @@ private const val PATIENCE_MILLIS = 8000L
 
 class Marks(val dots: List<Dot>, val width: Float, val height: Float)
 
-class Found(val book: Book, val frame: Bitmap?, val marks: Marks)
+class Found(
+    val book: Book,
+    val frame: Bitmap?,
+    val marks: Marks,
+    val savedBefore: Saved? = null,
+)
 
 class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
     private val attempts = MutableStateFlow(0)
@@ -109,11 +119,45 @@ class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
         private set
     var paused by mutableStateOf(false)
         private set
+    var changed by mutableStateOf<Found?>(null)
+    var shelf by mutableStateOf(Shelf.Want)
+        private set
+    private val repeats = RepeatFilter()
+
+    fun next(scanner: CoverScanner, frame: Gray, tapped: Boolean): Step<Int> {
+        val step = scanner.next(frame, tapped)
+        val work = step.found ?: return step
+        val isRepeat = repeats.isRepeat(work)
+        return if (isRepeat && !tapped) Step(null) else step
+    }
 
     fun show(work: Int, frame: Bitmap?, marks: Marks): Boolean {
         val book = scanner.value?.book(work) ?: return false
-        found = Found(book, frame, marks).also { frozen = it }
+        val before = saved.value?.firstOrNull { it.work == work }
+        found = Found(book, frame, marks, before).also { frozen = it }
         return true
+    }
+
+    fun placeOn(chosen: Shelf) {
+        val current = found ?: return
+        shelf = chosen
+        changed = current
+        place(current.book, chosen)
+    }
+
+    fun addPaper() {
+        val current = found ?: return
+        val target = shelf
+        changed = current
+        detached { library.addPaper(current.book, target) }
+        scanAgain()
+    }
+
+    fun undo() {
+        val undone = changed ?: return
+        changed = null
+        val before = undone.savedBefore ?: return place(undone.book, null)
+        detached { library.edit(before.work) { before } }
     }
 
     fun unfreeze() {
@@ -126,12 +170,14 @@ class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
 
     fun scanAgain() {
         found = null
+        repeats.resume()
         attempts.update { it + 1 }
     }
 
     fun leave() {
         found = null
         frozen = null
+        changed = null
         paused = true
     }
 
@@ -146,7 +192,10 @@ class ScanViewModel(app: ShelfApp) : ShelfViewModel(app) {
 fun ScanScreen(navigator: Navigator) {
     val viewModel = shelfViewModel(create = ::ScanViewModel)
     val scanner by viewModel.scanner.collectAsStateWithLifecycle()
+    val saved by viewModel.saved.collectAsStateWithLifecycle()
     val found = viewModel.found
+    val changed = saved?.firstOrNull { it.work == viewModel.changed?.book?.work }
+        ?.takeIf { found == null }
     val haptics = LocalHapticFeedback.current
     var taps by remember { mutableIntStateOf(0) }
     var missed by remember { mutableStateOf(false) }
@@ -159,13 +208,15 @@ fun ScanScreen(navigator: Navigator) {
         missed = false
     }
     val hint = if (missed) R.string.scan_nothing else R.string.scan_hint
-    val shown = (viewModel.failure ?: hint).takeIf { found == null && !viewModel.paused }
+    val shown = (viewModel.failure ?: hint)
+        .takeIf { found == null && changed == null && !viewModel.paused }
 
     CameraFrame(shown, navigator::back) {
         val current = scanner
-        if (found == null && current != null && !viewModel.paused) {
+        val ready = saved != null && !viewModel.paused
+        if (found == null && current != null && ready) {
             CameraPreview(
-                analyze = { frame, tapped -> current.next(frame, tapped) },
+                analyze = { frame, tapped -> viewModel.next(current, frame, tapped) },
                 onFailed = viewModel::fail,
                 onShown = viewModel::unfreeze,
                 onTap = { taps++ },
@@ -176,12 +227,38 @@ fun ScanScreen(navigator: Navigator) {
         }
         viewModel.frozen?.let { Frozen(it) }
     }
-    found?.let {
-        ScanSheet(it.book, viewModel::scanAgain) { book, origin ->
+    changed?.let { UndoChange(viewModel, it) }
+    if (found == null) return
+    ScanSheet(
+        viewModel,
+        found,
+        saved?.firstOrNull { it.work == found.book.work },
+        onSearch = {
             viewModel.leave()
-            navigator.bookPage(book.work, origin)
-        }
+            navigator.search()
+        },
+    ) { book, origin ->
+        viewModel.leave()
+        navigator.bookPage(book.work, origin)
     }
+}
+
+@Composable
+private fun UndoChange(viewModel: ScanViewModel, entry: Saved) =
+    Box(Modifier.fillMaxSize().navigationBarsPadding(), Alignment.BottomCenter) {
+        Notice(
+            "${entry.title} · ${placeOf(entry)}",
+            stringResource(R.string.undo),
+            onAction = viewModel::undo,
+        ) { viewModel.changed = null }
+    }
+
+@Composable
+private fun placeOf(entry: Saved): String {
+    val labels = listOf(entry.shelf.label) + entry.formats.map { it.label }
+    val lent = entry.lentTo.ifEmpty { null }?.let { stringResource(R.string.lent_to, it) }
+    return (labels.map { stringResource(it) } + entry.lists + listOfNotNull(lent))
+        .joinToString(" · ")
 }
 
 @Composable
@@ -313,23 +390,56 @@ private fun <T : Any> CameraPreview(
 }
 
 @Composable
-private fun ScanSheet(book: Book, onAgain: () -> Unit, onOpen: (Book, String) -> Unit) {
-    val viewModel = shelfViewModel()
-    val saved by viewModel.library.saved.collectAsStateWithLifecycle(emptyList())
-    val shelf = saved.firstOrNull { it.work == book.work }?.shelf
+private fun ScanSheet(
+    viewModel: ScanViewModel,
+    found: Found,
+    entry: Saved?,
+    onSearch: () -> Unit,
+    onOpen: (Book, String) -> Unit,
+) {
+    val book = found.book
+    val onAgain = viewModel::scanAgain
     val side = Modifier.padding(horizontal = ScreenPadding)
     CoverTheme(coverTone(book)) {
         Sheet(onAgain, padded = false) {
             BookListItem(book, "scan", shared = false, onOpen = onOpen)
-            ShelfPicker(shelf, side) { viewModel.place(book, it) }
-            Pill(
-                stringResource(R.string.scan_again),
-                side.fillMaxWidth(),
-                Icons.Rounded.CenterFocusWeak,
-                PillKind.Line,
-                onClick = onAgain,
-            )
+            if (found.savedBefore != null && entry != null) InLibrary(entry, side)
+            ShelfPicker(entry?.shelf, side, viewModel::placeOn)
+            if (entry == null || BookFormat.Paper !in entry.formats) {
+                val shelf = viewModel.shelf.label.takeIf { entry == null }
+                val labels = listOfNotNull(shelf, BookFormat.Paper.label)
+                Pill(
+                    labels.map { stringResource(it) }.joinToString(" · "),
+                    side.fillMaxWidth(),
+                    Icons.Rounded.Add,
+                    onClick = viewModel::addPaper,
+                )
+            }
+            Row(side, Arrangement.spacedBy(12.dp)) {
+                val half = Modifier.weight(1f)
+                val line = PillKind.Line
+                val search = stringResource(R.string.search)
+                Pill(search, half, Icons.Rounded.Search, line, onClick = onSearch)
+                val again = stringResource(R.string.scan_again)
+                Pill(again, half, Icons.Rounded.CenterFocusWeak, line, onClick = onAgain)
+            }
         }
+    }
+}
+
+@Composable
+private fun InLibrary(entry: Saved, modifier: Modifier) = Row(
+    modifier.fillMaxWidth()
+        .surface(Corners.well, Look.colors.wash)
+        .padding(horizontal = 14.dp, vertical = 10.dp)
+        .semantics(mergeDescendants = true) {},
+    Arrangement.spacedBy(12.dp),
+    Alignment.CenterVertically,
+) {
+    Icon(Icons.Rounded.CollectionsBookmark, null, tint = Look.colors.accent)
+    Column {
+        Text(stringResource(R.string.in_library), style = Look.type.label)
+        Hint(placeOf(entry))
     }
 }
 

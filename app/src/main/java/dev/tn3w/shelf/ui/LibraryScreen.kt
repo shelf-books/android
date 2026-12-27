@@ -51,6 +51,7 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
             startedSeries(seriesAmong(read), saved, hidden)
         }
     val lastRead = library.lastRead.asState()
+    val files = combine(library.progress, library.audiobooks, ::filesByFormat).asState()
     val words = library.words.asState()
     val highlights = library.highlights.asState()
 
@@ -90,6 +91,11 @@ fun LibraryScreen(navigator: Navigator) {
     val readable by viewModel.readable.collectAsStateWithLifecycle()
     val readableOnly = readable.orEmpty().takeIf { onlyReadable }
     var onlyLent by rememberSaveable { mutableStateOf(false) }
+    var format by rememberSaveable { mutableStateOf<BookFormat?>(null) }
+    val files = viewModel.files.collectAsStateWithLifecycle().value.orEmpty()
+    val formats = BookFormat.entries.filter { value ->
+        value == format || saved.orEmpty().any { it.isHeldAs(value, files) }
+    }
     var language by rememberSaveable { mutableStateOf<String?>(null) }
     val languagesByWork by viewModel.languagesByWork.collectAsStateWithLifecycle()
     val languages = languagesByWork?.values.orEmpty().filter(String::isNotEmpty)
@@ -114,6 +120,8 @@ fun LibraryScreen(navigator: Navigator) {
             readable = readableOnly,
             language = language,
             lent = onlyLent,
+            format = format,
+            files = files,
             languageOf = { languagesByWork?.get(it.work).orEmpty() },
         ) { tagsByWork?.get(it).orEmpty() }
         ?.sorted(sort) { lastRead?.get(it) ?: 0 }
@@ -121,6 +129,7 @@ fun LibraryScreen(navigator: Navigator) {
         it?.let(viewModel::importFile)
     }
     val import = { picker.launch(arrayOf("*/*")) }
+    val scan = rememberScan(R.string.scan, navigator::scan)
     var addingOwn by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
     var options by rememberSaveable { mutableStateOf(false) }
@@ -155,7 +164,8 @@ fun LibraryScreen(navigator: Navigator) {
         if (!empty) {
             SearchField(query, { query = it }, stringResource(R.string.search_library))
             FilterRow {
-                FilterChip(tag != null || language != null) { options = true }
+                val active = tag != null || language != null || format != null
+                FilterChip(active) { options = true }
                 if (onlyReadable || !readable.isNullOrEmpty()) {
                     ReadyChip(onlyReadable) { onlyReadable = it }
                 }
@@ -170,7 +180,7 @@ fun LibraryScreen(navigator: Navigator) {
             }
         }
         val filtering = query.isNotBlank() || shelf != null || tag != null ||
-            onlyReadable || onlyLent || language != null
+            onlyReadable || onlyLent || language != null || format != null
         val started = series.orEmpty()
         val showRows = !filtering && (lists.isNotEmpty() || started.isNotEmpty())
         val rows = @Composable {
@@ -204,6 +214,7 @@ fun LibraryScreen(navigator: Navigator) {
     if (adding) {
         AddBooksSheet(
             onDismiss = { adding = false },
+            onScan = scan,
             onOnline = navigator::onlineLibraries,
             onImport = import,
             onOwn = { addingOwn = true },
@@ -225,6 +236,9 @@ fun LibraryScreen(navigator: Navigator) {
         genres = genres,
         tag = tag,
         onTag = { chosen -> tag = chosen.takeIf { it != tag } },
+        formats = formats,
+        format = format,
+        onFormat = { chosen -> format = chosen.takeIf { it != format } },
         languages = (languages + listOfNotNull(language)).distinct()
             .takeIf { it.size > 1 }.orEmpty(),
         language = language,
@@ -256,6 +270,9 @@ private fun LibraryOptions(
     genres: List<Tag>,
     tag: Int?,
     onTag: (Int) -> Unit,
+    formats: List<BookFormat>,
+    format: BookFormat?,
+    onFormat: (BookFormat) -> Unit,
     languages: List<String>,
     language: String?,
     onLanguage: (String) -> Unit,
@@ -270,6 +287,10 @@ private fun LibraryOptions(
         ChoiceGroup(stringResource(R.string.genre), labels, tag, onTag)
     }
     onlineGenresNotice()?.let { Hint(it) }
+    if (formats.isNotEmpty()) {
+        val labels = formats.map { stringResource(it.label) to it }
+        ChoiceGroup(stringResource(R.string.formats), labels, format, onFormat)
+    }
     if (languages.isNotEmpty()) {
         val labels = languages.map { nativeName(it) to it }.sortedBy { it.first }
         ChoiceGroup(stringResource(R.string.language), labels, language, onLanguage)
@@ -284,11 +305,16 @@ private fun LibraryOptions(
 @Composable
 private fun AddBooksSheet(
     onDismiss: () -> Unit,
+    onScan: (() -> Unit)?,
     onOnline: () -> Unit,
     onImport: () -> Unit,
     onOwn: () -> Unit,
 ) = Sheet(onDismiss, stringResource(R.string.add_books), padded = false) {
     Column {
+        onScan?.let {
+            val camera = Icons.Rounded.CenterFocusWeak
+            SheetChoice(R.string.scan, R.string.scan_suggestion, camera, onDismiss, it)
+        }
         val online = R.string.online_libraries
         val globe = Icons.Rounded.Public
         SheetChoice(online, R.string.online_hint, globe, onDismiss, onOnline)

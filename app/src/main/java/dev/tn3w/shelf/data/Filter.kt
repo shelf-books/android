@@ -85,6 +85,8 @@ fun List<Saved>.filtered(
     readable: Set<Int>? = null,
     language: String? = null,
     lent: Boolean = false,
+    format: BookFormat? = null,
+    files: Map<BookFormat, Set<Int>> = emptyMap(),
     languageOf: (Saved) -> String = Saved::language,
     tagsOf: (Int) -> List<Int> = { emptyList() },
 ) = filter { saved ->
@@ -92,9 +94,13 @@ fun List<Saved>.filtered(
         (language == null || languageOf(saved) == language) &&
         (readable == null || saved.work in readable) &&
         (!lent || saved.isLent) &&
+        (format == null || saved.isHeldAs(format, files)) &&
         (tag == null || tag in tagsOf(saved.work)) &&
         matchesWords(saved.searchText, query)
 }
+
+fun Saved.isHeldAs(format: BookFormat, files: Map<BookFormat, Set<Int>>) =
+    format in formats || work in files[format].orEmpty()
 
 private val Saved.searchText
     get() = listOf(title, author, review, notes, lentTo).plus(lists).joinToString(" ")
@@ -140,4 +146,9 @@ fun facets(tagLists: List<List<Int>>) = tagLists
     .map { it.key }
 
 fun readableWorks(progress: Map<Int, Progress>, audiobooks: Map<Int, Audiobook>) =
-    progress.filterValues { it.file.isNotEmpty() }.keys + audiobooks.keys
+    filesByFormat(progress, audiobooks).values.flatten().toSet()
+
+fun filesByFormat(progress: Map<Int, Progress>, audiobooks: Map<Int, Audiobook>) = mapOf(
+    BookFormat.Ebook to progress.filterValues { it.file.isNotEmpty() }.keys,
+    BookFormat.Audiobook to audiobooks.keys,
+)

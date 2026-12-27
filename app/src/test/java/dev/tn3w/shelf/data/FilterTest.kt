@@ -71,6 +71,21 @@ class FilterTest {
     }
 
     @Test
+    fun formatFilterKeepsMarkedBooksAndBooksWithAFile() {
+        val marked = entries.map {
+            if (it.work == 4) it.copy(formats = listOf(BookFormat.Paper)) else it
+        }
+        val files = filesByFormat(
+            mapOf(1 to Progress("1.epub"), 2 to Progress("")),
+            mapOf(3 to Audiobook(emptyList())),
+        )
+        val shown = BookFormat.entries.map {
+            marked.filtered("", format = it, files = files).works()
+        }
+        assertEquals(listOf(listOf(4), listOf(1), listOf(3)), shown)
+    }
+
+    @Test
     fun addedSortFallsBackToUpdated() {
         assertEquals(listOf(4, 2, 1, 3), entries.sorted(LibrarySort.Added).works())
     }

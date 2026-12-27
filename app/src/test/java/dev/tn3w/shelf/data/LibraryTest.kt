@@ -53,6 +53,38 @@ class LibraryTest {
         )
     }
 
+    @Test
+    fun paperCopyOfANewBookGoesOnTheChosenShelf() {
+        val book = bookOf(1, "Harbour of Glass", "Mira Oldenkamp")
+
+        val saved = LibraryState().withPaper(book, Shelf.Want, now = 10).entries.single()
+
+        assertEquals(Shelf.Want, saved.shelf)
+        assertEquals("Harbour of Glass", saved.title)
+        assertEquals(listOf(BookFormat.Paper), saved.formats)
+    }
+
+    @Test
+    fun paperCopyKeepsWhatIsSavedAndIsAddedOnce() {
+        val ebook = Saved(
+            1,
+            Shelf.Read,
+            5,
+            "Harbour of Glass",
+            rating = 4,
+            finished = 3,
+            formats = listOf(BookFormat.Ebook),
+        )
+        val library = LibraryState(listOf(ebook))
+
+        val once = library.withPaper(ebook.toBook(), Shelf.Want, now = 10)
+        val twice = once.withPaper(ebook.toBook(), Shelf.Want, now = 10)
+
+        val both = listOf(BookFormat.Ebook, BookFormat.Paper)
+        assertEquals(listOf(ebook.copy(updated = 10, formats = both)), once.entries)
+        assertEquals(once, twice)
+    }
+
     private val serializer = JsonSerializer(LibraryState(), LibraryState.serializer())
 
     private fun decode(text: String) = runBlocking {
