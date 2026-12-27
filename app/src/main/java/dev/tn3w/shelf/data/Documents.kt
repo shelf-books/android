@@ -77,6 +77,10 @@ private const val GREYSCALE = 17
 private val BOLD_TAGS = setOf("b", "strong")
 private val ITALIC_TAGS = setOf("i", "em", "cite")
 private val IMAGE_TAGS = setOf("img", "image")
+private val IMAGE_NAME = Regex(
+    "(image|img|picture|illustration)[\\s_-]*\\d*|\\S+\\.(jpe?g|png|gif|svg|webp)",
+    RegexOption.IGNORE_CASE,
+)
 private val PARAGRAPH_TAGS = setOf("text:p", "text:h")
 private val SWITCHED_OFF = setOf("0", "false", "none")
 private val DOCX_HEADING = Regex("heading\\s*(\\d)")
@@ -157,6 +161,7 @@ class Block(
     val spans: List<Span> = emptyList(),
     val image: String? = null,
     val notes: List<Note> = emptyList(),
+    val imageTitle: String = "",
 )
 
 data class Chapter(val title: String, val section: Int)
@@ -932,7 +937,7 @@ private class HtmlReader(
             .ifEmpty { element.attr("xlink:href").ifEmpty { element.attr("href") } }
         val path = imagePath(source) ?: return
         flush(block)
-        blocks += Block("", image = path)
+        blocks += Block("", image = path, imageTitle = imageTitle(element, block))
     }
 
     private fun flush(block: Element) {
@@ -965,6 +970,11 @@ private fun isCentered(element: Element) = generateSequence(element) { it.parent
             it.attr("align").equals("center", ignoreCase = true) ||
             "text-align:center" in it.attr("style").replace(" ", "")
     }
+
+private fun imageTitle(image: Element, block: Element): String {
+    if (!HEADING.matches(block.tagName().lowercase()) || block.hasText()) return ""
+    return image.attr("alt").trim().takeUnless(IMAGE_NAME::matches).orEmpty()
+}
 
 internal fun htmlBlocks(root: Element, imagePath: (String) -> String?) =
     HtmlReader(imagePath).apply { read(root) }.blocks

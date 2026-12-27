@@ -11,6 +11,7 @@ private data class Piece(
     val section: Int = 0,
     val offset: Int = 0,
     val opens: Boolean = false,
+    val isImage: Boolean = false,
 )
 
 private enum class Kind { Front, Back, Body, Unknown, Preamble, Repeat }
@@ -289,12 +290,15 @@ private fun piecesOf(document: TextDocument) =
         blocks.mapIndexedNotNull { index, block ->
             Piece(block.text, block.heading, section, starts[index], index == opening)
                 .takeIf { block.image == null }
+                ?: Piece(block.imageTitle, 1, section, starts[index], isImage = true)
+                    .takeIf { block.imageTitle.isNotEmpty() }
         }
     }
 
 fun speechOf(document: TextDocument) = passagesOf(spokenPieces(piecesOf(document)))
 
-fun allPassages(document: TextDocument) = passagesOf(piecesOf(document))
+fun allPassages(document: TextDocument) =
+    passagesOf(piecesOf(document).filterNot { it.isImage })
 
 fun textOf(document: Document): TextDocument? = when (document) {
     is TextDocument -> document
@@ -339,6 +343,12 @@ internal fun sentenceStarts(text: String): List<Pair<Int, String>> {
 }
 
 private fun passagesOf(pieces: List<Piece>) = pieces.flatMapIndexed { index, piece ->
+    // A picture takes one place in the book, so its title cannot be split.
+    if (piece.isImage) {
+        return@flatMapIndexed listOf(
+            Passage(piece.text, piece.section, piece.offset, index),
+        )
+    }
     sentenceStarts(piece.text).map { (at, sentence) ->
         Passage(sentence, piece.section, piece.offset + at, index)
     }
