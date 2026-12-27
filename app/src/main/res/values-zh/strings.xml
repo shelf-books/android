@@ -655,6 +655,8 @@
     <string name="scan_button">在搜索中显示扫描按钮</string>
     <string name="scan_button_hint">显示用于扫描封面和条形码的相机按钮。</string>
     <string name="scan_nothing">未找到任何内容。请在更亮的地方或靠近一些再试。</string>
+    <string name="find_page">用相机查找页面</string>
+    <string name="find_page_hint">将相机对准纸质书的一页</string>
     <string name="online">在线</string>
     <string name="turn_on">开启</string>
     <string name="book_details">更多图书详情</string>

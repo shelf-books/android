@@ -701,6 +701,8 @@
     <string name="scan_button">Tlačítko skenování ve vyhledávání</string>
     <string name="scan_button_hint">Zobrazí tlačítko fotoaparátu pro skenování obálek a čárových kódů.</string>
     <string name="scan_nothing">Nic nenalezeno. Zkuste to znovu s více světla nebo blíž.</string>
+    <string name="find_page">Najít stránku fotoaparátem</string>
+    <string name="find_page_hint">Namiřte fotoaparát na stránku své tištěné knihy</string>
     <string name="online">Online</string>
     <string name="turn_on">Zapnout</string>
     <string name="book_details">Více údajů o knize</string>

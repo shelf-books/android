@@ -675,6 +675,8 @@
     <string name="scan_button">Scan button in search</string>
     <string name="scan_button_hint">Show the camera button for scanning covers and barcodes.</string>
     <string name="scan_nothing">Nothing found. Try again with more light or closer.</string>
+    <string name="find_page">Find page with camera</string>
+    <string name="find_page_hint">Point the camera at a page of your printed book</string>
     <string name="online">Online</string>
     <string name="turn_on">Turn on</string>
     <string name="book_details">More book details</string>

@@ -686,6 +686,8 @@
     <string name="scan_button">Pulsante di scansione nella ricerca</string>
     <string name="scan_button_hint">Mostra il pulsante della fotocamera per scansionare copertine e codici a barre.</string>
     <string name="scan_nothing">Nessun risultato. Riprova con più luce o più da vicino.</string>
+    <string name="find_page">Trova la pagina con la fotocamera</string>
+    <string name="find_page_hint">Inquadra una pagina del tuo libro stampato</string>
     <string name="online">Online</string>
     <string name="turn_on">Attiva</string>
     <string name="book_details">Più dettagli sui libri</string>

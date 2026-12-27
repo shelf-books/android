@@ -686,6 +686,8 @@
     <string name="scan_button">Дугме за скенирање у претрази</string>
     <string name="scan_button_hint">Прикажи дугме камере за скенирање корица и бар-кодова.</string>
     <string name="scan_nothing">Ништа није пронађено. Покушајте поново уз више светла или ближе.</string>
+    <string name="find_page">Пронађи страницу камером</string>
+    <string name="find_page_hint">Усмери камеру ка страници своје штампане књиге</string>
     <string name="online">На мрежи</string>
     <string name="turn_on">Укључи</string>
     <string name="book_details">Више података о књизи</string>

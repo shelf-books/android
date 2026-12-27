@@ -701,6 +701,8 @@
     <string name="scan_button">Przycisk skanowania w wyszukiwaniu</string>
     <string name="scan_button_hint">Pokaż przycisk aparatu do skanowania okładek i kodów kreskowych.</string>
     <string name="scan_nothing">Nic nie znaleziono. Spróbuj ponownie przy lepszym świetle lub z bliska.</string>
+    <string name="find_page">Znajdź stronę aparatem</string>
+    <string name="find_page_hint">Skieruj aparat na stronę swojej papierowej książki</string>
     <string name="online">Online</string>
     <string name="turn_on">Włącz</string>
     <string name="book_details">Więcej szczegółów</string>

@@ -701,6 +701,8 @@
     <string name="scan_button">Skenavimo mygtukas paieškoje</string>
     <string name="scan_button_hint">Rodyti kameros mygtuką viršeliams ir brūkšniniams kodams skenuoti.</string>
     <string name="scan_nothing">Nieko nerasta. Bandykite dar kartą su daugiau šviesos arba arčiau.</string>
+    <string name="find_page">Rasti puslapį kamera</string>
+    <string name="find_page_hint">Nukreipkite kamerą į savo spausdintos knygos puslapį</string>
     <string name="online">Internete</string>
     <string name="turn_on">Įjungti</string>
     <string name="book_details">Daugiau knygos duomenų</string>

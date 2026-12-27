@@ -686,6 +686,8 @@
     <string name="scan_button">Gumb za skeniranje u pretrazi</string>
     <string name="scan_button_hint">Prikaži gumb kamere za skeniranje korica i crtičnih kodova.</string>
     <string name="scan_nothing">Ništa nije pronađeno. Pokušajte ponovno uz više svjetla ili bliže.</string>
+    <string name="find_page">Pronađi stranicu kamerom</string>
+    <string name="find_page_hint">Usmjeri kameru prema stranici svoje tiskane knjige</string>
     <string name="online">Na mreži</string>
     <string name="turn_on">Uključi</string>
     <string name="book_details">Više podataka o knjizi</string>

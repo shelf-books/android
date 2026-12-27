@@ -6,6 +6,7 @@ package dev.tn3w.shelf.data
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -254,6 +255,27 @@ private fun printed(text: String): Gray {
     )
 }
 
+private val novelWords = (
+    "amber bridge candle distant evening forest garden harbour island jacket kettle " +
+        "lantern morning narrow orchard paper quiet river silver tower under valley " +
+        "winter yellow behind carried between nobody against walked opened letter"
+    ).split(' ')
+
+private fun inventedNovel(seed: Int): TextDocument {
+    val random = Random(seed)
+    val paragraphs = List(100) {
+        List(5) { List(9) { novelWords.random(random) }.joinToString(" ", "The ", ".") }
+            .joinToString(" ")
+    }
+    return textDocument(paragraphs.joinToString("\n\n"))
+}
+
+private fun printedPage(passages: List<Passage>, quarterTurns: Int = 0): Gray {
+    val words = passages.take(12).flatMap { it.text.split(' ') }
+    val lines = words.chunked(6).map { it.joinToString(" ") to 28 }
+    return cover(lines, width = 960, height = 1280, quarterTurns)
+}
+
 private fun turned(frame: Gray, quarterTurns: Int): Gray {
     if (quarterTurns % 4 == 0) return frame
     val width = frame.height
@@ -310,7 +332,8 @@ class ScanTest {
         val other = Catalogue("en", listOf(segment(listOf(dune))), null)
         val scanner =
             Scanner(catalogue, Searcher(catalogue), recognizer) { listOf(other) }
-        assertEquals(7, scanner.next(barcode("9780441013593", BarcodeFormat.EAN_13)).work)
+        val frame = barcode("9780441013593", BarcodeFormat.EAN_13)
+        assertEquals(7, scanner.next(frame).found)
     }
 
     @Test
@@ -320,7 +343,8 @@ class ScanTest {
         val scanner = Scanner(catalogue, Searcher(catalogue), recognizer) {
             error("other catalogues loaded")
         }
-        assertEquals(7, scanner.next(barcode("9780441013593", BarcodeFormat.EAN_13)).work)
+        val frame = barcode("9780441013593", BarcodeFormat.EAN_13)
+        assertEquals(7, scanner.next(frame).found)
     }
 
     @Test
@@ -473,10 +497,38 @@ class ScanTest {
         val scanner = Scanner(catalogue, Searcher(catalogue), model)
         val frame = cover(duneCover, quarterTurns = 1)
         val steps = List(3) { scanner.next(frame) }
-        val step = steps.first { it.work != null }
-        assertEquals(1, step.work)
+        val step = steps.first { it.found != null }
+        assertEquals(1, step.found)
         assertTrue(step.dots.isNotEmpty())
         assertTrue(step.dots.all { it.x in 0f..480f && it.y in 0f..640f })
+    }
+
+    @Test
+    fun pageScannerOpensThePrintedPageInEveryOrientation() {
+        val passages = allPassages(inventedNovel(seed = 1))
+        for (quarterTurns in 0..3) {
+            val scanner = PageScanner(model, passages)
+            val line = scanner.next(printedPage(passages.drop(200), quarterTurns)).found
+            val index = passages.indexOfFirst {
+                it.section == line?.section && it.offset == line.offset
+            }
+            assertTrue("turn $quarterTurns: $index", index in 200..210)
+            assertEquals(passages[index].text, line?.text)
+        }
+    }
+
+    @Test
+    fun pageScannerIgnoresPagesOfOtherBooks() {
+        val scanner = PageScanner(model, allPassages(inventedNovel(seed = 1)))
+        val other = allPassages(inventedNovel(seed = 2))
+        assertNull(scanner.next(printedPage(other)).found)
+    }
+
+    @Test
+    fun onlyBooksInLatinScriptCanBeScanned() {
+        assertTrue(textDocument("Über den Fluß").isLatin())
+        assertFalse(textDocument("Туман над рекой").isLatin())
+        assertFalse(textDocument("").isLatin())
     }
 
     @Test
@@ -484,7 +536,7 @@ class ScanTest {
         val catalogue = catalogue(shelf)
         val scanner = Scanner(catalogue, Searcher(catalogue), model)
         val frame = cover(listOf("MOBY DICK" to 64, "HERMAN MELVILLE" to 32))
-        repeat(5) { assertNull(scanner.next(frame).work) }
+        repeat(5) { assertNull(scanner.next(frame).found) }
     }
 
     @Test

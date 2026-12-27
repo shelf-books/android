@@ -95,6 +95,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import dev.tn3w.shelf.Navigator
+import dev.tn3w.shelf.Playback
 import dev.tn3w.shelf.R
 import dev.tn3w.shelf.ShelfApp
 import dev.tn3w.shelf.Source
@@ -157,6 +158,7 @@ internal class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     var chrome by mutableStateOf(false)
     var showChapters by mutableStateOf(false)
     var showSearch by mutableStateOf(false)
+    var scanning by mutableStateOf(false)
     var listenOpen by mutableStateOf(listen)
     var starting by mutableStateOf(false)
         private set
@@ -331,6 +333,27 @@ internal class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
 
     fun importText(book: Book, uri: Uri) = detached {
         app.open(work.takeIf { library.importBook(book, uri) })
+    }
+
+    suspend fun canScanPages() = text.await()?.isLatin() == true
+
+    suspend fun pageScanner() = withContext(Dispatchers.Default) {
+        PageScanner(recognizer.apply { warmUp() }, passages.await())
+    }
+
+    fun scanPage() {
+        listOf(narrator, audiobooks).filter { it.state.value.work == work }
+            .forEach(Playback::stop)
+        scanning = true
+    }
+
+    fun openAt(line: Line) {
+        scanning = false
+        detached {
+            val progress = library.progressOf(work) ?: return@detached
+            val paged = text.await()?.paged == true
+            library.moveTo(work, progress.following(line, paged))
+        }
     }
 
     fun closeSearch() {
@@ -556,6 +579,7 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
                     is Opened.Ready -> OpenedReader(state, current, settings)
                 }
             }
+            if (viewModel.scanning) PageScan(viewModel)
         }
     }
 }

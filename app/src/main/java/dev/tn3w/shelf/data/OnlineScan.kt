@@ -29,7 +29,7 @@ class OnlineScanner(
 
     override fun book(work: Int) = found?.takeIf { it.work == work }
 
-    override fun next(frame: Gray, tapped: Boolean): Step {
+    override fun next(frame: Gray, tapped: Boolean): Step<Int> {
         val isbn = barcodes.isbn(frame)
         if (isbn != null) return step(ask(isbn, tapped) { books.bookOfIsbn(isbn) })
         val lines = read(frame)
@@ -44,8 +44,8 @@ class OnlineScanner(
         return step(book, lines)
     }
 
-    private fun step(book: Book?, lines: List<TextLine> = emptyList()): Step {
-        if (book == null) return Step(null, emptyList())
+    private fun step(book: Book?, lines: List<TextLine> = emptyList()): Step<Int> {
+        if (book == null) return Step(null)
         found = book
         return Step(book.work, lines.filter { book.isPartlyOn(it) }.flatMap { it.dots })
     }

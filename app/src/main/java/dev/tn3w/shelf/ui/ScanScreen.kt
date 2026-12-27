@@ -25,6 +25,7 @@ import android.os.SystemClock
 import android.util.Size
 import android.view.Surface
 import android.view.TextureView
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -70,6 +71,7 @@ import kotlin.math.max
 private const val ANALYSIS_PIXELS = 1280 * 960
 private const val PREVIEW_LIMIT = 1920
 private const val TAP_MILLIS = 1000
+private const val PATIENCE_MILLIS = 8000L
 
 class Marks(val dots: List<Dot>, val width: Float, val height: Float)
 
@@ -156,9 +158,10 @@ fun ScanScreen(navigator: Navigator) {
         delay(3000)
         missed = false
     }
-    LightBars()
+    val hint = if (missed) R.string.scan_nothing else R.string.scan_hint
+    val shown = (viewModel.failure ?: hint).takeIf { found == null && !viewModel.paused }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    CameraFrame(shown, navigator::back) {
         val current = scanner
         if (found == null && current != null && !viewModel.paused) {
             CameraPreview(
@@ -172,14 +175,57 @@ fun ScanScreen(navigator: Navigator) {
             }
         }
         viewModel.frozen?.let { Frozen(it) }
+    }
+    found?.let {
+        ScanSheet(it.book, viewModel::scanAgain) { book, origin ->
+            viewModel.leave()
+            navigator.bookPage(book.work, origin)
+        }
+    }
+}
+
+@Composable
+internal fun PageScan(viewModel: ReaderViewModel) {
+    val haptics = LocalHapticFeedback.current
+    val scanner by produceState<PageScanner?>(null) { value = viewModel.pageScanner() }
+    var hint by remember { mutableIntStateOf(R.string.find_page_hint) }
+    var failure by remember { mutableStateOf<Int?>(null) }
+    val close = { viewModel.scanning = false }
+    BackHandler(onBack = close)
+    LaunchedEffect(scanner) {
+        if (scanner == null) return@LaunchedEffect
+        delay(PATIENCE_MILLIS)
+        hint = R.string.scan_nothing
+    }
+
+    CameraFrame(failure ?: hint, close) {
+        val current = scanner ?: return@CameraFrame
+        CameraPreview(
+            analyze = { frame, _ -> current.next(frame) },
+            onFailed = { failure = it },
+        ) { line, _, _ ->
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            viewModel.openAt(line)
+        }
+    }
+}
+
+@Composable
+private fun CameraFrame(
+    @StringRes hint: Int?,
+    onBack: () -> Unit,
+    camera: @Composable () -> Unit,
+) {
+    LightBars()
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        camera()
         TopShade()
         CompositionLocalProvider(LocalContentColor provides Color.White) {
-            Box(Modifier.padding(top = statusBarHeight())) { BackBar(navigator::back) }
+            Box(Modifier.padding(top = statusBarHeight())) { BackBar(onBack) }
         }
-        if (found == null && !viewModel.paused) {
-            val hint = if (missed) R.string.scan_nothing else R.string.scan_hint
+        if (hint != null) {
             Text(
-                apiText(viewModel.failure ?: hint),
+                apiText(hint),
                 Modifier.align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .padding(32.dp)
@@ -189,12 +235,6 @@ fun ScanScreen(navigator: Navigator) {
                 style = Look.type.label,
                 textAlign = TextAlign.Center,
             )
-        }
-    }
-    found?.let {
-        ScanSheet(it.book, viewModel::scanAgain) { book, origin ->
-            viewModel.leave()
-            navigator.bookPage(book.work, origin)
         }
     }
 }
@@ -230,12 +270,12 @@ private fun Frozen(found: Found) {
 }
 
 @Composable
-private fun CameraPreview(
-    analyze: (Gray, Boolean) -> Step,
+private fun <T : Any> CameraPreview(
+    analyze: (Gray, Boolean) -> Step<T>,
     onFailed: (Int) -> Unit,
-    onShown: () -> Unit,
-    onTap: () -> Unit,
-    onFound: (Int, Bitmap?, Marks) -> Unit,
+    onShown: () -> Unit = {},
+    onTap: () -> Unit = {},
+    onFound: (T, Bitmap?, Marks) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -245,8 +285,8 @@ private fun CameraPreview(
     val view = remember { TextureView(context) }
     val camera = remember {
         val analyzeLatest = { frame: Gray, tapped: Boolean -> scanner(frame, tapped) }
-        Camera(context, view, analyzeLatest, onFailed, onShown) { work, frame, marks ->
-            latest(work, frame, marks)
+        Camera(context, view, analyzeLatest, onFailed, onShown) { found, frame, marks ->
+            latest(found, frame, marks)
         }
     }
     DisposableEffect(lifecycle) {
@@ -320,13 +360,13 @@ private val cameraHandler by lazy {
     Handler(HandlerThread("camera").apply { start() }.looper)
 }
 
-private class Camera(
+private class Camera<T : Any>(
     private val context: Context,
     private val view: TextureView,
-    private val analyze: (Gray, Boolean) -> Step,
+    private val analyze: (Gray, Boolean) -> Step<T>,
     private val onFailed: (Int) -> Unit,
     private val onShown: () -> Unit,
-    private val onFound: (Int, Bitmap?, Marks) -> Unit,
+    private val onFound: (T, Bitmap?, Marks) -> Unit,
 ) : TextureView.SurfaceTextureListener {
     private val manager = context.getSystemService(CameraManager::class.java)
     private val busy = AtomicBoolean(false)
@@ -489,16 +529,16 @@ private class Camera(
     private fun analyzeFrame(frame: Gray) {
         val tapped = SystemClock.uptimeMillis() - tappedAt < TAP_MILLIS
         val step = analyze(frame, tapped)
-        val work = step.work ?: return
+        val found = step.found ?: return
         val marks = upright(step.dots, frame, degrees)
-        view.post { finish(work, marks) }
+        view.post { finish(found, marks) }
     }
 
-    private fun finish(work: Int, marks: Marks) {
+    private fun finish(found: T, marks: Marks) {
         if (!running) return
         val frame = snapshot()
         close()
-        onFound(work, frame, marks)
+        onFound(found, frame, marks)
     }
 
     private fun snapshot(): Bitmap? {

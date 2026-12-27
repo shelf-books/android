@@ -686,6 +686,8 @@
     <string name="scan_button">כפתור סריקה בחיפוש</string>
     <string name="scan_button_hint">הצגת כפתור המצלמה לסריקת כריכות וברקודים.</string>
     <string name="scan_nothing">לא נמצא דבר. נסו שוב עם יותר אור או מקרוב יותר.</string>
+    <string name="find_page">חיפוש עמוד במצלמה</string>
+    <string name="find_page_hint">יש לכוון את המצלמה אל עמוד בספר המודפס</string>
     <string name="online">מקוון</string>
     <string name="turn_on">הפעלה</string>
     <string name="book_details">פרטים נוספים על ספרים</string>

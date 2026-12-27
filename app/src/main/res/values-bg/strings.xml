@@ -671,6 +671,8 @@
     <string name="scan_button">Бутон за сканиране в търсенето</string>
     <string name="scan_button_hint">Показва бутона на камерата за сканиране на корици и баркодове.</string>
     <string name="scan_nothing">Нищо не е намерено. Опитайте отново с повече светлина или по-отблизо.</string>
+    <string name="find_page">Намиране на страница с камерата</string>
+    <string name="find_page_hint">Насочи камерата към страница от печатната си книга</string>
     <string name="online">Онлайн</string>
     <string name="turn_on">Включване</string>
     <string name="book_details">Повече данни за книгата</string>

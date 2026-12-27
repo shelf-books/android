@@ -686,6 +686,8 @@
     <string name="scan_button">Botó d’escaneig a la cerca</string>
     <string name="scan_button_hint">Mostra el botó de la càmera per escanejar cobertes i codis de barres.</string>
     <string name="scan_nothing">No s’ha trobat res. Torna-ho a provar amb més llum o més a prop.</string>
+    <string name="find_page">Troba la pàgina amb la càmera</string>
+    <string name="find_page_hint">Enfoca una pàgina del teu llibre imprès</string>
     <string name="online">En línia</string>
     <string name="turn_on">Activa</string>
     <string name="book_details">Més detalls del llibre</string>

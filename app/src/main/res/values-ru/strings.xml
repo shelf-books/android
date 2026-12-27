@@ -701,6 +701,8 @@
     <string name="scan_button">Кнопка сканирования в поиске</string>
     <string name="scan_button_hint">Показывать кнопку камеры для сканирования обложек и штрихкодов.</string>
     <string name="scan_nothing">Ничего не найдено. Попробуйте снова при лучшем освещении или ближе.</string>
+    <string name="find_page">Найти страницу камерой</string>
+    <string name="find_page_hint">Наведите камеру на страницу своей печатной книги</string>
     <string name="online">Онлайн</string>
     <string name="turn_on">Включить</string>
     <string name="book_details">Больше сведений о книге</string>

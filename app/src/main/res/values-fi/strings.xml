@@ -671,6 +671,8 @@
     <string name="scan_button">Skannauspainike haussa</string>
     <string name="scan_button_hint">Näytä kamerapainike kansien ja viivakoodien skannaamiseen.</string>
     <string name="scan_nothing">Mitään ei löytynyt. Yritä uudelleen paremmassa valossa tai lähempää.</string>
+    <string name="find_page">Etsi sivu kameralla</string>
+    <string name="find_page_hint">Osoita kameralla painetun kirjasi sivua</string>
     <string name="online">Verkossa</string>
     <string name="turn_on">Ota käyttöön</string>
     <string name="book_details">Lisää kirjan tietoja</string>

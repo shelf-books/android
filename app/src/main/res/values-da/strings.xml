@@ -671,6 +671,8 @@
     <string name="scan_button">Scanknap i søgning</string>
     <string name="scan_button_hint">Vis kameraknappen til at scanne omslag og stregkoder.</string>
     <string name="scan_nothing">Intet fundet. Prøv igen med mere lys eller tættere på.</string>
+    <string name="find_page">Find side med kameraet</string>
+    <string name="find_page_hint">Ret kameraet mod en side i din trykte bog</string>
     <string name="online">Online</string>
     <string name="turn_on">Slå til</string>
     <string name="book_details">Flere bogdetaljer</string>

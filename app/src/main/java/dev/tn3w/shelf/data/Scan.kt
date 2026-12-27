@@ -10,6 +10,7 @@ import com.google.zxing.LuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.oned.EAN13Reader
 import com.google.zxing.qrcode.QRCodeReader
+import java.lang.Character.UnicodeScript
 import java.util.concurrent.ConcurrentHashMap
 import java.util.stream.Collectors
 import kotlin.math.PI
@@ -20,6 +21,8 @@ import kotlin.math.min
 private const val PROBED_LINES = 2
 private const val WEAK_FRAMES = 3
 private const val FINE_LINES = 3
+private const val PAGE_LINES = 12
+private const val SCRIPT_SAMPLE = 5000
 private val VOLUME_MARK = Regex("\\s*\\[\\d+/\\d+]")
 private const val SAME_LINE_OVERLAP = 0.3f
 private const val MIN_QUALITY = 3.0
@@ -55,6 +58,7 @@ class TextLine(
     val confidence: Float,
     val height: Float,
     val dots: List<Dot> = emptyList(),
+    val top: Float = 0f,
 )
 
 private class Orientation(val turned: Boolean, val flipped: Boolean)
@@ -119,7 +123,8 @@ class Reader(
     private fun line(view: View, box: LineBox, flipped: Boolean): TextLine {
         val reading = recognizer.read(view.crop(box, flipped))
         val dots = view.dots(box, reading.positions, flipped)
-        return TextLine(reading.text, reading.confidence, box.height, dots)
+        val top = if (flipped) -box.bottom else box.top
+        return TextLine(reading.text, reading.confidence, box.height, dots, top)
     }
 
     private fun quality(lines: Collection<TextLine>) = lines.sumOf { line ->
@@ -185,7 +190,8 @@ class Reader(
         return lines.map { (box, line) ->
             val repeated = dotted.any { sameRow(box, it) }
             dotted += box
-            if (repeated) TextLine(line.text, line.confidence, line.height) else line
+            if (!repeated) return@map line
+            TextLine(line.text, line.confidence, line.height, top = line.top)
         }
     }
 }
@@ -529,10 +535,10 @@ class BarcodeReader {
 
 class Look(val work: Int?, val lines: List<TextLine>, val scores: Map<Int, Double>)
 
-class Step(val work: Int?, val dots: List<Dot>)
+class Step<T>(val found: T?, val dots: List<Dot> = emptyList())
 
 interface CoverScanner {
-    fun next(frame: Gray, tapped: Boolean = false): Step
+    fun next(frame: Gray, tapped: Boolean = false): Step<Int>
 
     fun book(work: Int): Book?
 }
@@ -562,10 +568,10 @@ class Scanner(
     override fun book(work: Int) = catalogue.book(work)
         ?: others().firstNotNullOfOrNull { it.book(work) }
 
-    override fun next(frame: Gray, tapped: Boolean): Step {
+    override fun next(frame: Gray, tapped: Boolean): Step<Int> {
         val look = look(frame)
-        if (look.work != null) return Step(look.work, emptyList())
-        val work = rule.update(look.scores, tapped) ?: return Step(null, emptyList())
+        if (look.work != null) return Step(look.work)
+        val work = rule.update(look.scores, tapped) ?: return Step(null)
         return Step(work, matched(look.lines, work))
     }
 
@@ -581,4 +587,25 @@ class Scanner(
             }
         }.flatMap { it.dots }
     }
+}
+
+class PageScanner(recognizer: Recognizer, passages: List<Passage>) {
+    private val alignment = Alignment(passages)
+    private val reader = Reader(recognizer, ScanSettings(lines = PAGE_LINES))
+
+    fun next(frame: Gray): Step<Line> {
+        val lines = reader.read(frame).sortedBy { it.top }
+        val words = lines.flatMap { wordsOf(it.text) }.map { it.text }
+        return Step(alignment.find(words))
+    }
+}
+
+fun TextDocument.isLatin(): Boolean {
+    val letters = sections.asSequence().flatten()
+        .flatMap { it.text.asSequence() }
+        .filter(Char::isLetter)
+        .take(SCRIPT_SAMPLE)
+        .toList()
+    return letters.count { UnicodeScript.of(it.code) == UnicodeScript.LATIN } >
+        letters.size / 2
 }

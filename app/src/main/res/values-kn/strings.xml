@@ -670,6 +670,8 @@
     <string name="scan_button">ಹುಡುಕಾಟದಲ್ಲಿ ಸ್ಕ್ಯಾನ್ ಬಟನ್</string>
     <string name="scan_button_hint">ಮುಖಪುಟಗಳು ಮತ್ತು ಬಾರ್‌ಕೋಡ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಯಾಮೆರಾ ಬಟನ್ ತೋರಿಸಿ.</string>
     <string name="scan_nothing">ಏನೂ ಸಿಗಲಿಲ್ಲ. ಹೆಚ್ಚು ಬೆಳಕಿನಲ್ಲಿ ಅಥವಾ ಹತ್ತಿರದಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="find_page">ಕ್ಯಾಮೆರಾದಿಂದ ಪುಟ ಹುಡುಕಿ</string>
+    <string name="find_page_hint">ನಿಮ್ಮ ಮುದ್ರಿತ ಪುಸ್ತಕದ ಪುಟದ ಕಡೆಗೆ ಕ್ಯಾಮೆರಾ ಹಿಡಿಯಿರಿ</string>
     <string name="online">ಆನ್‌ಲೈನ್</string>
     <string name="turn_on">ಆನ್ ಮಾಡಿ</string>
     <string name="book_details">ಪುಸ್ತಕದ ಹೆಚ್ಚಿನ ವಿವರಗಳು</string>

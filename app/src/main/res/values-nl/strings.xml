@@ -671,6 +671,8 @@
     <string name="scan_button">Scanknop bij zoeken</string>
     <string name="scan_button_hint">Toon de cameraknop om omslagen en barcodes te scannen.</string>
     <string name="scan_nothing">Niets gevonden. Probeer het opnieuw met meer licht of van dichterbij.</string>
+    <string name="find_page">Pagina zoeken met de camera</string>
+    <string name="find_page_hint">Richt de camera op een pagina van je gedrukte boek</string>
     <string name="online">Online</string>
     <string name="turn_on">Inschakelen</string>
     <string name="book_details">Meer boekdetails</string>

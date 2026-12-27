@@ -179,6 +179,14 @@ KOReader, keep matching documents by their content.
 </details>
 
 <details>
+<summary><b>Can I switch from my printed book to the ebook or audiobook?</b></summary>
+
+Yes. Tap the camera in the search of the opened book and point it at your page. Shelf reads
+it on your phone, opens the ebook there and moves the audiobook along. This works for books
+in Latin script.
+</details>
+
+<details>
 <summary><b>Does it work on tablets?</b></summary>
 
 Yes. Wide screens show the book next to the list, and the reader shows two pages side by

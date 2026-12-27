@@ -670,6 +670,8 @@
     <string name="scan_button">തിരയലിൽ സ്കാൻ ബട്ടൺ</string>
     <string name="scan_button_hint">കവറുകളും ബാർകോഡുകളും സ്കാൻ ചെയ്യാൻ ക്യാമറ ബട്ടൺ കാണിക്കുക.</string>
     <string name="scan_nothing">ഒന്നും കണ്ടെത്തിയില്ല. കൂടുതൽ വെളിച്ചത്തിലോ അടുത്തുനിന്നോ വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="find_page">ക്യാമറ ഉപയോഗിച്ച് പേജ് കണ്ടെത്തുക</string>
+    <string name="find_page_hint">നിങ്ങളുടെ അച്ചടിച്ച പുസ്തകത്തിലെ ഒരു പേജിലേക്ക് ക്യാമറ പിടിക്കുക</string>
     <string name="online">ഓൺലൈൻ</string>
     <string name="turn_on">ഓണാക്കുക</string>
     <string name="book_details">കൂടുതൽ പുസ്തക വിവരങ്ങൾ</string>

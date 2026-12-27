@@ -671,6 +671,8 @@
     <string name="scan_button">Beolvasás gomb a keresésben</string>
     <string name="scan_button_hint">A kamera gomb megjelenítése borítók és vonalkódok beolvasásához.</string>
     <string name="scan_nothing">Nincs találat. Próbáld újra több fénnyel vagy közelebbről.</string>
+    <string name="find_page">Oldal keresése kamerával</string>
+    <string name="find_page_hint">Irányítsd a kamerát a nyomtatott könyved egyik oldalára</string>
     <string name="online">Online</string>
     <string name="turn_on">Bekapcsolás</string>
     <string name="book_details">További könyvadatok</string>

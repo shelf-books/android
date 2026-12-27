@@ -475,6 +475,11 @@ internal fun SearchPanel(
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val needle = viewModel.query.trim()
+    val canScan by produceState(false) { value = viewModel.canScanPages() }
+    val onScan = rememberScan(R.string.find_page) {
+        keyboard?.hide()
+        viewModel.scanPage()
+    }
     val searching = needle.length >= MIN_QUERY && hits.query != needle
     BackHandler(onBack = viewModel::closeSearch)
     LaunchedEffect(Unit) { if (viewModel.query.isEmpty()) focus.requestFocus() }
@@ -495,6 +500,8 @@ internal fun SearchPanel(
                     hint = stringResource(R.string.search_book),
                     modifier = Modifier.weight(1f).focusRequester(focus),
                     onSubmit = { keyboard?.hide() },
+                    onScan = onScan.takeIf { canScan },
+                    scanLabel = R.string.find_page,
                 )
             }
             Box(Modifier.fillMaxWidth().height(4.dp)) { if (searching) Meter(null) }

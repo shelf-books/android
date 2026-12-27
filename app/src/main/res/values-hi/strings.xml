@@ -670,6 +670,8 @@
     <string name="scan_button">खोज में स्कैन बटन</string>
     <string name="scan_button_hint">कवर और बारकोड स्कैन करने के लिए कैमरा बटन दिखाएँ।</string>
     <string name="scan_nothing">कुछ नहीं मिला। ज़्यादा रोशनी में या पास से फिर कोशिश करें।</string>
+    <string name="find_page">कैमरे से पेज खोजें</string>
+    <string name="find_page_hint">कैमरे को अपनी छपी हुई किताब के किसी पेज पर रखें</string>
     <string name="online">ऑनलाइन</string>
     <string name="turn_on">चालू करें</string>
     <string name="book_details">किताब की और जानकारी</string>
