@@ -65,6 +65,22 @@ class LibraryTest {
     }
 
     @Test
+    fun scannedFinishedBooksStayUndatedUntilTheyGetADate() {
+        val book = bookOf(1, "Harbour of Glass", "Mira Oldenkamp")
+        val now = System.currentTimeMillis()
+
+        val scanned = LibraryState().withPaper(book, Shelf.Read, now)
+        val rated = scanned.entries.edited(1, now) { it.copy(rating = 4) }
+        val today = millisOf(LocalDate.now())
+        val dated = rated.edited(1, now) { it.copy(finished = today) }
+
+        assertNull(scanned.entries.single().finishedOn())
+        assertNull(rated.single().finishedOn())
+        assertEquals("", parseCsv(csvOf(rated))[1][5])
+        assertEquals(LocalDate.now(), dated.single().finishedOn())
+    }
+
+    @Test
     fun paperCopyKeepsWhatIsSavedAndIsAddedOnce() {
         val ebook = Saved(
             1,
