@@ -850,6 +850,12 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun saveProgress(work: Int, progress: Progress, pagesRead: Int = 0) =
         readingStore.change { it.withProgress(work, progress, pagesRead) }
 
+    suspend fun moveTo(work: Int, progress: Progress) {
+        saveProgress(work, progress)
+        syncAudioTo(work, progress)
+        _synced.value = work to progress
+    }
+
     suspend fun isListening(work: Int) = work in reading.first().listening
 
     suspend fun ownCover(work: Int) = withContext(Dispatchers.IO) {

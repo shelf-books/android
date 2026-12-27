@@ -670,6 +670,8 @@
     <string name="scan_button">శోధనలో స్కాన్ బటన్</string>
     <string name="scan_button_hint">కవర్లు మరియు బార్‌కోడ్‌లను స్కాన్ చేయడానికి కెమెరా బటన్‌ను చూపించు.</string>
     <string name="scan_nothing">ఏమీ కనుగొనబడలేదు. మరింత వెలుతురులో లేదా దగ్గరగా మళ్లీ ప్రయత్నించండి.</string>
+    <string name="find_page">కెమెరాతో పేజీని కనుగొనండి</string>
+    <string name="find_page_hint">మీ ముద్రిత పుస్తకంలోని ఒక పేజీ వైపు కెమెరాను చూపించండి</string>
     <string name="online">ఆన్‌లైన్</string>
     <string name="turn_on">ఆన్ చేయండి</string>
     <string name="book_details">పుస్తకం మరిన్ని వివరాలు</string>

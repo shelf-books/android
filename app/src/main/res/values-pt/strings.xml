@@ -686,6 +686,8 @@
     <string name="scan_button">Botão de escanear na busca</string>
     <string name="scan_button_hint">Mostra o botão da câmera para escanear capas e códigos de barras.</string>
     <string name="scan_nothing">Nada encontrado. Tente de novo com mais luz ou mais perto.</string>
+    <string name="find_page">Encontrar página com a câmera</string>
+    <string name="find_page_hint">Aponte a câmera para uma página do seu livro impresso</string>
     <string name="online">Online</string>
     <string name="turn_on">Ativar</string>
     <string name="book_details">Mais detalhes dos livros</string>

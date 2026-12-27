@@ -337,7 +337,7 @@ class Screenshots : AppInstrumentation() {
                 continue
             }
             val step = (1..SCAN_FRAMES).firstNotNullOfOrNull {
-                scanner.next(frame, tapped = true).takeIf { it.work == scene.work }
+                scanner.next(frame, tapped = true).takeIf { it.found == scene.work }
             } ?: continue
             val marks = Marks(
                 step.dots, frame.width.toFloat(), frame.height.toFloat(),

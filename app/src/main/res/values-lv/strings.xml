@@ -686,6 +686,8 @@
     <string name="scan_button">Skenēšanas poga meklēšanā</string>
     <string name="scan_button_hint">Rādīt kameras pogu vāku un svītrkodu skenēšanai.</string>
     <string name="scan_nothing">Nekas netika atrasts. Mēģiniet vēlreiz ar vairāk gaismas vai tuvāk.</string>
+    <string name="find_page">Atrast lapu ar kameru</string>
+    <string name="find_page_hint">Pavērsiet kameru pret savas drukātās grāmatas lapu</string>
     <string name="online">Tiešsaistē</string>
     <string name="turn_on">Ieslēgt</string>
     <string name="book_details">Vairāk ziņu par grāmatu</string>

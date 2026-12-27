@@ -686,6 +686,8 @@
     <string name="scan_button">Buton de scanare în căutare</string>
     <string name="scan_button_hint">Afișează butonul camerei pentru scanarea copertelor și a codurilor de bare.</string>
     <string name="scan_nothing">Nu s-a găsit nimic. Încearcă din nou cu mai multă lumină sau mai aproape.</string>
+    <string name="find_page">Găsește pagina cu camera</string>
+    <string name="find_page_hint">Îndreaptă camera spre o pagină din cartea ta tipărită</string>
     <string name="online">Online</string>
     <string name="turn_on">Activează</string>
     <string name="book_details">Mai multe detalii</string>

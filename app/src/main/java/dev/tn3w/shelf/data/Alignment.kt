@@ -28,6 +28,8 @@ private const val UNREAD_WORD = 0.1f
 private const val EXTRA_WORD = 0.3f
 private const val MIN_WORDS = 4
 private const val MIN_SHARE = 0.3f
+private const val MIN_PAGE_WORDS = 15
+private const val MIN_PAGE_SHARE = 0.5f
 private const val NEIGHBOURHOOD = 3
 private const val USUAL_PACE = 65f
 private const val LONGEST_STEP = 20_000L
@@ -163,6 +165,14 @@ class Alignment(private val passages: List<Passage>) {
             .orEmpty()
             .map { (word, at) -> Anchor(words[at].at, heard[word].millis) }
             .let(::outermost)
+    }
+
+    fun find(printed: List<String>): Line? {
+        val start = located(printed, expected = 0) ?: return null
+        val pairs = matched(printed, start)
+        val needed = maxOf(MIN_PAGE_WORDS.toFloat(), printed.size * MIN_PAGE_SHARE)
+        if (pairs.size < needed) return null
+        return lineOf(passageAt(words[pairs.first().second].at), start = 0, end = 0)
     }
 
     private fun matched(spoken: List<String>, start: Int): List<Pair<Int, Int>> {

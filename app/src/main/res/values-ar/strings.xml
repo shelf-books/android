@@ -730,6 +730,8 @@
     <string name="scan_button">زر المسح في البحث</string>
     <string name="scan_button_hint">إظهار زر الكاميرا لمسح الأغلفة والرموز الشريطية.</string>
     <string name="scan_nothing">لم يُعثر على شيء. حاول مجددًا بإضاءة أكثر أو عن قرب.</string>
+    <string name="find_page">البحث عن الصفحة بالكاميرا</string>
+    <string name="find_page_hint">وجّه الكاميرا نحو صفحة من كتابك المطبوع</string>
     <string name="online">عبر الإنترنت</string>
     <string name="turn_on">تشغيل</string>
     <string name="book_details">مزيد من تفاصيل الكتب</string>

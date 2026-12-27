@@ -671,6 +671,8 @@
     <string name="scan_button">Skannimisnupp otsingus</string>
     <string name="scan_button_hint">Näita kaameranuppu kaante ja ribakoodide skannimiseks.</string>
     <string name="scan_nothing">Midagi ei leitud. Proovi uuesti parema valguse käes või lähemalt.</string>
+    <string name="find_page">Leia lehekülg kaameraga</string>
+    <string name="find_page_hint">Suuna kaamera oma paberraamatu leheküljele</string>
     <string name="online">Võrgus</string>
     <string name="turn_on">Lülita sisse</string>
     <string name="book_details">Rohkem raamatu andmeid</string>

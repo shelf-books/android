@@ -323,18 +323,18 @@ class OnlineBooksTest {
         val scanner = OnlineScanner(books(), now = { time }) { cover }
         val frame = Gray(64, 64, FloatArray(64 * 64))
 
-        assertNull(scanner.next(frame).work)
+        assertNull(scanner.next(frame).found)
         assertEquals(emptyList<HttpUrl>(), asked)
         val step = scanner.next(frame)
-        assertEquals(2, step.work)
+        assertEquals(2, step.found)
         assertEquals(2, step.dots.size)
         assertEquals("Salt Harbour", scanner.book(2)?.title)
         assertEquals("salt harbour mara voss", asked.single().queryParameter("q"))
 
         time += 5_000
-        assertNull(scanner.next(frame).work)
+        assertNull(scanner.next(frame).found)
         assertEquals(1, asked.size)
-        assertEquals(2, scanner.next(frame, tapped = true).work)
+        assertEquals(2, scanner.next(frame, tapped = true).found)
     }
 
     @Test

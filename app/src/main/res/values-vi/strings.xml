@@ -656,6 +656,8 @@
     <string name="scan_button">Nút quét trong tìm kiếm</string>
     <string name="scan_button_hint">Hiện nút camera để quét bìa và mã vạch.</string>
     <string name="scan_nothing">Không tìm thấy gì. Hãy thử lại với nhiều ánh sáng hơn hoặc lại gần hơn.</string>
+    <string name="find_page">Tìm trang bằng máy ảnh</string>
+    <string name="find_page_hint">Hướng máy ảnh vào một trang trong sách in của bạn</string>
     <string name="online">Trực tuyến</string>
     <string name="turn_on">Bật</string>
     <string name="book_details">Thêm chi tiết sách</string>

@@ -671,6 +671,8 @@
     <string name="scan_button">Κουμπί σάρωσης στην αναζήτηση</string>
     <string name="scan_button_hint">Εμφάνιση του κουμπιού κάμερας για σάρωση εξωφύλλων και γραμμωτών κωδικών.</string>
     <string name="scan_nothing">Δεν βρέθηκε τίποτα. Δοκιμάστε ξανά με περισσότερο φως ή πιο κοντά.</string>
+    <string name="find_page">Εύρεση σελίδας με την κάμερα</string>
+    <string name="find_page_hint">Στρέψε την κάμερα σε μια σελίδα του έντυπου βιβλίου σου</string>
     <string name="online">Σε σύνδεση</string>
     <string name="turn_on">Ενεργοποίηση</string>
     <string name="book_details">Περισσότερα στοιχεία βιβλίου</string>

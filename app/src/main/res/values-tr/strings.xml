@@ -671,6 +671,8 @@
     <string name="scan_button">Aramada tarama düğmesi</string>
     <string name="scan_button_hint">Kapakları ve barkodları taramak için kamera düğmesini göster.</string>
     <string name="scan_nothing">Hiçbir şey bulunamadı. Daha fazla ışıkla veya daha yakından tekrar deneyin.</string>
+    <string name="find_page">Sayfayı kamerayla bul</string>
+    <string name="find_page_hint">Kamerayı basılı kitabının bir sayfasına tut</string>
     <string name="online">Çevrimiçi</string>
     <string name="turn_on">Aç</string>
     <string name="book_details">Daha fazla kitap ayrıntısı</string>

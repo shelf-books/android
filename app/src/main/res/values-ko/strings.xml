@@ -656,6 +656,8 @@
     <string name="scan_button">검색에 스캔 버튼 표시</string>
     <string name="scan_button_hint">표지와 바코드를 스캔하는 카메라 버튼을 표시합니다.</string>
     <string name="scan_nothing">찾지 못했습니다. 더 밝은 곳에서 가까이 대고 다시 시도하세요.</string>
+    <string name="find_page">카메라로 페이지 찾기</string>
+    <string name="find_page_hint">종이책의 페이지를 카메라로 비추세요</string>
     <string name="online">온라인</string>
     <string name="turn_on">켜기</string>
     <string name="book_details">책 상세 정보 더 보기</string>

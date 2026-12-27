@@ -152,7 +152,8 @@ fun SearchScreen(navigator: Navigator) {
         .takeIf { query.isNotBlank() && keywords.isEmpty }
         .orEmpty()
 
-    val onScan = scan(navigator)
+    val showsScan = loadedSettings()?.scanButton != false
+    val onScan = rememberScan(R.string.scan, navigator::scan).takeIf { showsScan }
     val openBook = { opened: Book, origin: String ->
         saveQuery()
         navigator.book(opened, origin)
@@ -405,20 +406,19 @@ private fun NoResults(filtered: Boolean, onClear: () -> Unit) {
 }
 
 @Composable
-private fun scan(navigator: Navigator): (() -> Unit)? {
+internal fun rememberScan(@StringRes label: Int, onScan: () -> Unit): (() -> Unit)? {
     val context = LocalContext.current
     var denied by rememberSaveable { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(RequestPermission()) { granted ->
-        if (granted) navigator.scan() else denied = true
+        if (granted) onScan() else denied = true
     }
-    if (denied) CameraDenied { denied = false }
+    if (denied) CameraDenied(label) { denied = false }
     val manager = context.packageManager
     if (!manager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) return null
     if (!(context.applicationContext as ShelfApp).canScan) return null
-    if (loadedSettings()?.scanButton == false) return null
     return {
         if (ContextCompat.checkSelfPermission(context, CAMERA) == PERMISSION_GRANTED) {
-            navigator.scan()
+            onScan()
         } else {
             permission.launch(CAMERA)
         }
@@ -426,10 +426,10 @@ private fun scan(navigator: Navigator): (() -> Unit)? {
 }
 
 @Composable
-private fun CameraDenied(onDismiss: () -> Unit) {
+private fun CameraDenied(@StringRes label: Int, onDismiss: () -> Unit) {
     val context = LocalContext.current
     ConfirmSheet(
-        stringResource(R.string.scan),
+        stringResource(label),
         stringResource(R.string.camera_denied),
         stringResource(R.string.open_settings),
         onDismiss,
@@ -448,6 +448,7 @@ fun SearchField(
     modifier: Modifier = Modifier,
     onSubmit: () -> Unit = {},
     onScan: (() -> Unit)? = null,
+    @StringRes scanLabel: Int = R.string.scan,
 ) = Field(
     query,
     onChange,
@@ -465,7 +466,7 @@ fun SearchField(
                 onChange("")
             }
         } else if (onScan != null) {
-            val label = stringResource(R.string.scan)
+            val label = stringResource(scanLabel)
             IconAction(Icons.Rounded.CenterFocusWeak, label, onClick = onScan)
         }
     },
