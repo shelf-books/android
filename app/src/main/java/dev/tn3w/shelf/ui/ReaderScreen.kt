@@ -588,7 +588,16 @@ fun ReaderScreen(work: Int, listen: Boolean, navigator: Navigator) {
 private fun OpenedReader(state: ReaderState, opened: Opened.Ready, settings: Settings) {
     when (val document = opened.document) {
         is TextDocument -> TextReader(state, document, opened.progress, settings)
-        is PagedDocument -> PagedReader(state, document, opened.progress, settings)
+
+        is PagedDocument -> {
+            val scroll = state.scroll || opensAsStrip(document) ?: return Loading()
+            PagedReader(
+                state.copy(scroll = scroll),
+                document,
+                opened.progress,
+                settings.copy(scrollPages = scroll),
+            )
+        }
     }
 }
 

@@ -224,6 +224,32 @@ class DocumentTest {
     }
 
     @Test
+    fun comicsWithMostlyTallPagesAreStrips() {
+        val cover = ImageSize(800, 1200)
+        val tall = ImageSize(800, 15_000)
+
+        assertTrue(isStrip(listOf(cover, tall)))
+        assertTrue(isStrip(listOf(cover, null, tall, tall, tall)))
+        assertFalse(isStrip(listOf(cover, cover, cover, tall, cover)))
+        assertFalse(isStrip(listOf(null)))
+        assertFalse(isStrip(emptyList()))
+    }
+
+    @Test
+    fun pagesKeepTheirShapeAtFullWidthWithinTheLayoutLimit() {
+        assertEquals(20_250, ImageSize(800, 15_000).heightAt(1080))
+        assertEquals(1, ImageSize(5000, 1).heightAt(1080))
+        assertEquals(250_000, ImageSize(1, 60_000).heightAt(1080))
+    }
+
+    @Test
+    fun wideImagesAreSampledWithoutLosingScreenDetail() {
+        assertEquals(1, sampleSize(width = 800, shownWidth = 1080))
+        assertEquals(2, sampleSize(width = 4000, shownWidth = 1080))
+        assertEquals(4, sampleSize(width = 4320, shownWidth = 1080))
+    }
+
+    @Test
     fun mangaComicInfoTurnsPagesRightToLeft() {
         fun readsRightToLeft(manga: String) = ComicDocument(
             listOf("page1.jpg", "ComicInfo.xml"),

@@ -165,16 +165,46 @@ internal fun PagedReader(
         val spreads = remember(count, twoPages, wide) {
             spreadsOf(count, twoPages, alone = wide + COVER)
         }
-        val pager = rememberStoredPager(initial, spreads)
-        FollowSpoken(pager, spoken)
-        fun progressAt(page: Int) = progress.copy(
-            page = page,
-            pages = count,
-            rightToLeft = rightToLeft,
-            read = ((pager.pagesWith(page).last + 1f) / count).takeIf { count > 0 },
-        ).onPage()
         val width = constraints.maxWidth
         val height = constraints.maxHeight
+        val comic = (document as? ComicDocument)?.takeIf { state.scroll }
+        val sizes by pageSizes(comic, initial)
+        if (comic != null && sizes.size < minOf(count, OPENING_PAGES)) {
+            return@BoxWithConstraints Loading()
+        }
+        fun heightOf(page: Int) = sizes[page]?.heightAt(width) ?: height
+        val pager = if (comic == null) {
+            rememberStoredPager(initial, spreads)
+        } else {
+            val part = (stored.value ?: progress).onPage().offset
+            val offset = offsetOf(part, heightOf(initial))
+            rememberScrolledPages(initial, count, offset, strip = true)
+        }
+        FollowSpoken(pager, spoken)
+        fun progressAt(page: Int): Progress {
+            val place = progress.copy(
+                page = page,
+                pages = count,
+                rightToLeft = rightToLeft,
+                read = ((pager.pagesWith(page).last + 1f) / count).takeIf { count > 0 },
+            ).onPage()
+            if (pager !is ScrolledPages) return place
+            val list = pager.list
+            if (page != list.firstVisibleItemIndex) return place.copy(offset = 0)
+            val part = partOf(list.firstVisibleItemScrollOffset, heightOf(page))
+            return place.copy(offset = part)
+        }
+        if (pager is ScrolledPages) {
+            LaunchedEffect(pager) {
+                val list = pager.list
+                snapshotFlow {
+                    list.isScrollInProgress to list.firstVisibleItemScrollOffset
+                }.drop(1).collect { (moving) ->
+                    if (moving) return@collect
+                    viewModel.save(progressAt(pager.currentPage), pagesRead = 0)
+                }
+            }
+        }
         val dockPixels = with(LocalDensity.current) { docked.roundToPx() }
         val pageSize = IntSize(width, height - dockPixels)
         val annotator = rememberAnnotator(textPages, emptyList(), Offset.Zero, pager) {
@@ -222,7 +252,13 @@ internal fun PagedReader(
                 viewModel.save(progressAt(pager.currentPage), pagesRead = 0)
             },
             spoken = spoken,
+            scrollPage = ScrollPage(PaddingValues(bottom = docked)),
         ) {
+            if (comic != null && pager is ScrolledPages) {
+                val size = IntSize(width, heightOf(it.first))
+                val sliced = sizes[it.first]?.needsSlices == true
+                return@Pages StripPage(comic, it.first, size, sliced, pager.list)
+            }
             val pageZoom = if (it.first == pager.currentPage) zoom.value else Zoom()
             Box(Modifier.padding(bottom = docked)) {
                 DocumentSpread(
@@ -340,6 +376,110 @@ private fun DrawScope.glyphMarks(
 }
 
 private const val COVER = 0
+private const val OPENING_PAGES = 5
+private const val PAGE_PARTS = 10_000f
+
+internal fun partOf(offset: Int, height: Int) =
+    (offset * PAGE_PARTS / height).roundToInt()
+
+internal fun offsetOf(part: Int, height: Int) =
+    (part * height / PAGE_PARTS).roundToInt().coerceIn(0, height)
+
+@Composable
+internal fun opensAsStrip(document: PagedDocument): Boolean? {
+    if (document !is ComicDocument) return false
+    val strip by produceState<Boolean?>(null, document) {
+        value = withContext(Dispatchers.IO) { document.isStrip() }
+    }
+    return strip
+}
+
+@Composable
+private fun pageSizes(comic: ComicDocument?, opened: Int) =
+    produceState(emptyMap<Int, ImageSize?>(), comic) {
+        if (comic == null) return@produceState
+        withContext(Dispatchers.IO) {
+            List(comic.pageCount) { it }.sortedBy { abs(it - opened) }.forEach {
+                ensureActive()
+                value += it to comic.sizeOf(it)
+            }
+        }
+    }
+
+internal fun nearSlices(hidden: Int, screen: Int, height: Int, count: Int): IntRange {
+    fun sliceAt(y: Int) = (y.toLong() * count / height).toInt().coerceIn(0, count - 1)
+    return sliceAt(hidden - screen / 2)..sliceAt(hidden + screen + screen / 2)
+}
+
+private fun LazyListState.slicesOf(page: Int, height: Int, count: Int): IntRange {
+    val screen = layoutInfo.viewportSize.height
+    val shown = layoutInfo.visibleItemsInfo.firstOrNull { it.index == page }
+    val hidden = when {
+        shown != null -> -shown.offset
+        page > firstVisibleItemIndex -> -screen
+        else -> height
+    }
+    return nearSlices(hidden, screen, height, count)
+}
+
+@Composable
+private fun StripPage(
+    comic: ComicDocument,
+    index: Int,
+    size: IntSize,
+    sliced: Boolean,
+    list: LazyListState,
+) {
+    val height = with(LocalDensity.current) { size.height.toDp() }
+    val modifier = Modifier.fillMaxWidth().height(height)
+    val page by produceState<Result<PageSlices>?>(null, comic, index, sliced) {
+        if (!sliced) return@produceState
+        value = withContext(Dispatchers.IO) { runSuspendCatching { comic.slices(index) } }
+    }
+    if (!sliced || page?.isFailure == true) {
+        return DocumentPage(comic, index, size, spine = 0f, modifier)
+    }
+    val slices = page?.getOrNull() ?: return Spacer(modifier)
+    SlicedPage(comic, index, slices, size, list, modifier)
+}
+
+@Composable
+private fun SlicedPage(
+    comic: ComicDocument,
+    index: Int,
+    page: PageSlices,
+    size: IntSize,
+    list: LazyListState,
+    modifier: Modifier,
+) {
+    val images = remember(page) { mutableStateMapOf<Int, ImageBitmap>() }
+    val near by remember(page, size, list) {
+        derivedStateOf { list.slicesOf(index, size.height, page.count) }
+    }
+    LaunchedEffect(page, near) {
+        images.keys.retainAll(near.toSet())
+        (near - images.keys).forEach { slice ->
+            val image = withContext(Dispatchers.IO) {
+                runSuspendCatching { page.slice(slice, size.width) }.getOrNull()
+            }
+            image?.let { images[slice] = it.asImageBitmap() }
+        }
+    }
+    val description = stringResource(R.string.page_of, index + 1, comic.pageCount)
+    Spacer(
+        modifier.semantics { contentDescription = description }.drawBehind {
+            images.forEach { (slice, image) ->
+                val top = size.height * slice / page.count
+                val bottom = size.height * (slice + 1) / page.count
+                drawImage(
+                    image,
+                    dstOffset = IntOffset(0, top),
+                    dstSize = IntSize(size.width, bottom - top),
+                )
+            }
+        },
+    )
+}
 
 @Composable
 private fun widePages(document: PagedDocument, twoPages: Boolean, shown: Int): Set<Int>? {
