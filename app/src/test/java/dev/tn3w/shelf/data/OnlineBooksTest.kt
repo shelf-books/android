@@ -22,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
 
 private const val MISSING = """{"error":{"code":"not_found","message":"none"}}"""
 private const val TAG_LIST = """{"results":[
@@ -42,7 +43,7 @@ private fun results(books: List<String>) = """{"results":[${books.joinToString("
 class OnlineBooksTest {
     @get:Rule
     val folder = TemporaryFolder()
-    private val asked = mutableListOf<HttpUrl>()
+    private val asked = CopyOnWriteArrayList<HttpUrl>()
     private var answer: (HttpUrl) -> String? = { null }
     private var status = 404
 
