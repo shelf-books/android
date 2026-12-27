@@ -78,6 +78,7 @@ data class Saved(
     val language: String = "",
     val lentTo: String = "",
     val lentOn: Long = 0,
+    val pages: Int = 0,
 )
 
 val Saved.isLent
@@ -92,6 +93,18 @@ fun Saved.toggledFormat(toggled: BookFormat) =
 
 @Serializable
 data class PastRead(val started: Long = 0, val finished: Long)
+
+val Saved.isPaper
+    get() = BookFormat.Paper in formats
+
+val Saved.paperFraction: Float?
+    get() {
+        if (!isPaper || page == 0 || pages == 0) return null
+        return minOf(1f, page.toFloat() / pages)
+    }
+
+fun Saved.fraction(file: Progress?) =
+    listOfNotNull(file?.fraction, paperFraction).maxOrNull()
 
 internal fun pagesTurned(before: Int, after: Int) = (after - before).coerceAtLeast(0)
 

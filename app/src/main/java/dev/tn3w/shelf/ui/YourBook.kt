@@ -54,7 +54,7 @@ fun YourBookCard(
     entry: Saved,
     allLists: List<String>,
     onOpenList: (String) -> Unit,
-    onLogPage: (Int) -> Unit,
+    onLogPage: (page: Int, pages: Int) -> Unit,
     onEdit: ((Saved) -> Saved) -> Unit,
 ) {
     var loggingPage by rememberSaveable { mutableStateOf(false) }
@@ -73,6 +73,7 @@ fun YourBookCard(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (reading) RatingRow(entry, onEdit)
+        if (entry.shelf == Shelf.Reading) entry.paperFraction?.let { PaperProgress(it) }
         Writing.entries.filter { it.of(entry).isNotBlank() }.forEach {
             WrittenText(it, entry) { writing = it }
         }
@@ -87,7 +88,7 @@ fun YourBookCard(
             onLend = { lending = true },
         ) { addingList = true }
     }
-    if (loggingPage) PageSheet(entry.page, onLogPage) { loggingPage = false }
+    if (loggingPage) PageSheet(entry, onLogPage) { loggingPage = false }
     writing?.let { open ->
         WritingSheet(
             open,
@@ -109,6 +110,24 @@ fun YourBookCard(
             onDismiss = { addingList = false },
         )
     }
+}
+
+@Composable
+private fun PaperProgress(fraction: Float) =
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(percentRead(fraction), style = Look.type.label)
+        Meter(fraction)
+    }
+
+@Composable
+fun percentRead(fraction: Float) =
+    stringResource(R.string.percent_read, (fraction * 100).toInt())
+
+@Composable
+fun pageLabel(entry: Saved) = when {
+    entry.page == 0 -> stringResource(R.string.log_page)
+    entry.pages == 0 -> stringResource(R.string.page_number, entry.page)
+    else -> stringResource(R.string.page_of, entry.page, entry.pages)
 }
 
 @Composable
@@ -134,16 +153,13 @@ private fun FormatChips(
             onFormat(format)
         }
     }
-    if (BookFormat.Paper !in entry.formats || entry.shelf != Shelf.Reading) return
-    val page = entry.page.takeIf { it > 0 }
-        ?.let { stringResource(R.string.page_number, it) }
-        ?: stringResource(R.string.log_page)
-    Tag(page, icon = Icons.Rounded.Bookmark, onClick = onLogPage)
+    if (!entry.isPaper || entry.shelf != Shelf.Reading) return
+    Tag(pageLabel(entry), icon = Icons.Rounded.Bookmark, onClick = onLogPage)
 }
 
 @Composable
 private fun LendChip(entry: Saved, onLend: () -> Unit) {
-    if (!entry.isLent && BookFormat.Paper !in entry.formats) return
+    if (!entry.isLent && !entry.isPaper) return
     val label = entry.lentTo.ifEmpty { null }
         ?.let { stringResource(R.string.lent_to, it) }
         ?: stringResource(R.string.lend)
@@ -178,16 +194,55 @@ private fun LendSheet(
 }
 
 @Composable
-private fun PageSheet(page: Int, onLog: (Int) -> Unit, onDismiss: () -> Unit) =
-    PromptSheet(
-        stringResource(R.string.current_page),
-        page.takeIf { it > 0 }?.toString().orEmpty(),
-        onDismiss,
-        text = stringResource(R.string.log_page_hint),
-        keyboard = KeyboardOptions(keyboardType = KeyboardType.Number),
-        clean = { it.filter(Char::isDigit).take(5) },
-        valid = { it.isNotEmpty() },
-    ) { onLog(it.toInt()) }
+private fun PageSheet(
+    entry: Saved,
+    onLog: (page: Int, pages: Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var pageText by rememberSaveable { mutableStateOf(numberText(entry.page)) }
+    var pagesText by rememberSaveable { mutableStateOf(numberText(entry.pages)) }
+    val page = pageText.toIntOrNull() ?: 0
+    val pages = pagesText.toIntOrNull() ?: 0
+    val valid = pages == 0 || page <= pages
+    val keyboard = KeyboardOptions(keyboardType = KeyboardType.Number)
+    val focus = remember { FocusRequester() }
+    fun save() {
+        if (!valid) return
+        onDismiss()
+        onLog(page, pages)
+    }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    Sheet(onDismiss, stringResource(R.string.log_page)) {
+        Hint(stringResource(R.string.log_page_hint))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Field(
+                pageText,
+                { pageText = digits(it) },
+                Modifier.weight(1f).focusRequester(focus),
+                label = stringResource(R.string.current_page),
+                invalid = !valid,
+                keyboard = keyboard,
+                onDone = ::save,
+            )
+            Field(
+                pagesText,
+                { pagesText = digits(it) },
+                Modifier.weight(1f),
+                label = stringResource(R.string.pages_metric),
+                invalid = !valid,
+                keyboard = keyboard,
+                onDone = ::save,
+            )
+        }
+        ConfirmButtons(
+            stringResource(R.string.save), onDismiss, enabled = valid, onConfirm = ::save,
+        )
+    }
+}
+
+private fun numberText(number: Int) = if (number > 0) "$number" else ""
+
+private fun digits(text: String) = text.filter(Char::isDigit).take(5)
 
 @Composable
 private fun YourChips(

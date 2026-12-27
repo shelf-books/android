@@ -267,6 +267,17 @@ class TextTest {
     }
 
     @Test
+    fun pageCountsImportAndExport() {
+        val goodreads = "Title,Number of Pages\nThe Quiet Fen,320\nNight Ferry,\nLow,-3"
+        assertEquals(listOf(320, 0, 0), csvBooks(goodreads).map { it.pages })
+        val entries = listOf(
+            Saved(1, Shelf.Reading, 0, "The Quiet Fen", pages = 320),
+            Saved(2, Shelf.Reading, 0, "Night Ferry"),
+        )
+        assertEquals(listOf(320, 0), csvBooks(csvOf(entries)).map { it.pages })
+    }
+
+    @Test
     fun exportKeepsReviewNotesAndLists() {
         val entry = Saved(
             1, Shelf.Read, millis("2023-04-05"), "T", "A",

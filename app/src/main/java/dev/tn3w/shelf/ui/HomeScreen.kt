@@ -211,7 +211,7 @@ private fun ContinueReading(
             key = { reading[it].work },
         ) { page ->
             val entry = reading[page]
-            ContinueCard(entry.toBook(), progress[entry.work]?.fraction) { onOpen(entry) }
+            ContinueCard(entry, entry.fraction(progress[entry.work])) { onOpen(entry) }
         }
         if (reading.size > 1) PageDots(reading.size, pager.currentPage)
     }
@@ -228,7 +228,8 @@ private fun PageDots(count: Int, current: Int) {
 }
 
 @Composable
-private fun ContinueCard(book: Book, progress: Float?, onOpen: () -> Unit) {
+private fun ContinueCard(entry: Saved, progress: Float?, onOpen: () -> Unit) {
+    val book = entry.toBook()
     CoverTheme(coverTone(book)) {
         val colors = Look.colors
         val backdrop = Brush.linearGradient(listOf(colors.glow, colors.raised))
@@ -261,11 +262,13 @@ private fun ContinueCard(book: Book, progress: Float?, onOpen: () -> Unit) {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                val label = progress?.let {
-                    stringResource(R.string.percent_read, (it * 100).toInt())
-                } ?: stringResource(R.string.import_to_start)
+                val label = when {
+                    progress != null -> percentRead(progress)
+                    entry.isPaper -> pageLabel(entry)
+                    else -> stringResource(R.string.import_to_start)
+                }
                 Text(label, Modifier.padding(vertical = 8.dp), style = Look.type.label)
-                Meter(progress ?: 0f)
+                progress?.let { Meter(it) }
             }
         }
     }

@@ -796,9 +796,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         it.copy(entries = it.entries.edited(work, System.currentTimeMillis(), change))
     }
 
-    suspend fun logPage(work: Int, page: Int) {
+    suspend fun logPage(work: Int, page: Int, pages: Int) {
         val before = entryOf(work)?.page ?: return
-        edit(work) { it.copy(page = page) }
+        edit(work) { it.copy(page = page, pages = pages) }
         val turned = pagesTurned(before, page)
         if (turned > 0) addPagesRead(turned)
     }
@@ -835,6 +835,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
                         review = row.review,
                         notes = row.notes,
                         lists = row.lists,
+                        pages = row.pages,
                     )
             }
         }
