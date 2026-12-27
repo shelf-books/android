@@ -50,6 +50,15 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
             val read = saved.filter { it.isRead }.map { it.work }
             startedSeries(seriesAmong(read), saved, hidden)
         }
+    val nextBooks = bookState(
+        combine(
+            library.saved,
+            combine(library.progress, library.audiobooks, ::readableWorks)
+                .distinctUntilChanged(),
+            dates(),
+            ::Triple,
+        ),
+    ) { (saved, readable, day) -> nextBooks(saved, readable, day) }
     val lastRead = library.lastRead.asState()
     val files = combine(library.progress, library.audiobooks, ::filesByFormat).asState()
     val words = library.words.asState()
@@ -109,6 +118,8 @@ fun LibraryScreen(navigator: Navigator) {
     val sort = settings?.librarySort ?: LibrarySort.Added
     val listView = settings?.libraryList == true
     val series by viewModel.series.collectAsStateWithLifecycle()
+    val nextBooks by viewModel.nextBooks.collectAsStateWithLifecycle()
+    var nextTurn by rememberSaveable { mutableIntStateOf(0) }
     val words by viewModel.words.collectAsStateWithLifecycle()
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val lastRead by viewModel.lastRead.collectAsStateWithLifecycle()
@@ -179,12 +190,21 @@ fun LibraryScreen(navigator: Navigator) {
                 }
             }
         }
-        val filtering = query.isNotBlank() || shelf != null || tag != null ||
-            onlyReadable || onlyLent || language != null || format != null
+        val narrowed = query.isNotBlank() || tag != null || onlyReadable || onlyLent ||
+            language != null || format != null
+        val filtering = narrowed || shelf != null
         val started = series.orEmpty()
-        val showRows = !filtering && (lists.isNotEmpty() || started.isNotEmpty())
+        val choices = nextBooks.orEmpty().takeIf { shelf == Shelf.Want && !narrowed }
+            .orEmpty()
+        val showRows = choices.isNotEmpty() ||
+            (!filtering && (lists.isNotEmpty() || started.isNotEmpty()))
         val rows = @Composable {
             Column {
+                if (choices.isNotEmpty()) {
+                    val shownBooks = choices[nextTurn % choices.size]
+                    NextBooks(shownBooks, navigator, selection) { nextTurn++ }
+                    return@Column
+                }
                 if (lists.isNotEmpty()) ListsRow(lists, navigator::list)
                 if (started.isNotEmpty()) SeriesRow(started, navigator::series)
             }
@@ -195,8 +215,15 @@ fun LibraryScreen(navigator: Navigator) {
             val text = stringResource(R.string.no_results)
             EmptyState(Icons.Rounded.CollectionsBookmark, text)
         }
+        val grid = rememberLazyGridState()
+        // The grid holds on to its first book, so rows added above would stay out of sight.
+        SideEffect {
+            val isAtTop =
+                grid.firstVisibleItemIndex == 0 && grid.firstVisibleItemScrollOffset == 0
+            if (isAtTop) grid.requestScrollToItem(0)
+        }
         if (listView) {
-            LibraryList(shown.orEmpty(), navigator, selection) {
+            LibraryList(shown.orEmpty(), navigator, selection, grid) {
                 if (showRows) fullWidth(rows)
             }
         } else {
@@ -207,6 +234,7 @@ fun LibraryScreen(navigator: Navigator) {
                 selection,
                 header = { if (showRows) fullBleed(rows) },
                 curated = false,
+                state = grid,
             )
         }
     }
@@ -247,6 +275,43 @@ fun LibraryScreen(navigator: Navigator) {
         onList = { chosen -> viewModel.updateSettings { it.copy(libraryList = chosen) } },
         onDismiss = { options = false },
     )
+}
+
+@Composable
+private fun NextBooks(
+    books: List<NextBook>,
+    navigator: Navigator,
+    selection: Selection,
+    onOthers: () -> Unit,
+) {
+    val others = stringResource(R.string.other_books)
+    SectionHeader(stringResource(R.string.for_you), onMore = onOthers, more = others)
+    books.forEach {
+        BookListItem(
+            it.saved.toBook(),
+            "next",
+            detail = reasonText(it),
+            selection = selection,
+            onOpen = navigator::book,
+        )
+    }
+    Spacer(Modifier.height(18.dp))
+}
+
+@Composable
+private fun reasonText(book: NextBook) = when (book.reason) {
+    Reason.Series -> stringResource(R.string.next_in_series)
+
+    Reason.Author -> stringResource(R.string.more_by, book.saved.author)
+
+    Reason.Similar -> stringResource(R.string.because_you_read, mainTitle(book.loved))
+
+    Reason.Ready -> stringResource(R.string.ready_to_read)
+
+    Reason.Waiting -> listOfNotNull(
+        stringResource(R.string.in_library),
+        book.saved.addedOn()?.let { dateLabel(it) },
+    ).joinToString(" · ")
 }
 
 @Composable
@@ -339,10 +404,12 @@ private fun LibraryList(
     entries: List<Saved>,
     navigator: Navigator,
     selection: Selection,
+    state: LazyGridState,
     header: LazyGridScope.() -> Unit = {},
 ) {
     LazyVerticalGrid(
         GridCells.Adaptive(ListColumnWidth),
+        state = state,
         contentPadding = PaddingValues(top = 8.dp, bottom = bottomSpace()),
     ) {
         header()

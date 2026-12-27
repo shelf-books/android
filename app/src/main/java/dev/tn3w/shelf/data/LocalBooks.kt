@@ -108,6 +108,13 @@ class LocalBooks(
         .distinct()
         .map { SeriesBooks(it.name, catalogue.books(it.members)) }
 
+    override fun volumesBefore(work: Int): List<Int> {
+        val source = catalogueOf(work) ?: return emptyList()
+        val members = source.series(work)?.members.orEmpty()
+        if (work !in members) return emptyList()
+        return members.takeWhile { it != work }.filter { source.locate(it) != null }
+    }
+
     override suspend fun moreByAuthor(author: Author, page: Int) = emptyList<Book>()
 
     override suspend fun author(author: Author): AuthorPage {

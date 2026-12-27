@@ -93,6 +93,38 @@ class RecommendTest {
         assertEquals(listOf(2, 3), series)
     }
 
+    private fun offered(vararg saved: Saved) = recommender.rows(saved.toList(), seed = 7)
+        .flatMap { row -> row.books.map { it.work } }
+
+    private fun volume(work: Int, shelf: Shelf, at: Long, rating: Int = 0) =
+        Saved(work, shelf, at, rating = rating)
+
+    @Test
+    fun givenUpSeriesIsNotContinued() {
+        val liked = volume(1, Shelf.Read, 1, rating = 5)
+        assertTrue(3 !in offered(liked, volume(2, Shelf.Abandoned, 2)))
+        assertTrue(3 !in offered(liked, volume(2, Shelf.Read, 2, rating = 1)))
+        assertTrue(2 !in offered(volume(1, Shelf.Abandoned, 1), volume(3, Shelf.Want, 2)))
+    }
+
+    @Test
+    fun seriesTakenUpAgainIsContinued() {
+        val dropped = volume(1, Shelf.Abandoned, 2)
+        assertTrue(3 in offered(dropped, volume(2, Shelf.Read, 3)))
+        assertTrue(3 in offered(dropped, volume(2, Shelf.Reading, 1)))
+        assertTrue(3 !in offered(dropped, volume(2, Shelf.Read, 1)))
+        val reread = dropped.copy(pastReads = listOf(PastRead(1, 2)))
+        assertTrue(2 in offered(reread))
+    }
+
+    @Test
+    fun laterVolumeDecidesWithoutFinishDates() {
+        fun undated(work: Int, rating: Int) =
+            volume(work, Shelf.Read, 1, rating).copy(finished = UNKNOWN_DATE)
+        assertTrue(3 !in offered(undated(2, 1), undated(1, 5)))
+        assertTrue(3 in offered(undated(2, 5), undated(1, 1)))
+    }
+
     @Test
     fun sameSeedSameRows() {
         assertEquals(rows().works(), rows().works())

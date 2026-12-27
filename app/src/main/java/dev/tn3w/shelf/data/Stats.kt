@@ -139,6 +139,8 @@ fun Saved.finishedOn(zone: ZoneId = ZoneId.systemDefault()) =
 fun Saved.startedOn(zone: ZoneId = ZoneId.systemDefault()) =
     if (shelf == Shelf.Want) null else dayOf(started, zone)
 
+fun Saved.addedOn() = dayOf(since, ZoneId.systemDefault())
+
 fun Saved.lentDay() = dayOf(lentOn, ZoneId.systemDefault())
 
 fun Saved.daysToFinish(zone: ZoneId = ZoneId.systemDefault()): Int? {

@@ -151,6 +151,8 @@ sealed interface Books {
 
     suspend fun seriesAmong(works: Collection<Int>): List<SeriesBooks>
 
+    fun volumesBefore(work: Int): List<Int>
+
     suspend fun author(author: Author): AuthorPage
 
     suspend fun moreByAuthor(author: Author, page: Int): List<Book>

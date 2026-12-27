@@ -282,6 +282,20 @@ class OnlineBooksTest {
     }
 
     @Test
+    fun openedVolumesKnowTheOnesBeforeThem() = runBlocking {
+        fun volume(id: Int, previous: Int?) = book(id).dropLast(1) +
+            ""","series":{"id":9,"name":"Saltwind","position":$id,"previous":$previous}}"""
+        answering("/works/2" to volume(2, 1), "/works/3" to volume(3, 2))
+        api.work(3, "en")
+        assertEquals(listOf(2), books().volumesBefore(3))
+        api.work(2, "en")
+        val requests = asked.size
+        assertEquals(listOf(1, 2), books().volumesBefore(3))
+        assertEquals(emptyList<Int>(), books().volumesBefore(7))
+        assertEquals(requests, asked.size)
+    }
+
+    @Test
     fun requestsGoToTheChosenAddress() = runBlocking {
         answer = { book(5) }
         api.address = Settings(bookApiUrl = "https://books.test/own/route").bookApi()

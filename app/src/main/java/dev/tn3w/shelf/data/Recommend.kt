@@ -25,7 +25,7 @@ private val SHELF_WEIGHT =
 private val FORM_TAGS = setOf("fiction", "nonfiction")
 internal val AUDIENCE_TAGS =
     setOf("picture-book", "childrens", "middle-grade", "young-adult")
-private val BROAD_TAGS = FORM_TAGS + AUDIENCE_TAGS
+internal val BROAD_TAGS = FORM_TAGS + AUDIENCE_TAGS
 
 internal fun isFiction(slugs: Set<String>) = "fiction" in slugs || "nonfiction" !in slugs
 
@@ -216,6 +216,15 @@ class HomeRow(
         ).joinToString("-")
 }
 
+// Volumes come in reading order, which decides between those without a finish date.
+internal fun isGivenUp(volumes: List<Saved>): Boolean {
+    if (volumes.any { it.shelf == Shelf.Reading }) return false
+    val latest = volumes.filter { it.shelf != Shelf.Want }
+        .sortedBy { it.finishedAt }
+        .lastOrNull() ?: return false
+    return !latest.isRead || latest.rating in 1..DISLIKED_STARS
+}
+
 private fun titleKey(book: Book): TitleKey {
     val tokens = tokenize(mainTitle(book.title))
     val trimmed = if (tokens.firstOrNull() in ARTICLES) tokens.drop(1) else tokens
@@ -375,13 +384,20 @@ class Recommender(
         return Profile(
             seen = sources.map { titleKey(it.book) }.toSet(),
             library = saved,
-            hidden = hidden,
+            hidden = hidden + givenUpVolumes(entries),
             librarySeries = saved.mapNotNull { catalogue.series(it)?.name }.toSet(),
             clusters = cluster(sources),
             authors = authorAffinity(sources),
             dislikes = dislikesOf(entries),
         )
     }
+
+    private fun givenUpVolumes(entries: List<Saved>) = entries
+        .groupBy { catalogue.series(it.work)?.members.orEmpty() }
+        .filter { (members, saved) ->
+            isGivenUp(saved.sortedBy { members.indexOf(it.work) })
+        }
+        .flatMap { (members) -> members }
 
     private fun dislikesOf(entries: List<Saved>): Dislikes {
         val books = entries
@@ -1026,7 +1042,7 @@ class Recommender(
         size: Int = 12,
     ): List<HomeRow> {
         val profile = buildProfile(entries, hidden)
-        val unavailable = hidden + profile.library
+        val unavailable = profile.hidden + profile.library
         val taken = profile.seen.toMutableSet()
         if (profile.clusters.isEmpty()) return starterRows(size, unavailable, taken)
         val random = Random(seed)
