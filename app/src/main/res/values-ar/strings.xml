@@ -29,6 +29,13 @@
     <string name="watch_folder_row">مجلد الاستيراد</string>
     <string name="koreader_sync">المزامنة مع KOReader</string>
     <string name="koreader_sync_hint">تابع ملف الكتاب نفسه من حيث توقفت في KOReader، والعكس. يعمل مع EPUB وPDF والقصص المصورة. لا يُرسل إلى الخادم الذي تختاره سوى المجموع الاختباري للملف وموضع قراءتك. سجّل الدخول كما في KOReader.</string>
+    <string name="connect_computer">توصيل حاسوب</string>
+    <string name="scan_code">مسح الرمز</string>
+    <string name="pairing_code">الرمز الظاهر على الحاسوب</string>
+    <string name="pairing_code_wrong">هذا الرمز خاطئ أو انتهت صلاحيته.</string>
+    <string name="clock_wrong">تحقق من التاريخ والوقت على الجهازين.</string>
+    <string name="device_connected">متصل</string>
+    <string name="sync_credit">تتصل أجهزتك ببعضها مباشرة. وللعثور على بعضها تستخدم iroh والمُرحِّلات العامة المجانية من n0. وإذا تعذر الاتصال المباشر، يمرر مُرحِّل البيانات المشفرة. وهو يرى عناوين الشبكة، ولا يرى كتبك أبدًا.</string>
     <string name="scan_folder_now">فحص المجلد الآن</string>
     <string name="watch_imported">الكتب الجديدة من المجلد المُراقَب أصبحت في مكتبتك</string>
     <string name="born">مواليد %d</string>

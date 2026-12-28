@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Importmap</string>
     <string name="koreader_sync">KOReader-synchronisatie</string>
     <string name="koreader_sync_hint">Lees hetzelfde boekbestand verder waar je in KOReader stopte, en andersom. Werkt met EPUB, PDF en strips. Alleen een controlegetal van het bestand en je positie gaan naar de server die je kiest. Log in zoals in KOReader.</string>
+    <string name="connect_computer">Computer verbinden</string>
+    <string name="scan_code">Code scannen</string>
+    <string name="pairing_code">Code op de computer</string>
+    <string name="pairing_code_wrong">Deze code is onjuist of verlopen.</string>
+    <string name="clock_wrong">Controleer de datum en tijd op beide apparaten.</string>
+    <string name="device_connected">Verbonden</string>
+    <string name="sync_credit">Je apparaten maken rechtstreeks verbinding. Om elkaar te vinden gebruiken ze iroh en de gratis openbare relays van n0. Als er geen directe weg is, geeft een relay de versleutelde gegevens door. Die ziet netwerkadressen, nooit je boeken.</string>
     <string name="scan_folder_now">Map nu scannen</string>
     <string name="watch_imported">Nieuwe boeken uit je gevolgde map staan in je bibliotheek</string>
     <string name="born">Geboren %d</string>

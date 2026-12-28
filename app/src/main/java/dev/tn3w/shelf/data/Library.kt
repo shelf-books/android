@@ -104,6 +104,7 @@ data class Bookmark(
     val offset: Int = 0,
     val page: Int = 0,
     val excerpt: String = "",
+    val id: String = "",
 ) {
     fun placedIn(document: TextDocument) =
         if (document.paged && section != page) copy(section = page, offset = 0) else this
@@ -165,7 +166,7 @@ data class LibraryState(
 @Serializable
 data class ChosenCover(val image: String = "", val time: Long = 0)
 
-private fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
+internal fun coverName(work: Int, cover: Int) = "$work-cover-$cover"
 
 internal fun isCover(image: String) = BOOK_FILE.matches(image) || isCoverAddress(image)
 
@@ -1103,6 +1104,44 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             it.withProgress(work, to, 0).copy(synced = it.synced + (work to to))
         }
         if (from.place != to.place && progressOf(work) == to) _synced.value = work to to
+    }
+
+    internal val exchanged = object : SyncedLibrary {
+        override val edits = combine(state, reading, ::Pair)
+
+        override fun bookFile(name: String) = this@Library.bookFile(name)
+
+        override suspend fun exchange(change: (LibraryState, ReadingState) -> SyncState) {
+            while (true) {
+                val library = libraryStore.read()
+                val reading = readingStore.read()
+                val next = change(library, reading)
+                if (!replace(library to reading, next)) continue
+                val moved = next.reading.progress.filter { (work, progress) ->
+                    reading.progress[work]?.let { it.place != progress.place } == true
+                }
+                val opened =
+                    moved.maxByOrNull { next.reading.edited[it.key] ?: 0 } ?: return
+                _synced.value = opened.toPair()
+                return
+            }
+        }
+    }
+
+    /** False if something else was changed in the meantime. */
+    private suspend fun replace(
+        known: Pair<LibraryState, ReadingState>,
+        next: SyncState,
+    ): Boolean {
+        var isReplaced = false
+        libraryStore.change { library ->
+            readingStore.change { reading ->
+                isReplaced = library to reading == known
+                if (isReplaced) next.reading else reading
+            }
+            if (isReplaced) next.library else library
+        }
+        return isReplaced
     }
 
     fun consumeSynced() {

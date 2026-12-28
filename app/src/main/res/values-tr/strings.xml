@@ -30,6 +30,13 @@
     <string name="watch_folder_row">İçe aktarma klasörü</string>
     <string name="koreader_sync">KOReader eşitlemesi</string>
     <string name="koreader_sync_hint">Aynı kitap dosyasına KOReader\'da kaldığın yerden devam et, tersi de geçerli. EPUB, PDF ve çizgi romanlarla çalışır. Seçtiğin sunucuya yalnızca dosyanın sağlama toplamı ve konumun gönderilir. KOReader\'daki gibi oturum aç.</string>
+    <string name="connect_computer">Bilgisayar bağla</string>
+    <string name="scan_code">Kodu tara</string>
+    <string name="pairing_code">Bilgisayarda gösterilen kod</string>
+    <string name="pairing_code_wrong">Bu kod yanlış veya süresi dolmuş.</string>
+    <string name="clock_wrong">Her iki cihazda da tarihi ve saati kontrol et.</string>
+    <string name="device_connected">Bağlı</string>
+    <string name="sync_credit">Cihazların doğrudan bağlanır. Birbirlerini bulmak için iroh ve n0\'ın ücretsiz herkese açık aktarıcılarını kullanırlar. Doğrudan bir yol yoksa şifreli verileri bir aktarıcı iletir. Aktarıcı ağ adreslerini görür, kitaplarını asla görmez.</string>
     <string name="scan_folder_now">Klasörü şimdi tara</string>
     <string name="watch_imported">İzlenen klasördeki yeni kitaplar kitaplığında</string>
     <string name="born">Doğum %d</string>

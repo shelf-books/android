@@ -28,6 +28,13 @@
     <string name="watch_folder_row">Carpeta de importación</string>
     <string name="koreader_sync">Sincronización con KOReader</string>
     <string name="koreader_sync_hint">Continúa el mismo archivo donde lo dejaste en KOReader, y al revés. Para EPUB, PDF y cómics. Solo se envían una suma de verificación del archivo y tu posición, al servidor que elijas. Inicia sesión como en KOReader.</string>
+    <string name="connect_computer">Conectar un ordenador</string>
+    <string name="scan_code">Escanear código</string>
+    <string name="pairing_code">Código que muestra el ordenador</string>
+    <string name="pairing_code_wrong">Este código es incorrecto o ha caducado.</string>
+    <string name="clock_wrong">Comprueba la fecha y la hora de ambos dispositivos.</string>
+    <string name="device_connected">Conectado</string>
+    <string name="sync_credit">Tus dispositivos se conectan directamente. Para encontrarse usan iroh y los relés públicos gratuitos de n0. Si no hay una vía directa, un relé transmite los datos cifrados. Ve direcciones de red, nunca tus libros.</string>
     <string name="scan_folder_now">Buscar en la carpeta ahora</string>
     <string name="watch_imported">Los libros nuevos de tu carpeta vigilada ya están en tu biblioteca</string>
     <string name="born">Nació en %d</string>

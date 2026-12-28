@@ -289,6 +289,23 @@ internal fun PageScan(viewModel: ReaderViewModel) {
 }
 
 @Composable
+internal fun PairingScan(onBack: () -> Unit, onFound: (String) -> Unit) {
+    val haptics = LocalHapticFeedback.current
+    val reader = remember { BarcodeReader() }
+    var hint by remember { mutableIntStateOf(R.string.pairing_code) }
+    BackHandler(onBack = onBack)
+    CameraFrame(hint, onBack) {
+        CameraPreview(
+            analyze = { frame, _ -> Step(reader.pairingCode(frame)) },
+            onFailed = { hint = it },
+        ) { code, _, _ ->
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            onFound(code)
+        }
+    }
+}
+
+@Composable
 private fun CameraFrame(
     @StringRes hint: Int?,
     onBack: () -> Unit,

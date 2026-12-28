@@ -4,6 +4,7 @@
 import groovy.json.JsonSlurper
 import java.net.URI
 import java.security.MessageDigest
+import javax.inject.Inject
 
 // The Android plugin and lint bring versions with known vulnerabilities.
 buildscript {
@@ -206,7 +207,69 @@ fun catalogueTask(taskName: String, packs: String) =
 val catalogueAssets = catalogueTask("downloadCatalogue", bundledPacks)
 val manifestAssets = catalogueTask("downloadManifest", "")
 
+abstract class BuildSync : DefaultTask() {
+    @get:Inject
+    abstract val exec: ExecOperations
+
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val source: DirectoryProperty
+
+    @get:Internal
+    abstract val ndk: DirectoryProperty
+
+    @get:Input
+    abstract val ndkVersion: Property<String>
+
+    @get:Input
+    abstract val minSdk: Property<Int>
+
+    @get:Internal
+    abstract val cache: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun build() = RUST_TARGETS.forEach { (abi, target) -> build(abi, target) }
+
+    private fun build(abi: String, target: String) {
+        val tools = ndk.get().dir("toolchains/llvm/prebuilt/linux-x86_64/bin").asFile
+        val compiler = target.replace("armv7", "armv7a") + "${minSdk.get()}-clang"
+        val name = target.replace('-', '_')
+        exec.exec {
+            workingDir = source.get().asFile
+            environment("CARGO_TARGET_DIR", cache.get().asFile.path)
+            environment("CARGO_TARGET_${name.uppercase()}_LINKER", "$tools/$compiler")
+            environment("CC_$name", "$tools/$compiler")
+            environment("AR_$name", "$tools/llvm-ar")
+            commandLine("cargo", "build", "--release", "--locked", "--target", target)
+        }
+        val library = cache.file("$target/release/libshelfsync.so").get().asFile
+        library.copyTo(output.file("$abi/${library.name}").get().asFile, overwrite = true)
+    }
+
+    private companion object {
+        val RUST_TARGETS = mapOf(
+            "arm64-v8a" to "aarch64-linux-android",
+            "armeabi-v7a" to "armv7-linux-androideabi",
+            "x86_64" to "x86_64-linux-android",
+            "x86" to "i686-linux-android",
+        )
+    }
+}
+
+val syncLibrary = tasks.register<BuildSync>("buildSync") {
+    source = layout.projectDirectory.dir("src/main/rust")
+    ndk = androidComponents.sdkComponents.ndkDirectory
+    ndkVersion = android.ndkVersion
+    minSdk = android.defaultConfig.minSdk
+    cache = layout.buildDirectory.dir("rust")
+    output = layout.buildDirectory.dir("generated/buildSync")
+}
+
 androidComponents.onVariants { variant ->
+    variant.sources.jniLibs?.addGeneratedSourceDirectory(syncLibrary, BuildSync::output)
     val distribution = distributions.getValue(variant.flavorName.orEmpty())
     val task = if (distribution.catalogue) catalogueAssets else manifestAssets
     variant.sources.assets?.addGeneratedSourceDirectory(task, DownloadCatalogue::output)

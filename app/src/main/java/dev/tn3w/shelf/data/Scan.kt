@@ -525,12 +525,17 @@ private class GraySource(private val frame: Gray, private val quarterTurns: Int 
 class BarcodeReader {
     private val readers = listOf(EAN13Reader(), QRCodeReader())
 
-    fun isbn(frame: Gray): String? {
+    fun isbn(frame: Gray) =
+        textIn(frame)?.let(ISBN_IN_TEXT::find)?.value?.let(::normalizedIsbn)
+
+    fun pairingCode(frame: Gray) =
+        textIn(frame)?.takeIf { it.startsWith(PAIRING_LINK) }?.let(::pairingCodeIn)
+
+    private fun textIn(frame: Gray): String? {
         val bitmap = BinaryBitmap(HybridBinarizer(GraySource(frame)))
-        val text = readers.firstNotNullOfOrNull {
+        return readers.firstNotNullOfOrNull {
             runCatching { it.decode(bitmap, BARCODE_HINTS).text }.getOrNull()
         }
-        return text?.let(ISBN_IN_TEXT::find)?.value?.let(::normalizedIsbn)
     }
 }
 

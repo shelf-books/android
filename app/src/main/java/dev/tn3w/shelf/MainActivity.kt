@@ -98,6 +98,8 @@ data class SimilarRoute(val kind: SimilarKind, val ids: List<Int>, val name: Str
 
 @Serializable object ScanRoute
 
+@Serializable object DevicesRoute
+
 @Serializable object StatsRoute
 
 @Serializable object NotesRoute
@@ -168,6 +170,8 @@ class Navigator(
 
     fun scan() = controller.navigate(ScanRoute) { launchSingleTop = true }
 
+    fun devices() = controller.navigate(DevicesRoute) { launchSingleTop = true }
+
     fun search() = controller.navigate(SearchRoute) { launchSingleTop = true }
 
     fun stats() = controller.navigate(StatsRoute) { launchSingleTop = true }
@@ -222,6 +226,7 @@ private fun openedFile(intent: Intent): Uri? = when (intent.action) {
 class MainViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val settings = library.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val openedWork = app.openedWork
+    val pairingCode = app.pairingCode
     val installConfirmation = app.installConfirmation
     val messages = app.messages
     val narrator = app.narrator
@@ -328,6 +333,8 @@ class MainActivity : ComponentActivity() {
         if (intent.action == OPEN_PLAYER) viewModel.playerRequested = true
         val work = intent.getIntExtra(EXTRA_WORK, 0)
         if (intent.action == OPEN_BOOK) viewModel.openWork(work)
+        val pairingCode = pairingCodeIn(intent.dataString.orEmpty())
+        if (pairingCode != null) return viewModel.pairingCode.update { pairingCode }
         openedFile(intent)?.let(viewModel::openFile)
     }
 
@@ -336,6 +343,7 @@ class MainActivity : ComponentActivity() {
         with(application as ShelfApp) {
             importFromFolder()
             syncFromFolder()
+            startSync()
             syncWithKoreader()
         }
     }
@@ -344,6 +352,7 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         with(application as ShelfApp) {
             backUp()
+            stopSync()
             syncWithKoreader()
         }
     }
@@ -378,6 +387,12 @@ private fun OpenFile(viewModel: MainViewModel, navigator: Navigator) {
 }
 
 @Composable
+private fun OpenPairing(viewModel: MainViewModel, navigator: Navigator) {
+    val code by viewModel.pairingCode.collectAsStateWithLifecycle()
+    LaunchedEffect(code) { if (code != null) navigator.devices() }
+}
+
+@Composable
 private fun ConfirmInstall(viewModel: MainViewModel) {
     val context = LocalContext.current
     val confirmation by viewModel.installConfirmation
@@ -396,7 +411,7 @@ private fun UpdatePrompt(viewModel: MainViewModel) {
 }
 
 private val FULL_SCREEN =
-    listOf(ReaderRoute::class, ScanRoute::class, WrappedRoute::class)
+    listOf(ReaderRoute::class, ScanRoute::class, DevicesRoute::class, WrappedRoute::class)
 
 private fun NavBackStackEntry.isReading() = FULL_SCREEN.any { destination.hasRoute(it) }
 
@@ -472,6 +487,7 @@ private fun ShelfNavigation(settings: Settings, viewModel: MainViewModel) {
 
     UpdatePrompt(viewModel)
     OpenFile(viewModel, navigator)
+    OpenPairing(viewModel, navigator)
     ConfirmInstall(viewModel)
     SupportPrompt(saved, settings) {
         viewModel.updateSettings { it.copy(supportAsked = true) }
@@ -677,6 +693,7 @@ private fun Routes(controller: NavHostController, navigator: Navigator) {
             ReaderScreen(route.work, route.listen, navigator)
         }
         screen<ScanRoute> { ScanScreen(navigator) }
+        screen<DevicesRoute> { DevicesScreen(navigator) }
         screen<StatsRoute>(scrim = true) { Readable { StatsScreen(navigator) } }
         screen<NotesRoute>(scrim = true) { Readable { NotesScreen(navigator) } }
         screen<WordsRoute>(scrim = true) { Readable { WordsScreen(navigator) } }

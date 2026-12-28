@@ -140,7 +140,7 @@ fun LibraryScreen(navigator: Navigator) {
         it?.let(viewModel::importFile)
     }
     val import = { picker.launch(arrayOf("*/*")) }
-    val scan = rememberScan(R.string.scan, navigator::scan)
+    val scan = rememberScan(R.string.scan, onScan = navigator::scan)
     var addingOwn by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
     var options by rememberSaveable { mutableStateOf(false) }

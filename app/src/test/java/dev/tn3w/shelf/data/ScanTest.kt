@@ -326,6 +326,19 @@ class ScanTest {
     }
 
     @Test
+    fun onlyPairingLinksReadAsPairingCode() {
+        fun scanned(text: String) =
+            BarcodeReader().pairingCode(barcode(text, BarcodeFormat.QR_CODE))
+
+        val link = "https://app.shlf.bid/pair#K7QM2XRD9HTA"
+        assertEquals("K7QM2XRD9HTA", scanned(link))
+        val relayed = "$link&relay=https://relay.example.org"
+        assertEquals(relayed, scanned(relayed))
+        assertNull(scanned("K7QM2XRD9HTA"))
+        assertNull(scanned("https://example.org/pair#K7QM2XRD9HTA"))
+    }
+
+    @Test
     fun scannerFindsBarcodeInOtherInstalledCatalogues() {
         val dune = Fixture(7, "Dune", isbns = listOf("0441013597"))
         val catalogue = Catalogue("de", listOf(segment(listOf(Fixture(1, "Emma")))), null)

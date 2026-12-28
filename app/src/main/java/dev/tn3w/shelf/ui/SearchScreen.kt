@@ -153,7 +153,8 @@ fun SearchScreen(navigator: Navigator) {
         .orEmpty()
 
     val showsScan = loadedSettings()?.scanButton != false
-    val onScan = rememberScan(R.string.scan, navigator::scan).takeIf { showsScan }
+    val onScan = rememberScan(R.string.scan, onScan = navigator::scan)
+        .takeIf { showsScan }
     val openBook = { opened: Book, origin: String ->
         saveQuery()
         navigator.book(opened, origin)
@@ -406,7 +407,11 @@ private fun NoResults(filtered: Boolean, onClear: () -> Unit) {
 }
 
 @Composable
-internal fun rememberScan(@StringRes label: Int, onScan: () -> Unit): (() -> Unit)? {
+internal fun rememberScan(
+    @StringRes label: Int,
+    needsModel: Boolean = true,
+    onScan: () -> Unit,
+): (() -> Unit)? {
     val context = LocalContext.current
     var denied by rememberSaveable { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(RequestPermission()) { granted ->
@@ -415,7 +420,7 @@ internal fun rememberScan(@StringRes label: Int, onScan: () -> Unit): (() -> Uni
     if (denied) CameraDenied(label) { denied = false }
     val manager = context.packageManager
     if (!manager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) return null
-    if (!(context.applicationContext as ShelfApp).canScan) return null
+    if (needsModel && !(context.applicationContext as ShelfApp).canScan) return null
     return {
         if (ContextCompat.checkSelfPermission(context, CAMERA) == PERMISSION_GRANTED) {
             onScan()

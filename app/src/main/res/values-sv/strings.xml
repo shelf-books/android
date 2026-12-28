@@ -28,6 +28,13 @@
     <string name="watch_folder_row">Importmapp</string>
     <string name="koreader_sync">Synkning med KOReader</string>
     <string name="koreader_sync_hint">Fortsätt samma bokfil där du slutade i KOReader, och tvärtom. Fungerar med EPUB, PDF och serier. Skickar bara en kontrollsumma för filen och din position, till servern du väljer. Logga in som i KOReader.</string>
+    <string name="connect_computer">Anslut en dator</string>
+    <string name="scan_code">Skanna kod</string>
+    <string name="pairing_code">Koden som visas på datorn</string>
+    <string name="pairing_code_wrong">Koden är fel eller har gått ut.</string>
+    <string name="clock_wrong">Kontrollera datum och tid på båda enheterna.</string>
+    <string name="device_connected">Ansluten</string>
+    <string name="sync_credit">Dina enheter ansluter direkt till varandra. För att hitta varandra använder de iroh och de kostnadsfria offentliga reläerna från n0. Om det inte finns någon direkt väg skickar ett relä vidare de krypterade uppgifterna. Det ser nätverksadresser, aldrig dina böcker.</string>
     <string name="scan_folder_now">Sök igenom mappen nu</string>
     <string name="watch_imported">Nya böcker från din bevakade mapp finns i biblioteket</string>
     <string name="born">Född %d</string>

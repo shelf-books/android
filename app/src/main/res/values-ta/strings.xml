@@ -29,6 +29,13 @@
     <string name="watch_folder_row">இறக்குமதி கோப்புறை</string>
     <string name="koreader_sync">KOReader ஒத்திசைவு</string>
     <string name="koreader_sync_hint">KOReader-இல் நிறுத்திய இடத்திலிருந்து அதே புத்தகக் கோப்பைத் தொடருங்கள், இங்கிருந்து அங்கும் தொடரலாம். EPUB, PDF, காமிக்ஸ் உடன் செயல்படும். நீங்கள் தேர்ந்தெடுக்கும் சேவையகத்துக்குக் கோப்பின் சரிபார்ப்புத் தொகையும் உங்கள் இடமும் மட்டுமே அனுப்பப்படும். KOReader-இல் உள்ளது போல உள்நுழையவும்.</string>
+    <string name="connect_computer">கணினியை இணை</string>
+    <string name="scan_code">குறியீட்டை ஸ்கேன் செய்</string>
+    <string name="pairing_code">கணினியில் காட்டப்படும் குறியீடு</string>
+    <string name="pairing_code_wrong">இந்தக் குறியீடு தவறானது அல்லது காலாவதியானது.</string>
+    <string name="clock_wrong">இரண்டு சாதனங்களிலும் தேதியையும் நேரத்தையும் சரிபார்க்கவும்.</string>
+    <string name="device_connected">இணைக்கப்பட்டது</string>
+    <string name="sync_credit">உங்கள் சாதனங்கள் நேரடியாக இணைகின்றன. ஒன்றையொன்று கண்டறிய அவை iroh மற்றும் n0-இன் இலவசப் பொது ரிலேக்களைப் பயன்படுத்துகின்றன. நேரடி வழி இல்லையெனில், ஒரு ரிலே குறியாக்கம் செய்யப்பட்ட தரவை அனுப்புகிறது. அது நெட்வொர்க் முகவரிகளைப் பார்க்கும், உங்கள் புத்தகங்களை ஒருபோதும் பார்க்காது.</string>
     <string name="scan_folder_now">கோப்புறையை இப்போது ஸ்கேன் செய்</string>
     <string name="watch_imported">கண்காணிக்கும் கோப்புறையிலிருந்து புதிய புத்தகங்கள் உங்கள் நூலகத்தில் உள்ளன</string>
     <string name="born">பிறப்பு %d</string>

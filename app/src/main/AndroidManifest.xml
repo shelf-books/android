@@ -93,6 +93,15 @@
                 <data android:mimeType="multipart/related" />
                 <data android:mimeType="application/x-mimearchive" />
             </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="app.shlf.bid"
+                    android:path="/pair" />
+            </intent-filter>
         </activity>
 
         <!-- nosemgrep: java.android.security.exported_activity.exported_activity -->

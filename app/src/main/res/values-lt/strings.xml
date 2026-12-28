@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Importo aplankas</string>
     <string name="koreader_sync">KOReader sinchronizavimas</string>
     <string name="koreader_sync_hint">Tęskite tą patį knygos failą nuo ten, kur baigėte KOReader, ir atvirkščiai. Veikia su EPUB, PDF ir komiksais. Į jūsų pasirinktą serverį siunčiama tik failo kontrolinė suma ir jūsų vieta. Prisijunkite kaip KOReader.</string>
+    <string name="connect_computer">Prijungti kompiuterį</string>
+    <string name="scan_code">Nuskaityti kodą</string>
+    <string name="pairing_code">Kompiuteryje rodomas kodas</string>
+    <string name="pairing_code_wrong">Šis kodas neteisingas arba nebegalioja.</string>
+    <string name="clock_wrong">Patikrinkite abiejų įrenginių datą ir laiką.</string>
+    <string name="device_connected">Prijungta</string>
+    <string name="sync_credit">Jūsų įrenginiai jungiasi tiesiogiai. Kad rastų vienas kitą, jie naudoja „iroh“ ir nemokamus viešus n0 retransliatorius. Jei tiesioginio kelio nėra, retransliatorius perduoda užšifruotus duomenis. Jis mato tinklo adresus, bet niekada nemato jūsų knygų.</string>
     <string name="scan_folder_now">Nuskaityti aplanką dabar</string>
     <string name="watch_imported">Naujos knygos iš stebimo aplanko jau jūsų bibliotekoje</string>
     <string name="born">Gimė %d</string>

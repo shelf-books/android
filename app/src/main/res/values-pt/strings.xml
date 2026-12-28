@@ -30,6 +30,13 @@
     <string name="watch_folder_row">Pasta de importação</string>
     <string name="koreader_sync">Sincronização com o KOReader</string>
     <string name="koreader_sync_hint">Continue o mesmo arquivo de onde parou no KOReader, e vice-versa. Funciona com EPUB, PDF e quadrinhos. Só são enviadas uma soma de verificação do arquivo e a sua posição, ao servidor que você escolher. Entre como no KOReader.</string>
+    <string name="connect_computer">Conectar um computador</string>
+    <string name="scan_code">Escanear código</string>
+    <string name="pairing_code">Código mostrado no computador</string>
+    <string name="pairing_code_wrong">Este código está errado ou expirou.</string>
+    <string name="clock_wrong">Confira a data e a hora nos dois dispositivos.</string>
+    <string name="device_connected">Conectado</string>
+    <string name="sync_credit">Seus dispositivos se conectam diretamente. Para se encontrarem, usam o iroh e os relays públicos gratuitos da n0. Se não houver um caminho direto, um relay repassa os dados criptografados. Ele vê endereços de rede, nunca os seus livros.</string>
     <string name="scan_folder_now">Verificar pasta agora</string>
     <string name="watch_imported">Os livros novos da pasta monitorada estão na sua biblioteca</string>
     <string name="born">Nascimento: %d</string>

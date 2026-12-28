@@ -28,7 +28,7 @@ private val OPEN_LICENCES = setOf(
 private val SUPPORTED_KINDS =
     setOf("speaker", "listener", "tts", "dictionary", "font", "translator")
 private val QUALITIES = listOf("standard", "high")
-private val SHA256 = Regex("[0-9a-f]{64}")
+internal val SHA256 = Regex("[0-9a-f]{64}")
 private val NAME = Regex("[\\w-][\\w.-]*")
 
 @Serializable
