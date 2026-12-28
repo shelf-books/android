@@ -17,30 +17,29 @@ class HomeCacheTest {
     private val stories = (1..40).map {
         Fixture(
             it, "Story $it", "Writer $it", listOf("fiction", "fantasy"),
-            score =
-            99 - it,
+            score = 99 - it,
         )
     }
 
     @Test
-    fun nextLaunchShowsTheRowsItWillCompute() {
-        val recommender = Recommender(catalogue(stories))
+    fun nextLaunchShowsTheSameRows() {
         val saved = listOf(Saved(1, Shelf.Read, 0))
-        HomeCache(file).write(HomeRows(7, recommender.rows(saved, 7)))
+        val rows = Recommender(catalogue(stories)).rows(saved)
+        HomeCache(file).write(rows)
 
         val cached = HomeCache(file).read()
-        val computed = recommender.rows(saved, cached.seed)
 
-        assertTrue(cached.rows.isNotEmpty())
-        assertEquals(computed.map { it.key }, cached.rows.map { it.key })
-        assertEquals(computed.map { it.books }, cached.rows.map { it.books })
-        assertEquals(computed.map { it.tag }, cached.rows.map { it.tag })
+        assertTrue(cached.isNotEmpty())
+        assertEquals(rows.map { it.key }, cached.map { it.key })
+        assertEquals(rows.map { it.books }, cached.map { it.books })
+        assertEquals(rows.map { it.tag }, cached.map { it.tag })
+        assertEquals(rows.map { it.whys }, cached.map { it.whys })
     }
 
     @Test
     fun missingOrBrokenCacheHasNoRows() {
-        assertTrue(HomeCache(file).read().rows.isEmpty())
+        assertTrue(HomeCache(file).read().isEmpty())
         file.writeText("{broken")
-        assertTrue(HomeCache(file).read().rows.isEmpty())
+        assertTrue(HomeCache(file).read().isEmpty())
     }
 }

@@ -33,6 +33,7 @@ data class Related(
     val series: SeriesBooks?,
     val byAuthor: List<Book>,
     val similar: List<Book>,
+    val whys: Map<Int, Why> = emptyMap(),
 )
 
 data class SeriesPage(
@@ -169,7 +170,7 @@ sealed interface Books {
 
     suspend fun top(starters: Boolean, page: Int = 0): List<Book>
 
-    suspend fun rows(entries: List<Saved>, seed: Long, hidden: Set<Int>): List<HomeRow>
+    suspend fun rows(entries: List<Saved>, hidden: Set<Int>): List<HomeRow>
 
     suspend fun search(request: SearchRequest): Results
 

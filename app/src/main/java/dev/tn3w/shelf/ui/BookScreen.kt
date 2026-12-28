@@ -329,7 +329,7 @@ private fun LazyListScope.relatedSections(
             }
             BookSection(
                 title, similar, "similar", navigator::book,
-                onMore = more, shared = false,
+                onMore = more, shared = false, whys = related.whys,
             )
         }
     }

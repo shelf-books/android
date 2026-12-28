@@ -191,7 +191,7 @@ class OnlineBooksTest {
             "/works/8" to book(8),
         )
         val library = listOf(Saved(8, Shelf.Read, 0))
-        val row = books().rows(library, 1, emptySet()).single()
+        val row = books().rows(library, emptySet()).single()
         assertEquals(RowKind.Popular, row.kind)
         assertEquals(listOf(1), row.books.map { it.work })
         assertEquals(setOf("/tags", "/search"), paths().toSet())
@@ -201,7 +201,7 @@ class OnlineBooksTest {
         assertTrue(books().similar(several).needsConsent)
         assertEquals(emptyList<HttpUrl>(), asked)
 
-        val personal = books(mayRecommend = true).rows(library, 1, emptySet())
+        val personal = books(mayRecommend = true).rows(library, emptySet())
         val because = personal.first { it.kind == RowKind.Because }
         assertEquals(listOf(9), because.books.map { it.work })
     }

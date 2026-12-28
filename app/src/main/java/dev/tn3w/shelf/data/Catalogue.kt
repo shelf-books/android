@@ -27,7 +27,6 @@ const val DIGAR = 2
 const val ISBN_COVER = 3
 const val BOOKBITES = 4
 const val SHLF = 5
-private const val QUALITY_STEPS = 255.0
 private const val GALLOP = 8
 
 @Serializable
@@ -192,7 +191,6 @@ data class Series(val name: String, val members: List<Int>)
 data class Location(val segment: Segment, val local: Int)
 
 private class Ranked(size: Int) {
-    val qualities = ByteArray(size)
     private val tenths = IntArray(size)
     private val readers = IntArray(size) { -1 }
     private val ratings = IntArray(size)
@@ -200,7 +198,6 @@ private class Ranked(size: Int) {
     private val editions = ByteArray(size)
 
     operator fun set(index: Int, popularity: Popularity) {
-        qualities[index] = (QUALITY_STEPS * qualityOf(popularity)).toInt().toByte()
         tenths[index] = (popularity.score * 10).roundToInt()
         readers[index] = popularity.readers
         ratings[index] = popularity.ratings
@@ -279,8 +276,6 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
 
     fun workAt(index: Int) = works[index]
 
-    fun popularityAt(index: Int) = ln(1 + scoreAt(index)) / ln(1 + maxScore)
-
     fun indexesOf(items: IntArray): IntArray {
         val all = works
         val result = IntArray(items.size)
@@ -300,10 +295,6 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
                 if (pointer < all.size && all[pointer] == work) pointer else -1
         }
         return result
-    }
-
-    fun quality(work: Int) = works.binarySearch(work).let {
-        if (it < 0) 0.0 else (ranked.qualities[it].toInt() and 0xFF) / QUALITY_STEPS
     }
 
     fun popularityOf(work: Int): Popularity? {
@@ -400,9 +391,11 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
 
     fun popularWorks(limit: Int): List<Int> {
         if (limit <= 0) return emptyList()
-        val heap = PriorityQueue<Int>(limit + 1) { left, right ->
-            scoreAt(left).compareTo(scoreAt(right))
+        val worstFirst = Comparator<Int> { left, right ->
+            val order = scoreAt(left).compareTo(scoreAt(right))
+            if (order == 0) right.compareTo(left) else order
         }
+        val heap = PriorityQueue(limit + 1, worstFirst)
         for (index in works.indices) {
             if (heap.size < limit) {
                 heap.add(index)
@@ -411,7 +404,7 @@ class Catalogue(val language: String, val segments: List<Segment>, val ranks: Ra
                 heap.add(index)
             }
         }
-        return heap.sortedByDescending { scoreAt(it) }.map { works[it] }
+        return heap.sortedWith(worstFirst.reversed()).map { works[it] }
     }
 
     fun topWorks(works: IntArray, limit: Int): List<Int> {

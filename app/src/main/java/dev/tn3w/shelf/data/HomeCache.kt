@@ -3,18 +3,13 @@
 
 package dev.tn3w.shelf.data
 
-import kotlinx.serialization.Serializable
 import java.io.File
-import kotlin.random.Random
-
-@Serializable
-class HomeRows(val seed: Long, val rows: List<HomeRow> = emptyList())
 
 class HomeCache(private val file: File) {
-    fun read() = runCatching { json.decodeFromString<HomeRows>(file.readText()) }
-        .getOrElse { HomeRows(Random.nextLong()) }
+    fun read() = runCatching { json.decodeFromString<List<HomeRow>>(file.readText()) }
+        .getOrDefault(emptyList())
 
-    fun write(home: HomeRows) = runCatching {
-        replaceFile(file) { it.writeText(json.encodeToString(home)) }
+    fun write(rows: List<HomeRow>) = runCatching {
+        replaceFile(file) { it.writeText(json.encodeToString(rows)) }
     }
 }

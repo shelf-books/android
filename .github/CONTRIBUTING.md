@@ -99,7 +99,7 @@ And next to it:
 | Backups and sync | `data/Backup.kt` |
 | Where books come from, on the phone or shlf.bid | `data/Books.kt`, `data/LocalBooks.kt`, `data/OnlineBooks.kt` |
 | Search | `data/Search.kt` |
-| Recommendations | `data/Recommend.kt` |
+| Recommendations | `data/Suggest.kt`, `data/Recommend.kt` |
 | Catalogue files and their download | `data/Segment.kt`, `data/Packs.kt` |
 | Cover scanning | `data/Scan.kt`, `data/OnlineScan.kt`, `data/Recognizer.kt` |
 | Audiobooks | `AudiobookPlayer.kt`, `data/Audiobooks.kt` |

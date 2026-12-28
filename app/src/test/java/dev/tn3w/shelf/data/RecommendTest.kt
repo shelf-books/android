@@ -22,13 +22,12 @@ private val BOOKS = listOf(1, 2, 3).map { fantasy(it, "Ember") } +
     (20..29).map(::fantasy) +
     (40..45).map(::space)
 
-private val shelfCatalogue = catalogue(BOOKS)
-private val recommender = Recommender(shelfCatalogue)
+private val recommender = Recommender(catalogue(BOOKS))
 
 private val LIBRARY = setOf(1, 11)
 
 private fun rows(hidden: Set<Int> = emptySet()) =
-    recommender.rows(LIBRARY.map { Saved(it, Shelf.Read, 0) }, seed = 7, hidden = hidden)
+    recommender.rows(LIBRARY.map { Saved(it, Shelf.Read, 0) }, hidden = hidden)
 
 private fun List<HomeRow>.works() = map { row -> row.kind to row.books.map { it.work } }
 
@@ -46,7 +45,7 @@ class RecommendTest {
 
     @Test
     fun readersKeepPopularAndStarterRowsWithoutTheirBooks() {
-        val rows = recommender.rows(listOf(Saved(40, Shelf.Read, 0)), seed = 7, size = 4)
+        val rows = recommender.rows(listOf(Saved(40, Shelf.Read, 0)), size = 4)
         val popular = rows.first { it.kind == RowKind.Popular }.books.map { it.work }
         assertTrue(popular.size > 1 && 40 !in popular)
         assertTrue(rows.any { it.kind == RowKind.Starters })
@@ -88,12 +87,12 @@ class RecommendTest {
 
     @Test
     fun seriesRowShowsFollowingVolumesForSingleBook() {
-        val rows = recommender.rows(listOf(Saved(1, Shelf.Reading, 0)), seed = 7)
+        val rows = recommender.rows(listOf(Saved(1, Shelf.Reading, 0)))
         val series = rows.works().first { it.first == RowKind.Series }.second
         assertEquals(listOf(2, 3), series)
     }
 
-    private fun offered(vararg saved: Saved) = recommender.rows(saved.toList(), seed = 7)
+    private fun offered(vararg saved: Saved) = recommender.rows(saved.toList())
         .flatMap { row -> row.books.map { it.work } }
 
     private fun volume(work: Int, shelf: Shelf, at: Long, rating: Int = 0) =
@@ -123,30 +122,6 @@ class RecommendTest {
             volume(work, Shelf.Read, 1, rating).copy(finished = UNKNOWN_DATE)
         assertTrue(3 !in offered(undated(2, 1), undated(1, 5)))
         assertTrue(3 in offered(undated(2, 5), undated(1, 1)))
-    }
-
-    @Test
-    fun sameSeedSameRows() {
-        assertEquals(rows().works(), rows().works())
-        val book = shelfCatalogue.book(20)!!
-        val seed = RecommendSeed.Work(book)
-        val similar = recommender.recommended(seed).map { it.work }
-        assertEquals(similar, recommender.recommended(seed).map { it.work })
-        assertTrue(similar.isNotEmpty() && 20 !in similar)
-    }
-}
-
-class FictionRuleTest {
-    @Test
-    fun untaggedCountsAsFiction() {
-        assertTrue(isFiction(emptySet()))
-        assertTrue(isFiction(setOf("fantasy")))
-        assertTrue(isFiction(setOf("fiction", "nonfiction")))
-    }
-
-    @Test
-    fun nonfictionTagCountsAsNonfiction() {
-        assertTrue(!isFiction(setOf("nonfiction", "history")))
     }
 }
 
@@ -230,7 +205,7 @@ class HomeRowRepeatsTest {
     @Test
     fun rowsForReadersStayFullWithoutRepeatsOrSavedBooks() {
         val saved = (1..40).map { Saved(it, Shelf.Want, 0) } + Saved(41, Shelf.Read, 0)
-        val rows = recommender.rows(saved, seed = 7, size = ROW_SIZE)
+        val rows = recommender.rows(saved, size = ROW_SIZE)
 
         assertFullDistinctRows(rows)
         assertTrue(rows.flatMap { it.books }.none { it.work <= 41 })

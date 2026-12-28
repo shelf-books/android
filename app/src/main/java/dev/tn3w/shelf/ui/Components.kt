@@ -564,6 +564,7 @@ private fun BookTile(
     onDismiss: ((Book) -> Unit)? = null,
     selection: Selection? = null,
     detail: String = book.author,
+    why: String? = null,
 ) {
     var menu by rememberSaveable { mutableStateOf(false) }
     val showMenu = onDismiss?.let { { menu = true } }
@@ -594,6 +595,16 @@ private fun BookTile(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        why?.let {
+            Text(
+                it,
+                Modifier.padding(top = 2.dp),
+                color = Look.colors.soft,
+                style = Look.type.note,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
     if (!menu || onDismiss == null) return
     Sheet({ menu = false }, book.title, book.author, padded = false) {
@@ -611,6 +622,7 @@ private fun BookRow(
     onOpen: (Book, String) -> Unit,
     shared: Boolean = true,
     curated: Boolean = true,
+    whys: Map<Int, Why> = emptyMap(),
 ) {
     val (shown, onDismiss) = curation(books, curated)
     LazyRow(
@@ -624,10 +636,21 @@ private fun BookRow(
         }
         items(shown, key = { it.work }) {
             Box(Modifier.animateItem()) {
-                BookTile(it, origin, onOpen, shared = shared, onDismiss = onDismiss)
+                BookTile(
+                    it, origin, onOpen,
+                    shared = shared, onDismiss = onDismiss, why = whys[it.work]?.text(),
+                )
             }
         }
     }
+}
+
+@Composable
+private fun Why.text(): String {
+    val topics = topics.joinToString(", ")
+    if (books.isEmpty()) return topics
+    val because = stringResource(R.string.because_you_read, books.joinToString(" + "))
+    return "$because\n$topics"
 }
 
 @Composable
@@ -640,10 +663,11 @@ fun BookSection(
     onMore: (() -> Unit)? = null,
     shared: Boolean = true,
     curated: Boolean = true,
+    whys: Map<Int, Why> = emptyMap(),
 ) {
     if (curation(books, curated).first?.isEmpty() == true) return
     SectionHeader(title, subtitle, onMore)
-    BookRow(books, origin, onOpen, shared, curated)
+    BookRow(books, origin, onOpen, shared, curated, whys)
 }
 
 @Composable
