@@ -266,12 +266,9 @@ class OnlineBooks(
     override suspend fun top(starters: Boolean, page: Int) =
         catalogue(Filters(), Sort.POPULAR, page, PAGE_BOOKS)
 
-    override suspend fun rows(
-        entries: List<Saved>,
-        seed: Long,
-        hidden: Set<Int>,
-    ): List<HomeRow> = coroutineScope {
-        val personal = async { if (mayRecommend) personalRows(entries) else emptyList() }
+    override suspend fun rows(entries: List<Saved>, hidden: Set<Int>) = coroutineScope {
+        val personal =
+            async { if (mayRecommend) personalRows(entries) else emptyList() }
         val popular = async { HomeRow(RowKind.Popular, top(starters = false)) }
         val genres = topGenres(STARTER_GENRES).map { tag ->
             async {

@@ -41,12 +41,10 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.time.LocalDate
 import java.time.format.TextStyle
-import kotlin.random.Random
 
 private val Flame = Color(0xFFF08A1C)
 private val HeroHeight = 196.dp
 private val PairedWidth = 840.dp
-private const val CACHE_DELAY_MILLIS = 2_000L
 
 class HomeViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val cached = flow { emit(app.homeCache.read()) }
@@ -57,14 +55,10 @@ class HomeViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val rows = booksWith(combine(library.saved, library.dismissed, ::Pair))
         .transformLatest { (current, library) ->
             val (saved, dismissed) = library
-            val seed = cached.filterNotNull().first().seed
-            attempt { emit(current.rows(saved, seed, dismissed)) }
+            val rows = attempt { current.rows(saved, dismissed).also { emit(it) } }
             if (current.isEmpty || current.isOnline) return@transformLatest
 
-            delay(CACHE_DELAY_MILLIS)
-            val next = Random.nextLong()
-            val upcoming = current.rows(saved, next, dismissed)
-            app.homeCache.write(HomeRows(next, upcoming))
+            rows?.let(app.homeCache::write)
         }
         .asState()
     val missing = bookState { isEmpty }
@@ -94,7 +88,7 @@ fun HomeScreen(navigator: Navigator) {
     val computed by viewModel.rows.collectAsStateWithLifecycle()
     val cached by viewModel.cached.collectAsStateWithLifecycle()
     val online = settings.onlineCatalogue
-    val rows = computed ?: cached?.rows?.takeUnless { online }
+    val rows = computed ?: cached?.takeUnless { online }
     val unreachable by viewModel.unreachable.collectAsStateWithLifecycle()
     val missing by viewModel.missing.collectAsStateWithLifecycle()
     val wrapped by viewModel.wrapped.collectAsStateWithLifecycle()
@@ -153,7 +147,10 @@ fun HomeScreen(navigator: Navigator) {
         if (rows.isEmpty()) return@LazyColumn item { LoadingBar() }
         items(rows, key = { it.key }) { row ->
             val more = rowMore(row, navigator)
-            BookSection(rowTitle(row), row.books, row.key, navigator::book, onMore = more)
+            BookSection(
+                rowTitle(row), row.books, row.key, navigator::book, onMore = more,
+                whys = row.whys,
+            )
         }
         if (online && !settings.onlineRecommendations) item { RecommendationConsent() }
     }

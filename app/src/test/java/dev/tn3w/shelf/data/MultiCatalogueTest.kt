@@ -59,20 +59,18 @@ class MultiCatalogueTest {
 
     @Test
     fun librarySavedUnderAnotherLanguageStillShapesTheList() {
-        val blind = Recommender(primary).recommend(RecommendSeed.Library(library), 5)
-        assertTrue(blind.all { it.book.work in 1..10 })
-        val found = loaded.recommender.recommend(RecommendSeed.Library(library), 5)
-        assertTrue(found.isNotEmpty())
-        assertTrue(found.all { it.book.work in 11..20 })
+        val rows = loaded.recommender.rows(library)
+        val personal = rows.first { it.kind == RowKind.Because }.books
+        assertTrue(personal.size >= 4)
+        assertTrue(personal.take(4).all { it.work in 11..20 })
     }
 
     @Test
     fun foreignBookSeedsTheCurrentCatalogue() {
         val seed = loaded.seedBook(101)!!
-        val similar = loaded.recommender.recommended(RecommendSeed.Work(seed), 5)
-            .map { it.work }
+        val similar = loaded.recommender.similar(listOf(seed), 5).keys
         assertTrue(similar.isNotEmpty())
-        assertTrue(similar.all { it in 11..20 })
+        assertTrue(similar.all { it.work in 11..20 })
         assertEquals(primary.book(3)?.work, loaded.seedBook(3)?.work)
     }
 
@@ -83,7 +81,7 @@ class MultiCatalogueTest {
 
         assertNull(books.book(-7))
         assertNull(books.seedBook(-7))
-        assertNotNull(books.recommender.rows(listOf(imported), 1))
+        assertNotNull(books.recommender.rows(listOf(imported)))
         assertEquals(3, books.book(3)?.work)
     }
 

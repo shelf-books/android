@@ -85,10 +85,12 @@ class LocalBooks(
 
     override suspend fun related(page: BookPage): Related {
         val book = page.book
+        val similar = recommender.similar(listOf(book))
         return Related(
             recommender.series(book),
             recommender.byAuthor(book),
-            recommender.recommended(RecommendSeed.Work(seedBook(book.work) ?: book)),
+            similar.keys.toList(),
+            similar.mapKeys { it.key.work },
         )
     }
 
@@ -124,26 +126,17 @@ class LocalBooks(
     }
 
     override suspend fun similar(route: SimilarRoute, limit: Int): SimilarPage {
-        val (name, seed) = seedOf(route) ?: return SimilarPage("", emptyList())
-        return SimilarPage(name, recommender.recommended(seed, limit))
-    }
-
-    private fun seedOf(route: SimilarRoute): Pair<String, RecommendSeed>? {
         if (route.kind == SimilarKind.Writer) {
             val author = Author(route.ids.first(), route.name)
-            return author.name to RecommendSeed.Writer(author)
+            val similar = recommender.similarToAuthor(author, limit)
+            return SimilarPage(author.name, similar.keys.toList())
         }
         val books = route.ids.mapNotNull(::seedBook)
-        val first = books.firstOrNull() ?: return null
-        return when {
-            route.kind == SimilarKind.Saga ->
-                (recommender.series(first)?.name ?: first.title) to
-                    RecommendSeed.Saga(first)
-
-            books.size == 1 -> first.title to RecommendSeed.Work(first)
-
-            else -> books.joinToString(", ") { it.title } to RecommendSeed.Mix(books)
-        }
+        val first = books.firstOrNull() ?: return SimilarPage("", emptyList())
+        val series = recommender.series(first).takeIf { route.kind == SimilarKind.Saga }
+        val name = series?.name ?: books.joinToString(", ") { it.title }
+        val similar = recommender.similar(series?.books ?: books, limit)
+        return SimilarPage(name, similar.keys.toList())
     }
 
     override suspend fun count(tag: Tag, parts: List<Tag>) = if (parts.isEmpty()) {
@@ -165,8 +158,8 @@ class LocalBooks(
         else -> recommender.popular(SIMILAR_LIMIT)
     }
 
-    override suspend fun rows(entries: List<Saved>, seed: Long, hidden: Set<Int>) =
-        recommender.rows(entries, seed, hidden)
+    override suspend fun rows(entries: List<Saved>, hidden: Set<Int>) =
+        recommender.rows(entries, hidden)
 
     override suspend fun search(request: SearchRequest): Results {
         val (query, filter, keywords) = request
