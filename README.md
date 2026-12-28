@@ -339,7 +339,15 @@ Norway via Sikt (<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>) ·
 <a href="https://data.gov.gr/dataset/katalogos-tekmirion-dimosias-vivliothikis-areopolis">Areopoli Public Library</a>
 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
 <a href="https://datos.madrid.es/dataset/300493-0-biblioteca-especializada-catalog">Special libraries of Madrid (Ayuntamiento de Madrid)</a>
-(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+<a href="https://analisi.transparenciacatalunya.cat/d/38wg-dg8h">Generalitat de Catalunya. Entitat
+Autònoma del Diari Oficial i de Publicacions</a>, with its
+<a href="https://analisi.transparenciacatalunya.cat/d/tajd-qtp8">free publications</a>,
+data last updated on 1 and 2 December 2026
+(<a href="https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/">Llicència
+oberta d'ús d'informació - Catalunya</a>) ·
+<a href="https://data.gov.lv/dati/dataset/vienota-biblioteku-kopkataloga-atvertie-bibliografiskie-dati">Latvian
+union catalogue</a>, Kultūras informācijas sistēmu centrs (CC0).
 All records were converted and merged.
 Voice models list their own open licence and source in the app.
 <br><br>

@@ -303,6 +303,20 @@ private val SOURCES = listOf(
         "https://datos.madrid.es/dataset/300493-0-biblioteca-especializada-catalog",
         "es",
     ),
+    library(
+        "Generalitat de Catalunya. " +
+            "Entitat Autònoma del Diari Oficial i de Publicacions",
+        "Llicència oberta d'ús d'informació - Catalunya, " +
+            "data last updated on 1 and 2 December 2026",
+        "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+        "ca",
+    ),
+    library(
+        "Latvian union catalogue (Kultūras informācijas sistēmu centrs)",
+        CC0,
+        "https://data.gov.lv/dati/dataset/vienota-biblioteku-kopkataloga-atvertie-bibliografiskie-dati",
+        "lv",
+    ),
 )
 
 private fun library(
