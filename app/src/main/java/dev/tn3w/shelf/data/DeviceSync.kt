@@ -30,9 +30,10 @@ private val BOOK_FLAGS = setOf("dismissed", "same")
 private val REMOVED = mapOf("removed" to JsonPrimitive(true))
 private val FLAGGED = mapOf("dismissed" to JsonPrimitive(true))
 private val COVER_FIELDS = setOf("cover", "coverUrl")
+private val FILE_FIELDS = setOf("file", "fileType")
 
 // The last position and file of a book stay known when this device no longer has them.
-private val LASTING_FIELDS = setOf("position", "file")
+private val LASTING_FIELDS = FILE_FIELDS + "position"
 private val ENTRY_FIELDS = setOf(
     "title", "author", "language", "isbn", "shelf", "rating", "review", "notes", "added",
     "started", "finished", "page", "pages", "lentTo", "lentOn",
@@ -172,7 +173,12 @@ private fun Saved.fields(): Fields = fieldsOf(
     pastReads.filter { it.finished > 0 }
         .associate { "read:${it.finished}" to JsonPrimitive(maxOf(0L, it.started)) }
 
-private fun Fields.shelf() = Shelf.entries.firstOrNull { it.name == text("shelf") }
+/** Computers can add a book without a shelf. */
+private fun Fields.shelf() = if ("title" in this && "shelf" !in this) {
+    Shelf.Want
+} else {
+    Shelf.entries.firstOrNull { it.name == text("shelf") }
+}
 
 private fun Fields.saved(previous: Saved, shelf: Shelf) = previous.copy(
     shelf = shelf,
@@ -312,7 +318,8 @@ private class Projection(
 
     private fun fileField(item: String, name: String): Fields {
         val version = contents.versionOf(name) ?: return emptyMap()
-        return converted(item, "file", version) { contents.hashOf(name) }
+        return converted(item, "file", version) { contents.hashOf(name) } +
+            converted(item, "fileType", version) { File(name).extension.lowercase() }
     }
 
     private fun positionField(item: String, progress: Progress, work: Int): Fields {
@@ -411,8 +418,8 @@ private fun currentFields(known: Fields, local: Fields, isWaiting: Boolean): Fie
 
 private fun changedFields(known: Fields, current: Fields): Fields {
     val changed = (known.keys + current.keys).filter { known[it] != current[it] }
-    val both = if (changed.any(COVER_FIELDS::contains)) COVER_FIELDS else emptySet()
-    return (changed + both).associateWith { current[it] ?: JsonNull }
+    val together = listOf(COVER_FIELDS, FILE_FIELDS).filter { changed.any(it::contains) }
+    return (changed + together.flatten()).associateWith { current[it] ?: JsonNull }
 }
 
 /** Returns what to tell other devices and the state after applying what they [received]. */

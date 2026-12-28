@@ -377,6 +377,54 @@ class DeviceSyncTest {
     }
 
     @Test
+    fun aFileIsAlwaysSentWithItsType() {
+        fun open(device: Device, name: String) {
+            device.contents.files += name
+            device.reading { copy(progress = mapOf(7 to Progress(name))) }
+        }
+
+        fun sentFile() = phone.sent.single().fields
+        phone.library { copy(entries = listOf(ENTRY)) }
+        open(phone, "7.epub")
+        phone.sync()
+        assertEquals(JsonPrimitive("epub"), sentFile()["fileType"])
+        open(phone, "7.pdf")
+        phone.sync()
+        assertEquals(setOf("file", "fileType"), sentFile().keys)
+        assertEquals(JsonPrimitive("pdf"), sentFile()["fileType"])
+        open(phone, "8.pdf")
+        phone.sync()
+        assertEquals(setOf("file", "fileType"), sentFile().keys)
+
+        computer.sync()
+        assertQuiet()
+        open(computer, "7.epub")
+        computer.sync()
+        phone.sync()
+        val known = phone.state.memory.items.getValue("work:7")
+        assertEquals(JsonPrimitive("epub"), known["fileType"])
+        assertQuiet()
+    }
+
+    @Test
+    fun aBookWithoutShelfIsWantedAndOneWithoutTitleWaits() {
+        val added = fields("title" to "Low Tide", "file" to "ab", "fileType" to "epub")
+        phone.receive(SyncItem("work:8", added))
+        assertEquals(Shelf.Want to "Low Tide", phone.entry.run { shelf to title })
+        phone.receive(SyncItem("work:9", fields("rating" to 3)))
+        assertEquals(8, phone.entry.work)
+        phone.sync()
+        assertTrue(phone.sent.isEmpty())
+
+        phone.receive(SyncItem("work:8", fields("shelf" to "Read")))
+        assertEquals(Shelf.Read, phone.entry.shelf)
+        phone.receive(SyncItem("work:8", fields("shelf" to null)))
+        assertEquals(Shelf.Want, phone.entry.shelf)
+        phone.sync()
+        assertTrue(phone.sent.isEmpty())
+    }
+
+    @Test
     fun marksFromBeforePairingHaveTheSameIdEverywhere() {
         pairWithNotes()
         val highlight = markId("work:7", 0, 19, 29, "grey water")
