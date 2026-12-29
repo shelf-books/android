@@ -66,7 +66,9 @@ private class Device(
     private val engine = FakeSyncEngine(network, name)
     private var after = emptyMap<String, Long>()
     private var ids = 0
-    val sent get() = engine.sent
+
+    /** Without the notes of the first exchange that nothing here is removed. */
+    val sent get() = engine.sent.filter { it.fields != fields("removed" to null) }
     var state = SyncState(LibraryState(), ReadingState(), SyncMemory(name, TODAY))
     val entry get() = state.library.entries.single()
 
@@ -81,7 +83,7 @@ private class Device(
     fun receive(vararg items: SyncItem) = exchange(items.toList())
 
     fun sync() {
-        sent.clear()
+        engine.sent.clear()
         exchange(emptyList())
         val answer = engine.changesNow(after)
         after = answer.after
@@ -236,6 +238,29 @@ class DeviceSyncTest {
         phone.receive(SyncItem("work:7", fields("removed" to null)))
         assertEquals("The Grey Water" to "Later", phone.entry.run { title to notes })
         assertTrue(phone.entry.updated > NOW)
+    }
+
+    @Test
+    fun combiningLibrariesKeepsWhatOnlyOneHasRemoved() {
+        val network = FakeNetwork()
+        val computer = Device(network, "computer")
+        computer.library { copy(entries = listOf(ENTRY)) }
+        computer.sync()
+        computer.library { copy(entries = emptyList()) }
+        computer.sync()
+
+        val phone = Device(network, "phone")
+        phone.library { copy(entries = listOf(ENTRY)) }
+        phone.sync()
+        computer.sync()
+        phone.sync()
+        assertEquals("The Grey Water", phone.entry.title)
+        assertEquals("The Grey Water", computer.entry.title)
+
+        computer.library { copy(entries = emptyList()) }
+        computer.sync()
+        phone.sync()
+        assertTrue(phone.state.library.entries.isEmpty())
     }
 
     @Test

@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -197,6 +198,18 @@ class DeviceEngineTest {
         two.merge(ofOne)
         assertEquals(JsonPrimitive("new"), valueIn(one, "n"))
         assertEquals(JsonPrimitive("new"), valueIn(two, "n"))
+    }
+
+    @Test
+    fun whatIsKeptWinsAgainstARemovalNotKnownYet() {
+        val removed = SyncItem("x:1", mapOf("removed" to JsonPrimitive(true)))
+        val kept = SyncItem("x:1", mapOf("removed" to JsonNull))
+        val one = store("a", "one").apply { set(listOf(removed), 1_000) }
+        val two = store("b", "two").apply { set(listOf(kept), 2_000) }
+        two.merge(one.missing(emptyMap()))
+        one.merge(two.missing(emptyMap()))
+        assertEquals(JsonNull, valueIn(one, "removed"))
+        assertEquals(JsonNull, valueIn(two, "removed"))
     }
 
     @Test

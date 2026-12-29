@@ -89,8 +89,9 @@ internal class Store(private val file: File, private val device: String) {
         }
         var number = have[device] ?: 0
         val stamped = changes.mapNotNull { change ->
+            // Also null for what is unknown here: another device may have an older value.
             val set = change.fields.filter { (name, value) ->
-                value != (fields[change.item to name]?.value ?: JsonNull)
+                value != fields[change.item to name]?.value
             }
             if (set.isEmpty()) return@mapNotNull null
             number = maxOf(now, number + 1)

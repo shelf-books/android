@@ -49,6 +49,8 @@ class LibrarySync internal constructor(
     private val engine by openEngine
     private val running = Mutex()
     private val exchanging = Mutex()
+
+    @Volatile private var sendings = 0
     private val record = MutableStateFlow(
         runCatching { json.decodeFromString<SyncRecord>(file.readText()) }.getOrNull(),
     )
@@ -111,7 +113,8 @@ class LibrarySync internal constructor(
         while (isActive) {
             retried {
                 val after = record.value?.after.orEmpty()
-                exchange(id, engine.changes(id, after))
+                val known = sendings
+                exchange(id, engine.changes(id, after), known)
             }
         }
     }
@@ -127,9 +130,11 @@ class LibrarySync internal constructor(
         }
     }
 
-    private suspend fun exchange(id: String, found: SyncChanges?) =
+    private suspend fun exchange(id: String, found: SyncChanges?, known: Int = 0) =
         withContext(NonCancellable) {
             exchanging.withLock {
+                // What was sent meanwhile can have won against what was found before.
+                if (found != null && known != sendings) return@withLock
                 val known = record.value?.takeIf { it.library == id } ?: return@withLock
                 var result: Pair<SyncState, List<SyncItem>>? = null
                 library.exchange { library, reading ->
@@ -149,6 +154,7 @@ class LibrarySync internal constructor(
         }
 
     private fun send(id: String, changes: List<SyncItem>) = try {
+        sendings++
         engine.set(id, changes)
     } catch (error: SyncException) {
         if (error.error != SyncError.ReadOnly) throw error

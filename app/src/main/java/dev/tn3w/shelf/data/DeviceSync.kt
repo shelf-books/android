@@ -28,6 +28,12 @@ private const val DAY = "day:"
 private const val BEFORE = "before"
 private val BOOK_FLAGS = setOf("dismissed", "same")
 private val REMOVED = mapOf("removed" to JsonPrimitive(true))
+
+/**
+ * Two libraries are combined, so what only one of them has removed stays. Sent as new,
+ * because the removal can be younger than the book.
+ */
+private val KEPT = mapOf("removed" to JsonNull)
 private val FLAGGED = mapOf("dismissed" to JsonPrimitive(true))
 private val COVER_FIELDS = setOf("cover", "coverUrl")
 private val FILE_FIELDS = setOf("file", "fileType")
@@ -442,7 +448,8 @@ internal fun SyncState.exchanged(
             .groupBy({ local.times["$item ${it.key}"] ?: local.times[item] ?: 0 }) {
                 it.toPair()
             }
-            .map { (time, group) -> SyncItem(item, group.toMap(), minOf(time, now)) }
+            .map { (time, group) -> SyncItem(item, group.toMap(), minOf(time, now)) } +
+            listOf(SyncItem(item, KEPT)).filter { fields.keys.any { it !in BOOK_FLAGS } }
     }.filter { it.fields.isNotEmpty() }
 
     val sources = (memory.sources + local.sources).filterKeys {
