@@ -32,7 +32,10 @@ const val AUTO_FORMAT = "auto"
 const val FORM = "application/x-www-form-urlencoded"
 private val PLACEHOLDER = Regex("""\{(\+?)(\w+)\}""")
 private val URL_ATTRIBUTES = setOf("href", "src", "url", "action", "poster")
-private val PROXY = Regex("""(https?|socks5h?)://\S+""")
+private val PROXY = Regex("""(http|socks5h?)://[^\s@/]+/?""")
+private val EMPTY_METHODS = setOf("GET", "HEAD")
+private val METHODS =
+    EMPTY_METHODS + setOf("POST", "PUT", "PATCH", "DELETE", "OPTIONS")
 private val HASHES = mapOf(
     "md5" to "MD5",
     "sha1" to "SHA-1",
@@ -425,6 +428,9 @@ private fun RecipeStep.problems(known: Set<String>, isFirst: Boolean) = buildLis
     }
     val contents = listOf(body != null, data.isNotEmpty(), json != null)
     if (contents.count { it } > 1) add("a step has only one of body, data and json")
+    val verb = method?.uppercase() ?: return@buildList
+    if (verb !in METHODS) add("method knows only ${METHODS.joinToString()}")
+    if (verb in EMPTY_METHODS && contents.any { it }) add("$verb cannot send content")
 }
 
 private fun ProofOfWork.problem(known: Set<String>): String? {

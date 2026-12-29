@@ -907,7 +907,8 @@ class ProvidersTest {
 
     @Test
     fun validationKnowsTheSessionOptions() {
-        val step = htmlRecipe().search.copy(body = "a", data = mapOf("q" to "{nobody}"))
+        val step = htmlRecipe().search
+            .copy(method = "GET", body = "a", data = mapOf("q" to "{nobody}"))
         val problems = htmlRecipe().copy(
             impersonate = "netscape",
             auth = listOf("mara"),
@@ -916,7 +917,7 @@ class ProvidersTest {
             search = step,
         ).problems()
         val expected =
-            listOf("impersonate", "auth", "proxy", "timeout", "only one of", "{nobody}")
+            "impersonate,auth,proxy,timeout,only one of,{nobody},GET".split(",")
         expected.forEach { word -> assertTrue(word, problems.any { word in it }) }
     }
 

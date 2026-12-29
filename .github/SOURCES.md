@@ -122,7 +122,7 @@ These belong next to `name` and apply to every request:
 | `cookies` | none | Cookies to begin with. The server can change them |
 | `params` | none | Parameters added to each address |
 | `auth` | none | `["username", "password"]` for basic authentication |
-| `proxy` | system | `http://`, `https://`, `socks5://` or `socks5h://` address |
+| `proxy` | system | `http://`, `socks5://` or `socks5h://` address, without a login |
 | `verify` | `true` | `false` accepts any certificate, like a self-signed one |
 | `timeout` | `120` | Seconds for one request. Downloads may take longer |
 | `start` | none | Requests that open the session |
@@ -143,6 +143,10 @@ Some servers turn away everything that is not a browser, and recognise it by how
 does not run JavaScript, but a source can solve a [proof of work](#proof-of-work) itself.
 Captchas stay closed. Leave it out if the source works without.
 
+Shelf uses the Chromium network library that Android has built in since version 14. On older
+devices, with an own `proxy` or with `verify` off, only the headers are those of Chrome, which
+is enough for some servers.
+
 ## Requests
 
 For `search`, `steps`, `start` and [`download`](#downloads):
@@ -150,7 +154,7 @@ For `search`, `steps`, `start` and [`download`](#downloads):
 | Name | Default | Meaning |
 |---|---|---|
 | `url` | required | Address. After the first request it may be relative |
-| `method` | `GET`, with content `POST` | Any HTTP method |
+| `method` | `GET`, with content `POST` | `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`. `GET` and `HEAD` have no content |
 | `params` | none | Parameters added to the address |
 | `headers` | none | Headers. They replace those of the session with the same name |
 | `cookies` | none | Cookies for this request only. They replace those of the session with the same name |

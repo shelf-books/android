@@ -315,12 +315,6 @@ val nativeLibrary = nativeTask(
     ),
 )
 
-/** The unit tests send real requests, so they need the library too. */
-val testLibrary = nativeTask("buildNativeForTests", emptyMap())
-
-// Both may install the Rust toolchain, which fails when they do it at once.
-testLibrary.configure { mustRunAfter(nativeLibrary) }
-
 androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addGeneratedSourceDirectory(
         nativeLibrary,
@@ -336,9 +330,8 @@ androidComponents.onVariants { variant ->
 
 tasks.withType<Test>().configureEach {
     mustRunAfter("minifyGithubReleaseWithR8")
-    val library = testLibrary.flatMap { it.output.dir("host") }
-    inputs.dir(library)
-    systemProperty("java.library.path", library.get().asFile.path)
+    // Android sends headers such as Sec-Ch-Ua, Java does not without this.
+    systemProperty("sun.net.http.allowRestrictedHeaders", "true")
 }
 
 tasks.register<JavaExec>("screenshotBooks") {

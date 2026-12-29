@@ -9,25 +9,19 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
-import kotlinx.serialization.json.Json
 import okio.BufferedSource
 import okio.buffer
+import okio.gzip
 import okio.source
 import org.jsoup.Jsoup
 import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
 import java.net.IDN
-import java.net.InetSocketAddress
-import java.net.Proxy
-import java.net.ProxySelector
 import java.net.URI
 import java.util.Base64
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.resumeWithException
 
 private const val MAX_REDIRECTS = 20
@@ -47,15 +41,13 @@ private val UNSAFE = Regex("""[^\x21-\x7E]+|["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})
 private val CHALLENGE = Regex(
     """(?:([\w-]+)\s+)?([\w-]+)\s*=\s*(?:"((?:\\.|[^"\\])*)"|([^\s,"]+))|([\w-]+)""",
 )
-private val requestJson = Json { encodeDefaults = true }
 
 /** Requests that wait for their answer, so that screenshots can wait for them. */
 val pendingCalls = AtomicInteger()
-private val calls = AtomicLong()
 private val limits = ConcurrentHashMap<String, Semaphore>()
+private val jars = ConcurrentHashMap<String, Cookies>()
 private val executor = Dispatchers.IO.asExecutor()
 
-@Serializable
 data class Request(
     val url: String,
     val method: String = "GET",
@@ -68,8 +60,8 @@ data class Request(
     val proxy: String? = null,
     val timeoutSeconds: Long? = 120,
     val readTimeoutSeconds: Long = 30,
-    @Transient val body: ByteArray? = null,
-    @Transient val redirects: Boolean = true,
+    val body: ByteArray? = null,
+    val redirects: Boolean = true,
 ) {
     fun header(name: String) =
         headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
@@ -83,24 +75,22 @@ data class Request(
         copy(method = method, body = content.toByteArray()).with("Content-Type", type)
 }
 
-@Serializable
-private class Head(
-    val url: String,
-    val code: Int,
-    val headers: List<List<String>>,
-    val length: Long?,
-)
+/** Closing never waits, because pages are also closed on the main thread. */
+private class CallStream(private val connection: Connection) : InputStream() {
+    private var isOver = false
 
-private class CallStream(private val call: Long) : InputStream() {
-    override fun read(): Int {
-        val single = ByteArray(1)
-        return if (read(single, 0, 1) < 0) -1 else single[0].toInt() and 0xFF
+    override fun read() = error("only read in blocks")
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        val count = connection.body.read(buffer, offset, length)
+        isOver = count < 0
+        return count
     }
 
-    override fun read(buffer: ByteArray, offset: Int, length: Int) =
-        if (length == 0) 0 else NativeHttp.read(call, buffer, offset, length)
-
-    override fun close() = NativeHttp.close(call)
+    // What was read to the end may be used again.
+    override fun close() {
+        if (!isOver) executor.execute(connection::stop)
+    }
 }
 
 class Response(
@@ -170,12 +160,18 @@ fun resolved(base: String, link: String): String {
 
 private fun origin(url: String) = URI(url).run { "$scheme://$rawAuthority" }
 
-private fun systemProxy(url: String): String? {
-    val proxies = ProxySelector.getDefault()?.select(URI(url)).orEmpty()
-    val proxy = proxies.firstOrNull { it.type() != Proxy.Type.DIRECT } ?: return null
-    val address = proxy.address() as InetSocketAddress
-    val scheme = if (proxy.type() == Proxy.Type.SOCKS) "socks5h" else "http"
-    return "$scheme://${address.hostString}:${address.port}"
+private fun pairs(cookies: Map<String, String>) =
+    cookies.entries.joinToString("; ") { (name, value) -> "$name=$value" }
+
+/** The own cookies of a request win over those of its session. */
+private fun withCookies(request: Request): Request {
+    val jar = request.session?.let { jars.getOrPut(it, ::Cookies) }
+    val known = jar?.matching(request.url).orEmpty()
+    request.cookies.filterKeys { it !in known }
+        .forEach { (name, value) -> jar?.add(request.url, "$name=$value; Path=/") }
+    val sent = jar?.matching(request.url).orEmpty() + request.extraCookies
+    if (sent.isEmpty() || request.header("Cookie") != null) return request
+    return request.with("Cookie", pairs(sent))
 }
 
 /**
@@ -268,27 +264,47 @@ class HttpClient(
         }
     }
 
-    private suspend fun call(request: Request, prior: Response?): Response {
-        val call = calls.incrementAndGet()
-        return suspendCancellableCoroutine { continuation ->
-            continuation.invokeOnCancellation { NativeHttp.close(call) }
+    private suspend fun call(request: Request, prior: Response?): Response =
+        suspendCancellableCoroutine { continuation ->
             executor.execute {
-                runCatching { answer(call, request, prior) }.fold(
+                runCatching {
+                    val connection = connection(withCookies(request))
+                    continuation.invokeOnCancellation {
+                        executor.execute(connection::stop)
+                    }
+                    connection.send()
+                    answer(connection, request, prior)
+                }.fold(
                     { continuation.resume(it) { _, late, _ -> late.close() } },
                     continuation::resumeWithException,
                 )
             }
         }
-    }
 
-    private fun answer(call: Long, request: Request, prior: Response?): Response {
-        val proxied = request.copy(proxy = request.proxy ?: systemProxy(request.url))
-        val text = requestJson.encodeToString(proxied)
-        val head =
-            json.decodeFromString<Head>(NativeHttp.send(call, text, request.body))
-        val headers = head.headers.map { (name, value) -> name to value }
-        val source = CallStream(call).source().buffer()
-        val length = head.length ?: -1
-        return Response(request, head.url, head.code, headers, length, source, prior)
+    private fun answer(
+        connection: Connection,
+        request: Request,
+        prior: Response?,
+    ): Response {
+        val headers = connection.headers
+        fun all(name: String) =
+            headers.filter { it.first.equals(name, ignoreCase = true) }.map { it.second }
+        val jar = request.session?.let(jars::get)
+        all("Set-Cookie").forEach { jar?.add(request.url, it) }
+        val packing = all("Content-Encoding").lastOrNull()?.lowercase()
+        val stream = CallStream(connection).source()
+        // Chrome unpacks by itself, but leaves the header there.
+        val isPacked = packing == "gzip" && connection is JavaConnection
+        val source = if (isPacked) stream.gzip() else stream
+        val length = all("Content-Length").lastOrNull()?.toLongOrNull()
+        return Response(
+            request,
+            request.url,
+            connection.code,
+            headers,
+            length.takeIf { packing == null || packing == "identity" } ?: -1,
+            source.buffer(),
+            prior,
+        )
     }
 }
