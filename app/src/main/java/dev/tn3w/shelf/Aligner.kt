@@ -22,12 +22,10 @@ import dev.tn3w.shelf.data.VoicedBook
 import dev.tn3w.shelf.data.VoicedTrack
 import dev.tn3w.shelf.data.allPassages
 import dev.tn3w.shelf.data.downloadClient
-import dev.tn3w.shelf.data.fetch
 import dev.tn3w.shelf.data.languageOf
 import dev.tn3w.shelf.data.modelKey
 import dev.tn3w.shelf.data.openDocument
 import dev.tn3w.shelf.data.runSuspendCatching
-import dev.tn3w.shelf.data.stream
 import dev.tn3w.shelf.data.textOf
 import dev.tn3w.shelf.data.writeEpub
 import dev.tn3w.shelf.data.writeTo
@@ -201,7 +199,7 @@ class Aligner(private val app: ShelfApp) {
         var source = sourceOf(track.uri)
         if (source.isStreamed) {
             downloadClient.fetch(source.uri) {
-                source.headers.forEach { (name, value) -> header(name, value) }
+                copy(headers = source.headers)
             }.use { response ->
                 copy.outputStream().use { response.stream.copyTo(it) }
             }

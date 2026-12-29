@@ -1,0 +1,15 @@
+[env]
+CFLAGS = "-fno-unwind-tables -fno-asynchronous-unwind-tables"
+# btls-sys leaves BoringSSL unoptimized on Android. Only BoringSSL is C++ here, so its
+# small mode stays out of CFLAGS, where it breaks ring on x86_64.
+CXXFLAGS = """
+-Os -DNDEBUG -DOPENSSL_SMALL -fno-unwind-tables -fno-asynchronous-unwind-tables"""
+
+[target.'cfg(target_os = "android")']
+rustflags = [
+    # Without this a missing symbol only shows when the app crashes on a phone.
+    "-Clink-arg=-Wl,--no-undefined",
+    "-Clink-arg=-lc++abi",
+    "-Clink-arg=-Wl,--icf=all",
+    "-Clink-arg=-Wl,--pack-dyn-relocs=android",
+]

@@ -20,14 +20,6 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
-import okhttp3.Challenge
-import okhttp3.Credentials
-import okhttp3.FormBody
-import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.Request
-import okhttp3.Response
-import okhttp3.coroutines.executeAsync
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
@@ -41,7 +33,6 @@ import java.util.concurrent.ConcurrentHashMap
 
 private const val CATALOGS_FILE = "shelf-catalogs.json"
 private const val LOGINS_FILE = "shelf-logins.json"
-private const val MAX_FEED_BYTES = 8L * 1024 * 1024
 private const val ACCEPT = "application/atom+xml, application/opds+json;q=0.9, */*;q=0.8"
 private const val ACQUISITION = "http://opds-spec.org/acquisition"
 private val ACQUISITIONS = setOf(ACQUISITION, "$ACQUISITION/open-access")
@@ -341,12 +332,12 @@ internal fun md5(text: String) =
 
 internal fun digestAuthorization(
     login: Login,
-    challenge: Challenge,
+    challenge: AuthChallenge,
     method: String,
     path: String,
     clientNonce: String = ByteArray(16).also(SecureRandom()::nextBytes).toHexString(),
 ): String {
-    val parameters = challenge.authParams
+    val parameters = challenge.parameters
     val realm = parameters["realm"].orEmpty()
     val nonce = parameters["nonce"].orEmpty()
     val qop = parameters["qop"]?.split(',')
@@ -378,90 +369,73 @@ class CatalogClient(private val catalog: Catalog) {
     private val tokens = ConcurrentHashMap<String, String>()
     private val descriptions = ConcurrentHashMap<String, String>()
 
-    private val client = http.newBuilder()
-        .addInterceptor { chain ->
-            val request = chain.request()
-            val header = authorization(request.url)
-                ?: return@addInterceptor chain.proceed(request)
-            chain.proceed(request.newBuilder().header("Authorization", header).build())
-        }
-        .authenticator { route, response ->
-            answer(response) ?: http.authenticator.authenticate(route, response)
-        }
-        .build()
+    private val client = http.preparing(::answer) { request ->
+        val header = authorization(request.url)
+        if (header == null) request else request.with("Authorization", header)
+    }
 
-    private val downloads by lazy { client.forDownloads() }
+    private val downloads = client.forDownloads()
 
-    fun authorization(link: String) = link.toHttpUrlOrNull()?.let { authorization(it) }
-
-    private fun authorization(url: HttpUrl): String? {
-        val host = url.host
-        val login = loginFor(url) ?: return null
+    fun authorization(link: String): String? {
+        val host = hostOf(link)
+        val login = loginFor(link) ?: return null
         val token = tokens[host] ?: login.token
         if (token.isNotEmpty()) return "Bearer $token"
         if (host !in basicHosts) return null
-        return Credentials.basic(login.username, login.password, Charsets.UTF_8)
+        return basicAuthorization(login.username, login.password)
     }
 
-    private fun loginFor(url: HttpUrl): Login? {
-        val exposed =
-            !url.isHttps && catalog.url.startsWith("https://", ignoreCase = true)
-        return if (exposed) null else catalog.logins[url.host]
+    private fun loginFor(url: String): Login? {
+        val exposed = !url.startsWith("https://", ignoreCase = true) &&
+            catalog.url.startsWith("https://", ignoreCase = true)
+        return if (exposed) null else catalog.logins[hostOf(url)]
     }
 
-    private fun answer(response: Response): Request? {
+    private suspend fun answer(response: Response): Request? {
         val request = response.request
         val login = loginFor(request.url) ?: return null
         if (catalog.isAudiobookshelf) return renewed(response, login)
         if (request.header("Authorization") != null) return null
-        val challenges = response.challenges()
-        val digest = challenges.firstOrNull {
+        val digest = response.challenges().firstOrNull {
             it.scheme.equals("Digest", ignoreCase = true)
         }
-        val header = if (digest != null) {
-            val path = request.url.encodedPath +
-                request.url.encodedQuery?.let { "?$it" }.orEmpty()
-            digestAuthorization(login, digest, request.method, path)
-        } else {
-            basicHosts += request.url.host
-            Credentials.basic(login.username, login.password, Charsets.UTF_8)
+        if (digest == null) {
+            basicHosts += hostOf(request.url)
+            return request
         }
-        return request.newBuilder().header("Authorization", header).build()
+        val path = URI(request.url).run { rawPath + rawQuery?.let { "?$it" }.orEmpty() }
+        val header = digestAuthorization(login, digest, request.method, path)
+        return request.with("Authorization", header)
     }
 
-    private fun renewed(response: Response, login: Login): Request? {
-        if (response.priorResponse != null || login.password.isEmpty()) return null
+    private suspend fun renewed(response: Response, login: Login): Request? {
+        if (response.prior?.code == 401 || login.password.isEmpty()) return null
         val token = audiobookshelfToken(login.username, login.password) ?: return null
-        val request = response.request
-        tokens[request.url.host] = token
-        return request.newBuilder().header("Authorization", "Bearer $token").build()
+        tokens[hostOf(response.request.url)] = token
+        return response.request
     }
 
-    private fun audiobookshelfToken(username: String, password: String): String? {
+    private suspend fun audiobookshelfToken(username: String, password: String): String? {
         val body = audiobookshelfCredentials(username, password)
-        val request = Request.Builder().url(audiobookshelf.login).post(body).build()
-        return http.newCall(request).execute().use { response ->
+        val request = Request(audiobookshelf.login).posting(body, "application/json")
+        return http.send(request).use { response ->
             if (!response.isSuccessful) return null
             audiobookshelfToken(response.text()).ifEmpty { null }
         }
     }
 
-    private suspend fun get(url: String) = client.newCall(
-        Request.Builder().url(url).header("Accept", ACCEPT).build(),
-    ).executeAsync()
-
-    private fun Response.text() =
-        body.byteStream().readAtMost(MAX_FEED_BYTES).decodeToString()
+    private suspend fun get(url: String) =
+        client.send(Request(url).with("Accept", ACCEPT))
 
     private fun Response.check(text: String) {
         val type = header("Content-Type").orEmpty()
         if (code == 401 && catalog.isAudiobookshelf) throw audiobookshelfLogin(this)
         if (code == 401 || "opds-authentication" in type) throw loginNeeded(this, text)
-        if (!isSuccessful) throw HttpException(code, request.url.toString())
+        if (!isSuccessful) throw HttpException(code, url)
     }
 
     private fun audiobookshelfLogin(response: Response) = LoginNeeded(
-        response.request.url.host,
+        hostOf(response.url),
         catalog.name,
         audiobookshelf.login,
         failed = response.request.header("Authorization") != null,
@@ -474,7 +448,7 @@ class CatalogClient(private val catalog: Catalog) {
             val text = response.text()
             response.check(text)
             if (shelf) return@withContext audiobookshelf.feed(text, target)
-            parseFeed(text, response.request.url.toString())
+            parseFeed(text, response.url)
         }
         val description = feed.searchDescription ?: return@withContext feed
         feed.copy(search = runSuspendCatching { describe(description) }.getOrNull())
@@ -513,14 +487,14 @@ class CatalogClient(private val catalog: Catalog) {
             return Login(username, password, token ?: throw needed.failed())
         }
         val tokenUrl = needed.tokenUrl ?: return Login(username, password)
-        val form = FormBody.Builder()
-            .add("grant_type", "password")
-            .add("username", username)
-            .add("password", password)
-            .build()
-        val request = Request.Builder().url(tokenUrl).post(form).build()
+        val form = mapOf(
+            "grant_type" to "password",
+            "username" to username,
+            "password" to password,
+        )
+        val request = Request(tokenUrl).posting(formEncoded(form), FORM)
         val token = withContext(Dispatchers.IO) {
-            http.newCall(request).executeAsync().use { response ->
+            http.send(request).use { response ->
                 if (!response.isSuccessful) throw needed.failed()
                 val body = json.parseToJsonElement(response.text()).jsonObject
                 body.text("access_token")
@@ -546,8 +520,7 @@ class CatalogClient(private val catalog: Catalog) {
         limit: Long,
         onProgress: (Float) -> Unit,
     ) = withContext(Dispatchers.IO) {
-        val request = Request.Builder().url(url).build()
-        downloads.newCall(request).executeAsync().use { response ->
+        downloads.send(Request(url)).use { response ->
             if (response.code == 401) throw loginNeeded(response, "")
             if (!response.isSuccessful) throw HttpException(response.code, url)
             download(response, target, limit) { progress ->
@@ -559,7 +532,7 @@ class CatalogClient(private val catalog: Catalog) {
 }
 
 private fun loginNeeded(response: Response, text: String): LoginNeeded {
-    val host = response.request.url.host
+    val host = hostOf(response.url)
     val failed = response.request.header("Authorization") != null
     val document = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
     val password = document?.get("authentication").objects()

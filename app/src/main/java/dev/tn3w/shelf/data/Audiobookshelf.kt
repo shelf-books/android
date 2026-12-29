@@ -9,8 +9,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.RequestBody.Companion.toRequestBody
 import org.jsoup.Jsoup
 
 private const val PAGE_SIZE = 50
@@ -19,7 +17,7 @@ private val LIBRARY_ITEMS = Regex("""/api/libraries/([^/]+)/items\?.*page=(\d+)"
 fun audiobookshelfCredentials(username: String, password: String) = buildJsonObject {
     put("username", username)
     put("password", password)
-}.toString().toRequestBody("application/json".toMediaType())
+}.toString()
 
 fun audiobookshelfToken(text: String): String {
     val user = json.parseToJsonElement(text).jsonObject.child("user")

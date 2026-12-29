@@ -5,8 +5,6 @@ package dev.tn3w.shelf.data
 
 import com.sun.net.httpserver.HttpExchange
 import kotlinx.coroutines.runBlocking
-import okhttp3.Challenge
-import okhttp3.Credentials
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -95,7 +93,7 @@ class OpdsTest {
     @get:Rule
     val server = LocalServer()
 
-    private val basic = Credentials.basic("reader", "secret")
+    private val basic = basicAuthorization("reader", "secret")
     private val root = server.url
 
     @Before
@@ -224,7 +222,7 @@ class OpdsTest {
 
     @Test
     fun digestMatchesTheRfcExample() {
-        val challenge = Challenge(
+        val challenge = AuthChallenge(
             "Digest",
             mapOf(
                 "realm" to "testrealm@host.com",

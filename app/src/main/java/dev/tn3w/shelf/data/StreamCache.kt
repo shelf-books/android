@@ -3,8 +3,6 @@
 
 package dev.tn3w.shelf.data
 
-import okhttp3.Headers.Companion.toHeaders
-import okhttp3.Request
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
@@ -68,14 +66,13 @@ class StreamCache(
 }
 
 fun httpChunks(url: String, headers: Map<String, String>) = { from: Long, to: Long ->
-    val request = Request.Builder()
-        .url(url)
-        .headers(headers.toHeaders())
-        .header("Range", "bytes=$from-$to")
-        .build()
-    http.newCall(request).execute().use { response ->
+    val request = Request(url, headers = headers + ("Range" to "bytes=$from-$to"))
+    http.sendBlocking(request).use { response ->
         if (response.code != 206) throw IOException("no byte ranges: ${response.code}")
         val total = response.header("Content-Range")?.substringAfter('/')?.toLongOrNull()
-        Chunk(response.body.bytes(), total ?: throw IOException("unknown length"))
+        Chunk(
+            response.source.readByteArray(),
+            total ?: throw IOException("unknown length"),
+        )
     }
 }

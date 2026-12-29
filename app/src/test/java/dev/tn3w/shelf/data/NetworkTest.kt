@@ -6,6 +6,7 @@ package dev.tn3w.shelf.data
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
@@ -29,8 +30,9 @@ class NetworkTest {
 
     @Test
     fun downloadsHaveNoCallTimeout() {
-        assertTrue(http.callTimeoutMillis > 0)
-        assertEquals(0, downloadClient.callTimeoutMillis)
+        val request = Request("https://example.invalid/a")
+        assertEquals(120L, http.prepared(request).timeoutSeconds)
+        assertNull(downloadClient.prepared(request).timeoutSeconds)
     }
 
     @Test

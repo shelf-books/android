@@ -3,16 +3,12 @@
 
 package dev.tn3w.shelf.data
 
+import bid.shlf.bookinfo.Answer
 import bid.shlf.bookinfo.BookInfoException
+import bid.shlf.bookinfo.Http
 import dev.tn3w.shelf.SimilarKind
 import dev.tn3w.shelf.SimilarRoute
 import kotlinx.coroutines.runBlocking
-import okhttp3.HttpUrl
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Protocol
-import okhttp3.Response
-import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -22,6 +18,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.net.URI
+import java.net.URLDecoder
 import java.util.concurrent.CopyOnWriteArrayList
 
 private const val MISSING = """{"error":{"code":"not_found","message":"none"}}"""
@@ -40,39 +38,43 @@ private fun book(id: Int, title: String = "Saltwind $id", author: String = "Mara
 
 private fun results(books: List<String>) = """{"results":[${books.joinToString(",")}]}"""
 
+private class Address(private val url: String) {
+    private val uri = URI(url)
+    val path: String = uri.rawPath
+    private val parameters = uri.rawQuery.orEmpty().split('&').associate {
+        it.substringBefore('=') to URLDecoder.decode(it.substringAfter('='), "UTF-8")
+    }
+
+    fun queryParameter(name: String) = parameters[name]
+
+    override fun toString() = url
+}
+
 class OnlineBooksTest {
     @get:Rule
     val folder = TemporaryFolder()
-    private val asked = CopyOnWriteArrayList<HttpUrl>()
-    private var answer: (HttpUrl) -> String? = { null }
+    private val asked = CopyOnWriteArrayList<Address>()
+    private var answer: (Address) -> String? = { null }
     private var status = 404
 
-    private val client = OkHttpClient.Builder()
-        .addInterceptor { chain ->
-            val url = chain.request().url.also(asked::add)
-            val body = answer(url)
-            Response.Builder()
-                .request(chain.request())
-                .protocol(Protocol.HTTP_1_1)
-                .code(if (body == null) status else 200)
-                .message("")
-                .body((body ?: MISSING).toResponseBody("application/json".toMediaType()))
-                .build()
-        }
-        .build()
+    private val http = Http { url, _ ->
+        val asking = Address(url).also(asked::add)
+        val body = answer(asking)
+        Answer(if (body == null) status else 200, body ?: MISSING)
+    }
     private val known by lazy { File(folder.root, "known.json") }
     private val api by lazy {
-        BookApi(client, folder.newFolder("cache"), KnownBooks(known))
+        BookApi(folder.newFolder("cache"), KnownBooks(known), http)
     }
 
     private fun books(mayRecommend: Boolean = false) =
         OnlineBooks(api, "en", mayRecommend)
 
-    private fun paths() = asked.map { it.encodedPath.removePrefix("/api/v1") }
+    private fun paths() = asked.map { it.path.removePrefix("/api/v1") }
 
     private fun answering(vararg answers: Pair<String, String>) {
         val byPath = answers.toMap()
-        answer = { byPath[it.encodedPath.removePrefix("/api/v1")] }
+        answer = { byPath[it.path.removePrefix("/api/v1")] }
     }
 
     @Test
@@ -178,8 +180,11 @@ class OnlineBooksTest {
         assertEquals(1951, page.born)
         assertFalse(page.isComplete)
 
-        answering("/authors/70" to details, "/authors/70/works" to results(first.take(3)))
-        assertTrue(books().author(Author(70, "Mara Voss")).isComplete)
+        answering(
+            "/authors/71" to details.replace("70", "71"),
+            "/authors/71/works" to results(first.take(3)),
+        )
+        assertTrue(books().author(Author(71, "Mara Voss")).isComplete)
     }
 
     @Test
@@ -199,7 +204,7 @@ class OnlineBooksTest {
         val several = SimilarRoute(SimilarKind.Books, listOf(8, 1))
         asked.clear()
         assertTrue(books().similar(several).needsConsent)
-        assertEquals(emptyList<HttpUrl>(), asked)
+        assertEquals(emptyList<Address>(), asked)
 
         val personal = books(mayRecommend = true).rows(library, emptySet())
         val because = personal.first { it.kind == RowKind.Because }
@@ -232,7 +237,7 @@ class OnlineBooksTest {
         asked.clear()
         val own = books.similar(SimilarRoute(SimilarKind.Books, listOf(-5)))
         assertEquals(emptyList<Book>(), own.books)
-        assertEquals(emptyList<HttpUrl>(), asked)
+        assertEquals(emptyList<Address>(), asked)
     }
 
     @Test
@@ -275,7 +280,7 @@ class OnlineBooksTest {
         val stored = KnownBooks(known)
         assertEquals(listOf("Ada Fenn"), stored.of(5)?.characters)
         val offline =
-            OnlineBooks(BookApi(client, folder.newFolder(), stored), "en", false)
+            OnlineBooks(BookApi(folder.newFolder(), stored, http), "en", false)
         val tags = offline.tagsOf(listOf(5, 6))
         assertEquals(listOf("Fantasy"), tags.getValue(5).map { it.label })
         assertEquals(emptyList<Tag>(), tags.getValue(6))
@@ -339,7 +344,7 @@ class OnlineBooksTest {
         val frame = Gray(64, 64, FloatArray(64 * 64))
 
         assertNull(scanner.next(frame).found)
-        assertEquals(emptyList<HttpUrl>(), asked)
+        assertEquals(emptyList<Address>(), asked)
         val step = scanner.next(frame)
         assertEquals(2, step.found)
         assertEquals(2, step.dots.size)

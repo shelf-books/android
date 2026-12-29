@@ -5,9 +5,6 @@ package dev.tn3w.shelf.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
 import java.io.RandomAccessFile
 import java.security.MessageDigest
@@ -52,7 +49,7 @@ class Koreader(private val account: KoreaderAccount) {
 
     suspend fun pull(document: String): KoreaderPosition? = try {
         request("syncs/progress/$document")
-            .use { json.decodeFromString<KoreaderPosition>(it.body.string()) }
+            .use { json.decodeFromString<KoreaderPosition>(it.text()) }
             .takeIf { it.percentage != null && it.deviceId != account.device }
     } catch (error: HttpException) {
         if (error.code != 404) throw error
@@ -62,19 +59,19 @@ class Koreader(private val account: KoreaderAccount) {
     suspend fun push(document: String, pointer: String, percentage: Float) {
         val position =
             KoreaderPosition(document, pointer, percentage, "Shelf", account.device)
-        val body = json.encodeToString(position)
-            .toRequestBody("application/json".toMediaType())
-        request("syncs/progress") { put(body) }.close()
+        request("syncs/progress") {
+            posting(json.encodeToString(position), "application/json", "PUT")
+        }.close()
     }
 
     private suspend fun request(
         path: String,
-        configure: Request.Builder.() -> Unit = {},
+        configure: Request.() -> Request = { this },
     ) = http.fetch("${account.server}/$path") {
-        header("Accept", "application/vnd.koreader.v1+json")
-        header("x-auth-user", account.username)
-        header("x-auth-key", account.key)
-        configure()
+        with("Accept", "application/vnd.koreader.v1+json")
+            .with("x-auth-user", account.username)
+            .with("x-auth-key", account.key)
+            .configure()
     }
 }
 
