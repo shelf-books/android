@@ -12,9 +12,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -37,6 +39,18 @@ private class MemoryLibrary(private val directory: File) : SyncedLibrary {
         edits.update { (library, reading) ->
             change(library, reading).let { it.library to it.reading }
         }
+
+    override suspend fun receive(work: Int, file: File, type: String): String {
+        val name = "$work.$type"
+        // Like a PDF that is repaired when it is opened.
+        bookFile(name).writeBytes(file.readBytes() + 0)
+        read(work, name)
+        return name
+    }
+
+    fun read(work: Int, name: String) = edits.update { (library, reading) ->
+        library to reading.copy(progress = reading.progress + (work to Progress(name)))
+    }
 
     fun change(change: LibraryState.() -> LibraryState) =
         edits.update { (library, reading) -> library.change() to reading }
@@ -102,6 +116,49 @@ class LibrarySyncTest {
                 copy(entries = entries.map { it.copy(rating = 5) })
             }
             until { phone.library.entries.single().rating == 5 }
+        }
+    }
+
+    @Test
+    fun bookFilesArriveOnceAndOnlyWhereTheyNeverWere() {
+        val phone = Device("a")
+        val computer = Device("b")
+        whileRunning(phone.sync, computer.sync) {
+            phone.sync.pair(CODE)
+            computer.sync.pair(CODE)
+            phone.library.bookFile("7.pdf").writeBytes(byteArrayOf(4, 5))
+            phone.library.read(7, "7.pdf")
+            phone.library.change { copy(entries = listOf(book(7, "The Grey Water"))) }
+
+            val copy = computer.library.bookFile("7.pdf")
+            until { computer.library.edits.value.second.progress.isNotEmpty() }
+            assertArrayEquals(byteArrayOf(4, 5, 0), copy.readBytes())
+            delay(1_000)
+            assertTrue(computer.engine.sent.none { "file" in it.fields })
+
+            copy.delete()
+            computer.library.change {
+                copy(entries = entries.map { it.copy(rating = 5) })
+            }
+            until { phone.library.entries.single().rating == 5 }
+            delay(500)
+            assertFalse(copy.exists())
+        }
+    }
+
+    @Test
+    fun aFileIsReadyBeforeOthersHearOfIt() {
+        val phone = Device("a")
+        phone.engine.onSet = { items ->
+            val hashes = items.mapNotNull { it.fields["file"]?.jsonPrimitive?.content }
+            assertTrue(network.files.keys.containsAll(hashes))
+        }
+        phone.library.bookFile("7.pdf").writeBytes(byteArrayOf(4, 5))
+        phone.library.read(7, "7.pdf")
+        phone.library.change { copy(entries = listOf(book(7, "The Grey Water"))) }
+        whileRunning(phone.sync) {
+            phone.sync.pair(CODE)
+            until { phone.engine.sent.any { "file" in it.fields } }
         }
     }
 

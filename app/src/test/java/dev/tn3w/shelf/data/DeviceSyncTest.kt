@@ -402,6 +402,21 @@ class DeviceSyncTest {
     }
 
     @Test
+    fun aPdfThatJustArrivedOpensWhereItWasRead() {
+        phone.contents.files += "7.pdf"
+        phone.library { copy(entries = listOf(ENTRY)) }
+        val read = Progress("7.pdf", section = 11, page = 11, pages = 337)
+        phone.reading { copy(progress = mapOf(7 to read)) }
+        syncBoth()
+        computer.contents.files += "7.pdf"
+        computer.reading { copy(progress = mapOf(7 to Progress("7.pdf"))) }
+        computer.sync()
+        assertEquals(11, computer.state.reading.progress.getValue(7).page)
+        assertEquals(337, computer.state.reading.progress.getValue(7).pages)
+        assertQuiet()
+    }
+
+    @Test
     fun aFileIsAlwaysSentWithItsType() {
         fun open(device: Device, name: String) {
             device.contents.files += name

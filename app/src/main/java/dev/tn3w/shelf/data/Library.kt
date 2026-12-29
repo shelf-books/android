@@ -1119,6 +1119,20 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
         override fun bookFile(name: String) = this@Library.bookFile(name)
 
+        override suspend fun receive(work: Int, file: File, type: String): String? {
+            val name = withContext(Dispatchers.IO) {
+                val partial = newBookFile("checking-$work")
+                file.renameTo(partial)
+                runCatching { keepReadable(partial, type) }.getOrNull()
+                    .also { partial.delete() }
+            } ?: return null
+            readingStore.change {
+                it.copy(progress = importedProgress(it.progress, work, name))
+            }
+            useOverlay(work, imported = true)
+            return name
+        }
+
         override suspend fun exchange(change: (LibraryState, ReadingState) -> SyncState) {
             while (true) {
                 val library = libraryStore.read()

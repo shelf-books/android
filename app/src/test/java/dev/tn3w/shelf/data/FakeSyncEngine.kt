@@ -65,6 +65,7 @@ internal class FakeSyncEngine(
     private val mayWrite: Boolean = true,
 ) : SyncEngine {
     val sent = mutableListOf<SyncItem>()
+    var onSet: (List<SyncItem>) -> Unit = {}
 
     @Volatile var isStarted = false
         private set
@@ -131,6 +132,7 @@ internal class FakeSyncEngine(
         network.changes(device, after["all"]?.toInt() ?: 0)
 
     private fun set(changes: List<SyncItem>) {
+        onSet(changes)
         sent += changes
         network.set(device, changes)
     }

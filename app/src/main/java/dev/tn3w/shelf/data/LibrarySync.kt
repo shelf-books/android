@@ -20,7 +20,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 private const val RETRY_MILLIS = 30_000L
-private const val SETTLE_MILLIS = 1_000L
+private const val SETTLE_MILLIS = 300L
 
 @Serializable
 internal data class SyncRecord(
@@ -28,6 +28,8 @@ internal data class SyncRecord(
     val memory: SyncMemory,
     val after: Map<String, Long> = emptyMap(),
     val shared: Set<String> = emptySet(),
+    /** Files that were on this device at any time. */
+    val seen: Set<String> = emptySet(),
 )
 
 internal interface SyncedLibrary {
@@ -37,6 +39,9 @@ internal interface SyncedLibrary {
 
     /** Replaces the library with what [change] makes of it. It can be called repeatedly. */
     suspend fun exchange(change: (LibraryState, ReadingState) -> SyncState)
+
+    /** Makes a file that arrived the one of its book. Null if it cannot be read. */
+    suspend fun receive(work: Int, file: File, type: String): String?
 }
 
 /** Keeps the library the same as on the paired devices. */
@@ -51,6 +56,7 @@ class LibrarySync internal constructor(
     private val exchanging = Mutex()
 
     @Volatile private var sendings = 0
+    private val missing = MutableStateFlow(emptyList<MissingFile>())
     private val record = MutableStateFlow(
         runCatching { json.decodeFromString<SyncRecord>(file.readText()) }.getOrNull(),
     )
@@ -110,6 +116,7 @@ class LibrarySync internal constructor(
                 retried { exchange(id, null) }
             }
         }
+        launch { missing.collectLatest { fetchBooks(id, it) } }
         while (isActive) {
             retried {
                 val after = record.value?.after.orEmpty()
@@ -144,11 +151,15 @@ class LibrarySync internal constructor(
                         .first
                 }
                 val (state, changes) = checkNotNull(result)
-                // Written last: after a crash the same changes are found and sent again.
-                if (changes.isNotEmpty()) send(id, changes)
+                // Shared first: other devices ask for a file as soon as they know of it.
                 val files = state.sharedFiles()
                 val shared = share(files, known.shared)
-                write(SyncRecord(id, state.memory, found?.after ?: known.after, shared))
+                val seen = known.seen + shared
+                // Written last: after a crash the same changes are found and sent again.
+                if (changes.isNotEmpty()) send(id, changes)
+                val after = found?.after ?: known.after
+                write(SyncRecord(id, state.memory, after, shared, seen))
+                missing.value = state.missingFiles(seen) { library.bookFile(it).exists() }
                 fetchCovers(files)
             }
         }
@@ -173,6 +184,35 @@ class LibrarySync internal constructor(
             runSuspendCatching { engine.fetchFile(hash, library.bookFile(name)) }
                 .onFailure { Log.i("LibrarySync", "A cover is not available yet") }
         }
+
+    private suspend fun fetchBooks(id: String, files: List<MissingFile>) {
+        var left = files
+        while (left.isNotEmpty()) {
+            left = left.filterNot { file ->
+                runSuspendCatching { fetchBook(id, file) }
+                    .onFailure { Log.i("LibrarySync", "A book is not available yet") }
+                    .isSuccess
+            }
+            if (left.isNotEmpty()) delay(RETRY_MILLIS)
+        }
+    }
+
+    private suspend fun fetchBook(id: String, file: MissingFile) {
+        val arrived = library.bookFile("arriving-${file.hash}")
+        arrived.parentFile?.mkdirs()
+        if (!arrived.exists()) engine.fetchFile(file.hash, arrived)
+        // Otherwise the new book would start this again before it is remembered.
+        withContext(NonCancellable) { exchanging.withLock { receive(id, file, arrived) } }
+    }
+
+    private suspend fun receive(id: String, file: MissingFile, arrived: File) {
+        val name = library.receive(file.work, arrived, file.type)
+        arrived.delete()
+        val known = record.value?.takeIf { it.library == id } ?: return
+        val version = name?.let(contents::versionOf)
+        val memory = version?.let { known.memory.received(file, it) } ?: known.memory
+        write(known.copy(memory = memory, seen = known.seen + file.hash))
+    }
 
     private fun write(next: SyncRecord) {
         file.parentFile?.mkdirs()
