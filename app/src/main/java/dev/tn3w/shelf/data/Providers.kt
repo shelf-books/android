@@ -163,8 +163,9 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
 
     private suspend fun items(variables: Map<String, String>): List<Offer> {
         val page = fetch(recipe.search, variables, base = null)
-        val items = recipe.search.items?.all(page).orEmpty()
+        val items = page.read { recipe.search.items?.all(page) }.orEmpty()
         log("${items.size} items")
+        if (items.isEmpty()) page.error?.let { throw it }
         return items.mapNotNull { offer(it, variables) }
     }
 
@@ -186,9 +187,10 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         steps.forEach { step ->
             if (lacks(place.variables, step.templates())) return null
             val page = fetch(step, place.variables, place.base)
-            val found = step.fields.extract(page, place.variables)
+            val found = page.read { step.fields.extract(page, place.variables) }
             found.forEach { (name, value) -> log("  $name = $value") }
             val missing = step.fields.keys.firstOrNull { it !in found }
+            if (missing != null || step.fields.isEmpty()) page.error?.let { throw it }
             if (missing != null) {
                 log("$missing not found on ${page.base}")
                 return null
@@ -231,7 +233,11 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
     suspend fun open(offer: Offer): Response {
         val request =
             recipe.download.request(offer.variables, offer.page).from(offer.page)
-        return send(downloads, request) { it.header("Content-Type").orEmpty() }
+        val response =
+            send(downloads, request) { it.header("Content-Type").orEmpty() }
+        if (response.isSuccessful) return response
+        response.close()
+        throw HttpException(response.code, response.url)
     }
 
     private suspend fun fetch(
@@ -257,12 +263,6 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         val response = client.send(request)
         generateSequence(response) { it.prior }.toList().asReversed().zipWithNext()
             .forEach { (prior, next) -> log("  ${prior.code} → ${next.url}") }
-        val isExpected =
-            response.isSuccessful || (!request.redirects && response.code < 400)
-        if (!isExpected) {
-            response.close()
-            throw HttpException(response.code, response.url)
-        }
         log("  ${response.code} · ${describe(response)} · ${elapsed(started)}")
         return response
     }

@@ -707,7 +707,7 @@ class ProvidersTest {
     @Test
     fun startSolvesAChallengeOfTheServer() {
         server.on("/challenge") {
-            it.reply(200, """{"challenge":"tide","difficulty":8}""")
+            it.reply(503, """{"challenge":"tide","difficulty":8}""")
         }
         server.on("/verify") { exchange ->
             val number = exchange.requestURI.rawQuery.substringAfter("answer=")
@@ -730,6 +730,10 @@ class ProvidersTest {
             .copy(start = listOf(ask, verify))
         assertEquals(emptyList<String>(), recipe.problems())
         assertEquals(listOf("Emma"), findIn(recipe))
+        val other = ask.copy(fields = mapOf("token" to Pick(json = "token")))
+        val strict = recipe.copy(start = listOf(other, verify))
+        val error = assertThrows(HttpException::class.java) { findIn(strict) }
+        assertEquals(503, error.code)
     }
 
     @Test

@@ -8,6 +8,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -233,6 +234,18 @@ internal class Scope(
     private val document by lazy { element ?: Jsoup.parse(source, base, parser()) }
     private val root by lazy { node ?: json.parseToJsonElement(source) }
 
+    /** Set if the page came with an error, which counts only if a rule finds nothing. */
+    val error = response?.takeUnless {
+        it.isSuccessful || (!it.request.redirects && it.code < 400)
+    }?.let { HttpException(it.code, it.url) }
+
+    /** Pages of errors are often no JSON, and then the error says more. */
+    inline fun <T> read(pick: () -> T) = try {
+        pick()
+    } catch (failure: SerializationException) {
+        throw error ?: failure
+    }
+
     val value
         get() = element?.text() ?: (node as? JsonPrimitive)?.content ?: source
 
@@ -389,11 +402,8 @@ fun Recipe.problems(): List<String> = buildList {
         known = known + step.fields.keys
     }
     addAll(download.problems(known, isFirst = false))
-    if (download !=
-        download.copy(items = null, fields = emptyMap(), allowRedirects = true)
-    ) {
-        add("download cannot have items, fields or allow_redirects")
-    }
+    val sent = download.copy(items = null, fields = emptyMap(), allowRedirects = true)
+    if (download != sent) add("download cannot have items, fields or allow_redirects")
     if (isAudio && download != RecipeStep(download.url)) {
         add("the download of audio can only be an address")
     }

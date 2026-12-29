@@ -161,6 +161,13 @@ finds nothing and has no `default`.
 follow redirects on the same server. To another one only `Accept`, `Accept-Encoding`, `Range`
 and `User-Agent` go along.
 
+### Status codes
+
+Any status is fine as long as the rules of the request find what they look for, so a challenge
+sent with 403 or 503 can be read like any page. An error status counts only if `items` or a
+field finds nothing, or if the request has no rules. A field with a `default` always finds
+something. `download` needs a 2xx status.
+
 ### Downloads
 
 Often the address is enough:
@@ -243,6 +250,9 @@ the hash fits:
 ]
 ```
 
+Many servers send the challenge with an error like 403 or 503. That works by itself, see
+[status codes](#status-codes).
+
 | Name | Default | Meaning |
 |---|---|---|
 | `hash` | `sha256` | `md5`, `sha1`, `sha256`, `sha384` or `sha512` |
@@ -301,6 +311,7 @@ A search by ISBN keeps every result, whatever its title.
 | `session.post(url, json={…})` | `"json": {…}` |
 | `session.put(url)` | `"method": "PUT"` |
 | `allow_redirects=False` | `"allow_redirects": false` |
+| `response.raise_for_status()` | [By itself](#status-codes), if the rules find nothing |
 | `response.cookies["token"]` | `{ "cookie": "token" }` |
 | `response.headers["Location"]` | `{ "header": "Location" }` |
 | `response.json()["books"]` | `{ "json": "books" }` |
