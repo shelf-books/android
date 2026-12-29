@@ -784,6 +784,60 @@ class ProvidersTest {
     }
 
     @Test
+    fun tracksKeepTheirOwnAddresses() {
+        server.on("/files/2.mp3") { it.reply(200, "second") }
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
+            .copy(format = "mp3", download = RecipeStep("http://127.0.0.1:$port/files/"))
+        val link = "http://127.0.0.1:$port/files/2.mp3"
+        val text = runBlocking {
+            Provider(recipe).open(Offer(Provider(recipe), "", "", link)).use { it.text() }
+        }
+        assertEquals("second", text)
+    }
+
+    @Test
+    fun languageNamesComeInBothCases() {
+        val seen = mutableListOf<String>()
+        serveShop { seen.add(it.requestURI.rawQuery) }
+        val url = "http://127.0.0.1:$port/shop?a={languageName}&b={languageNameLower}"
+        val recipe = shopRecipe(RecipeStep(url))
+        runBlocking { Provider(recipe).find(Query("Emma", "", "de")) }
+        assertEquals(listOf("a=German&b=german"), seen)
+    }
+
+    private fun formatOf(content: ByteArray, vararg headers: Pair<String, String>) =
+        runBlocking {
+            val path = "/book${content.hashCode()}${headers.contentDeepHashCode()}"
+            server.on(path) { exchange ->
+                headers.forEach { (name, value) ->
+                    exchange.responseHeaders.add(name, value)
+                }
+                exchange.sendResponseHeaders(200, content.size.toLong())
+                exchange.responseBody.use { it.write(content) }
+            }
+            val url = "http://127.0.0.1:$port$path"
+            val recipe = shopRecipe(RecipeStep(url))
+                .copy(format = AUTO_FORMAT, download = RecipeStep(url))
+            assertEquals(emptyList<String>(), recipe.problems())
+            val offer = Offer(Provider(recipe), "", "", url, format = AUTO_FORMAT)
+            runCatching { fetchBook(offer, folder.newFile()) {} }.getOrNull()
+        }
+
+    @Test
+    fun formatsAreDetected() {
+        val pdf = "%PDF-1.7".toByteArray()
+        val text = "Once upon a tide".toByteArray()
+        val named = "Content-Disposition" to "attachment; filename=\"Tide.v2.MD\""
+        assertEquals("pdf", formatOf(pdf))
+        assertEquals("pdf", formatOf(pdf, "Content-Type" to "application/epub+zip"))
+        assertEquals("txt", formatOf(text, "Content-Type" to "text/plain; charset=utf-8"))
+        assertEquals("md", formatOf(text, named, "Content-Type" to "text/plain"))
+        assertEquals("fb2", formatOf("<?xml?><FictionBook/>".toByteArray()))
+        assertNull(formatOf("<html>".toByteArray(), "Content-Type" to "text/html"))
+        assertNull(formatOf(text, "Content-Type" to "application/xhtml+xml"))
+    }
+
+    @Test
     fun downloadIsAnAddressOrARequest() {
         val plain = shopRecipe(RecipeStep("https://books.example"))
         assertTrue("\"download\": \"/files/x.epub\"" in plain.toText())

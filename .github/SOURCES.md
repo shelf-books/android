@@ -98,8 +98,15 @@ follows a detail page:
 | `steps` | none | List of requests for each book |
 | `download` | required | Address of the file, or a [request](#downloads) |
 | `cover` | none | Address of a cover, if the search has none |
-| `format` | `epub` | Format of the files, unless a field `format` says otherwise |
+| `format` | `epub` | Format of the files, unless a field `format` says otherwise. `auto` [detects it](#formats) |
 | `languages` | all | Language codes the source has books in |
+
+### Formats
+
+With `"format": "auto"` Shelf looks at the file it gets: the name in `Content-Disposition`, the
+`Content-Type`, the ending of the address, and in any case the file itself. Use it if a server
+has books in several formats and does not say which in the search. A web page counts as a book
+only if `Content-Disposition` names it `.html`, because it is usually an error.
 
 An audio format such as `mp3` makes it a source of audiobooks. It then needs a step with the
 field `recording`, see [`librivox.json`](../app/src/main/assets/sources/librivox.json).
@@ -216,7 +223,7 @@ Some fields have a meaning:
 | `title` | Required in `search`. Books with another title are dropped |
 | `author` | Books by someone else are dropped |
 | `cover` | Address of an image |
-| `format` | Format of this file, like `pdf` |
+| `format` | Format of this file, like `pdf` or `application/pdf` |
 | `size` | Size in bytes |
 | `skip` | Drops the book if it finds anything |
 | `recording` | Tracks of an audiobook |
@@ -295,6 +302,7 @@ Each further bit doubles the work. Shelf gives up after a minute. Put `pow` in `
 | `{language3}` | `ger` |
 | `{languageCode}` | `deu` |
 | `{languageName}` | `German` |
+| `{languageNameLower}` | `german` |
 | `{isbn}` | `9783150099001`. Tries up to five ISBNs, one by one |
 | `{isbns}` | All ISBNs with commas |
 

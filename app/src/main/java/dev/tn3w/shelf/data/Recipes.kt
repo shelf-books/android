@@ -28,6 +28,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeSource
 
 const val CHROME = "chrome"
+const val AUTO_FORMAT = "auto"
 const val FORM = "application/x-www-form-urlencoded"
 private val PLACEHOLDER = Regex("""\{(\+?)(\w+)\}""")
 private val URL_ATTRIBUTES = setOf("href", "src", "url", "action", "poster")
@@ -384,7 +385,9 @@ fun Recipe.problems(): List<String> = buildList {
     if (name.isBlank()) add("name is empty")
     if (search.items == null) add("search needs items")
     if ("title" !in search.fields) add("search needs a title field")
-    if (!isAudio && format !in READABLE_EXTENSIONS) add("format $format cannot be read")
+    if (!isAudio && format != AUTO_FORMAT && format !in READABLE_EXTENSIONS) {
+        add("format $format cannot be read")
+    }
     if (isAudio && steps.none { "recording" in it.fields }) {
         add("audio needs a recording field")
     }

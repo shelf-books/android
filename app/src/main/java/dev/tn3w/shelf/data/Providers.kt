@@ -35,6 +35,7 @@ private const val ISBN_TRIES = 5
 private val LOGIN_CODES = setOf(401, 403)
 private const val BUNDLED_SOURCES = "sources"
 private val BIBLIOGRAPHIC_CODES = mapOf("de" to "ger", "fr" to "fre")
+private val FILE_NAME = Regex("""(?i)filename\*?\s*=\s*"?([^";]+)""")
 const val SOURCES_FILE = "shelf-sources.json"
 
 data class Query(
@@ -173,7 +174,11 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         val fields = recipe.search.fields.extract(item, variables)
         if ("skip" in fields) return null
         val title = fields["title"] ?: return null
-        val format = fields["format"]?.lowercase()?.takeIf { it in READABLE_EXTENSIONS }
+        val format = fields["format"]?.lowercase()
+            ?.let { type ->
+                type.takeIf { it in READABLE_EXTENSIONS }
+                    ?: opdsFormat(type, "")
+            }
         val cover = fields["cover"]
             ?.let { runCatching { resolved(item.base, it) }.getOrNull() }
         val authors = recipe.search.fields["author"]?.takeIf { recipe.isAudio }?.all(item)
@@ -232,7 +237,8 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
 
     suspend fun open(offer: Offer): Response {
         val request =
-            recipe.download.request(offer.variables, offer.page).from(offer.page)
+            recipe.download.request(offer.variables, offer.page).copy(url = offer.link)
+                .from(offer.page)
         val response =
             send(downloads, request) { it.header("Content-Type").orEmpty() }
         if (response.isSuccessful) return response
@@ -316,6 +322,7 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         open(ready).use { file ->
             val type = file.header("Content-Type").orEmpty()
             log("file: $type · ${file.length} bytes")
+            log("format hints: ${formatHints(file).filter { it.isNotEmpty() }}")
         }
     }
 }
@@ -345,16 +352,30 @@ internal fun Query.matches(otherTitle: String, otherAuthor: String): Boolean {
     return writers.isEmpty() || authors.isEmpty() || writers.any { it in authors }
 }
 
+/** Returns the format of the file. */
 suspend fun fetchBook(offer: Offer, target: File, onProgress: (Float) -> Unit) =
     withContext(Dispatchers.IO) {
-        offer.provider.open(offer).use { response ->
+        val hints = offer.provider.open(offer).use { response ->
             download(response, target) { progress ->
                 ensureActive()
                 onProgress(progress)
             }
+            formatHints(response)
         }
+        if (offer.format == AUTO_FORMAT) return@withContext detectedFormat(target, hints)
         check(isFormat(target, offer.format)) { "not an ${offer.format} file" }
+        offer.format
     }
+
+/** What the server says about the format. Web pages are usually errors. */
+internal fun formatHints(response: Response): List<String> {
+    val name = FILE_NAME.find(response.header("Content-Disposition").orEmpty())
+        ?.groupValues?.get(1).orEmpty()
+    val type = opdsFormat(response.header("Content-Type").orEmpty(), "")
+    val address = opdsFormat("", response.url)
+    return listOf(name.substringAfterLast('.', "").lowercase()) +
+        listOfNotNull(type, address).filterNot { "htm" in it }
+}
 
 internal fun download(
     response: Response,
@@ -376,6 +397,7 @@ internal fun download(
 
 private fun Query.variables(): Map<String, String> {
     val locale = Locale.forLanguageTag(language)
+    val languageName = locale.getDisplayLanguage(Locale.ENGLISH)
     return mapOf(
         "query" to words,
         "title" to title,
@@ -386,7 +408,8 @@ private fun Query.variables(): Map<String, String> {
         "language" to language,
         "language3" to (BIBLIOGRAPHIC_CODES[language] ?: locale.isO3Language),
         "languageCode" to locale.isO3Language,
-        "languageName" to locale.getDisplayLanguage(Locale.ENGLISH),
+        "languageName" to languageName,
+        "languageNameLower" to languageName.lowercase(),
         "isbn" to isbns.firstOrNull().orEmpty(),
         "isbns" to isbns.joinToString(","),
     )

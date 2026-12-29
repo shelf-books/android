@@ -340,9 +340,13 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun importBook(book: Book, uri: Uri): Boolean {
         val fileName = withContext(Dispatchers.IO) { context.displayName(uri) }
         if (!isReadable(fileName)) return false
-        val name = "${book.work}.${extensionOf(fileName)}"
-        if (!attach(book, name) { checkNotNull(copy(uri, it)) }) return false
-        useEmbeddedCover(book.work, bookFile(name))
+        val format = extensionOf(fileName)
+        val isKept = attach(book) {
+            checkNotNull(copy(uri, it))
+            format
+        }
+        if (!isKept) return false
+        useEmbeddedCover(book.work, bookFile("${book.work}.$format"))
         return true
     }
 
@@ -353,8 +357,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     ): Boolean {
         val tracks = offer.recording?.tracks
         if (tracks != null) return downloadAudio(book, offer, tracks, onProgress)
-        val name = "${book.work}.${offer.format}"
-        return attach(book, name) { fetchBook(offer, it, onProgress) }
+        return attach(book) { fetchBook(offer, it, onProgress) }
     }
 
     private suspend fun downloadAudio(
@@ -381,29 +384,21 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         client: CatalogClient,
         file: Acquisition,
         onProgress: (Float) -> Unit,
-    ) = attach(book, "${book.work}.${file.format}") {
+    ) = attach(book) {
         client.download(file, it, onProgress)
+        file.format
     }
 
-    private suspend fun attach(
-        book: Book,
-        name: String,
-        write: suspend (File) -> Unit,
-    ): Boolean {
-        val written = withContext(Dispatchers.IO) {
-            val target = newBookFile(name)
-            val checked = bookFile("checking-$name")
+    /** [write] returns the format, which may be known only after the download. */
+    private suspend fun attach(book: Book, write: suspend (File) -> String): Boolean {
+        val name = withContext(Dispatchers.IO) {
+            val partial = newBookFile("checking-${book.work}")
             try {
-                runSuspendCatching {
-                    write(checked)
-                    check(opens(checked)) { "cannot open $name" }
-                    check(checked.renameTo(target)) { "cannot replace $name" }
-                }.isSuccess
+                runSuspendCatching { keepReadable(partial, write(partial)) }.getOrNull()
             } finally {
-                checked.delete()
+                partial.delete()
             }
-        }
-        if (!written) return false
+        } ?: return false
         withContext(Dispatchers.IO) {
             deleteOtherFormats(booksDir, book.work, keep = name)
         }
@@ -413,6 +408,19 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         place(book, Shelf.Reading)
         useOverlay(book.work, imported = true)
         return true
+    }
+
+    private fun keepReadable(partial: File, format: String): String {
+        val name = "${partial.name.removePrefix("checking-")}.$format"
+        val checked = bookFile("checking-$name")
+        try {
+            check(partial.renameTo(checked)) { "cannot keep $name" }
+            check(opens(checked)) { "cannot open $name" }
+            check(checked.renameTo(bookFile(name))) { "cannot replace $name" }
+        } finally {
+            checked.delete()
+        }
+        return name
     }
 
     suspend fun importFile(uri: Uri, find: BookFinder): Int? =

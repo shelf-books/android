@@ -302,7 +302,9 @@ private fun RecipeForm(recipe: Recipe, onChange: (Recipe) -> Unit) {
         onChange(recipe.copy(download = recipe.download.copy(url = it)))
     }
     val format = recipe.format
-    Segments(BOOK_FORMATS, format, onSelect = { onChange(recipe.copy(format = it)) }) {
+    Segments(BOOK_FORMATS + AUTO_FORMAT, format, onSelect = {
+        onChange(recipe.copy(format = it))
+    }) {
         it.uppercase()
     }
     RecipeLanguages(recipe.languages) { onChange(recipe.copy(languages = it)) }
