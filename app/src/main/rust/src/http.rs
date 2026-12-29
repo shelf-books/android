@@ -116,6 +116,8 @@ struct Request {
     /// Requests that name the same session share its cookies.
     session: Option<String>,
     cookies: HashMap<String, String>,
+    /// Only for this request, and stronger than those of the session.
+    extra_cookies: HashMap<String, String>,
     chrome: bool,
     verify: bool,
     proxy: Option<String>,
@@ -157,6 +159,7 @@ async fn send(call: &Call, request: Request, body: Option<Vec<u8>>) -> Result<He
     for (name, value) in &request.headers {
         builder = builder.header(name, value);
     }
+    let mut sent = request.extra_cookies;
     if let Some(session) = request.session {
         let jar = JARS.lock().unwrap().entry(session).or_default().clone();
         let known: Vec<_> = jar.matches(&request.url).collect();
@@ -164,7 +167,18 @@ async fn send(call: &Call, request: Request, body: Option<Vec<u8>>) -> Result<He
         for (name, value) in request.cookies.iter().filter(|(name, _)| is_new(name)) {
             jar.add(format!("{name}={value}; Path=/"), &request.url);
         }
+        // A Cookie header replaces those of the jar, so it has to name them, too.
+        if !sent.is_empty() {
+            for cookie in jar.matches(&request.url) {
+                sent.entry(cookie.name().into()).or_insert(cookie.value().into());
+            }
+        }
         builder = builder.cookie_provider(jar);
+    }
+    if !sent.is_empty() {
+        let pairs: Vec<_> =
+            sent.iter().map(|(name, value)| format!("{name}={value}")).collect();
+        builder = builder.header("cookie", pairs.join("; "));
     }
     if let Some(proxy) = request.proxy {
         builder = builder.proxy(Proxy::all(proxy)?);

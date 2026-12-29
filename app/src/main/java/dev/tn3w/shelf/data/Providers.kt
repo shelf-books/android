@@ -168,8 +168,8 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         return items.mapNotNull { offer(it, variables) }
     }
 
-    private fun offer(item: Scope, variables: Map<String, String>): Offer? {
-        val fields = recipe.search.fields.extract(item)
+    private suspend fun offer(item: Scope, variables: Map<String, String>): Offer? {
+        val fields = recipe.search.fields.extract(item, variables)
         if ("skip" in fields) return null
         val title = fields["title"] ?: return null
         val format = fields["format"]?.lowercase()?.takeIf { it in READABLE_EXTENSIONS }
@@ -186,7 +186,7 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         steps.forEach { step ->
             if (lacks(place.variables, step.templates())) return null
             val page = fetch(step, place.variables, place.base)
-            val found = step.fields.extract(page)
+            val found = step.fields.extract(page, place.variables)
             found.forEach { (name, value) -> log("  $name = $value") }
             val missing = step.fields.keys.firstOrNull { it !in found }
             if (missing != null) {
@@ -202,11 +202,11 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         val end = follow(recipe.steps, Place(offer.variables, offer.link)) ?: return null
         val variables = end.variables
         val base = end.base ?: offer.link
-        if (lacks(variables, listOf(recipe.download))) return null
+        if (lacks(variables, recipe.download.templates())) return null
         val cover = recipe.cover
             .takeUnless { it.isEmpty() || lacks(variables, listOf(it)) }
             ?.let { resolved(base, expand(it, variables)) }
-        val link = resolved(base, expand(recipe.download, variables))
+        val link = recipe.download.request(variables, base).url
         val recording = variables["recording"]?.takeIf { recipe.isAudio }
             ?.let { parseRecording(it, link) }
         if (recipe.isAudio && recording == null) return null
@@ -229,7 +229,8 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
     }
 
     suspend fun open(offer: Offer): Response {
-        val request = Request(offer.link).from(offer.page)
+        val request =
+            recipe.download.request(offer.variables, offer.page).from(offer.page)
         return send(downloads, request) { it.header("Content-Type").orEmpty() }
     }
 

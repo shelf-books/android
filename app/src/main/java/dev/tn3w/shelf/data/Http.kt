@@ -26,6 +26,7 @@ import java.net.ProxySelector
 import java.net.URI
 import java.util.Base64
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.resumeWithException
 
@@ -47,6 +48,9 @@ private val CHALLENGE = Regex(
     """(?:([\w-]+)\s+)?([\w-]+)\s*=\s*(?:"((?:\\.|[^"\\])*)"|([^\s,"]+))|([\w-]+)""",
 )
 private val requestJson = Json { encodeDefaults = true }
+
+/** Requests that wait for their answer, so that screenshots can wait for them. */
+val pendingCalls = AtomicInteger()
 private val calls = AtomicLong()
 private val limits = ConcurrentHashMap<String, Semaphore>()
 private val executor = Dispatchers.IO.asExecutor()
@@ -58,6 +62,7 @@ data class Request(
     val headers: Map<String, String> = emptyMap(),
     val session: String? = null,
     val cookies: Map<String, String> = emptyMap(),
+    val extraCookies: Map<String, String> = emptyMap(),
     val chrome: Boolean = false,
     val verify: Boolean = true,
     val proxy: String? = null,
@@ -243,6 +248,7 @@ class HttpClient(
             url = target,
             headers = kept,
             cookies = if (stays) cookies else emptyMap(),
+            extraCookies = if (stays) extraCookies else emptyMap(),
         )
         val repeats =
             response.code !in GET_AFTER_REDIRECT || method in setOf("GET", "HEAD")
@@ -253,8 +259,13 @@ class HttpClient(
         if (!networkAllowed) throw OfflineException()
         val url = webAddress(request.url)
         val ready = request.copy(url = url)
-        return limits.getOrPut(hostOf(url)) { Semaphore(CALLS_PER_HOST) }
-            .withPermit { call(ready, prior) }
+        val limit = limits.getOrPut(hostOf(url)) { Semaphore(CALLS_PER_HOST) }
+        pendingCalls.incrementAndGet()
+        try {
+            return limit.withPermit { call(ready, prior) }
+        } finally {
+            pendingCalls.decrementAndGet()
+        }
     }
 
     private suspend fun call(request: Request, prior: Response?): Response {

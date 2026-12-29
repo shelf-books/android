@@ -4,6 +4,8 @@
 package dev.tn3w.shelf.data
 
 import com.google.re2j.Pattern
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -11,19 +13,47 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonTransformingSerializer
 import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonObject
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
+import java.io.IOException
 import java.net.URI
 import java.net.URLEncoder
+import java.security.MessageDigest
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.TimeSource
 
 const val CHROME = "chrome"
 const val FORM = "application/x-www-form-urlencoded"
 private val PLACEHOLDER = Regex("""\{(\+?)(\w+)\}""")
 private val URL_ATTRIBUTES = setOf("href", "src", "url", "action", "poster")
 private val PROXY = Regex("""(https?|socks5h?)://\S+""")
+private val HASHES = mapOf(
+    "md5" to "MD5",
+    "sha1" to "SHA-1",
+    "sha256" to "SHA-256",
+    "sha384" to "SHA-384",
+    "sha512" to "SHA-512",
+)
+private const val NUMBER = "{number}"
+private const val TRIES_PER_CHECK = 10_000
+private val WORK_LIMIT = 1.minutes
 private val recipeJson = Json { prettyPrint = true }
+
+/** Work a server asks for: find the number that gives [text] a rare hash. */
+@Serializable
+data class ProofOfWork(
+    val text: String,
+    val hash: String = "sha256",
+    val bits: String? = null,
+    val zeros: String? = null,
+    val digest: String? = null,
+    val at: String = "0",
+    val result: String = NUMBER,
+)
 
 /** One rule. The parts apply in the order they are listed here. */
 @Serializable
@@ -36,6 +66,7 @@ data class Pick(
     val unless: String? = null,
     val regex: String? = null,
     val default: String? = null,
+    val pow: ProofOfWork? = null,
 )
 
 /** One request, with the names of `requests.request`. */
@@ -45,6 +76,7 @@ data class RecipeStep(
     val method: String? = null,
     val params: Map<String, String> = emptyMap(),
     val headers: Map<String, String> = emptyMap(),
+    val cookies: Map<String, String> = emptyMap(),
     val body: String? = null,
     val data: Map<String, String> = emptyMap(),
     val json: JsonElement? = null,
@@ -52,6 +84,16 @@ data class RecipeStep(
     val items: Pick? = null,
     val fields: Map<String, Pick> = emptyMap(),
 )
+
+/** An address alone stands for a request without anything else. */
+private object AddressOrRequest :
+    JsonTransformingSerializer<RecipeStep>(RecipeStep.serializer()) {
+    override fun transformDeserialize(element: JsonElement) =
+        if (element is JsonPrimitive) JsonObject(mapOf("url" to element)) else element
+
+    override fun transformSerialize(element: JsonElement) =
+        element.jsonObject.run { if (size == 1) getValue("url") else element }
+}
 
 /** A source of books, documented in `.github/SOURCES.md`. */
 @Serializable
@@ -69,7 +111,7 @@ data class Recipe(
     val start: List<RecipeStep> = emptyList(),
     val search: RecipeStep,
     val steps: List<RecipeStep> = emptyList(),
-    val download: String,
+    @Serializable(AddressOrRequest::class) val download: RecipeStep,
     val cover: String = "",
     val format: String = "epub",
     val languages: Set<String> = emptySet(),
@@ -100,7 +142,7 @@ val STARTER_RECIPE = Recipe(
             fields = mapOf("file" to Pick(css = "a[href$=.epub3.images]", attr = "href")),
         ),
     ),
-    download = "{+file}",
+    download = RecipeStep("{+file}"),
 )
 
 fun parseRecipe(text: String) = runCatching { recipeJson.decodeFromString<Recipe>(text) }
@@ -134,7 +176,7 @@ private fun JsonElement.filled(variables: Map<String, String>): JsonElement =
     }
 
 fun RecipeStep.templates() = listOfNotNull(url, body) + params.values + headers.values +
-    data.values + json?.strings().orEmpty()
+    cookies.values + data.values + json?.strings().orEmpty()
 
 internal fun RecipeStep.request(variables: Map<String, String>, base: String?): Request {
     fun filled(values: Map<String, String>) =
@@ -155,7 +197,10 @@ internal fun RecipeStep.request(variables: Map<String, String>, base: String?): 
     }
     return filled(headers).entries
         .fold(posted) { changed, (name, value) -> changed.with(name, value) }
-        .copy(method = method?.uppercase() ?: posted.method)
+        .copy(
+            method = method?.uppercase() ?: posted.method,
+            extraCookies = filled(cookies),
+        )
 }
 
 fun formEncoded(values: Map<String, String>) =
@@ -255,8 +300,58 @@ internal fun Pick.all(scope: Scope): List<Scope> {
 private fun Pick.first(scope: Scope) =
     all(scope).firstOrNull()?.value?.trim()?.ifEmpty { null } ?: default
 
-internal fun Map<String, Pick>.extract(scope: Scope) =
-    mapNotNull { (name, pick) -> pick.first(scope)?.let { name to it } }.toMap()
+internal suspend fun Map<String, Pick>.extract(
+    scope: Scope,
+    variables: Map<String, String>,
+) = entries.fold(emptyMap<String, String>()) { found, (name, pick) ->
+    val value =
+        if (pick.pow == null) pick.first(scope) else pick.pow.solve(variables + found)
+    if (value == null) found else found + (name to value)
+}
+
+private fun ProofOfWork.templates() = listOfNotNull(text, bits, zeros, digest, at, result)
+
+private fun count(text: String) =
+    if (text.startsWith("0x")) text.drop(2).toInt(16) else text.toInt()
+
+/** Null if a variable is missing. */
+internal suspend fun ProofOfWork.solve(variables: Map<String, String>): String? {
+    val names = templates().flatMap(::placeholders) - setOf("number", "hash")
+    if (!variables.keys.containsAll(names)) return null
+    fun filled(template: String) = fill(template, variables)
+    val start = count(filled(at))
+    val zeroBits = bits?.let { count(filled(it)) } ?: zeros?.let { count(filled(it)) * 4 }
+    val wanted = digest?.let { filled(it).lowercase() }
+    val hasher = MessageDigest.getInstance(HASHES.getValue(hash))
+    val length = zeroBits?.let { (it + 7) / 8 } ?: ((wanted.orEmpty().length + 1) / 2)
+    require(start >= 0 && length <= hasher.digestLength - start) { "impossible work" }
+
+    fun isFound(hash: ByteArray) = if (zeroBits == null) {
+        hash.toHexString(start, start + length).startsWith(wanted.orEmpty())
+    } else {
+        hash.zeroBits(start) >= zeroBits
+    }
+
+    val parts = text.split(NUMBER).map(::filled)
+    val began = TimeSource.Monotonic.markNow()
+    for (number in generateSequence(0L) { it + 1 }) {
+        val found = hasher.digest(parts.joinToString("$number").toByteArray())
+        if (isFound(found)) {
+            val solved = mapOf("number" to "$number", "hash" to found.toHexString())
+            return fill(result, variables + solved)
+        }
+        if (number % TRIES_PER_CHECK != 0L) continue
+        currentCoroutineContext().ensureActive()
+        if (began.elapsedNow() > WORK_LIMIT) break
+    }
+    throw IOException("the proof of work takes too long")
+}
+
+private fun ByteArray.zeroBits(start: Int): Int {
+    val first = (start..lastIndex).firstOrNull { this[it] != 0.toByte() } ?: size
+    val rest = if (first == size) 0 else this[first].countLeadingZeroBits()
+    return (first - start) * 8 + rest
+}
 
 internal fun expand(template: String, variables: Map<String, String>) =
     PLACEHOLDER.replace(template) { match ->
@@ -293,7 +388,15 @@ fun Recipe.problems(): List<String> = buildList {
         addAll(step.problems(known, isFirst))
         known = known + step.fields.keys
     }
-    templateProblem(download, known, url = true)?.let(::add)
+    addAll(download.problems(known, isFirst = false))
+    if (download !=
+        download.copy(items = null, fields = emptyMap(), allowRedirects = true)
+    ) {
+        add("download cannot have items, fields or allow_redirects")
+    }
+    if (isAudio && download != RecipeStep(download.url)) {
+        add("the download of audio can only be an address")
+    }
     if (cover.isNotEmpty()) templateProblem(cover, known, url = true)?.let(::add)
 }
 
@@ -302,8 +405,24 @@ private fun RecipeStep.problems(known: Set<String>, isFirst: Boolean) = buildLis
     (templates() - url).mapNotNull { templateProblem(it, known, url = false) }
         .forEach(::add)
     (fields.values + listOfNotNull(items)).mapNotNull { it.problem() }.forEach(::add)
+    if (items?.pow != null) add("items cannot use pow")
+    fields.entries.fold(known) { above, (name, pick) ->
+        pick.pow?.problem(above)?.let(::add)
+        above + name
+    }
     val contents = listOf(body != null, data.isNotEmpty(), json != null)
     if (contents.count { it } > 1) add("a step has only one of body, data and json")
+}
+
+private fun ProofOfWork.problem(known: Set<String>): String? {
+    if (hash !in HASHES) return "pow knows only the hashes ${HASHES.keys.joinToString()}"
+    if (NUMBER !in text) return "the text of pow needs $NUMBER"
+    if (listOfNotNull(bits, zeros, digest).size != 1) {
+        return "pow needs one of bits, zeros and digest"
+    }
+    val before = (templates() - text - result + text.replace(NUMBER, ""))
+        .firstNotNullOfOrNull { templateProblem(it, known, url = false) }
+    return before ?: templateProblem(result, known + setOf("number", "hash"), url = false)
 }
 
 private fun templateProblem(
@@ -322,7 +441,7 @@ private fun templateProblem(
 }
 
 val Pick.isEmpty
-    get() = listOfNotNull(css, json, attr, regex, header, cookie).isEmpty()
+    get() = listOfNotNull(css, json, attr, regex, header, cookie, pow).isEmpty()
 
 fun firstLine(error: Throwable) =
     error.message?.lineSequence()?.firstOrNull().orEmpty().take(200)

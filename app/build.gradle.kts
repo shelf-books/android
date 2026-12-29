@@ -318,6 +318,9 @@ val nativeLibrary = nativeTask(
 /** The unit tests send real requests, so they need the library too. */
 val testLibrary = nativeTask("buildNativeForTests", emptyMap())
 
+// Both may install the Rust toolchain, which fails when they do it at once.
+testLibrary.configure { mustRunAfter(nativeLibrary) }
+
 androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addGeneratedSourceDirectory(
         nativeLibrary,

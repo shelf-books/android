@@ -298,8 +298,8 @@ private fun RecipeForm(recipe: Recipe, onChange: (Recipe) -> Unit) {
         onChange(recipe.copy(steps = recipe.steps + RecipeStep("")))
     }
     Heading(R.string.download)
-    TextInput(R.string.free_books_url, recipe.download, monospace = true) {
-        onChange(recipe.copy(download = it))
+    TextInput(R.string.free_books_url, recipe.download.url, monospace = true) {
+        onChange(recipe.copy(download = recipe.download.copy(url = it)))
     }
     val format = recipe.format
     Segments(BOOK_FORMATS, format, onSelect = { onChange(recipe.copy(format = it)) }) {

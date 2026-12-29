@@ -4,11 +4,15 @@
 package dev.tn3w.shelf.data
 
 import com.sun.net.httpserver.HttpExchange
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -17,6 +21,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.IOException
 import java.net.URLDecoder
+import java.security.MessageDigest
 import java.util.concurrent.CopyOnWriteArrayList
 
 private const val TOKEN = "Bearer shelf-test"
@@ -144,7 +149,7 @@ class ProvidersTest {
                 fields = mapOf("key" to Pick(regex = KEY_PATTERN)),
             ),
         ),
-        download = "http://127.0.0.1:$port/download?md5={md5}&key={key}",
+        download = RecipeStep("http://127.0.0.1:$port/download?md5={md5}&key={key}"),
         id = "local",
     )
 
@@ -382,7 +387,7 @@ class ProvidersTest {
                     "id" to Pick(json = "id"),
                 ),
             ),
-            download = "http://127.0.0.1:$port/files/{id}.epub",
+            download = RecipeStep("http://127.0.0.1:$port/files/{id}.epub"),
         )
         val offer = Provider(recipe).offers(Query("Emma", "", "en")).single()
         assertEquals("Emma", offer.title)
@@ -481,7 +486,7 @@ class ProvidersTest {
         assertTrue(STARTER_RECIPE.problems().isEmpty())
         val broken = htmlRecipe().copy(
             name = "",
-            download = "http://example.org/{missing}",
+            download = RecipeStep("http://example.org/{missing}"),
             cover = "http://example.org/{gone}",
             search = htmlRecipe().search.copy(fields = mapOf("md5" to Pick(regex = "("))),
         )
@@ -531,7 +536,7 @@ class ProvidersTest {
             items = Pick(json = "books"),
             fields = mapOf("title" to Pick(json = "name")),
         ),
-        download = "/files/x.epub",
+        download = RecipeStep("/files/x.epub"),
     )
 
     private fun serveShop(isAllowed: (HttpExchange) -> Boolean) {
@@ -623,6 +628,172 @@ class ProvidersTest {
         assertEquals(listOf<String?>("visit=recipe", "visit=server"), seen)
     }
 
+    private fun solved(work: ProofOfWork, vararg variables: Pair<String, String>) =
+        runBlocking { work.solve(mapOf(*variables)) }
+
+    private fun hashOf(name: String, text: String) =
+        MessageDigest.getInstance(name).digest(text.toByteArray()).toHexString()
+
+    @Test
+    fun proofOfWorkFindsTheFirstNumberThatFits() {
+        val salted = hashOf("SHA-256", "salt4321")
+        val known = ProofOfWork("{salt}{number}", digest = "{wanted}")
+        assertEquals(
+            "4321",
+            solved(
+                known, "salt" to "salt",
+                "wanted" to salted.uppercase(),
+            ),
+        )
+
+        val hashcash = ProofOfWork("tide:{number}", "sha1", bits = "{difficulty}")
+        val number = solved(hashcash, "difficulty" to "9")!!.toInt()
+        val fits = (0..number).filter {
+            hashOf("SHA-1", "tide:$it").take(3).toInt(16) < 8
+        }
+        assertEquals(listOf(number), fits)
+
+        val zeros = ProofOfWork("tide{number}", zeros = "3", result = "{number} {hash}")
+        val (counted, hash) = solved(zeros)!!.split(' ')
+        assertEquals(hashOf("SHA-256", "tide$counted"), hash)
+        assertTrue(hash.startsWith("000"))
+    }
+
+    @Test
+    fun proofOfWorkLooksInsideTheHash() {
+        val work = ProofOfWork(
+            text = "{challenge}{number}",
+            hash = "sha512",
+            digest = "c0d",
+            at = "0x{first}",
+            result = "{challenge}{number}",
+        )
+        val token = solved(work, "challenge" to "b7", "first" to "b")!!
+        assertTrue(token.startsWith("b7"))
+        assertEquals("c0d", hashOf("SHA-512", token).substring(22, 25))
+    }
+
+    @Test
+    fun proofOfWorkRefusesWhatCannotBeSolved() {
+        val work = ProofOfWork("{number}", digest = "{wanted}")
+        assertNull(solved(work))
+        val tooMany = work.copy(digest = null, bits = "257")
+        listOf(tooMany, tooMany.copy(bits = "8", at = "32")).forEach {
+            assertThrows(IllegalArgumentException::class.java) { solved(it) }
+        }
+        val problems = listOf(
+            work,
+            ProofOfWork("{number}"),
+            ProofOfWork("{number}", bits = "8", zeros = "2"),
+            ProofOfWork("tide", bits = "8"),
+            ProofOfWork("{number}", "crc32", bits = "8"),
+        ).map {
+            val fields = mapOf("title" to Pick(json = "name"), "answer" to Pick(pow = it))
+            val step = RecipeStep("https://books.example", fields = fields)
+            shopRecipe(RecipeStep("https://books.example")).copy(start = listOf(step))
+                .problems().size
+        }
+        assertEquals(listOf(1, 1, 1, 1, 1), problems)
+    }
+
+    @Test
+    fun cancellingStopsAProofOfWork() {
+        val endless = ProofOfWork("{number}", bits = "200")
+        assertThrows(TimeoutCancellationException::class.java) {
+            runBlocking { withTimeout(100) { endless.solve(emptyMap()) } }
+        }
+    }
+
+    @Test
+    fun startSolvesAChallengeOfTheServer() {
+        server.on("/challenge") {
+            it.reply(200, """{"challenge":"tide","difficulty":8}""")
+        }
+        server.on("/verify") { exchange ->
+            val number = exchange.requestURI.rawQuery.substringAfter("answer=")
+            val isRight = hashOf("SHA-256", "tide$number").startsWith("00")
+            val cookie = "Set-Cookie" to "pass=yes; Path=/"
+            if (isRight) exchange.reply(200, "ok", cookie) else exchange.reply(400)
+        }
+        serveShop { it.requestHeaders.getFirst("Cookie") == "pass=yes" }
+        val work = ProofOfWork("{challenge}{number}", bits = "{difficulty}")
+        val ask = RecipeStep(
+            url = "http://127.0.0.1:$port/challenge",
+            fields = mapOf(
+                "challenge" to Pick(json = "challenge"),
+                "difficulty" to Pick(json = "difficulty"),
+                "answer" to Pick(pow = work),
+            ),
+        )
+        val verify = RecipeStep("/verify", params = mapOf("answer" to "{answer}"))
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
+            .copy(start = listOf(ask, verify))
+        assertEquals(emptyList<String>(), recipe.problems())
+        assertEquals(listOf("Emma"), findIn(recipe))
+    }
+
+    @Test
+    fun downloadsSendTheirOwnHeadersAndCookies() {
+        val seen = mutableListOf<List<String?>>()
+        fun note(exchange: HttpExchange) {
+            val cookies = exchange.requestHeaders.getFirst("Cookie")
+                ?.split("; ")?.sorted()?.joinToString()
+            seen += listOf(
+                exchange.requestMethod,
+                exchange.requestHeaders.getFirst("X-Book"),
+                cookies,
+            )
+        }
+        serveShop { true }
+        server.on("/file") {
+            note(it)
+            it.reply(307, "", "Location" to "/moved")
+        }
+        server.on("/moved") {
+            note(it)
+            it.reply(307, "", "Location" to "http://localhost:$port/away")
+        }
+        server.on("/away") {
+            note(it)
+            it.reply(200, "book")
+        }
+        val download = RecipeStep(
+            url = "/file",
+            method = "POST",
+            headers = mapOf("X-Book" to "{title}"),
+            cookies = mapOf("pass" to "{language}", "layout" to "grid"),
+        )
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop")).copy(
+            cookies = mapOf("layout" to "list", "age" to "18"),
+            download = download,
+        )
+        assertEquals(emptyList<String>(), recipe.problems())
+        val provider = Provider(recipe)
+        val text = runBlocking {
+            val found = provider.find(Query("Emma", "", "en")).first()
+            val offer = provider.complete(found)!!
+            provider.open(offer).use { it.text() }
+        }
+        assertEquals("book", text)
+        val own = listOf("POST", "Emma", "age=18, layout=grid, pass=en")
+        assertEquals(listOf(own, own, listOf("POST", null, null)), seen)
+    }
+
+    @Test
+    fun downloadIsAnAddressOrARequest() {
+        val plain = shopRecipe(RecipeStep("https://books.example"))
+        assertTrue("\"download\": \"/files/x.epub\"" in plain.toText())
+        assertEquals(plain, parseRecipe(plain.toText()).getOrThrow())
+        val cookies = mapOf("pass" to "{title}")
+        val full = plain.copy(download = RecipeStep("/x", cookies = cookies))
+        assertEquals(full, parseRecipe(full.toText()).getOrThrow())
+        val wrong = listOf(
+            full.copy(download = RecipeStep("/x", cookies = mapOf("pass" to "{nobody}"))),
+            full.copy(download = RecipeStep("/x", allowRedirects = false)),
+        )
+        assertEquals(listOf(1, 1), wrong.map { it.problems().size })
+    }
+
     @Test
     fun jsonAndMethodAreSentWithSafeValues() {
         val seen = mutableListOf<String>()
@@ -670,7 +841,7 @@ class ProvidersTest {
             ),
         )
         val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
-            .copy(steps = listOf(hop), download = "{+file}")
+            .copy(steps = listOf(hop), download = RecipeStep("{+file}"))
         val offer = Provider(recipe).offers(Query("Emma", "", "en")).single()
         assertEquals("http://127.0.0.1:$port/files/hidden.epub", offer.link)
         assertEquals(7L, offer.bytes)
