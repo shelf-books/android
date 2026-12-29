@@ -208,6 +208,22 @@ internal fun LibraryState.withPaper(book: Book, shelf: Shelf, now: Long): Librar
     return placed.copy(entries = entries)
 }
 
+private fun Saved.lacksCover() = work > 0 && cover == 0 && libraryCover == null
+
+internal fun LibraryState.withoutCover() =
+    entries.filter(Saved::lacksCover).map { it.work }.toSet()
+
+internal fun LibraryState.withCovers(books: List<Book>): LibraryState {
+    val found = books.associateBy { it.work }
+    return copy(
+        entries = entries.map {
+            val book = found[it.work]
+            if (book == null || !it.lacksCover()) return@map it
+            it.copy(cover = book.cover, libraryCover = book.libraryCover)
+        },
+    )
+}
+
 internal fun shelfOnRead(shelf: Shelf) = if (shelf == Shelf.Want) Shelf.Reading else shelf
 
 internal fun placed(

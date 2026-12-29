@@ -48,6 +48,12 @@ private class MemoryLibrary(private val directory: File) : SyncedLibrary {
         return name
     }
 
+    var arrivedCovers = 0
+
+    override fun coverArrived() {
+        arrivedCovers++
+    }
+
     fun read(work: Int, name: String) = edits.update { (library, reading) ->
         library to reading.copy(progress = reading.progress + (work to Progress(name)))
     }
@@ -111,6 +117,7 @@ class LibrarySyncTest {
             val copy = computer.library.bookFile(cover)
             until { copy.exists() && copy.length() == 3L }
             assertArrayEquals(byteArrayOf(1, 2, 3), copy.readBytes())
+            until { computer.library.arrivedCovers == 1 }
 
             computer.library.change {
                 copy(entries = entries.map { it.copy(rating = 5) })

@@ -42,6 +42,8 @@ internal interface SyncedLibrary {
 
     /** Makes a file that arrived the one of its book. Null if it cannot be read. */
     suspend fun receive(work: Int, file: File, type: String): String?
+
+    fun coverArrived()
 }
 
 /** Keeps the library the same as on the paired devices. */
@@ -182,6 +184,7 @@ class LibrarySync internal constructor(
         .filterValues { "-cover-" in it && !library.bookFile(it).exists() }
         .forEach { (hash, name) ->
             runSuspendCatching { engine.fetchFile(hash, library.bookFile(name)) }
+                .onSuccess { library.coverArrived() }
                 .onFailure { Log.i("LibrarySync", "A cover is not available yet") }
         }
 

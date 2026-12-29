@@ -113,6 +113,10 @@ class ShelfApp :
         scope.launch { keepReminder() }
         scope.launch { library.addEmbeddedCovers() }
         scope.launch {
+            library.awaitReadable()
+            books.filterNotNull().collectLatest(library::addCatalogueCovers)
+        }
+        scope.launch {
             val settings = library.settings.first()
             packs.source = settings.catalogueSource
             library.deleteTemporaryFiles()
