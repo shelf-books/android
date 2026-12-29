@@ -66,7 +66,9 @@ private class Device(
     private val engine = FakeSyncEngine(network, name)
     private var after = emptyMap<String, Long>()
     private var ids = 0
-    val sent get() = engine.sent
+
+    /** Without the notes of the first exchange that nothing here is removed. */
+    val sent get() = engine.sent.filter { it.fields != fields("removed" to null) }
     var state = SyncState(LibraryState(), ReadingState(), SyncMemory(name, TODAY))
     val entry get() = state.library.entries.single()
 
@@ -81,7 +83,7 @@ private class Device(
     fun receive(vararg items: SyncItem) = exchange(items.toList())
 
     fun sync() {
-        sent.clear()
+        engine.sent.clear()
         exchange(emptyList())
         val answer = engine.changesNow(after)
         after = answer.after
@@ -239,6 +241,29 @@ class DeviceSyncTest {
     }
 
     @Test
+    fun combiningLibrariesKeepsWhatOnlyOneHasRemoved() {
+        val network = FakeNetwork()
+        val computer = Device(network, "computer")
+        computer.library { copy(entries = listOf(ENTRY)) }
+        computer.sync()
+        computer.library { copy(entries = emptyList()) }
+        computer.sync()
+
+        val phone = Device(network, "phone")
+        phone.library { copy(entries = listOf(ENTRY)) }
+        phone.sync()
+        computer.sync()
+        phone.sync()
+        assertEquals("The Grey Water", phone.entry.title)
+        assertEquals("The Grey Water", computer.entry.title)
+
+        computer.library { copy(entries = emptyList()) }
+        computer.sync()
+        phone.sync()
+        assertTrue(phone.state.library.entries.isEmpty())
+    }
+
+    @Test
     fun aBookAddedAgainForgetsItsOldFields() {
         phone.library { copy(entries = listOf(ENTRY)) }
         syncBoth()
@@ -374,6 +399,21 @@ class DeviceSyncTest {
         assertEquals(15, reading.progress.getValue(7).offset)
         assertEquals("grey water", reading.highlights.getValue(7).single().text)
         assertTrue(computer.state.memory.waiting.isEmpty())
+    }
+
+    @Test
+    fun aPdfThatJustArrivedOpensWhereItWasRead() {
+        phone.contents.files += "7.pdf"
+        phone.library { copy(entries = listOf(ENTRY)) }
+        val read = Progress("7.pdf", section = 11, page = 11, pages = 337)
+        phone.reading { copy(progress = mapOf(7 to read)) }
+        syncBoth()
+        computer.contents.files += "7.pdf"
+        computer.reading { copy(progress = mapOf(7 to Progress("7.pdf"))) }
+        computer.sync()
+        assertEquals(11, computer.state.reading.progress.getValue(7).page)
+        assertEquals(337, computer.state.reading.progress.getValue(7).pages)
+        assertQuiet()
     }
 
     @Test

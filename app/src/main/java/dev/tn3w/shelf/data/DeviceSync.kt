@@ -28,6 +28,12 @@ private const val DAY = "day:"
 private const val BEFORE = "before"
 private val BOOK_FLAGS = setOf("dismissed", "same")
 private val REMOVED = mapOf("removed" to JsonPrimitive(true))
+
+/**
+ * Two libraries are combined, so what only one of them has removed stays. Sent as new,
+ * because the removal can be younger than the book.
+ */
+private val KEPT = mapOf("removed" to JsonNull)
 private val FLAGGED = mapOf("dismissed" to JsonPrimitive(true))
 private val COVER_FIELDS = setOf("cover", "coverUrl")
 private val FILE_FIELDS = setOf("file", "fileType")
@@ -416,6 +422,9 @@ private fun currentFields(known: Fields, local: Fields, isWaiting: Boolean): Fie
     return kept + local + if (isGone) REMOVED else emptyMap()
 }
 
+private fun isKept(item: String, fields: Fields) =
+    !item.startsWith(DAY) && fields.keys.any { it !in BOOK_FLAGS }
+
 private fun changedFields(known: Fields, current: Fields): Fields {
     val changed = (known.keys + current.keys).filter { known[it] != current[it] }
     val together = listOf(COVER_FIELDS, FILE_FIELDS).filter { changed.any(it::contains) }
@@ -442,7 +451,8 @@ internal fun SyncState.exchanged(
             .groupBy({ local.times["$item ${it.key}"] ?: local.times[item] ?: 0 }) {
                 it.toPair()
             }
-            .map { (time, group) -> SyncItem(item, group.toMap(), minOf(time, now)) }
+            .map { (time, group) -> SyncItem(item, group.toMap(), minOf(time, now)) } +
+            listOf(SyncItem(item, KEPT)).filter { isKept(item, fields) }
     }.filter { it.fields.isNotEmpty() }
 
     val sources = (memory.sources + local.sources).filterKeys {
@@ -463,6 +473,28 @@ internal fun SyncState.sharedFiles() = buildMap {
         memory.sources["$item cover"]?.let { put(fields.text("cover"), it) }
     }
 } - ""
+
+internal data class MissingFile(val work: Int, val hash: String, val type: String)
+
+/** Books whose file was [never here][seen]. One that was deleted here stays deleted. */
+internal fun SyncState.missingFiles(seen: Set<String>, isHere: (String) -> Boolean) =
+    library.entries.mapNotNull { entry ->
+        val fields = memory.items[bookItem(entry.work)].orEmpty()
+        val file = MissingFile(entry.work, fields.text("file"), fields.text("fileType"))
+        val isWanted = SHA256.matches(file.hash) && file.type in READABLE_EXTENSIONS &&
+            file.hash !in seen
+        val hasOther = reading.progress[entry.work]?.let { isHere(it.file) } == true
+        file.takeIf { isWanted && !hasOther }
+    }
+
+/** Remembers a file under the hash it came with, as opening a PDF can change it. */
+internal fun SyncMemory.received(file: MissingFile, version: String): SyncMemory {
+    val item = bookItem(file.work)
+    return copy(
+        sources =
+        sources + listOf("file", "fileType").map { "$item $it" to version },
+    )
+}
 
 private class Receiver(
     private var state: SyncState,
@@ -746,9 +778,11 @@ private class Receiver(
 
 private fun Progress.movedTo(position: Position, text: BookText?): Progress? {
     if (isPaged) {
-        val target = position.page?.coerceIn(0, maxOf(0, pages - 1)) ?: return null
+        // A file that just arrived was never opened, so its pages are not counted yet.
+        val count = if (pages > 0) pages else position.pages ?: return null
+        val target = position.page?.coerceIn(0, maxOf(0, count - 1)) ?: return null
         if (target == page) return this
-        return copy(page = target, read = null).onPage()
+        return copy(page = target, pages = count, read = null).onPage()
     }
     val (section, offset) = text?.placeOf(position) ?: return null
     if (section == this.section && offset == this.offset) return this

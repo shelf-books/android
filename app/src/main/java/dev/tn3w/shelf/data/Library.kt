@@ -271,8 +271,12 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     val dismissed = state.map { it.dismissed }.shared()
 
-    val covers = state.map { state ->
-        state.covers.filterValues { isCover(it.image) }.mapValues { it.value.image }
+    private val arrivedCovers = MutableStateFlow(0)
+
+    val covers = combine(state, arrivedCovers) { state, _ ->
+        state.covers.mapValues { it.value.image }.filterValues {
+            isCoverAddress(it) || (isCover(it) && bookFile(it).exists())
+        }
     }.shared()
 
     val progress = reading.map { it.progress }.shared()
@@ -967,6 +971,16 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         timelines.move(alias)
     }
 
+    /** Books from other devices come without the cover the catalogue has for them. */
+    suspend fun addCatalogueCovers(books: Books) = state.map { it.withoutCover() }
+        .distinctUntilChanged()
+        .filter { it.isNotEmpty() }
+        .collectLatest { works ->
+            runSuspendCatching { books.books(works) }
+                .onSuccess { found -> libraryStore.change { it.withCovers(found) } }
+                .onFailure { Log.w("Library", "cannot find covers", it) }
+        }
+
     suspend fun linkToCatalogue(find: BookFinder) {
         val files = progress.first()
         val audio = audiobooks.first()
@@ -1118,6 +1132,24 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         override val edits = combine(state, reading, ::Pair)
 
         override fun bookFile(name: String) = this@Library.bookFile(name)
+
+        override suspend fun receive(work: Int, file: File, type: String): String? {
+            val name = withContext(Dispatchers.IO) {
+                val partial = newBookFile("checking-$work")
+                file.renameTo(partial)
+                runCatching { keepReadable(partial, type) }.getOrNull()
+                    .also { partial.delete() }
+            } ?: return null
+            readingStore.change {
+                it.copy(progress = importedProgress(it.progress, work, name))
+            }
+            // Other books have the cover of the catalogue.
+            if (work < 0) useEmbeddedCover(work, bookFile(name))
+            useOverlay(work, imported = true)
+            return name
+        }
+
+        override fun coverArrived() = arrivedCovers.update { it + 1 }
 
         override suspend fun exchange(change: (LibraryState, ReadingState) -> SyncState) {
             while (true) {

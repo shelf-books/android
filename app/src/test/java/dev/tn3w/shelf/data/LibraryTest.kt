@@ -761,6 +761,30 @@ class LibraryTest {
     }
 
     @Test
+    fun booksFromOtherDevicesGetTheCoverOfTheCatalogue() {
+        val arrived = Saved(42, Shelf.Reading, 10, "Fox Runner", "A")
+        val online = arrived.copy(work = 43)
+        val covered = arrived.copy(work = 44, cover = 3)
+        val own = arrived.copy(work = -5)
+        val unknown = arrived.copy(work = 45)
+        val library = LibraryState(listOf(arrived, online, covered, own, unknown))
+        assertEquals(setOf(42, 43, 45), library.withoutCover())
+
+        val address = LibraryCover(5, "43/en")
+        val found = library.withCovers(
+            listOf(
+                Book(42, "Renamed", cover = 7),
+                Book(43, "Renamed", libraryCover = address),
+                Book(44, "Renamed", cover = 9),
+            ),
+        )
+        val expected =
+            listOf(arrived.copy(cover = 7), online.copy(libraryCover = address))
+        assertEquals(expected + listOf(covered, own, unknown), found.entries)
+        assertEquals(setOf(45), found.withoutCover())
+    }
+
+    @Test
     fun linkingMovesLocalBooksOntoCatalogueMatches() = runBlocking {
         val linked = Book(42, "Fox Runner", cover = 7)
         val find: BookFinder = { title, _ -> linked.takeIf { title == linked.title } }
