@@ -12,8 +12,9 @@ import androidx.annotation.StringRes
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import coil3.annotation.ExperimentalCoilApi
 import coil3.memory.MemoryCache
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.network.NetworkFetcher
 import dev.tn3w.shelf.cover.CoverFetcher
 import dev.tn3w.shelf.cover.CoverKeyer
 import dev.tn3w.shelf.data.*
@@ -70,7 +71,7 @@ class ShelfApp :
     val recognizer get() = Recognizer(scanModel())
     val bookApi by lazy {
         val known = KnownBooks(filesDir.resolve("known.json"))
-        BookApi(http, cacheDir.resolve("books"), known)
+        BookApi(cacheDir.resolve("books"), known)
     }
     private val _books = MutableStateFlow<Books?>(null)
     val books = _books.asStateFlow()
@@ -122,12 +123,13 @@ class ShelfApp :
         library.habit.filter { it.done }.collect { dismissReminder(this@ShelfApp) }
     }
 
+    @OptIn(ExperimentalCoilApi::class)
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
         .memoryCache {
             MemoryCache.Builder().maxSizePercent(context, IMAGE_MEMORY).build()
         }
         .components {
-            add(OkHttpNetworkFetcherFactory({ http }))
+            add(NetworkFetcher.Factory({ CoverClient }))
             add(CoverKeyer())
             add(CoverFetcher.Factory())
         }

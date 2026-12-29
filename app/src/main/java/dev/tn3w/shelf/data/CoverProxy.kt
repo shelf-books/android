@@ -4,11 +4,14 @@
 package dev.tn3w.shelf.data
 
 import android.os.Build
+import coil3.network.NetworkClient
 import coil3.network.NetworkHeaders
+import coil3.network.NetworkRequest
+import coil3.network.NetworkResponse
+import coil3.network.NetworkResponseBody
 import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import kotlinx.serialization.Serializable
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.Locale
 
 const val COVER_PROXY = "https://shlf.bid"
@@ -22,8 +25,8 @@ val avifSupported
 
 fun isValidProxy(url: String): Boolean {
     if (url.isEmpty()) return true
-    val parsed = url.toHttpUrlOrNull() ?: return false
-    return url.startsWith("https://") && parsed.query == null
+    val address = runCatching { webAddress(url) }.getOrNull() ?: return false
+    return url.startsWith("https://") && '?' !in address
 }
 
 fun Settings.coverProxyBase(): String? {
@@ -98,4 +101,28 @@ fun coverVariants(
         "$COVERS/b/isbn/$it-L.jpg?default=false"
     }
     return (known + editions + byIsbn).distinct().take(MAX_VARIANTS)
+}
+
+/** Loads the images of Coil. */
+object CoverClient : NetworkClient {
+    override suspend fun <T> executeRequest(
+        request: NetworkRequest,
+        block: suspend (NetworkResponse) -> T,
+    ): T {
+        val headers = request.headers.asMap().mapValues { it.value.joinToString() }
+        val started = System.currentTimeMillis()
+        return http.send(Request(request.url, request.method, headers)).use { response ->
+            val answered = NetworkHeaders.Builder()
+            response.headers.forEach { (name, value) -> answered.add(name, value) }
+            block(
+                NetworkResponse(
+                    response.code,
+                    started,
+                    System.currentTimeMillis(),
+                    answered.build(),
+                    NetworkResponseBody(response.source),
+                ),
+            )
+        }
+    }
 }

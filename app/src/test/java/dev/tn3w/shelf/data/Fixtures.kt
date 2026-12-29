@@ -12,6 +12,7 @@ import java.io.File
 import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.Executors
 import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
 import java.util.zip.ZipEntry
@@ -392,6 +393,7 @@ class LocalServer : ExternalResource() {
 
     override fun before() {
         networkAllowed = true
+        server.executor = Executors.newCachedThreadPool()
         server.start()
     }
 

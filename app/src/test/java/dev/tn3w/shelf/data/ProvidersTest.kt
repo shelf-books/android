@@ -525,6 +525,183 @@ class ProvidersTest {
         assertTrue(parseRecipe("""{"name":"x","serch":{}}""").isFailure)
     }
 
+    private fun shopRecipe(search: RecipeStep) = Recipe(
+        name = "Shop",
+        search = search.copy(
+            items = Pick(json = "books"),
+            fields = mapOf("title" to Pick(json = "name")),
+        ),
+        download = "/files/x.epub",
+    )
+
+    private fun serveShop(isAllowed: (HttpExchange) -> Boolean) {
+        server.on("/shop") { exchange ->
+            val body = """{"books":[{"name":"Emma"}]}"""
+            if (isAllowed(exchange)) exchange.reply(200, body) else exchange.reply(403)
+        }
+    }
+
+    private fun findIn(recipe: Recipe) =
+        runBlocking { Provider(recipe).find(Query("Emma", "", "en")) }.map { it.title }
+
+    @Test
+    fun startSignsInOnceAndKeepsCookiesAndVariables() {
+        var logins = 0
+        server.on("/login") { exchange ->
+            val form = exchange.requestBody.readBytes().decodeToString()
+            if (form != "user=mara&password=salt%20%26%20sea") {
+                return@on exchange.reply(400)
+            }
+            logins++
+            val cookie = "Set-Cookie" to "visit=v$logins; Path=/; HttpOnly"
+            exchange.reply(200, """{"token":"t$logins"}""", cookie)
+        }
+        var valid = 1
+        serveShop {
+            it.requestHeaders.getFirst("Cookie") == "visit=v$valid" &&
+                it.requestHeaders.getFirst("X-Token") == "t$valid"
+        }
+        val login = RecipeStep(
+            url = "http://127.0.0.1:$port/login",
+            data = mapOf("user" to "mara", "password" to "salt & sea"),
+            fields = mapOf(
+                "token" to Pick(json = "token"),
+                "visit" to Pick(cookie = "visit"),
+            ),
+        )
+        val search = RecipeStep(
+            url = "http://127.0.0.1:$port/shop",
+            headers = mapOf("X-Token" to "{token}"),
+        )
+        val recipe = shopRecipe(search).copy(start = listOf(login))
+        assertEquals(emptyList<String>(), recipe.problems())
+        repeat(2) { assertEquals(listOf("Emma"), findIn(recipe)) }
+        assertEquals(1, logins)
+        valid = 2
+        assertEquals(listOf("Emma"), findIn(recipe))
+        assertEquals(2, logins)
+    }
+
+    @Test
+    fun sessionOptionsReachTheSearchHostOnly() {
+        val seen = mutableListOf<String?>()
+        serveShop { exchange ->
+            seen += exchange.requestURI.rawQuery
+            seen += exchange.requestHeaders.getFirst("Cookie")
+            seen += exchange.requestHeaders.getFirst("Authorization")
+            true
+        }
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop?q={query}")).copy(
+            params = mapOf("key" to "a b"),
+            cookies = mapOf("age" to "18"),
+            auth = listOf("mara", "salt"),
+        )
+        findIn(recipe)
+        val login = basicAuthorization("mara", "salt")
+        assertEquals(listOf("q=Emma&key=a%20b", "age=18", login), seen)
+        seen.clear()
+        server.on("/away") { exchange ->
+            val target = "http://localhost:$port/shop"
+            exchange.reply(302, "", "Location" to target)
+        }
+        val away = recipe.search.copy(url = "http://127.0.0.1:$port/away")
+        findIn(recipe.copy(search = away))
+        assertEquals(listOf<String?>(null, null, null), seen)
+    }
+
+    @Test
+    fun serverMayChangeTheCookiesOfARecipe() {
+        val seen = mutableListOf<String?>()
+        server.on("/shop") { exchange ->
+            seen += exchange.requestHeaders.getFirst("Cookie")
+            val cookie = "Set-Cookie" to "visit=server; Path=/"
+            exchange.reply(200, """{"books":[{"name":"Emma"}]}""", cookie)
+        }
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
+            .copy(cookies = mapOf("visit" to "recipe"))
+        repeat(2) { findIn(recipe) }
+        assertEquals(listOf<String?>("visit=recipe", "visit=server"), seen)
+    }
+
+    @Test
+    fun jsonAndMethodAreSentWithSafeValues() {
+        val seen = mutableListOf<String>()
+        serveShop { exchange ->
+            seen += exchange.requestMethod
+            seen += exchange.requestHeaders.getFirst("Content-Type")
+            seen += exchange.requestBody.readBytes().decodeToString()
+            true
+        }
+        val body = json.parseToJsonElement("""{"q":["{title}"],"rows":5}""")
+        val step = RecipeStep("http://127.0.0.1:$port/shop", method = "put", json = body)
+        val query = Query("Say \"Salt\"", "", "en")
+        runBlocking { Provider(shopRecipe(step)).find(query) }
+        val sent = """{"q":["Say \"Salt\""],"rows":5}"""
+        assertEquals(listOf("PUT", "application/json", sent), seen)
+    }
+
+    @Test
+    fun impersonatingSendsTheHeadersOfChrome() {
+        val seen = mutableListOf<String>()
+        serveShop { exchange ->
+            seen += exchange.requestHeaders.getFirst("User-Agent")
+            seen += exchange.requestHeaders.getFirst("Sec-Ch-Ua").orEmpty()
+            true
+        }
+        val plain = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
+        findIn(plain)
+        findIn(plain.copy(impersonate = CHROME))
+        assertTrue(seen[0].startsWith("Shelf ") && seen[1].isEmpty())
+        assertTrue("Chrome/" in seen[2] && "Google Chrome" in seen[3])
+    }
+
+    @Test
+    fun redirectsCanBeReadInsteadOfFollowed() {
+        server.on("/hop") { exchange ->
+            exchange.reply(302, "", "Location" to "/files/hidden.epub")
+        }
+        serveShop { true }
+        val hop = RecipeStep(
+            url = "/hop",
+            allowRedirects = false,
+            fields = mapOf(
+                "file" to Pick(header = "Location"),
+                "size" to Pick(header = "X-Size", default = "7"),
+            ),
+        )
+        val recipe = shopRecipe(RecipeStep("http://127.0.0.1:$port/shop"))
+            .copy(steps = listOf(hop), download = "{+file}")
+        val offer = Provider(recipe).offers(Query("Emma", "", "en")).single()
+        assertEquals("http://127.0.0.1:$port/files/hidden.epub", offer.link)
+        assertEquals(7L, offer.bytes)
+    }
+
+    @Test
+    fun validationKnowsTheSessionOptions() {
+        val step = htmlRecipe().search.copy(body = "a", data = mapOf("q" to "{nobody}"))
+        val problems = htmlRecipe().copy(
+            impersonate = "netscape",
+            auth = listOf("mara"),
+            proxy = "ftp://127.0.0.1",
+            timeout = 0,
+            search = step,
+        ).problems()
+        val expected =
+            listOf("impersonate", "auth", "proxy", "timeout", "only one of", "{nobody}")
+        expected.forEach { word -> assertTrue(word, problems.any { word in it }) }
+    }
+
+    @Test
+    fun theGuideShowsValidSources() {
+        val guide = File("../.github/SOURCES.md").readText()
+        val examples = Regex("```json\\n(\\{\\n  \"name\"[^`]*)```").findAll(guide)
+            .map { it.groupValues[1] }.toList()
+        assertTrue(examples.size >= 2)
+        examples.forEach {
+            assertEquals(it, emptyList<String>(), parseRecipe(it).getOrThrow().problems())
+        }
+    }
+
     @Test
     fun ownSourceDescribesItsHost() {
         val settings = Settings(providers = setOf("local"))

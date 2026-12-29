@@ -35,6 +35,7 @@ __pycache__/
 !CONTRIBUTING.md
 !CODE_OF_CONDUCT.md
 !SECURITY.md
+!.github/SOURCES.md
 !.github/PULL_REQUEST_TEMPLATE.md
 !app/src/test/samples/*.md
 

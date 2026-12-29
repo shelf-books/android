@@ -182,7 +182,7 @@ internal fun join(file: ModelFile, folder: File) {
 
 private suspend fun openRanged(url: String, offset: Long): Ranged {
     val response = downloadClient.fetch(url) {
-        if (offset > 0) header("Range", "bytes=$offset-")
+        if (offset > 0) with("Range", "bytes=$offset-") else this
     }
     return Ranged(response.stream, if (response.code == 206) offset else 0)
 }

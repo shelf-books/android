@@ -3,18 +3,18 @@
 
 package dev.tn3w.shelf.data
 
+import bid.shlf.bookinfo.Answer
 import bid.shlf.bookinfo.BookInfo
 import bid.shlf.bookinfo.BookInfoException
+import bid.shlf.bookinfo.Http
 import bid.shlf.bookinfo.Work
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-import okhttp3.Cache
-import okhttp3.Interceptor
-import okhttp3.OkHttpClient
-import okhttp3.Response
 import java.io.File
 
 const val BOOK_API = "https://shlf.bid/api/v1"
-private const val CACHE_BYTES = 20L * 1024 * 1024
+private const val FRESH_MILLIS = 60L * 60 * 1000
 private const val KNOWN_BOOKS = 1000
 
 @Serializable
@@ -87,19 +87,48 @@ class KnownBooks(private val file: File) {
 
 fun Settings.bookApi() = bookApiUrl.ifEmpty { BOOK_API }
 
-class BookApi(client: OkHttpClient, cache: File, val known: KnownBooks) {
+private val APP_HTTP = Http { url, headers ->
+    http.send(Request(url, headers = headers - "User-Agent")).use {
+        Answer(it.code, it.text(), it.header("Retry-After")?.toLongOrNull())
+    }
+}
+
+/** Answers stay fresh as long as shlf.bid says in `Cache-Control`. */
+private class FreshAnswers(private val directory: File) {
+    private val swept by lazy {
+        directory.mkdirs()
+        directory.listFiles().orEmpty().filterNot(::isFresh).forEach { it.delete() }
+    }
+
+    private fun isFresh(file: File) =
+        System.currentTimeMillis() - file.lastModified() < FRESH_MILLIS
+
+    private fun fileOf(url: String) = directory.resolve(md5(url))
+
+    fun read(url: String) = runCatching {
+        fileOf(url).takeIf(::isFresh)?.readText()
+    }.getOrNull()
+
+    fun write(url: String, text: String) = runCatching {
+        swept
+        replaceFile(fileOf(url)) { it.writeText(text) }
+    }
+}
+
+class BookApi(cache: File, val known: KnownBooks, private val ask: Http = APP_HTTP) {
     @Volatile
     var address = BOOK_API
-    private val redirected = client.newBuilder()
-        .cache(Cache(cache, CACHE_BYTES))
-        .apply { interceptors().add(0, Interceptor(::redirect)) }
-        .build()
-    val info = BookInfo(redirected)
+    private val fresh = FreshAnswers(cache)
+    val info = BookInfo(::answer)
 
-    private fun redirect(chain: Interceptor.Chain): Response {
-        val url = "${chain.request().url}".replaceFirst(BOOK_API, address)
-        return chain.proceed(chain.request().newBuilder().url(url).build())
-    }
+    private suspend fun answer(url: String, headers: Map<String, String>) =
+        withContext(Dispatchers.IO) {
+            val target = url.replaceFirst(BOOK_API, address)
+            fresh.read(target)?.let { return@withContext Answer(200, it) }
+            val answer = ask.get(target, headers)
+            if (answer.status == 200) fresh.write(target, answer.body)
+            answer
+        }
 
     suspend fun work(id: Int, language: String): Work? {
         if (id <= 0) return null

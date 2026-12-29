@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -39,6 +40,8 @@ import java.util.UUID
 private val SOURCE_TYPES =
     arrayOf("application/json", "text/plain", "application/octet-stream")
 private val SEARCH_FIELDS = listOf("title", "author", "cover")
+private const val GUIDE_URL =
+    "https://github.com/$REPOSITORY/blob/master/.github/SOURCES.md"
 private const val TRACE_LINE_CHARACTERS = 3_000
 private val EDITOR_MODES =
     mapOf(false to R.string.free_books_form, true to R.string.free_books_file)
@@ -178,7 +181,7 @@ fun ExportSourcesRow() {
     val status = when {
         exportFailed -> stringResource(R.string.export_failed)
 
-        recipes.any { it.headers.isNotEmpty() } ->
+        recipes.any { it.mayHoldSecrets } ->
             stringResource(R.string.free_books_export_headers)
 
         else -> null
@@ -303,9 +306,17 @@ private fun RecipeForm(recipe: Recipe, onChange: (Recipe) -> Unit) {
         it.uppercase()
     }
     RecipeLanguages(recipe.languages) { onChange(recipe.copy(languages = it)) }
+    val isChrome = recipe.impersonate != null
+    SwitchRow(R.string.free_books_chrome, R.string.free_books_chrome_hint, isChrome) {
+        onChange(recipe.copy(impersonate = if (it) CHROME else null))
+    }
     Heading(R.string.free_books_headers)
     HeaderRows(recipe.headers) { onChange(recipe.copy(headers = it)) }
     Hint(stringResource(R.string.free_books_form_help))
+    val uri = LocalUriHandler.current
+    Pill(stringResource(R.string.more), kind = PillKind.Bare) {
+        uri.openUri(GUIDE_URL)
+    }
 }
 
 @Composable

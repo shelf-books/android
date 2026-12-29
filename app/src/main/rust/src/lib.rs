@@ -1,6 +1,9 @@
 // Copyright the Shelf contributors
 // SPDX-License-Identifier: MIT
 
+mod chrome;
+mod http;
+
 use std::path::Path;
 
 use jni::errors::ThrowRuntimeExAndDefault;
@@ -61,7 +64,13 @@ fn open(
     Ok(Box::into_raw(Box::new(engine)) as jlong)
 }
 
+#[cfg(not(target_os = "android"))]
+fn install_context(_env: &mut Env, _context: &JObject) -> Result<()> {
+    Ok(())
+}
+
 /// iroh asks Android for its DNS servers.
+#[cfg(target_os = "android")]
 fn install_context(env: &mut Env, context: &JObject) -> Result<()> {
     let context = env.new_global_ref(context)?.into_raw();
     let machine = env.get_java_vm()?.get_raw();

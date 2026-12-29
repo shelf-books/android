@@ -104,10 +104,9 @@ object Updater {
         url: String,
         onProgress: (Long, Long) -> Unit,
     ) = downloadClient.fetch(url) {
-        header("Accept", "application/octet-stream")
-        header("Accept-Encoding", "identity")
+        with("Accept", "application/octet-stream").with("Accept-Encoding", "identity")
     }.use { response ->
-        val total = response.body.contentLength()
+        val total = response.length
         session.openWrite(APK_NAME, 0, total).use { output ->
             copyWithProgress(response.stream, output) { onProgress(it, total) }
             session.fsync(output)

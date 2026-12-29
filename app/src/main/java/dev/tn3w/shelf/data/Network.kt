@@ -9,19 +9,14 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.Response
-import okhttp3.coroutines.executeAsync
 import okio.buffer
 import okio.source
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.time.Instant
-import java.util.concurrent.TimeUnit
 
-private const val MAX_TEXT_BYTES = 16L * 1024 * 1024
+const val MAX_TEXT_BYTES = 16L * 1024 * 1024
 private const val USER_AGENT = "Shelf (https://github.com/shelf-books/android)"
 val json = Json {
     ignoreUnknownKeys = true
@@ -94,37 +89,16 @@ const val DOWNLOAD_MIRROR = "https://dl.shlf.bid/"
 
 fun mirrored(url: String) = url.replace(RELEASE_DOWNLOADS, DOWNLOAD_MIRROR)
 
-val http: OkHttpClient = OkHttpClient.Builder()
-    .connectTimeout(15, TimeUnit.SECONDS)
-    .readTimeout(30, TimeUnit.SECONDS)
-    .callTimeout(2, TimeUnit.MINUTES)
-    .addInterceptor { chain ->
-        if (!networkAllowed) throw OfflineException()
-        val original = chain.request()
-        val request = original.newBuilder()
-            .url(mirrored(original.url.toString()))
-            .header("User-Agent", USER_AGENT)
-        chain.proceed(request.build())
-    }
-    .build()
-
-suspend fun OkHttpClient.fetch(
-    url: String,
-    build: Request.Builder.() -> Unit = {},
-): Response {
-    val response = newCall(Request.Builder().url(url).apply(build).build()).executeAsync()
-    if (response.isSuccessful) return response
-    response.close()
-    throw HttpException(response.code, url)
-}
-
-val Response.stream: InputStream
-    get() = body.byteStream()
+val http = HttpClient({ request ->
+    val moved = request.copy(url = mirrored(request.url))
+    val named = request.chrome || request.header("User-Agent") != null
+    if (named) moved else moved.with("User-Agent", USER_AGENT)
+})
+val downloadClient = http.forDownloads()
 
 suspend fun fetchText(url: String, accept: String = "application/vnd.github+json") =
     withContext(Dispatchers.IO) {
-        http.fetch(url) { header("Accept", accept) }
-            .use { it.stream.readAtMost(MAX_TEXT_BYTES).decodeToString() }
+        http.fetch(url) { with("Accept", accept) }.use { it.text() }
     }
 
 fun InputStream.readAtMost(limit: Long) = source().buffer().run {
