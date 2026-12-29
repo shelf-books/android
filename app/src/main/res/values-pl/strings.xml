@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Folder importu</string>
     <string name="koreader_sync">Synchronizacja z KOReaderem</string>
     <string name="koreader_sync_hint">Czytaj ten sam plik od miejsca, w którym przerwano w KOReaderze, i odwrotnie. Działa z EPUB, PDF i komiksami. Na wybrany serwer trafia tylko suma kontrolna pliku i pozycja. Zaloguj się jak w KOReaderze.</string>
-    <string name="connect_computer">Połącz komputer</string>
+    <string name="connect_device">Połącz urządzenie</string>
     <string name="scan_code">Skanuj kod</string>
-    <string name="pairing_code">Kod widoczny na komputerze</string>
+    <string name="show_code">Pokaż kod</string>
+    <string name="device_code">Kod widoczny na drugim urządzeniu</string>
     <string name="pairing_code_wrong">Ten kod jest błędny lub wygasł.</string>
     <string name="clock_wrong">Sprawdź datę i godzinę na obu urządzeniach.</string>
     <string name="device_connected">Połączono</string>

@@ -19,8 +19,6 @@ import java.io.IOException
 import java.time.LocalDate
 import java.util.UUID
 
-// Waiting cannot be interrupted, so this is also how long stopping can take.
-private const val WAIT_MILLIS = 3_000L
 private const val RETRY_MILLIS = 30_000L
 private const val SETTLE_MILLIS = 1_000L
 
@@ -66,12 +64,26 @@ class LibrarySync internal constructor(
 
     suspend fun pair(code: String) = withContext(Dispatchers.IO) {
         val shared = engine.pair(code).libraries.firstOrNull()
-            ?: throw SyncException(SyncError.Refused.word)
-        exchanging.withLock {
-            if (record.value?.library == shared.id) return@withLock
-            val today = LocalDate.now().toString()
-            write(SyncRecord(shared.id, SyncMemory(UUID.randomUUID().toString(), today)))
+            ?: throw SyncException(SyncError.Refused)
+        follow(shared)
+    }
+
+    /**
+     * Shares this library with the device that uses the code [show] gets, if [allow] agrees
+     * to its name.
+     */
+    suspend fun offer(show: (String) -> Unit, allow: suspend (String) -> Boolean) =
+        withContext(Dispatchers.IO) {
+            val id = record.value?.library ?: UUID.randomUUID().toString()
+            val shared = SyncLibrary(id, "Shelf", "Work")
+            engine.offer(show) { name -> listOf(shared).filter { allow(name) } }
+            follow(shared)
         }
+
+    private suspend fun follow(shared: SyncLibrary) = exchanging.withLock {
+        if (record.value?.library == shared.id) return@withLock
+        val today = LocalDate.now().toString()
+        write(SyncRecord(shared.id, SyncMemory(UUID.randomUUID().toString(), today)))
     }
 
     /** Stays connected until it is cancelled. Never goes online without a paired device. */
@@ -85,7 +97,7 @@ class LibrarySync internal constructor(
         try {
             follow(id)
         } finally {
-            engine.stop()
+            withContext(NonCancellable) { engine.stop() }
         }
     }
 
@@ -99,8 +111,7 @@ class LibrarySync internal constructor(
         while (isActive) {
             retried {
                 val after = record.value?.after.orEmpty()
-                val found = engine.changes(id, after, WAIT_MILLIS)
-                if (found.changes.isNotEmpty()) exchange(id, found)
+                exchange(id, engine.changes(id, after))
             }
         }
     }
@@ -150,10 +161,10 @@ class LibrarySync internal constructor(
         return here.keys
     }
 
-    private fun fetchCovers(files: Map<String, String>) = files
+    private suspend fun fetchCovers(files: Map<String, String>) = files
         .filterValues { "-cover-" in it && !library.bookFile(it).exists() }
         .forEach { (hash, name) ->
-            runCatching { engine.fetchFile(hash, library.bookFile(name)) }
+            runSuspendCatching { engine.fetchFile(hash, library.bookFile(name)) }
                 .onFailure { Log.i("LibrarySync", "A cover is not available yet") }
         }
 

@@ -292,7 +292,7 @@ internal fun PageScan(viewModel: ReaderViewModel) {
 internal fun PairingScan(onBack: () -> Unit, onFound: (String) -> Unit) {
     val haptics = LocalHapticFeedback.current
     val reader = remember { BarcodeReader() }
-    var hint by remember { mutableIntStateOf(R.string.pairing_code) }
+    var hint by remember { mutableIntStateOf(R.string.device_code) }
     BackHandler(onBack = onBack)
     CameraFrame(hint, onBack) {
         CameraPreview(

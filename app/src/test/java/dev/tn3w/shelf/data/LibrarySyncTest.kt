@@ -106,6 +106,22 @@ class LibrarySyncTest {
     }
 
     @Test
+    fun aPhoneSharesItsLibraryWithTheDeviceItAllows() {
+        val phone = Device("a")
+        phone.library.change { copy(entries = listOf(book(7, "The Grey Water"))) }
+        whileRunning(phone.sync) {
+            val refused = runCatching { phone.sync.offer({}) { false } }.exceptionOrNull()
+            assertEquals(SyncError.Refused, (refused as SyncException).error)
+            assertFalse(phone.engine.wasStarted)
+
+            var code = ""
+            phone.sync.offer({ code = it }) { it == "Tablet" }
+            assertEquals(CODE, code)
+            until { phone.engine.sent.isNotEmpty() }
+        }
+    }
+
+    @Test
     fun whatChangedWhileClosedIsSentAfterwards() {
         val phone = Device("a")
         val computer = Device("b")

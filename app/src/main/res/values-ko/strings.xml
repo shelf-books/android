@@ -28,9 +28,10 @@
     <string name="watch_folder_row">가져오기 폴더</string>
     <string name="koreader_sync">KOReader 동기화</string>
     <string name="koreader_sync_hint">같은 책 파일을 KOReader에서 멈춘 곳부터 이어 읽고, 반대로도 이어 읽을 수 있습니다. EPUB, PDF, 만화를 지원합니다. 선택한 서버로 파일 체크섬과 읽은 위치만 보냅니다. KOReader와 같은 계정으로 로그인하세요.</string>
-    <string name="connect_computer">컴퓨터 연결</string>
+    <string name="connect_device">기기 연결</string>
     <string name="scan_code">코드 스캔</string>
-    <string name="pairing_code">컴퓨터에 표시된 코드</string>
+    <string name="show_code">코드 표시</string>
+    <string name="device_code">다른 기기에 표시된 코드</string>
     <string name="pairing_code_wrong">코드가 잘못되었거나 만료되었습니다.</string>
     <string name="clock_wrong">두 기기의 날짜와 시간을 확인하세요.</string>
     <string name="device_connected">연결됨</string>

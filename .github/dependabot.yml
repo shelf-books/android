@@ -19,13 +19,3 @@ updates:
     groups:
       all:
         patterns: ["*"]
-
-  - package-ecosystem: cargo
-    directory: /app/src/main/rust
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    groups:
-      all:
-        patterns: ["*"]

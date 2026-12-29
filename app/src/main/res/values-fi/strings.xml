@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Tuontikansio</string>
     <string name="koreader_sync">KOReader-synkronointi</string>
     <string name="koreader_sync_hint">Jatka samaa kirjatiedostoa siitä, mihin jäit KOReaderissa, ja päinvastoin. Toimii EPUB- ja PDF-tiedostoilla sekä sarjakuvilla. Valitsemallesi palvelimelle lähetetään vain tiedoston tarkistussumma ja sijaintisi. Kirjaudu kuten KOReaderissa.</string>
-    <string name="connect_computer">Yhdistä tietokone</string>
+    <string name="connect_device">Yhdistä laite</string>
     <string name="scan_code">Skannaa koodi</string>
-    <string name="pairing_code">Tietokoneen näyttämä koodi</string>
+    <string name="show_code">Näytä koodi</string>
+    <string name="device_code">Toisen laitteen näyttämä koodi</string>
     <string name="pairing_code_wrong">Koodi on väärä tai vanhentunut.</string>
     <string name="clock_wrong">Tarkista molempien laitteiden päivämäärä ja kellonaika.</string>
     <string name="device_connected">Yhdistetty</string>

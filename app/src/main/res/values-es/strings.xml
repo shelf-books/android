@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Carpeta de importación</string>
     <string name="koreader_sync">Sincronización con KOReader</string>
     <string name="koreader_sync_hint">Continúa el mismo archivo donde lo dejaste en KOReader, y al revés. Para EPUB, PDF y cómics. Solo se envían una suma de verificación del archivo y tu posición, al servidor que elijas. Inicia sesión como en KOReader.</string>
-    <string name="connect_computer">Conectar un ordenador</string>
+    <string name="connect_device">Conectar un dispositivo</string>
     <string name="scan_code">Escanear código</string>
-    <string name="pairing_code">Código que muestra el ordenador</string>
+    <string name="show_code">Mostrar código</string>
+    <string name="device_code">Código que muestra el otro dispositivo</string>
     <string name="pairing_code_wrong">Este código es incorrecto o ha caducado.</string>
     <string name="clock_wrong">Comprueba la fecha y la hora de ambos dispositivos.</string>
     <string name="device_connected">Conectado</string>

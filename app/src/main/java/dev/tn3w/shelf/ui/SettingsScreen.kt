@@ -376,8 +376,8 @@ private fun SettingsOverview(navigator: Navigator) {
         }
         // Released once the desktop app can show a code to pair with.
         if (BuildConfig.DEBUG) {
-            val connect = stringResource(R.string.connect_computer)
-            LinkRow(connect, icon = Icons.Rounded.Computer, onClick = navigator::devices)
+            val connect = stringResource(R.string.connect_device)
+            LinkRow(connect, icon = Icons.Rounded.Devices, onClick = navigator::devices)
         }
     }
     SettingsGroup(stringResource(R.string.about)) { AboutRows(navigator) }

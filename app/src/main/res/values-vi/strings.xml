@@ -30,9 +30,10 @@
     <string name="watch_folder_row">Thư mục nhập sách</string>
     <string name="koreader_sync">Đồng bộ với KOReader</string>
     <string name="koreader_sync_hint">Đọc tiếp cùng một tệp sách từ chỗ bạn dừng trong KOReader và ngược lại. Dùng được với EPUB, PDF và truyện tranh. Chỉ gửi mã kiểm tra của tệp và vị trí của bạn đến máy chủ bạn chọn. Đăng nhập như trong KOReader.</string>
-    <string name="connect_computer">Kết nối máy tính</string>
+    <string name="connect_device">Kết nối thiết bị</string>
     <string name="scan_code">Quét mã</string>
-    <string name="pairing_code">Mã hiển thị trên máy tính</string>
+    <string name="show_code">Hiện mã</string>
+    <string name="device_code">Mã hiển thị trên thiết bị kia</string>
     <string name="pairing_code_wrong">Mã này sai hoặc đã hết hạn.</string>
     <string name="clock_wrong">Kiểm tra ngày và giờ trên cả hai thiết bị.</string>
     <string name="device_connected">Đã kết nối</string>

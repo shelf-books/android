@@ -25,7 +25,6 @@ val catalogueRelease = "catalogue-2026-12-23"
 val catalogueManifestSha256 =
     "2952b68e23c991a318c166fa8d120479117a8167baf2b30bd2c9bdffccb2d75c"
 val catalogueFormat = 2
-val cmakeVersion = "3.31.6"
 val bundledPacks = "(de|en|es|pt|zh)-(core|ranks)-.*"
 val appLocales = file("src/main/res").list().orEmpty()
     .filter { it.matches(Regex("values-[a-z]{2,3}(-r[A-Z]{2})?")) }
@@ -56,7 +55,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
-            version = cmakeVersion
+            version = "3.31.6"
         }
     }
 
@@ -208,118 +207,7 @@ fun catalogueTask(taskName: String, packs: String) =
 val catalogueAssets = catalogueTask("downloadCatalogue", bundledPacks)
 val manifestAssets = catalogueTask("downloadManifest", "")
 
-abstract class BuildNative : DefaultTask() {
-    @get:Inject
-    abstract val exec: ExecOperations
-
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val source: DirectoryProperty
-
-    @get:Internal
-    abstract val ndk: DirectoryProperty
-
-    @get:Input
-    abstract val ndkVersion: Property<String>
-
-    @get:Input
-    abstract val minSdk: Property<Int>
-
-    @get:Internal
-    abstract val cmake: DirectoryProperty
-
-    /** Rust targets by ABI. Empty builds for this computer. */
-    @get:Input
-    abstract val targets: MapProperty<String, String>
-
-    @get:Internal
-    abstract val cache: DirectoryProperty
-
-    @get:OutputDirectory
-    abstract val output: DirectoryProperty
-
-    @TaskAction
-    fun build() {
-        val abis = targets.get()
-        if (abis.isEmpty()) return copy(cargo(emptyMap()).resolve("debug"), "host")
-        val options = abis.values.flatMap { listOf("--target", it) }
-        val variables = abis.values.map(::toolchain).reduce { all, next -> all + next }
-        val built = cargo(variables, "--release", *options.toTypedArray())
-        abis.forEach { (abi, target) -> copy(built.resolve("$target/release"), abi) }
-    }
-
-    private fun toolchain(target: String): Map<String, String> {
-        val system = target.replace("armv7", "armv7a") + minSdk.get()
-        val compiler = "${tools()}/bin/$system-clang"
-        val name = target.replace('-', '_')
-        return mapOf(
-            "CARGO_TARGET_${name.uppercase()}_LINKER" to compiler,
-            "CC_$name" to compiler,
-            "CXX_$name" to "$compiler++",
-            "AR_$name" to "${tools()}/bin/llvm-ar",
-            "BORING_BSSL_RUST_CPPLIB_$name" to "c++_static",
-            "BINDGEN_EXTRA_CLANG_ARGS_$name" to "${headers()} --target=$system",
-        )
-    }
-
-    private fun tools() = ndk.get().dir("toolchains/llvm/prebuilt/linux-x86_64").asFile
-
-    private fun headers(): String {
-        val version = tools().resolve("lib/clang").list().orEmpty().single()
-        return "-resource-dir=${tools()}/lib/clang/$version"
-    }
-
-    private fun cargo(variables: Map<String, String>, vararg options: String): File {
-        val path = "${cmake.get().asFile}/bin:${System.getenv("PATH")}"
-        exec.exec {
-            workingDir = source.get().asFile
-            environment("PATH", path)
-            environment("CMAKE_GENERATOR", "Ninja")
-            environment("CARGO_TARGET_DIR", cache.get().asFile.path)
-            environment("ANDROID_NDK_HOME", ndk.get().asFile.path)
-            environment("LIBCLANG_PATH", "${tools()}/lib")
-            environment("BINDGEN_EXTRA_CLANG_ARGS", headers())
-            environment(variables)
-            commandLine("cargo", "build", "--locked", *options)
-        }
-        return cache.get().asFile
-    }
-
-    private fun copy(built: File, abi: String) {
-        val library = built.resolve("libshelfsync.so")
-        library.copyTo(output.file("$abi/${library.name}").get().asFile, overwrite = true)
-    }
-}
-
-fun nativeTask(taskName: String, abis: Map<String, String>) =
-    tasks.register<BuildNative>(taskName) {
-        source = layout.projectDirectory.dir("src/main/rust")
-        ndk = androidComponents.sdkComponents.ndkDirectory
-        ndkVersion = android.ndkVersion
-        minSdk = android.defaultConfig.minSdk
-        cmake = androidComponents.sdkComponents.sdkDirectory.map {
-            it.dir("cmake/$cmakeVersion")
-        }
-        targets = abis
-        cache = layout.buildDirectory.dir("rust")
-        output = layout.buildDirectory.dir("generated/$taskName")
-    }
-
-val nativeLibrary = nativeTask(
-    "buildNative",
-    mapOf(
-        "arm64-v8a" to "aarch64-linux-android",
-        "armeabi-v7a" to "armv7-linux-androideabi",
-        "x86_64" to "x86_64-linux-android",
-        "x86" to "i686-linux-android",
-    ),
-)
-
 androidComponents.onVariants { variant ->
-    variant.sources.jniLibs?.addGeneratedSourceDirectory(
-        nativeLibrary,
-        BuildNative::output,
-    )
     val distribution = distributions.getValue(variant.flavorName.orEmpty())
     val task = if (distribution.catalogue) catalogueAssets else manifestAssets
     variant.sources.assets?.addGeneratedSourceDirectory(task, DownloadCatalogue::output)
@@ -368,6 +256,7 @@ dependencies {
     implementation(libs.collection)
     implementation(libs.serialization.json)
     implementation(libs.bookinfo)
+    implementation(project(":connect"))
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.jsoup)

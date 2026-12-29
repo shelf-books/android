@@ -252,15 +252,12 @@ private fun chromeHeaders(version: Int) = listOf(
 
 internal lateinit var networkContext: Context
 
-@get:RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-private val chromeEngine by lazy {
-    HttpEngine.Builder(networkContext).setEnableQuic(false).setEnableBrotli(true).build()
-}
-
-@get:RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-private val engineVersion by lazy {
-    val number = Regex("""\d+""").find(HttpEngine.getVersionString())
-    number?.value?.toInt() ?: CHROME_VERSION
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+private object Chrome {
+    val engine: HttpEngine = HttpEngine.Builder(networkContext)
+        .setEnableQuic(false).setEnableBrotli(true).build()
+    val version = Regex("""\d+""").find(HttpEngine.getVersionString())?.value?.toInt()
+        ?: CHROME_VERSION
 }
 
 /** Uses the network library of Chrome that is part of Android. */
@@ -278,13 +275,13 @@ private class ChromeConnection(request: Request) :
 
     private fun exchange(request: Request): UrlRequest {
         val direct = Executor(Runnable::run)
-        val builder = chromeEngine.newUrlRequestBuilder(request.url, direct, this)
+        val builder = Chrome.engine.newUrlRequestBuilder(request.url, direct, this)
             .setHttpMethod(request.method)
             .setPriority(UrlRequest.REQUEST_PRIORITY_HIGHEST)
             .setCacheDisabled(true)
             .setDirectExecutorAllowed(true)
         val names = request.headers.keys.map { it.lowercase() }
-        chromeHeaders(engineVersion)
+        chromeHeaders(Chrome.version)
             .filter { (name, _) -> name.lowercase() !in names }
             .plus(request.headers.toList())
             .forEach { (name, value) -> builder.addHeader(name, value) }

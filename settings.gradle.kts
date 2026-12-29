@@ -23,4 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Shelf"
-include(":app")
+include(":app", ":connect")
+project(":connect").projectDir = file("app/connect")

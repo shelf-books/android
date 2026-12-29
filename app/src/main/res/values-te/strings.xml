@@ -29,9 +29,10 @@
     <string name="watch_folder_row">దిగుమతి ఫోల్డర్</string>
     <string name="koreader_sync">KOReader సమకాలీకరణ</string>
     <string name="koreader_sync_hint">KOReaderలో ఆపిన చోటు నుంచే అదే పుస్తక ఫైల్‌ను కొనసాగించండి, అలాగే ఇక్కడి నుంచి అక్కడ కూడా. EPUB, PDF, కామిక్స్‌తో పనిచేస్తుంది. మీరు ఎంచుకున్న సర్వర్‌కు ఫైల్ చెక్‌సమ్, మీ స్థానం మాత్రమే పంపబడతాయి. KOReaderలో లాగే సైన్ ఇన్ చేయండి.</string>
-    <string name="connect_computer">కంప్యూటర్‌ను కనెక్ట్ చేయండి</string>
+    <string name="connect_device">పరికరాన్ని కనెక్ట్ చేయండి</string>
     <string name="scan_code">కోడ్‌ను స్కాన్ చేయండి</string>
-    <string name="pairing_code">కంప్యూటర్‌లో చూపిన కోడ్</string>
+    <string name="show_code">కోడ్ చూపించు</string>
+    <string name="device_code">మరో పరికరంలో చూపిన కోడ్</string>
     <string name="pairing_code_wrong">ఈ కోడ్ తప్పు లేదా గడువు ముగిసింది.</string>
     <string name="clock_wrong">రెండు పరికరాల్లో తేదీ, సమయాన్ని తనిఖీ చేయండి.</string>
     <string name="device_connected">కనెక్ట్ అయింది</string>

@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Importmapp</string>
     <string name="koreader_sync">Synkning med KOReader</string>
     <string name="koreader_sync_hint">Fortsätt samma bokfil där du slutade i KOReader, och tvärtom. Fungerar med EPUB, PDF och serier. Skickar bara en kontrollsumma för filen och din position, till servern du väljer. Logga in som i KOReader.</string>
-    <string name="connect_computer">Anslut en dator</string>
+    <string name="connect_device">Anslut en enhet</string>
     <string name="scan_code">Skanna kod</string>
-    <string name="pairing_code">Koden som visas på datorn</string>
+    <string name="show_code">Visa kod</string>
+    <string name="device_code">Koden som visas på den andra enheten</string>
     <string name="pairing_code_wrong">Koden är fel eller har gått ut.</string>
     <string name="clock_wrong">Kontrollera datum och tid på båda enheterna.</string>
     <string name="device_connected">Ansluten</string>

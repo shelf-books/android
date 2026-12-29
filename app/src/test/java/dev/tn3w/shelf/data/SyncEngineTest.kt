@@ -5,7 +5,6 @@ package dev.tn3w.shelf.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class SyncEngineTest {
@@ -31,40 +30,5 @@ class SyncEngineTest {
         val relay = "&relay=https://relay.example.org/a-b"
         val expected = "https://app.shlf.bid/pair#K7QM2XRD9HTA$relay"
         assertEquals(expected, pairingCodeIn(link + relay))
-    }
-
-    @Test
-    fun wrongCodeIsAFixedWord() {
-        val engine = FakeSyncEngine(FakeNetwork(), "phone")
-        val failure = assertThrows(SyncException::class.java) {
-            engine.pair("000000000000")
-        }
-        assertEquals(SyncError.WrongCode, failure.error)
-        assertEquals(emptyList<SyncDevice>(), engine.devices())
-        assertNull(SyncException("something new").error)
-    }
-
-    @Test
-    fun pairedDevicesAreListedUntilTheyAreRemoved() {
-        val engine = FakeSyncEngine(FakeNetwork(), "phone")
-        assertEquals("Desk", engine.pair("K7QM2XRD9HTA").device)
-        val computer = engine.devices().single()
-        assertEquals("Desk", computer.name)
-        engine.remove(computer.id)
-        assertEquals(emptyList<SyncDevice>(), engine.devices())
-    }
-
-    @Test
-    fun changesAreAskedForUntilNothingIsLeft() {
-        val engine = SyncEngine { request ->
-            val asked = Regex(""""pc":(\d+)""").find(request)?.groupValues?.get(1)
-            val number = (asked?.toInt() ?: 0) + 1
-            val fields = """{"item":"work:$number","fields":{"rating":$number}}"""
-            val some = fields.takeIf { number <= 3 }.orEmpty()
-            """{"ok":{"changes":[$some],"after":{"pc":${minOf(number, 3)}}}}"""
-        }
-        val all = engine.changes("home", emptyMap(), 1_000)
-        assertEquals(listOf("work:1", "work:2", "work:3"), all.changes.map { it.item })
-        assertEquals(mapOf("pc" to 3L), all.after)
     }
 }

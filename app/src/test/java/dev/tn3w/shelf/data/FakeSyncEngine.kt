@@ -3,6 +3,7 @@
 
 package dev.tn3w.shelf.data
 
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -72,70 +73,62 @@ internal class FakeSyncEngine(
         private set
     private val paired = mutableListOf<SyncDevice>()
 
-    override fun call(request: String): String {
-        val values = json.parseToJsonElement(request).jsonObject
-        fun text(name: String) = values.getValue(name).jsonPrimitive.content
-        val answer = when (text("call")) {
-            "pair" -> pair(text("code")) ?: return """{"error":"wrong_code"}"""
-
-            "devices" -> json.encodeToJsonElement(paired.toList())
-
-            "remove" -> {
-                paired.removeAll { it.id == text("device") }
-                JsonNull
-            }
-
-            "start" -> {
-                wasStarted = true
-                isStarted = true
-                JsonNull
-            }
-
-            "stop" -> {
-                isStarted = false
-                JsonNull
-            }
-
-            "share_file" -> {
-                val file = File(text("path"))
-                network.files[StoredContents(file.parentFile!!).hashOf(file.name)] =
-                    file.readBytes()
-                JsonNull
-            }
-
-            "fetch_file" -> {
-                val bytes = network.files[text("sha256")]
-                    ?: return """{"error":"not_found"}"""
-                File(text("target")).writeBytes(bytes)
-                JsonNull
-            }
-
-            "set" -> {
-                if (!mayWrite) return """{"error":"read_only"}"""
-                val changes = values.getValue("changes")
-                set(json.decodeFromJsonElement(changes))
-                JsonNull
-            }
-
-            "changes" -> {
-                val after = values.getValue("after").jsonObject["all"]?.jsonPrimitive?.int
-                val found = network.changes(device, after ?: 0)
-                val timeout = values.getValue("timeout").jsonPrimitive.long
-                if (found.changes.isEmpty()) Thread.sleep(minOf(timeout, POLL_MILLIS))
-                json.encodeToJsonElement(found)
-            }
-
-            else -> return """{"error":"storage"}"""
-        }
-        return JsonObject(mapOf("ok" to answer)).toString()
+    override suspend fun start() {
+        wasStarted = true
+        isStarted = true
     }
 
-    private fun pair(code: String): JsonElement? {
-        if (code != "K7QM2XRD9HTA") return null
+    override suspend fun stop() {
+        isStarted = false
+    }
+
+    override suspend fun pair(code: String): Paired {
+        if (code != "K7QM2XRD9HTA") throw SyncException(SyncError.WrongCode)
         paired += SyncDevice("c0", "Desk", connected = true)
-        val libraries = listOf(SyncLibrary("home", "Home", "Work"))
-        return json.encodeToJsonElement(Paired("Desk", libraries))
+        return Paired("Desk", listOf(SyncLibrary("home", "Home", "Work")))
     }
+
+    override suspend fun offer(
+        show: (String) -> Unit,
+        choose: suspend (String) -> List<SyncLibrary>,
+    ): String {
+        show("K7QM2XRD9HTA")
+        val libraries = choose("Tablet")
+        if (libraries.isEmpty()) throw SyncException(SyncError.Refused)
+        paired += SyncDevice("c1", "Tablet", connected = true)
+        return "Tablet"
+    }
+
+    override fun devices() = paired.toList()
+
+    override fun remove(device: String) {
+        paired.removeAll { it.id == device }
+    }
+
+    override fun shareFile(file: File) {
+        network.files[hashOf(file)] = file.readBytes()
+    }
+
+    override suspend fun fetchFile(sha256: String, target: File) {
+        val bytes = network.files[sha256] ?: throw SyncException(SyncError.NotFound)
+        target.writeBytes(bytes)
+    }
+
+    override fun set(library: String, changes: List<SyncItem>) {
+        if (!mayWrite) throw SyncException(SyncError.ReadOnly)
+        set(changes)
+    }
+
+    override suspend fun changes(library: String, after: Map<String, Long>): SyncChanges {
+        while (true) {
+            val found = changesNow(after)
+            if (found.changes.isNotEmpty()) return found
+            delay(POLL_MILLIS)
+        }
+    }
+
+    fun changesNow(after: Map<String, Long>) =
+        network.changes(device, after["all"]?.toInt() ?: 0)
 
     private fun set(changes: List<SyncItem>) {
         sent += changes

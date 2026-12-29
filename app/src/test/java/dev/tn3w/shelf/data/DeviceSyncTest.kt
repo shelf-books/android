@@ -83,7 +83,7 @@ private class Device(
     fun sync() {
         sent.clear()
         exchange(emptyList())
-        val answer = engine.changes("home", after, 0)
+        val answer = engine.changesNow(after)
         after = answer.after
         exchange(answer.changes)
     }

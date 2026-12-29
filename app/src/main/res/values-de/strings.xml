@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Importordner</string>
     <string name="koreader_sync">KOReader-Abgleich</string>
     <string name="koreader_sync_hint">Lies dieselbe Buchdatei dort weiter, wo du in KOReader aufgehört hast, und umgekehrt. Für EPUB, PDF und Comics. Gesendet werden nur eine Prüfsumme der Datei und deine Position, an den Server deiner Wahl. Melde dich an wie in KOReader.</string>
-    <string name="connect_computer">Computer verbinden</string>
+    <string name="connect_device">Gerät verbinden</string>
     <string name="scan_code">Code scannen</string>
-    <string name="pairing_code">Code, den der Computer zeigt</string>
+    <string name="show_code">Code zeigen</string>
+    <string name="device_code">Code, den das andere Gerät zeigt</string>
     <string name="pairing_code_wrong">Dieser Code ist falsch oder abgelaufen.</string>
     <string name="clock_wrong">Prüfe Datum und Uhrzeit auf beiden Geräten.</string>
     <string name="device_connected">Verbunden</string>
