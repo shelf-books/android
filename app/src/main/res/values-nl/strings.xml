@@ -30,9 +30,10 @@
     <string name="watch_folder_row">Importmap</string>
     <string name="koreader_sync">KOReader-synchronisatie</string>
     <string name="koreader_sync_hint">Lees hetzelfde boekbestand verder waar je in KOReader stopte, en andersom. Werkt met EPUB, PDF en strips. Alleen een controlegetal van het bestand en je positie gaan naar de server die je kiest. Log in zoals in KOReader.</string>
-    <string name="connect_computer">Computer verbinden</string>
+    <string name="connect_device">Apparaat verbinden</string>
     <string name="scan_code">Code scannen</string>
-    <string name="pairing_code">Code op de computer</string>
+    <string name="show_code">Code tonen</string>
+    <string name="device_code">Code op het andere apparaat</string>
     <string name="pairing_code_wrong">Deze code is onjuist of verlopen.</string>
     <string name="clock_wrong">Controleer de datum en tijd op beide apparaten.</string>
     <string name="device_connected">Verbonden</string>

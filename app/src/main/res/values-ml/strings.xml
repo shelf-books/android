@@ -29,9 +29,10 @@
     <string name="watch_folder_row">ഇമ്പോർട്ട് ഫോൾഡർ</string>
     <string name="koreader_sync">KOReader സമന്വയം</string>
     <string name="koreader_sync_hint">KOReader-ൽ നിർത്തിയ ഇടത്തുനിന്ന് അതേ പുസ്തക ഫയൽ തുടരുക, തിരിച്ചും. EPUB, PDF, കോമിക്സ് എന്നിവയിൽ പ്രവർത്തിക്കും. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സെർവറിലേക്ക് ഫയലിന്റെ ചെക്ക്സവും നിങ്ങളുടെ സ്ഥാനവും മാത്രമേ അയയ്ക്കൂ. KOReader-ലെ പോലെ സൈൻ ഇൻ ചെയ്യുക.</string>
-    <string name="connect_computer">കമ്പ്യൂട്ടർ ബന്ധിപ്പിക്കുക</string>
+    <string name="connect_device">ഉപകരണം ബന്ധിപ്പിക്കുക</string>
     <string name="scan_code">കോഡ് സ്കാൻ ചെയ്യുക</string>
-    <string name="pairing_code">കമ്പ്യൂട്ടറിൽ കാണിക്കുന്ന കോഡ്</string>
+    <string name="show_code">കോഡ് കാണിക്കുക</string>
+    <string name="device_code">മറ്റേ ഉപകരണത്തിൽ കാണിക്കുന്ന കോഡ്</string>
     <string name="pairing_code_wrong">ഈ കോഡ് തെറ്റാണ് അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു.</string>
     <string name="clock_wrong">രണ്ട് ഉപകരണങ്ങളിലെയും തീയതിയും സമയവും പരിശോധിക്കുക.</string>
     <string name="device_connected">ബന്ധിപ്പിച്ചു</string>

@@ -598,6 +598,26 @@ internal fun isFormat(file: File, format: String): Boolean {
     return containers.isEmpty() || signatureOf(file) in containers
 }
 
+/** The first of the [hints] that fits the file, or what its content shows. */
+internal fun detectedFormat(file: File, hints: List<String>): String {
+    hints.firstOrNull { it in READABLE_EXTENSIONS && isFormat(file, it) }
+        ?.let { return it }
+    val signature = signatureOf(file)
+    val isEpub = signature == "zip" && ZipBook(file).use { it.opfPath != null }
+    val start = file.bufferedReader().use { reader ->
+        CharArray(512).let { String(it, 0, reader.read(it).coerceAtLeast(0)) }
+    }
+    return when {
+        isEpub -> "epub"
+        signature == "7z" -> "cb7"
+        signature == "rar" -> "cbr"
+        signature == "tar" -> "cbt"
+        signature != null -> signature
+        "<FictionBook" in start -> "fb2"
+        else -> throw IOException("unknown format")
+    }
+}
+
 fun readMetadata(file: File): Metadata? = runCatching {
     when (formatOf(file)) {
         "zip" -> ZipBook(file).use(::zipMetadata)

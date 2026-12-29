@@ -35,6 +35,7 @@ private const val ISBN_TRIES = 5
 private val LOGIN_CODES = setOf(401, 403)
 private const val BUNDLED_SOURCES = "sources"
 private val BIBLIOGRAPHIC_CODES = mapOf("de" to "ger", "fr" to "fre")
+private val FILE_NAME = Regex("""(?i)filename\*?\s*=\s*"?([^";]+)""")
 const val SOURCES_FILE = "shelf-sources.json"
 
 data class Query(
@@ -163,16 +164,21 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
 
     private suspend fun items(variables: Map<String, String>): List<Offer> {
         val page = fetch(recipe.search, variables, base = null)
-        val items = recipe.search.items?.all(page).orEmpty()
+        val items = page.read { recipe.search.items?.all(page) }.orEmpty()
         log("${items.size} items")
+        if (items.isEmpty()) page.error?.let { throw it }
         return items.mapNotNull { offer(it, variables) }
     }
 
-    private fun offer(item: Scope, variables: Map<String, String>): Offer? {
-        val fields = recipe.search.fields.extract(item)
+    private suspend fun offer(item: Scope, variables: Map<String, String>): Offer? {
+        val fields = recipe.search.fields.extract(item, variables)
         if ("skip" in fields) return null
         val title = fields["title"] ?: return null
-        val format = fields["format"]?.lowercase()?.takeIf { it in READABLE_EXTENSIONS }
+        val format = fields["format"]?.lowercase()
+            ?.let { type ->
+                type.takeIf { it in READABLE_EXTENSIONS }
+                    ?: opdsFormat(type, "")
+            }
         val cover = fields["cover"]
             ?.let { runCatching { resolved(item.base, it) }.getOrNull() }
         val authors = recipe.search.fields["author"]?.takeIf { recipe.isAudio }?.all(item)
@@ -186,9 +192,10 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         steps.forEach { step ->
             if (lacks(place.variables, step.templates())) return null
             val page = fetch(step, place.variables, place.base)
-            val found = step.fields.extract(page)
+            val found = page.read { step.fields.extract(page, place.variables) }
             found.forEach { (name, value) -> log("  $name = $value") }
             val missing = step.fields.keys.firstOrNull { it !in found }
+            if (missing != null || step.fields.isEmpty()) page.error?.let { throw it }
             if (missing != null) {
                 log("$missing not found on ${page.base}")
                 return null
@@ -202,11 +209,11 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         val end = follow(recipe.steps, Place(offer.variables, offer.link)) ?: return null
         val variables = end.variables
         val base = end.base ?: offer.link
-        if (lacks(variables, listOf(recipe.download))) return null
+        if (lacks(variables, recipe.download.templates())) return null
         val cover = recipe.cover
             .takeUnless { it.isEmpty() || lacks(variables, listOf(it)) }
             ?.let { resolved(base, expand(it, variables)) }
-        val link = resolved(base, expand(recipe.download, variables))
+        val link = recipe.download.request(variables, base).url
         val recording = variables["recording"]?.takeIf { recipe.isAudio }
             ?.let { parseRecording(it, link) }
         if (recipe.isAudio && recording == null) return null
@@ -229,8 +236,14 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
     }
 
     suspend fun open(offer: Offer): Response {
-        val request = Request(offer.link).from(offer.page)
-        return send(downloads, request) { it.header("Content-Type").orEmpty() }
+        val request =
+            recipe.download.request(offer.variables, offer.page).copy(url = offer.link)
+                .from(offer.page)
+        val response =
+            send(downloads, request) { it.header("Content-Type").orEmpty() }
+        if (response.isSuccessful) return response
+        response.close()
+        throw HttpException(response.code, response.url)
     }
 
     private suspend fun fetch(
@@ -256,12 +269,6 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         val response = client.send(request)
         generateSequence(response) { it.prior }.toList().asReversed().zipWithNext()
             .forEach { (prior, next) -> log("  ${prior.code} → ${next.url}") }
-        val isExpected =
-            response.isSuccessful || (!request.redirects && response.code < 400)
-        if (!isExpected) {
-            response.close()
-            throw HttpException(response.code, response.url)
-        }
         log("  ${response.code} · ${describe(response)} · ${elapsed(started)}")
         return response
     }
@@ -315,6 +322,7 @@ data class Provider(val recipe: Recipe, private val log: (String) -> Unit = NO_L
         open(ready).use { file ->
             val type = file.header("Content-Type").orEmpty()
             log("file: $type · ${file.length} bytes")
+            log("format hints: ${formatHints(file).filter { it.isNotEmpty() }}")
         }
     }
 }
@@ -344,16 +352,30 @@ internal fun Query.matches(otherTitle: String, otherAuthor: String): Boolean {
     return writers.isEmpty() || authors.isEmpty() || writers.any { it in authors }
 }
 
+/** Returns the format of the file. */
 suspend fun fetchBook(offer: Offer, target: File, onProgress: (Float) -> Unit) =
     withContext(Dispatchers.IO) {
-        offer.provider.open(offer).use { response ->
+        val hints = offer.provider.open(offer).use { response ->
             download(response, target) { progress ->
                 ensureActive()
                 onProgress(progress)
             }
+            formatHints(response)
         }
+        if (offer.format == AUTO_FORMAT) return@withContext detectedFormat(target, hints)
         check(isFormat(target, offer.format)) { "not an ${offer.format} file" }
+        offer.format
     }
+
+/** What the server says about the format. Web pages are usually errors. */
+internal fun formatHints(response: Response): List<String> {
+    val name = FILE_NAME.find(response.header("Content-Disposition").orEmpty())
+        ?.groupValues?.get(1).orEmpty()
+    val type = opdsFormat(response.header("Content-Type").orEmpty(), "")
+    val address = opdsFormat("", response.url)
+    return listOf(name.substringAfterLast('.', "").lowercase()) +
+        listOfNotNull(type, address).filterNot { "htm" in it }
+}
 
 internal fun download(
     response: Response,
@@ -375,6 +397,7 @@ internal fun download(
 
 private fun Query.variables(): Map<String, String> {
     val locale = Locale.forLanguageTag(language)
+    val languageName = locale.getDisplayLanguage(Locale.ENGLISH)
     return mapOf(
         "query" to words,
         "title" to title,
@@ -385,7 +408,8 @@ private fun Query.variables(): Map<String, String> {
         "language" to language,
         "language3" to (BIBLIOGRAPHIC_CODES[language] ?: locale.isO3Language),
         "languageCode" to locale.isO3Language,
-        "languageName" to locale.getDisplayLanguage(Locale.ENGLISH),
+        "languageName" to languageName,
+        "languageNameLower" to languageName.lowercase(),
         "isbn" to isbns.firstOrNull().orEmpty(),
         "isbns" to isbns.joinToString(","),
     )

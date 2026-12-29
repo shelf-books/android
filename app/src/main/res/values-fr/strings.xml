@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Dossier d\'import</string>
     <string name="koreader_sync">Synchronisation KOReader</string>
     <string name="koreader_sync_hint">Reprenez le même fichier là où vous vous êtes arrêté dans KOReader, et inversement. Pour EPUB, PDF et BD. Seules une empreinte du fichier et votre position sont envoyées, au serveur de votre choix. Connectez-vous comme dans KOReader.</string>
-    <string name="connect_computer">Connecter un ordinateur</string>
+    <string name="connect_device">Connecter un appareil</string>
     <string name="scan_code">Scanner le code</string>
-    <string name="pairing_code">Code affiché sur l\'ordinateur</string>
+    <string name="show_code">Afficher le code</string>
+    <string name="device_code">Code affiché sur l\'autre appareil</string>
     <string name="pairing_code_wrong">Ce code est incorrect ou a expiré.</string>
     <string name="clock_wrong">Vérifiez la date et l\'heure des deux appareils.</string>
     <string name="device_connected">Connecté</string>

@@ -20,6 +20,7 @@ import java.io.File
 import java.io.IOException
 import java.net.ConnectException
 import java.net.InetSocketAddress
+import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.security.KeyStore
 import java.util.concurrent.CountDownLatch
@@ -120,6 +121,65 @@ class HttpTest {
         }
         assertThrows(UnknownHostException::class.java) {
             textOf(Request("http://nobody.invalid/"))
+        }
+    }
+
+    @Test
+    fun sessionsKeepTheirCookies() {
+        server.on("/login") { it.reply(302, "", "Location" to "/api/me") }
+        server.on("/api/me") {
+            it.reply(200, it.requestHeaders.getFirst("Cookie").orEmpty())
+        }
+        val login = Request(
+            "${server.url}/login",
+            session = "crew",
+            cookies = mapOf("layout" to "list"),
+            extraCookies = mapOf("pass" to "42"),
+        )
+        assertEquals("layout=list; pass=42", textOf(login))
+        val later = Request("${server.url}/api/me", session = "crew")
+        assertEquals("layout=list", textOf(later))
+        assertEquals("", textOf(later.copy(session = "guests")))
+    }
+
+    @Test
+    fun cookiesGoWhereTheyBelong() {
+        val cookies = Cookies()
+        val login = "https://books.example/login"
+        cookies.add(login, "id=\"a=b\"; Path=/api; Secure; HttpOnly")
+        cookies.add(login, "wide=1; Domain=.example.org")
+        cookies.add("https://a.books.example/", "wide=2; Domain=books.example; Path=/")
+        cookies.add(login, "short=1; Max-Age=0")
+        cookies.add(login, "old=1; Expires=Thu, 01 Jan 1970 00:00:00 GMT")
+        assertEquals(mapOf("wide" to "2"), cookies.matching(login))
+        val both = mapOf("wide" to "2", "id" to "\"a=b\"")
+        assertEquals(both, cookies.matching("https://books.example/api/me"))
+        val plain = cookies.matching("http://books.example/api/me")
+        assertEquals(mapOf("wide" to "2"), plain)
+        assertEquals(emptyMap<String, String>(), cookies.matching("https://example/api"))
+        cookies.add(login, "id=; Path=/api; Max-Age=0")
+        assertEquals(setOf("wide"), cookies.matching("https://books.example/api").keys)
+    }
+
+    @Test
+    fun brandsAreThoseOfTheRealChrome() {
+        val brands = "\"Chromium\";v=\"148\", \"Google Chrome\";v=\"148\", " +
+            "\"Not/A)Brand\";v=\"99\""
+        assertEquals(brands, chromeBrands(148))
+    }
+
+    @Test
+    fun slowAnswersEndInTime() {
+        server.on("/slow") { exchange ->
+            exchange.sendResponseHeaders(200, 0)
+            repeat(30) {
+                exchange.responseBody.write(1)
+                exchange.responseBody.flush()
+                Thread.sleep(100)
+            }
+        }
+        assertThrows(SocketTimeoutException::class.java) {
+            textOf(Request("${server.url}/slow", timeoutSeconds = 1))
         }
     }
 

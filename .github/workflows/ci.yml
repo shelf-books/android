@@ -26,7 +26,8 @@ jobs:
           - check: lint
             tasks: lintGithubDebug lintFdroidRelease
           - check: test
-            tasks: testGithubDebugUnitTest testFdroidDebugUnitTest testUpdateDebugUnitTest
+            tasks: :connect:test testGithubDebugUnitTest testFdroidDebugUnitTest
+              testUpdateDebugUnitTest
           - check: release
             tasks: >-
               assembleGithubDebug minifyGithubReleaseWithR8 testGithubDebugUnitTest
@@ -59,7 +60,7 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors -o ktlint "$KTLINT"
           echo "$KTLINT_SHA256  ktlint" | sha256sum -c -
           chmod +x ktlint
-          ./ktlint "app/src/**/*.kt"
+          ./ktlint "app/src/**/*.kt" "app/connect/src/**/*.kt"
 
       - name: License headers
         if: matrix.check == 'lint'

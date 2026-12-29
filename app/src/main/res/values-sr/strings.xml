@@ -30,9 +30,10 @@
     <string name="watch_folder_row">Фасцикла за увоз</string>
     <string name="koreader_sync">Синхронизација са KOReader-ом</string>
     <string name="koreader_sync_hint">Настави исту датотеку књиге тамо где си стао у KOReader-у, и обрнуто. Ради са EPUB, PDF и стриповима. На сервер који изабереш шаљу се само контролни збир датотеке и твој положај. Пријави се као у KOReader-у.</string>
-    <string name="connect_computer">Повежи рачунар</string>
+    <string name="connect_device">Повежи уређај</string>
     <string name="scan_code">Скенирај код</string>
-    <string name="pairing_code">Код приказан на рачунару</string>
+    <string name="show_code">Прикажи код</string>
+    <string name="device_code">Код приказан на другом уређају</string>
     <string name="pairing_code_wrong">Овај код је погрешан или је истекао.</string>
     <string name="clock_wrong">Проверите датум и време на оба уређаја.</string>
     <string name="device_connected">Повезано</string>

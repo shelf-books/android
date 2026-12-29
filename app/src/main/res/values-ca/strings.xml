@@ -30,9 +30,10 @@
     <string name="watch_folder_row">Carpeta d’importació</string>
     <string name="koreader_sync">Sincronització amb KOReader</string>
     <string name="koreader_sync_hint">Continua el mateix fitxer on el vas deixar al KOReader, i a l\'inrevés. Funciona amb EPUB, PDF i còmics. Només s\'envien una suma de verificació del fitxer i la teva posició, al servidor que triïs. Inicia la sessió com al KOReader.</string>
-    <string name="connect_computer">Connecta un ordinador</string>
+    <string name="connect_device">Connecta un dispositiu</string>
     <string name="scan_code">Escaneja el codi</string>
-    <string name="pairing_code">Codi que mostra l\'ordinador</string>
+    <string name="show_code">Mostra el codi</string>
+    <string name="device_code">Codi que mostra l\'altre dispositiu</string>
     <string name="pairing_code_wrong">Aquest codi és incorrecte o ha caducat.</string>
     <string name="clock_wrong">Comprova la data i l\'hora dels dos dispositius.</string>
     <string name="device_connected">Connectat</string>

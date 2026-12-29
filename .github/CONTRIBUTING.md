@@ -40,8 +40,6 @@ You need:
 - JDK 21
 - Android SDK 37.1, NDK `30.0.16248370` and CMake `3.31.6`, from the SDK Manager in
   Android Studio
-- [Rust](https://rustup.rs), which picks its version itself, and a C++ compiler for the
-  library the unit tests use
 - [ktlint](https://github.com/pinterest/ktlint/releases) 1.8.0
 - a device or emulator with Android 8.0 (API 26) or newer
 
@@ -85,7 +83,7 @@ And next to it:
 | Path | Holds |
 |---|---|
 | `app/src/main/cpp/` | C engines for the voice, speaker and listening models |
-| `app/src/main/rust/` | HTTP client and device sync |
+| `app/connect/` | Library that connects two devices directly, in Kotlin. Speaks the protocols of [iroh](https://www.iroh.computer) and knows nothing of Shelf |
 | `app/src/main/assets/` | Free book sources, voice list, scanner model |
 | `app/src/test/` | Unit tests, with real books in `samples/` |
 | `app/src/androidTest/` | Smoke test on an emulator, store screenshots |
@@ -100,6 +98,7 @@ And next to it:
 | A file format | `openDocument` in `data/Documents.kt` |
 | Shelves, progress, settings | `data/Library.kt`, `data/Saved.kt`, `data/Settings.kt`, `data/Stores.kt` |
 | Backups and sync | `data/Backup.kt` |
+| Sync with other devices | `sync/DeviceEngine.kt`, `data/LibrarySync.kt`, `data/DeviceSync.kt` |
 | Where books come from, on the phone or shlf.bid | `data/Books.kt`, `data/LocalBooks.kt`, `data/OnlineBooks.kt` |
 | Search | `data/Search.kt` |
 | Recommendations | `data/Suggest.kt`, `data/Recommend.kt` |
@@ -115,8 +114,8 @@ And next to it:
 - There is no dependency injection framework. View models get `ShelfApp` and use what it
   holds.
 - Your library is stored as JSON in DataStore. The catalogue is read-only binary files.
-- All requests go through `http` in `data/Network.kt`, which blocks them in offline mode. The
-  Rust library in `app/src/main/rust` sends them, and can look like Chrome for own sources.
+- All requests go through `http` in `data/Network.kt`, which blocks them in offline mode.
+  `data/Connections.kt` sends them, and can look like Chrome for own sources.
 
 ### Other repositories
 

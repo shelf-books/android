@@ -23,7 +23,7 @@ the reader, unsafe intent or storage access.
 ## What you can expect
 
 - No account, ads or tracking. Your library stays on your phone unless you use a feature
-  that sends it, such as backups or KOReader sync.
+  that sends it, such as backups, KOReader sync or sharing it with your other devices.
 - Offline mode blocks every request the app makes.
 - A book file, catalogue, source or backup cannot run code, read other files or change
   books it does not belong to.
@@ -43,12 +43,14 @@ Everything that comes from outside is untrusted:
 | Catalogues and models | Replaced downloads | HTTPS and SHA-256 |
 | App updates | A foreign APK | Android installs an update only with the same signing key |
 | Backups and sync | Paths outside the library | File names are checked before use |
+| Other devices | Reading or changing a library without permission, faked or broken packets | Each device proves its own key, and pairing needs a code that is valid for five minutes. All traffic is encrypted from device to device. Limits on size, number and time |
+| Relays between devices | Reading along | They only pass on encrypted data, and see which devices talk, their addresses and how much they send |
 | Other apps | Misuse of what Shelf opens to them | Only opening and sharing files, and media playback, are open to them |
 
-The design keeps the attack surface small: no server of our own is needed, no web view, no
-code loaded at runtime, and Android's sandbox around the whole app. Native code is built
-with stack protection, fortified functions and read-only relocations. CodeQL and Semgrep
-check every change. The libraries and the copy of libarchive are checked for known
+The design keeps the attack surface small: only relays between devices are servers, no web
+view, no code loaded at runtime, and Android's sandbox around the whole app. Native code
+is built with stack protection, fortified functions and read-only relocations. CodeQL and
+Semgrep check every change. The libraries and the copy of libarchive are checked for known
 vulnerabilities every week.
 
 ## Verify a release
@@ -73,6 +75,14 @@ F-Droid also builds Shelf from source and publishes it only if the result matche
 
 - Sign-ins are stored unencrypted in the app's private storage, which only Shelf can read.
 
+- The connection between devices (QUIC, TLS 1.3, X25519 and Ed25519 in `app/connect`) is
+  our own Kotlin code, because Android has nothing for it and the Rust library was too
+  large. It is tested against Java's cryptography and the desktop app, but no independent
+  expert has reviewed it.
+- A paired device that may change a library can change or delete everything in it. A
+  removed device keeps what it already has.
+- Direct connections show paired devices each other's network address.
+- Someone who floods the app with connections can slow syncing down, but cannot join.
 - KOReader sync and servers with HTTP digest sign-in require MD5, which is broken. Use
   them only over HTTPS, and choose a password you use nowhere else.
 - Online libraries on your own network may use plain HTTP, which others on that network

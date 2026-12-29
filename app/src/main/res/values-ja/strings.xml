@@ -29,9 +29,10 @@
     <string name="watch_folder_row">インポートフォルダー</string>
     <string name="koreader_sync">KOReader同期</string>
     <string name="koreader_sync_hint">同じ本のファイルをKOReaderで読み終えた位置から続けられ、その逆もできます。EPUB、PDF、コミックに対応。選んだサーバーに送るのは、ファイルのチェックサムと読書位置だけです。KOReaderと同じアカウントでサインインしてください。</string>
-    <string name="connect_computer">パソコンを接続</string>
+    <string name="connect_device">デバイスを接続</string>
     <string name="scan_code">コードをスキャン</string>
-    <string name="pairing_code">パソコンに表示されたコード</string>
+    <string name="show_code">コードを表示</string>
+    <string name="device_code">もう一方のデバイスに表示されたコード</string>
     <string name="pairing_code_wrong">コードが間違っているか、有効期限が切れています。</string>
     <string name="clock_wrong">両方の端末の日付と時刻を確認してください。</string>
     <string name="device_connected">接続中</string>

@@ -122,9 +122,10 @@
     <string name="watch_folder_hint">Os livros adicionados a esta pasta entram na sua biblioteca quando abre o Shelf.</string>
     <string name="watch_folder_row">Pasta de importação</string>
     <string name="koreader_sync_hint">Continue o mesmo ficheiro onde parou no KOReader, e vice-versa. Funciona com EPUB, PDF e banda desenhada. Só são enviadas uma soma de verificação do ficheiro e a sua posição, ao servidor que escolher. Inicie sessão como no KOReader.</string>
-    <string name="connect_computer">Ligar um computador</string>
+    <string name="connect_device">Ligar um dispositivo</string>
     <string name="scan_code">Digitalizar código</string>
-    <string name="pairing_code">Código mostrado no computador</string>
+    <string name="show_code">Mostrar código</string>
+    <string name="device_code">Código mostrado no outro dispositivo</string>
     <string name="pairing_code_wrong">Este código está errado ou expirou.</string>
     <string name="clock_wrong">Verifique a data e a hora nos dois dispositivos.</string>
     <string name="device_connected">Ligado</string>

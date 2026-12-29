@@ -3,15 +3,7 @@
 
 package dev.tn3w.shelf.data
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.decodeFromJsonElement
-import kotlinx.serialization.json.encodeToJsonElement
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.io.IOException
 import java.util.Locale
@@ -32,99 +24,56 @@ fun pairingCodeIn(text: String): String? {
 }
 
 /** Connects to other devices and merges what they change. */
-fun interface SyncEngine {
-    /** Takes and returns JSON. Blocks, so it needs a thread of its own. */
-    fun call(request: String): String
+internal interface SyncEngine {
+    /** Stays connected to all paired devices until [stop]. */
+    suspend fun start()
+
+    suspend fun stop()
+
+    suspend fun pair(code: String): Paired
+
+    /**
+     * Gives [show] a code and waits for one device that uses it. [choose] gets its name
+     * and returns the libraries it may use, or none to refuse it. Returns the name.
+     */
+    suspend fun offer(
+        show: (String) -> Unit,
+        choose: suspend (String) -> List<SyncLibrary>,
+    ): String
+
+    fun devices(): List<SyncDevice>
+
+    /** Ends all access of a device. */
+    fun remove(device: String)
+
+    /** Offers a book or cover to the devices that share its library. */
+    fun shareFile(file: File)
+
+    /** Continues where an earlier try stopped. */
+    suspend fun fetchFile(sha256: String, target: File)
+
+    /** Records changes made on this device, all or none. */
+    fun set(library: String, changes: List<SyncItem>)
+
+    /** Waits until others changed something [after] what is known, and returns it all. */
+    suspend fun changes(library: String, after: Map<String, Long>): SyncChanges
 }
 
-enum class SyncError(val word: String) {
-    WrongCode("wrong_code"),
-    Refused("refused"),
-    Offline("offline"),
-    ClockOff("clock_off"),
-    ReadOnly("read_only"),
-    Cancelled("cancelled"),
-    NotFound("not_found"),
-    Storage("storage"),
-}
+enum class SyncError { WrongCode, Refused, Offline, ClockOff, ReadOnly, NotFound }
 
-class SyncException(word: String) : IOException(word) {
-    val error = SyncError.entries.firstOrNull { it.word == word }
-}
+class SyncException(val error: SyncError) : IOException(error.name)
 
-@Serializable
 data class SyncDevice(
     val id: String,
     val name: String,
     val connected: Boolean = false,
     val seen: Long = 0,
-    @SerialName("clock_off") val clockOff: Boolean = false,
+    val clockOff: Boolean = false,
 )
 
 @Serializable
 data class SyncLibrary(val id: String, val name: String, val right: String)
 
-@Serializable
 data class Paired(val device: String, val libraries: List<SyncLibrary>)
 
-@Serializable
 internal data class SyncChanges(val changes: List<SyncItem>, val after: Map<String, Long>)
-
-fun SyncEngine.start() {
-    ask("start")
-}
-
-fun SyncEngine.stop() {
-    ask("stop")
-}
-
-fun SyncEngine.pair(code: String): Paired =
-    json.decodeFromJsonElement(ask("pair", "code" to JsonPrimitive(code)))
-
-fun SyncEngine.devices(): List<SyncDevice> = json.decodeFromJsonElement(ask("devices"))
-
-fun SyncEngine.remove(device: String) {
-    ask("remove", "device" to JsonPrimitive(device))
-}
-
-fun SyncEngine.shareFile(file: File) {
-    ask("share_file", "path" to JsonPrimitive(file.path))
-}
-
-fun SyncEngine.fetchFile(sha256: String, target: File) {
-    val path = JsonPrimitive(target.path)
-    ask("fetch_file", "sha256" to JsonPrimitive(sha256), "target" to path)
-}
-
-internal fun SyncEngine.set(library: String, changes: List<SyncItem>) {
-    val list = json.encodeToJsonElement(changes)
-    ask("set", "library" to JsonPrimitive(library), "changes" to list)
-}
-
-/** Waits for changes [after] those already known and returns all there are. */
-internal fun SyncEngine.changes(
-    library: String,
-    after: Map<String, Long>,
-    timeoutMillis: Long,
-): SyncChanges {
-    val answer = ask(
-        "changes",
-        "library" to JsonPrimitive(library),
-        "after" to json.encodeToJsonElement(after),
-        "timeout" to JsonPrimitive(timeoutMillis),
-    )
-    val first = json.decodeFromJsonElement<SyncChanges>(answer)
-    if (first.changes.isEmpty()) return first
-    val rest = changes(library, first.after, 0)
-    return SyncChanges(first.changes + rest.changes, rest.after)
-}
-
-private fun SyncEngine.ask(
-    call: String,
-    vararg values: Pair<String, JsonElement>,
-): JsonElement {
-    val request = JsonObject(mapOf("call" to JsonPrimitive(call)) + values)
-    val answer = json.parseToJsonElement(call(request.toString())).jsonObject
-    answer["error"]?.let { throw SyncException(it.jsonPrimitive.content) }
-    return answer.getValue("ok")
-}

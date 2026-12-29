@@ -30,9 +30,10 @@
     <string name="watch_folder_row">Importálási mappa</string>
     <string name="koreader_sync">KOReader-szinkronizálás</string>
     <string name="koreader_sync_hint">Folytasd ugyanazt a könyvfájlt ott, ahol a KOReaderben abbahagytad, és fordítva. EPUB, PDF és képregény esetén működik. Csak a fájl ellenőrzőösszegét és a pozíciódat küldi el az általad választott szerverre. Jelentkezz be úgy, mint a KOReaderben.</string>
-    <string name="connect_computer">Számítógép csatlakoztatása</string>
+    <string name="connect_device">Eszköz csatlakoztatása</string>
     <string name="scan_code">Kód beolvasása</string>
-    <string name="pairing_code">A számítógépen látható kód</string>
+    <string name="show_code">Kód megjelenítése</string>
+    <string name="device_code">A másik eszközön látható kód</string>
     <string name="pairing_code_wrong">Ez a kód hibás vagy lejárt.</string>
     <string name="clock_wrong">Ellenőrizd a dátumot és az időt mindkét eszközön.</string>
     <string name="device_connected">Csatlakoztatva</string>

@@ -7,8 +7,10 @@ import android.app.Application
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import androidx.annotation.StringRes
+import bid.shlf.connect.Endpoint
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -18,6 +20,9 @@ import coil3.network.NetworkFetcher
 import dev.tn3w.shelf.cover.CoverFetcher
 import dev.tn3w.shelf.cover.CoverKeyer
 import dev.tn3w.shelf.data.*
+import dev.tn3w.shelf.sync.DeviceEngine
+import dev.tn3w.shelf.sync.LocalNetwork
+import dev.tn3w.shelf.sync.RELAYS
 import dev.tn3w.shelf.widget.refreshWidgetsOnChange
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
@@ -60,7 +65,11 @@ class ShelfApp :
     val sources by lazy { Sources(this) }
     val catalogs by lazy { Catalogs(this) }
     val librarySync by lazy {
-        val engine = lazy<SyncEngine> { NativeSyncEngine.open(this) }
+        val engine = lazy<SyncEngine> {
+            DeviceEngine(filesDir.resolve("sync"), Build.MODEL) { identity, protocols ->
+                Endpoint(identity, protocols, RELAYS, LocalNetwork(this))
+            }
+        }
         val contents = StoredContents(filesDir.resolve("books"))
         val record = filesDir.resolve("sync/library.json")
         LibrarySync(engine, library.exchanged, contents, record)
@@ -95,6 +104,7 @@ class ShelfApp :
 
     override fun onCreate() {
         super.onCreate()
+        networkContext = this
         Feedback.recordCrashes(this)
         scope.launch {
             library.settings.collect { networkAllowed = !it.isOffline(this@ShelfApp) }

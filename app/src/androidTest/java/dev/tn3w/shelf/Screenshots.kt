@@ -46,8 +46,8 @@ import dev.tn3w.shelf.data.Catalogue
 import dev.tn3w.shelf.data.Gray
 import dev.tn3w.shelf.data.LocalBooks
 import dev.tn3w.shelf.data.Scanner
-import dev.tn3w.shelf.data.http
 import dev.tn3w.shelf.data.json
+import dev.tn3w.shelf.data.pendingCalls
 import dev.tn3w.shelf.data.proxyCoverUrl
 import dev.tn3w.shelf.ui.BookScreen
 import dev.tn3w.shelf.ui.LocalSettings
@@ -421,8 +421,7 @@ class Screenshots : AppInstrumentation() {
         return previous
     }
 
-    private fun isOnlineQuiet() =
-        http.dispatcher.run { runningCallsCount() + queuedCallsCount() } == 0
+    private fun isOnlineQuiet() = pendingCalls.get() == 0
 
     private fun screenshot() = uiAutomation.takeScreenshot()
         .copy(Bitmap.Config.ARGB_8888, false)

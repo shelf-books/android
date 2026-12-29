@@ -78,19 +78,19 @@ internal interface BookContents {
     fun textOf(name: String): BookText?
 }
 
+internal fun hashOf(file: File): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    file.forEachBlock { bytes, size -> digest.update(bytes, 0, size) }
+    return digest.digest().toHexString()
+}
+
 internal class StoredContents(private val directory: File) : BookContents {
     private var opened: Pair<String, BookText?>? = null
 
     override fun versionOf(name: String) =
         directory.resolve(name).takeIf(File::exists)?.let(::coverCheckKey)
 
-    override fun hashOf(name: String): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        directory.resolve(name).forEachBlock { bytes, size ->
-            digest.update(bytes, 0, size)
-        }
-        return digest.digest().toHexString()
-    }
+    override fun hashOf(name: String) = hashOf(directory.resolve(name))
 
     override fun textOf(name: String): BookText? {
         val version = versionOf(name) ?: return null

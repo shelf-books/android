@@ -28,9 +28,10 @@
     <string name="watch_folder_row">Impordikaust</string>
     <string name="koreader_sync">KOReaderi sünkroonimine</string>
     <string name="koreader_sync_hint">Jätka sama raamatufaili sealt, kus KOReaderis pooleli jäid, ja vastupidi. Toimib EPUB-i, PDF-i ja koomiksitega. Sinu valitud serverisse saadetakse ainult faili kontrollsumma ja sinu asukoht. Logi sisse nagu KOReaderis.</string>
-    <string name="connect_computer">Ühenda arvuti</string>
+    <string name="connect_device">Ühenda seade</string>
     <string name="scan_code">Skanni kood</string>
-    <string name="pairing_code">Arvutis kuvatav kood</string>
+    <string name="show_code">Kuva kood</string>
+    <string name="device_code">Teises seadmes kuvatav kood</string>
     <string name="pairing_code_wrong">See kood on vale või aegunud.</string>
     <string name="clock_wrong">Kontrolli mõlema seadme kuupäeva ja kellaaega.</string>
     <string name="device_connected">Ühendatud</string>
