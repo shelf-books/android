@@ -315,7 +315,7 @@ Norway via Sikt (<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>) ·
 <a href="https://lito.cul.columbia.edu/extracts/ColumbiaLibraryCatalog/">Columbia University Libraries</a> (CC0) ·
 <a href="https://library.princeton.edu">Princeton University Library</a> (CC0) ·
 <a href="https://www.lib.umich.edu">University of Michigan Library</a> (CC0) ·
-<a href="https://www.hathitrust.org/">HathiTrust</a> ·
+<a href="https://www.hathitrust.org/">HathiTrust</a> (CC0 for its own records) ·
 <a href="https://data.seattle.gov">Seattle Public Library</a> (public domain) ·
 <a href="https://www.doabooks.org">DOAB open access books</a> (CC0) ·
 <a href="https://inventaire.io/">Inventaire</a> (CC0) ·
@@ -323,7 +323,7 @@ Norway via Sikt (<a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>) ·
 (<a href="https://opendefinition.org/licenses/cc-by/">CC BY</a>) ·
 <a href="https://data.gov.tw/dataset/7502">National Central Library and union catalogue Taiwan</a>
 (<a href="https://data.gov.tw/license">Open Government Data License 1.0</a>) ·
-<a href="https://e-isbn.pl">Polish ISBN agency (e-ISBN)</a> ·
+<a href="https://e-isbn.pl">Polish ISBN agency (e-ISBN)</a> (open data, dane.gov.pl) ·
 <a href="https://dati.comune.roma.it/catalog/dataset/d879">Biblioteche di Roma (Roma Capitale)</a>
 (<a href="https://opendefinition.org/licenses/cc-by/">CC BY</a>) ·
 <a href="https://data.gov.gr/dataset/books-eudoxus">Eudoxus university textbooks (ΕΔΥΤΕ)</a>
@@ -347,7 +347,21 @@ data last updated on 1 and 2 December 2026
 (<a href="https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/">Llicència
 oberta d'ús d'informació - Catalunya</a>) ·
 <a href="https://data.gov.lv/dati/dataset/vienota-biblioteku-kopkataloga-atvertie-bibliografiskie-dati">Latvian
-union catalogue</a>, Kultūras informācijas sistēmu centrs (CC0).
+union catalogue</a>, Kultūras informācijas sistēmu centrs (CC0) ·
+<a href="https://www.dati.gov.it/node/view-dataset/dataset?id=be683951-d9ba-4420-9d28-2d890d745e8b">Libraries
+of Piedmont (Polo SBN TO0)</a>, Regione Piemonte
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+<a href="https://data.gov.hk/en-data/dataset/hk-lcsd-lib-lib-bro">A Catalogue of Books
+Printed in Hong Kong</a>, Hong Kong Public Libraries, owned by the Government of the Hong
+Kong Special Administrative Region, from DATA.GOV.HK
+(<a href="https://data.gov.hk/en/terms-and-conditions">terms of use</a>) ·
+<a href="https://donnees.montreal.ca/dataset/catalogue-bibliotheques">Bibliothèques
+de Montréal</a>, Ville de Montréal
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+<a href="https://www.crossref.org/documentation/retrieve-metadata/">Crossref</a> books with a DOI
+(facts, no rights claimed) ·
+<a href="https://www.kiwi.fi/spaces/Datacatalog/pages/86977151/Melinda">Melinda</a>,
+union catalogue of Finland, National Library of Finland (CC0).
 All records were converted and merged.
 Voice models list their own open licence and source in the app.
 <br><br>

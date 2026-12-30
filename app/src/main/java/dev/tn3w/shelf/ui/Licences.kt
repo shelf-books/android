@@ -317,6 +317,38 @@ private val SOURCES = listOf(
         "https://data.gov.lv/dati/dataset/vienota-biblioteku-kopkataloga-atvertie-bibliografiskie-dati",
         "lv",
     ),
+    library(
+        "Libraries of Piedmont (Polo SBN TO0, Regione Piemonte)",
+        CC_BY,
+        "https://www.dati.gov.it/node/view-dataset/dataset?id=be683951-d9ba-4420-9d28-2d890d745e8b",
+        "it",
+    ),
+    library(
+        "A Catalogue of Books Printed in Hong Kong (Hong Kong Public Libraries)",
+        "Terms of DATA.GOV.HK, owned by the Government of the " +
+            "Hong Kong Special Administrative Region",
+        "https://data.gov.hk/en-data/dataset/hk-lcsd-lib-lib-bro",
+        "zh",
+        "en",
+    ),
+    library(
+        "Bibliothèques de Montréal (Ville de Montréal)",
+        CC_BY,
+        "https://donnees.montreal.ca/dataset/catalogue-bibliotheques",
+        "fr",
+        "en",
+    ),
+    library(
+        "Crossref",
+        "Facts, no rights claimed",
+        "https://www.crossref.org/documentation/retrieve-metadata/",
+    ),
+    library(
+        "Melinda, union catalogue of Finland (National Library of Finland)",
+        CC0,
+        "https://www.kiwi.fi/spaces/Datacatalog/pages/86977151/Melinda",
+        "fi",
+    ),
 )
 
 private fun library(
