@@ -469,7 +469,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             written.delete()
             return null
         }
-        val entries = saved.first()
+        val entries = state.first().entries
         val known = entries.firstOrNull { it.work == hashed }
         val metadata = readMetadata(written)
         val (title, author) = importedName(known, metadata, fileName, fallbackAuthor)
@@ -563,7 +563,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun importAudio(files: List<AudioFile>, find: BookFinder): Int {
         val title = titleOf(files)
         val author = authorOf(files)
-        val match = matchingBook(saved.first(), title, author)
+        // Unlike saved, this already has a book imported just before its audiobook.
+        val entries = state.first().entries.sortedByDescending(Saved::updated)
+        val match = matchingBook(entries, title, author)
         val book = match?.toBook() ?: find(title, author) ?: ownBook(title, author)
         if (match == null) place(book, Shelf.Reading)
         storeAudio(book.work, files)

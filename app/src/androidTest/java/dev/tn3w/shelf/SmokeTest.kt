@@ -22,7 +22,9 @@ import dev.tn3w.shelf.widget.WIDGETS
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 
 private const val TITLE = "The Quiet Ferry"
 private const val SENTENCE = "Nobody at the landing remembered the first crossing."
@@ -90,8 +92,9 @@ class SmokeTest : AppInstrumentation() {
         files.forEach { it.writeText("# ${it.nameWithoutExtension}\n\n$SENTENCE\n") }
         val uris = files.map { it.toUri() }
         check(library.importFiles(uris) { _, _ -> null }) { "books not imported" }
-        val titles = library.saved.first().map { it.title }
-        check(titles.containsAll(names)) { "books missing: $titles" }
+        withTimeout(10.seconds) {
+            library.saved.first { saved -> saved.map { it.title }.containsAll(names) }
+        }
         val broken = targetContext.cacheDir.resolve("photo.jpg").toUri()
         check(!library.importFiles(uris + broken) { _, _ -> null }) { "failure hidden" }
     }
