@@ -233,6 +233,8 @@ flowchart LR
 [CONTRIBUTING.md](.github/CONTRIBUTING.md) has the full code map, the build flavors, the
 checks and how to send a change.
 
+The code is mirrored daily on [Codeberg](https://codeberg.org/shelf-books/android).
+
 ## Support Shelf
 
 - ⭐ **Star this repo**: it helps others find Shelf
