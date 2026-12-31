@@ -393,9 +393,9 @@
     <string name="free_books_header_value">値</string>
     <string name="free_books_languages">言語一覧</string>
     <string name="free_books_attribute">属性</string>
-    <string name="free_books_form_help">{name} は変数を URL エンコードして、{+name} はそのまま挿入します。検索では {query}、{title}、{author}、{titleWords}、{surname}、{language}、{language3}、{languageName}、{isbn}、{isbns} が使えます。各ルールはその名前を追加します。{isbn} を含む検索は本の ISBN を 1 つずつ試し、すべての結果を残します。ルールは CSS、JSON パス、属性、正規表現 (最初のグループ) の順に実行されます。XML ページは XML として解析されます。size (バイト) と format という名前のルールはファイルを表し、skip は項目を除外します。相対リンクは前のページを基準に解決されます。</string>
+    <string name="free_books_form_help">{name} は変数を URL エンコードして、{+name} はそのまま挿入します。検索では {query}、{title}、{author}、{surname}、{language}、{isbn} などが使えます。各ルールはその名前を追加します。相対リンクは前のページを基準に解決されます。ファイルではさらに、先にサインインする、Cookie を保持する、フォームや JSON を送信する、プロキシを使うこともできます。</string>
     <string name="free_books_test">テスト</string>
-    <string name="free_books_test_hint">検索し、最初の項目ですべてのステップを実行して、ダウンロードせずにファイルを開きます。デバッグテストではヘッダー、ページ、すべての項目も記録してログを保存します。ヘッダーの値は伏せられますが、共有する前に URL を確認してください。</string>
+    <string name="free_books_test_hint">検索し、最初の項目ですべてのステップを実行して、ダウンロードせずにファイルを開きます。</string>
     <plurals name="free_books_imported">
         <item quantity="other">%2$d 件中 %1$d 件のソースをインポートしました</item>
     </plurals>

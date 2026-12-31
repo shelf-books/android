@@ -443,9 +443,9 @@
     <string name="free_books_header_value">القيمة</string>
     <string name="free_books_languages">اللغات</string>
     <string name="free_books_attribute">السمة</string>
-    <string name="free_books_form_help">يُدرج {name} متغيرًا بترميز URL، و{+name} كما هو. يعرف البحث {query} و{title} و{author} و{titleWords} و{surname} و{language} و{language3} و{languageName} و{isbn} و{isbns}؛ وتضيف كل قاعدة اسمها. يجرّب البحث باستخدام {isbn} أرقام ISBN للكتاب واحدًا تلو الآخر ويحتفظ بكل النتائج. تنفّذ القواعد CSS ثم مسار JSON ثم السمة ثم regex (المجموعة الأولى)؛ وتُحلَّل صفحات XML على أنها XML. تصف القواعد المسماة size (بالبايت) وformat الملف، وتتخطى skip العنصر. تُحَل الروابط النسبية بالنسبة إلى الصفحة السابقة.</string>
+    <string name="free_books_form_help">يُدرج {name} متغيرًا بترميز URL، و{+name} كما هو. يعرف البحث {query} و{title} و{author} و{surname} و{language} و{isbn} والمزيد؛ وتضيف كل قاعدة اسمها. تُحَل الروابط النسبية بالنسبة إلى الصفحة السابقة. يمكن للملف أن يفعل أكثر: تسجيل الدخول أولًا، والاحتفاظ بملفات تعريف الارتباط، وإرسال النماذج وJSON، واستخدام وكيل.</string>
     <string name="free_books_test">اختبار</string>
-    <string name="free_books_test_hint">يبحث وينفّذ كل خطوة على العنصر الأول ويفتح الملف دون تنزيله. يسجّل اختبار التصحيح أيضًا الترويسات والصفحات وكل عنصر، ثم يحفظ السجل؛ تُخفى قيم الترويسات، فتحقق من عناوين URL قبل المشاركة.</string>
+    <string name="free_books_test_hint">يبحث وينفّذ كل خطوة على العنصر الأول ويفتح الملف دون تنزيله.</string>
     <plurals name="free_books_imported">
         <item quantity="zero">لم يُستورد أي مصدر من %2$d</item>
         <item quantity="one">استُورد مصدر واحد من %2$d</item>

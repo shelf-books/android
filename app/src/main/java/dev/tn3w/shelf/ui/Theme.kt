@@ -179,7 +179,7 @@ private val NightPage = BlackColors.copy(
 
 val LocalColors = staticCompositionLocalOf { LightColors }
 private val LocalType = staticCompositionLocalOf { type() }
-private val JOINED_SCRIPTS = setOf("ar", "hi", "kn", "ml", "ta", "te")
+private val JOINED_SCRIPTS = setOf("ar", "bn", "hi", "kn", "ml", "ta", "te")
 private val EInkTouchTarget = 56.dp
 
 @OptIn(ExperimentalTextApi::class)

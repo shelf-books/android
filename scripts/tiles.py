@@ -48,6 +48,7 @@ SCRIPTS = [
     ("\u1100", "\u11ff", "Noto Sans CJK KR"),
     ("\u4e00", "\u9fff", "Noto Sans CJK SC"),
     ("\u0900", "\u097f", "Noto Sans Devanagari"),
+    ("\u0980", "\u09ff", "Noto Sans Bengali"),
     ("\u0b80", "\u0bff", "Noto Sans Tamil"),
     ("\u0c00", "\u0c7f", "Noto Sans Telugu"),
     ("\u0c80", "\u0cff", "Noto Sans Kannada"),

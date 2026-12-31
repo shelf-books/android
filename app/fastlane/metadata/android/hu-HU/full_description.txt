@@ -10,6 +10,6 @@ A Shelf egy privát, offline könyvalkalmazás. A teljes katalógus a telefonodo
 * Adj kölcsön könyveket, és tartsd számon, kinél vannak
 * Olvasási statisztika, hőtérkép az olvasási napjaidról és megosztható éves összegzés
 * Importálás a Goodreadsből és a StoryGraphból
-* Katalógusok 33 nyelven, maga az alkalmazás 37 nyelven
+* Katalógusok 33 nyelven, maga az alkalmazás 38 nyelven
 
 Egyetlen kapcsoló minden hálózatot kikapcsol. A könyvtárad soha nem hagyja el a telefonodat.

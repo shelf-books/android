@@ -414,9 +414,9 @@
     <string name="free_books_header_value">ערך</string>
     <string name="free_books_languages">שפות</string>
     <string name="free_books_attribute">מאפיין</string>
-    <string name="free_books_form_help">{name} מכניס משתנה בקידוד URL, ו־{+name} כפי שהוא. החיפוש מכיר את {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} ו־{isbns}; כל כלל מוסיף את שמו. חיפוש עם {isbn} מנסה את מספרי ה־ISBN של הספר אחד אחרי השני ושומר את כל התוצאות. הכללים מריצים CSS, אחר כך נתיב JSON, אחר כך מאפיין, ואחר כך regex (הקבוצה הראשונה); דפי XML מנותחים כ־XML. כללים בשם size (בתים) ו־format מתארים את הקובץ, ו־skip מדלג על הפריט. קישורים יחסיים מתפרשים ביחס לעמוד הקודם.</string>
+    <string name="free_books_form_help">{name} מכניס משתנה בקידוד URL, ו־{+name} כפי שהוא. החיפוש מכיר את {query}, {title}, {author}, {surname}, {language}, {isbn} ועוד; כל כלל מוסיף את שמו. קישורים יחסיים מתפרשים ביחס לעמוד הקודם. הקובץ יכול לעשות יותר: להתחבר קודם, לשמור קובצי Cookie, לשלוח טפסים ו־JSON, להשתמש בפרוקסי.</string>
     <string name="free_books_test">בדיקה</string>
-    <string name="free_books_test_hint">מחפש, מריץ כל שלב על הפריט הראשון ופותח את הקובץ בלי להוריד אותו. בדיקת ניפוי באגים רושמת גם כותרות, עמודים וכל פריט, ואז שומרת את היומן; ערכי הכותרות מוסתרים, כדאי לבדוק את כתובות ה־URL לפני שיתוף.</string>
+    <string name="free_books_test_hint">מחפש, מריץ כל שלב על הפריט הראשון ופותח את הקובץ בלי להוריד אותו.</string>
     <plurals name="free_books_imported">
         <item quantity="one">יובא מקור אחד מתוך %2$d</item>
         <item quantity="two">יובאו שני מקורות מתוך %2$d</item>

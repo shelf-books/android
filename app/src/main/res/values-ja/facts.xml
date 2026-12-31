@@ -170,7 +170,7 @@
         <item>大西洋</item>
         <item>アウシュヴィッツ＝ビルケナウ強制収容所</item>
         <item>アゼルバイジャン・ソビエト社会主義共和国</item>
-        <item>Ba\'athist Syria</item>
+        <item>バアス党政権下のシリア</item>
         <item>ボルティモア</item>
         <item>バルセロナ</item>
         <item>ベル・エア</item>
@@ -186,7 +186,7 @@
         <item>大英帝国領アメリカ</item>
         <item>ブルックリン区</item>
         <item>ブリュッセル市</item>
-        <item>Brussels Dutch</item>
+        <item>ブリュッセル・オランダ語</item>
         <item>ブカレスト</item>
         <item>ブダペスト</item>
         <item>ブエノスアイレス</item>
@@ -280,7 +280,7 @@
         <item>サルデーニャ王国</item>
         <item>ヴュルテンベルク王国</item>
         <item>ラホヤ</item>
-        <item>Laarbeek</item>
+        <item>ラールベーク</item>
         <item>ラコタ語</item>
         <item>ローザンヌ</item>
         <item>アラビア語レバント方言</item>
@@ -295,7 +295,7 @@
         <item>メイン州</item>
         <item>官話</item>
         <item>マンハッタン区</item>
-        <item>Mars</item>
+        <item>マルス</item>
         <item>メリーランド州</item>
         <item>マサチューセッツ州</item>
         <item>メキシコシティ</item>
@@ -361,7 +361,7 @@
         <item>ローマ</item>
         <item>ロシア共和国</item>
         <item>ロシア社会主義連邦ソビエト共和国</item>
-        <item>Russian standard language</item>
+        <item>標準ロシア語</item>
         <item>サンクトペテルブルク</item>
         <item>サーマーン朝</item>
         <item>サン・ディエゴ</item>
@@ -370,7 +370,7 @@
         <item>スコットランド語</item>
         <item>ハイランド地方</item>
         <item>シアトル</item>
-        <item>Second Syrian Republic</item>
+        <item>第二次シリア共和国</item>
         <item>大セルジューク朝</item>
         <item>セルビア・クロアチア語</item>
         <item>ネーデルラント17州</item>
@@ -384,8 +384,8 @@
         <item>セイント・ルイス</item>
         <item>標準ドイツ語</item>
         <item>ダマスカス国</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>大レバノン国</item>
+        <item>シリア国</item>
         <item>ストックホルム</item>
         <item>イギリス保護領エジプト</item>
         <item>サセックス</item>
@@ -431,7 +431,7 @@
         <item>建築家</item>
         <item>建築製図工</item>
         <item>建築史家</item>
-        <item>architectural theoretician</item>
+        <item>建築理論家</item>
         <item>美術品収集家</item>
         <item>美術評論家</item>
         <item>美術史家</item>
@@ -487,7 +487,7 @@
         <item>経済ジャーナリスト</item>
         <item>編集者</item>
         <item>教育者</item>
-        <item>elegist</item>
+        <item>哀歌詩人</item>
         <item>環境保護主義者</item>
         <item>認識論者</item>
         <item>エッチャー</item>
@@ -496,9 +496,9 @@
         <item>伝道者</item>
         <item>進化生物学者</item>
         <item>展覧会キュレーター</item>
-        <item>existential therapist</item>
-        <item>fabulist</item>
-        <item>fantasy author</item>
+        <item>実存療法家</item>
+        <item>寓話作家</item>
+        <item>ファンタジー作家</item>
         <item>フェミニスト</item>
         <item>映画俳優</item>
         <item>映画評論家</item>
@@ -529,7 +529,7 @@
         <item>文学史家</item>
         <item>リトグラファー</item>
         <item>論理学者</item>
-        <item>magazine writer</item>
+        <item>雑誌ライター</item>
         <item>魔術師</item>
         <item>マネージャー</item>
         <item>日本の漫画家</item>
@@ -554,7 +554,7 @@
         <item>音楽理論家</item>
         <item>音楽学者</item>
         <item>真菌学者</item>
-        <item>mystic</item>
+        <item>神秘家</item>
         <item>ミソグラファー</item>
         <item>博物学者</item>
         <item>海軍軍人</item>
@@ -562,7 +562,7 @@
         <item>核科学者</item>
         <item>オカルティスト</item>
         <item>オペラ歌手</item>
-        <item>opinion journalist</item>
+        <item>論説ジャーナリスト</item>
         <item>雄弁家</item>
         <item>オルガニスト</item>
         <item>オリエント学者</item>
@@ -609,7 +609,7 @@
         <item>革命家</item>
         <item>船員</item>
         <item>サロニエール</item>
-        <item>satirical novelist</item>
+        <item>風刺小説家</item>
         <item>舞台美術家</item>
         <item>学者</item>
         <item>学校の教員</item>

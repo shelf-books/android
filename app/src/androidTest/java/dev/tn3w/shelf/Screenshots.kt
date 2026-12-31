@@ -200,8 +200,8 @@ class Screenshots : AppInstrumentation() {
     private fun showOnlyClassics() {
         val whole = localBooks().catalogue
         val catalogue = Catalogue(whole.language, whole.segments, whole.ranks)
-        val visible = hidden(catalogue, "visible") as List<BitSet>
-        catalogue.segments.zip(visible).forEach { (segment, works) ->
+        val visible = hidden(catalogue, "visible\$delegate") as Lazy<List<BitSet>>
+        catalogue.segments.zip(visible.value).forEach { (segment, works) ->
             val kept = BitSet()
             plan.covers.map {
                 segment.localOf(it.work)

@@ -10,6 +10,6 @@ Shelf là ứng dụng sách riêng tư, hoạt động ngoại tuyến. Toàn b
 * Cho mượn sách và nhớ ai đang giữ
 * Thống kê đọc sách, bản đồ nhiệt các ngày đọc và bản tổng kết năm để chia sẻ
 * Nhập từ Goodreads và StoryGraph
-* Danh mục bằng 33 ngôn ngữ, ứng dụng bằng 37 ngôn ngữ
+* Danh mục bằng 33 ngôn ngữ, ứng dụng bằng 38 ngôn ngữ
 
 Một công tắc tắt toàn bộ kết nối mạng. Thư viện của bạn không bao giờ rời khỏi điện thoại.

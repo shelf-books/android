@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Valor</string>
     <string name="free_books_languages">Llengües</string>
     <string name="free_books_attribute">Atribut</string>
-    <string name="free_books_form_help">{name} insereix una variable codificada per a URL, {+name} tal com és. La cerca coneix {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} i {isbns}; cada regla hi afegeix el seu nom. Una cerca amb {isbn} prova els ISBN del llibre un per un i conserva tots els resultats. Les regles executen CSS, després camí JSON, després atribut, després regex (primer grup); les pàgines XML s’analitzen com a XML. Les regles anomenades size (bytes) i format descriuen el fitxer, skip omet l’element. Els enllaços relatius es resolen respecte a la pàgina anterior.</string>
+    <string name="free_books_form_help">{name} insereix una variable codificada per a URL, {+name} tal com és. La cerca coneix {query}, {title}, {author}, {surname}, {language}, {isbn} i més; cada regla hi afegeix el seu nom. Els enllaços relatius es resolen respecte a la pàgina anterior. El fitxer pot fer més coses: iniciar la sessió primer, conservar galetes, enviar formularis i JSON, fer servir un servidor intermediari.</string>
     <string name="free_books_test">Prova</string>
-    <string name="free_books_test_hint">Cerca, executa cada pas per al primer element i obre el fitxer sense baixar-lo. La prova de depuració també registra capçaleres, pàgines i tots els elements, i després desa el registre; els valors de les capçaleres s’amaguen, revisa els URL abans de compartir-lo.</string>
+    <string name="free_books_test_hint">Cerca, executa cada pas per al primer element i obre el fitxer sense baixar-lo.</string>
     <plurals name="free_books_imported">
         <item quantity="one">S’ha importat %1$d de %2$d font</item>
         <item quantity="many">S’han importat %1$d de %2$d de fonts</item>

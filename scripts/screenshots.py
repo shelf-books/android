@@ -147,8 +147,10 @@ READERS = {
     "he": (0, "רעב", "קנוט המסון", 18291, 0),
     "tr": (0, "Kesik Bıyık", "Ömer Seyfettin", "Kesik Bıyık", 0),
     "vi": (0, "Tắt đèn", "Ngô Tất Tố", "Tắt đèn", 1),
+    "bn": (0, "দেবদাস", "শরৎচন্দ্র চট্টোপাধ্যায়",
+           "দেবদাস (শরৎচন্দ্র চট্টোপাধ্যায়)", 1),
 }
-ENGLISH_BOOKS = {"ta", "kn", "ml", "vi", "te", "bg", "lt", "hi", "sr", "hr"}
+ENGLISH_BOOKS = {"bn", "ta", "kn", "ml", "vi", "te", "bg", "lt", "hi", "sr", "hr"}
 
 
 def log(message):

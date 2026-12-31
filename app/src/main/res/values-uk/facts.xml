@@ -162,7 +162,7 @@
         <item>Александрія</item>
         <item>Амстердам</item>
         <item>Антильська франко-креольська мова</item>
-        <item>Appalachian English</item>
+        <item>аппалачська англійська</item>
         <item>арамейська мова</item>
         <item>Австрійське ерцгерцогство</item>
         <item>Арктика</item>
@@ -177,7 +177,7 @@
         <item>Берклі</item>
         <item>Беркшир</item>
         <item>Берлін</item>
-        <item>Bernese German</item>
+        <item>бернська німецька</item>
         <item>Бетесда</item>
         <item>Беверлі-Гіллз</item>
         <item>давньоєврейська мова</item>
@@ -195,7 +195,7 @@
         <item>канадська англійська</item>
         <item>канадська французька</item>
         <item>чагатайська мова</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>халдейська новоарамейська</item>
         <item>ньянджа</item>
         <item>Чикаго</item>
         <item>Китайська Радянська Республіка</item>
@@ -222,7 +222,7 @@
         <item>Велике герцогство Саксен-Веймар-Айзенахське</item>
         <item>Вюртемберзьке герцогство</item>
         <item>ранньосучасна англійська</item>
-        <item>Early Modern Spanish</item>
+        <item>ранньомодерна іспанська</item>
         <item>Німецька Демократична Республіка</item>
         <item>Іст-Гамптон</item>
         <item>Единбург</item>
@@ -322,7 +322,7 @@
         <item>Нью-Джерсі</item>
         <item>Нью-Мексико</item>
         <item>Нью-Йорк</item>
-        <item>New York dialect</item>
+        <item>нью-йоркський діалект</item>
         <item>Ніцца</item>
         <item>нігерійський піджин</item>
         <item>Північна Африка</item>
@@ -361,7 +361,7 @@
         <item>Рим</item>
         <item>Російська республіка</item>
         <item>Російська Соціалістична Федеративна Радянська Республіка</item>
-        <item>Russian standard language</item>
+        <item>літературна російська мова</item>
         <item>Санкт-Петербург</item>
         <item>Саманідська держава</item>
         <item>Сан-Дієго</item>
@@ -384,7 +384,7 @@
         <item>Сент-Луїс</item>
         <item>стандартизована німецька мова</item>
         <item>Держава Дамаск</item>
-        <item>State of Greater Lebanon</item>
+        <item>Держава Великий Ліван</item>
         <item>Держава Сирія</item>
         <item>Стокгольм</item>
         <item>Єгипетський султанат</item>
@@ -484,7 +484,7 @@
         <item>рисувальник</item>
         <item>еколог</item>
         <item>історик економіки</item>
-        <item>economic journalist</item>
+        <item>економічний журналіст</item>
         <item>редактор</item>
         <item>вихователь</item>
         <item>елегіст</item>
@@ -496,10 +496,10 @@
         <item>благовісник</item>
         <item>еволюціоніст</item>
         <item>куратор мистецької виставки</item>
-        <item>existential therapist</item>
+        <item>екзистенційний терапевт</item>
         <item>байкар</item>
         <item>автор фентезі</item>
-        <item>feminist</item>
+        <item>фемініст</item>
         <item>кіноактор</item>
         <item>кінокритик</item>
         <item>кінематографіст</item>
@@ -529,7 +529,7 @@
         <item>історик літератури</item>
         <item>літограф</item>
         <item>логік</item>
-        <item>magazine writer</item>
+        <item>автор журналів</item>
         <item>чарівник</item>
         <item>керівник</item>
         <item>манґака</item>
@@ -562,7 +562,7 @@
         <item>фізик-ядерник</item>
         <item>окультист</item>
         <item>оперний співак</item>
-        <item>opinion journalist</item>
+        <item>журналіст-коментатор</item>
         <item>оратор</item>
         <item>органіст</item>
         <item>орієнталіст</item>
@@ -581,7 +581,7 @@
         <item>лікар-письменник</item>
         <item>фізіолог</item>
         <item>піаніст</item>
-        <item>picture book writer</item>
+        <item>автор книжок-картинок</item>
         <item>поет-адвокат</item>
         <item>полярний дослідник</item>
         <item>політичний активіст</item>
@@ -609,7 +609,7 @@
         <item>революціонер</item>
         <item>моряк</item>
         <item>господиня літературного салону</item>
-        <item>satirical novelist</item>
+        <item>автор сатиричних романів</item>
         <item>сценограф</item>
         <item>ерудит</item>
         <item>шкільний учитель</item>
@@ -619,7 +619,7 @@
         <item>секс-просвітник</item>
         <item>співак</item>
         <item>автор-виконавець</item>
-        <item>social critic</item>
+        <item>суспільний критик</item>
         <item>соціальний науковець</item>
         <item>соціальний працівник</item>
         <item>розробник програмного забезпечення</item>

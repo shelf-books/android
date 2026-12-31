@@ -409,9 +409,9 @@
     <string name="free_books_header_value">Wartość</string>
     <string name="free_books_languages">Języki</string>
     <string name="free_books_attribute">Atrybut</string>
-    <string name="free_books_form_help">{name} wstawia zmienną zakodowaną jako URL, {+name} bez zmian. Wyszukiwanie zna {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} i {isbns}; każda reguła dodaje swoją nazwę. Wyszukiwanie z {isbn} próbuje kolejno numerów ISBN książki i zachowuje wszystkie wyniki. Reguły wykonują CSS, potem ścieżkę JSON, potem atrybut, potem regex (pierwsza grupa); strony XML są parsowane jako XML. Reguły o nazwach size (bajty) i format opisują plik, skip pomija element. Względne linki są rozwiązywane względem poprzedniej strony.</string>
+    <string name="free_books_form_help">{name} wstawia zmienną zakodowaną jako URL, {+name} bez zmian. Wyszukiwanie zna {query}, {title}, {author}, {surname}, {language}, {isbn} i inne; każda reguła dodaje swoją nazwę. Względne linki są rozwiązywane względem poprzedniej strony. Plik potrafi więcej: najpierw się zalogować, zachować ciasteczka, wysyłać formularze i JSON, używać proxy.</string>
     <string name="free_books_test">Testuj</string>
-    <string name="free_books_test_hint">Wyszukuje, wykonuje każdy krok dla pierwszego elementu i otwiera plik bez pobierania. Test debugowania zapisuje też nagłówki, strony i wszystkie elementy, a potem zapisuje log; wartości nagłówków są ukryte, sprawdź URL-e przed udostępnieniem.</string>
+    <string name="free_books_test_hint">Wyszukuje, wykonuje każdy krok dla pierwszego elementu i otwiera plik bez pobierania.</string>
     <plurals name="free_books_imported">
         <item quantity="one">Zaimportowano %1$d z %2$d źródła</item>
         <item quantity="few">Zaimportowano %1$d z %2$d źródeł</item>

@@ -391,9 +391,9 @@
     <string name="free_books_header_value">Arvo</string>
     <string name="free_books_languages">Kielet</string>
     <string name="free_books_attribute">Attribuutti</string>
-    <string name="free_books_form_help">{name} lisää muuttujan URL-koodattuna, {+name} sellaisenaan. Haku tuntee muuttujat {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} ja {isbns}; jokainen sääntö lisää oman nimensä. Haku, jossa on {isbn}, kokeilee kirjan ISBN-tunnuksia yksi kerrallaan ja säilyttää kaikki tulokset. Säännöt suorittavat CSS:n, sitten JSON-polun, sitten attribuutin, sitten säännöllisen lausekkeen (ensimmäinen ryhmä); XML-sivut jäsennetään XML:nä. Säännöt nimeltä size (tavua) ja format kuvaavat tiedostoa, skip ohittaa kohteen. Suhteelliset linkit tulkitaan edellisen sivun mukaan.</string>
+    <string name="free_books_form_help">{name} lisää muuttujan URL-koodattuna, {+name} sellaisenaan. Haku tuntee muuttujat {query}, {title}, {author}, {surname}, {language}, {isbn} ja muita; jokainen sääntö lisää oman nimensä. Suhteelliset linkit tulkitaan edellisen sivun mukaan. Tiedosto osaa enemmän: kirjautua ensin sisään, säilyttää evästeet, lähettää lomakkeita ja JSONia, käyttää välityspalvelinta.</string>
     <string name="free_books_test">Testaa</string>
-    <string name="free_books_test_hint">Hakee, suorittaa jokaisen vaiheen ensimmäiselle kohteelle ja avaa tiedoston lataamatta sitä. Vianetsintätesti kirjaa myös otsakkeet, sivut ja kaikki kohteet ja tallentaa lokin; otsakkeiden arvot piilotetaan, tarkista URL-osoitteet ennen jakamista.</string>
+    <string name="free_books_test_hint">Hakee, suorittaa jokaisen vaiheen ensimmäiselle kohteelle ja avaa tiedoston lataamatta sitä.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d/%2$d lähde tuotu</item>
         <item quantity="other">%1$d/%2$d lähdettä tuotu</item>

@@ -10,6 +10,6 @@ Shelf este o aplicație de cărți privată și offline. Întregul catalog se af
 * Împrumută cărți și ține minte la cine sunt
 * Statistici de lectură, o hartă termică a zilelor de lectură și un rezumat al anului de distribuit
 * Importă din Goodreads și StoryGraph
-* Cataloage în 33 de limbi, aplicația în 37
+* Cataloage în 33 de limbi, aplicația în 38
 
 Un singur comutator oprește toată rețeaua. Biblioteca ta nu părăsește niciodată telefonul.

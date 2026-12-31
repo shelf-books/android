@@ -10,6 +10,6 @@ Shelf on privaatne võrguühenduseta raamatuäpp. Kogu kataloog on sinu telefoni
 * Laena raamatuid välja ja pea meeles, kelle käes need on
 * Lugemisstatistika, lugemispäevade soojuskaart ja jagatav aasta kokkuvõte
 * Import Goodreadsist ja StoryGraphist
-* Kataloogid 33 keeles, rakendus ise 37 keeles
+* Kataloogid 33 keeles, rakendus ise 38 keeles
 
 Üks lüliti katkestab kogu võrgu. Sinu raamatukogu ei lahku kunagi telefonist.

@@ -403,9 +403,9 @@
     <string name="free_books_header_value">मान</string>
     <string name="free_books_languages">भाषाएं</string>
     <string name="free_books_attribute">एट्रिब्यूट</string>
-    <string name="free_books_form_help">{name} वेरिएबल को URL-एन्कोड करके डालता है, {+name} जैसा है वैसा। खोज {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} और {isbns} जानती है; हर नियम अपना नाम जोड़ता है। {isbn} वाली खोज किताब के ISBN एक-एक करके आज़माती है और हर परिणाम रखती है। नियम पहले CSS, फिर JSON path, फिर एट्रिब्यूट, फिर regex (पहला समूह) चलाते हैं; XML पेज XML के रूप में पार्स होते हैं। size (बाइट) और format नाम के नियम फ़ाइल का वर्णन करते हैं, skip आइटम को छोड़ देता है। सापेक्ष लिंक पिछले पेज के आधार पर हल होते हैं।</string>
+    <string name="free_books_form_help">{name} वेरिएबल को URL-एन्कोड करके डालता है, {+name} जैसा है वैसा। खोज {query}, {title}, {author}, {surname}, {language}, {isbn} और अन्य जानती है; हर नियम अपना नाम जोड़ता है। सापेक्ष लिंक पिछले पेज के आधार पर हल होते हैं। फ़ाइल और भी कर सकती है: पहले साइन इन करना, कुकी रखना, फ़ॉर्म और JSON भेजना, प्रॉक्सी इस्तेमाल करना।</string>
     <string name="free_books_test">परीक्षण करें</string>
-    <string name="free_books_test_hint">खोजता है, पहले आइटम के लिए हर चरण चलाता है और फ़ाइल को डाउनलोड किए बिना खोलता है। डीबग परीक्षण हेडर, पेज और हर आइटम भी लॉग करता है, फिर लॉग सहेजता है; हेडर के मान छिपे रहते हैं, शेयर करने से पहले URL जांचें।</string>
+    <string name="free_books_test_hint">खोजता है, पहले आइटम के लिए हर चरण चलाता है और फ़ाइल को डाउनलोड किए बिना खोलता है।</string>
     <plurals name="free_books_imported">
         <item quantity="one">%2$d में से %1$d स्रोत आयात हुआ</item>
         <item quantity="other">%2$d में से %1$d स्रोत आयात हुए</item>

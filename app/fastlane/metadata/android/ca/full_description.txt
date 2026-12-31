@@ -10,6 +10,6 @@ Shelf és una aplicació de llibres privada i fora de línia. Tot el catàleg é
 * Deixa llibres i recorda qui els té
 * Estadístiques de lectura, un mapa de calor dels teus dies de lectura i un resum de l’any per compartir
 * Importa des de Goodreads i StoryGraph
-* Catàlegs en 33 llengües, l’aplicació en 37
+* Catàlegs en 33 llengües, l’aplicació en 38
 
 Un sol interruptor desactiva tota la xarxa. La teva biblioteca no surt mai del teu telèfon.

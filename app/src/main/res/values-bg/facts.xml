@@ -152,17 +152,17 @@
         <item>Шотландия</item>
         <item>Уелс</item>
         <item>Северна Ирландия</item>
-        <item>13th arrondissement of Paris</item>
-        <item>14th arrondissement of Paris</item>
-        <item>15th arrondissement of Paris</item>
-        <item>16th arrondissement of Paris</item>
+        <item>13-и окръг на Париж</item>
+        <item>14-и окръг на Париж</item>
+        <item>15-и окръг на Париж</item>
+        <item>16-и окръг на Париж</item>
         <item>VII окръг</item>
         <item>Африка</item>
         <item>Аляска</item>
         <item>Александрия</item>
         <item>Амстердам</item>
-        <item>Antillean Creole</item>
-        <item>Appalachian English</item>
+        <item>антилски креолски</item>
+        <item>апалачки английски</item>
         <item>Арамейски езици</item>
         <item>Ерцхерцогство Австрия</item>
         <item>Арктика</item>
@@ -170,14 +170,14 @@
         <item>Атлантически океан</item>
         <item>Аушвиц</item>
         <item>Азербайджанска съветска социалистическа република</item>
-        <item>Ba\'athist Syria</item>
+        <item>баасистка Сирия</item>
         <item>Балтимор</item>
         <item>Барселона</item>
         <item>Бел Еър</item>
         <item>Бъркли</item>
         <item>Бъркшър</item>
         <item>Берлин</item>
-        <item>Bernese German</item>
+        <item>бернски немски</item>
         <item>Бъдезда</item>
         <item>Бевърли Хилс</item>
         <item>Древноеврейски език</item>
@@ -186,29 +186,29 @@
         <item>Британска Америка</item>
         <item>Бруклин</item>
         <item>Брюксел</item>
-        <item>Brussels Dutch</item>
+        <item>брюкселски нидерландски</item>
         <item>Букурещ</item>
         <item>Будапеща</item>
         <item>Буенос Айрес</item>
         <item>Калифорния</item>
         <item>Кеймбридж</item>
-        <item>Canadian English</item>
-        <item>Canadian French</item>
+        <item>канадски английски</item>
+        <item>канадски френски</item>
         <item>Чагатайски език</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>халдейски новоарамейски</item>
         <item>Нянджа</item>
         <item>Чикаго</item>
-        <item>Chinese Soviet Republic</item>
+        <item>Китайска съветска република</item>
         <item>Цислейтания</item>
         <item>Древна Атина</item>
-        <item>Colonial Nigeria</item>
+        <item>колониална Нигерия</item>
         <item>Колорадо</item>
         <item>Полско царство</item>
         <item>Кънектикът</item>
         <item>Коронна колония Малта</item>
         <item>Арагонска корона</item>
         <item>Кралство Кастилия и Леон</item>
-        <item>Cyme</item>
+        <item>Киме</item>
         <item>Дейтън</item>
         <item>Дери</item>
         <item>Девън</item>
@@ -222,33 +222,33 @@
         <item>Саксония-Ваймар-Айзенах</item>
         <item>Вюртемберг</item>
         <item>ранен съвременен английски</item>
-        <item>Early Modern Spanish</item>
+        <item>ранен съвременен испански</item>
         <item>Германска демократична република</item>
-        <item>East Hampton</item>
+        <item>Ийст Хамптън</item>
         <item>Единбург</item>
         <item>Египетски арабски език</item>
         <item>Курфюрство Кьолн</item>
         <item>Курфюрство Саксония</item>
         <item>Европа</item>
         <item>Ексетър</item>
-        <item>Fante</item>
+        <item>фанте</item>
         <item>Федеративна народна република Югославия</item>
         <item>Флоренция</item>
         <item>Флорида</item>
         <item>Форт Уърт</item>
         <item>Свободен град Гданск</item>
-        <item>Gascon</item>
+        <item>гасконски</item>
         <item>Женева</item>
         <item>Германска империя</item>
         <item>Газневидска държава</item>
-        <item>Gikuyu</item>
-        <item>Gold Coast Colony</item>
+        <item>кикую</item>
+        <item>Колония Златен бряг</item>
         <item>Велико херцогство Баден</item>
         <item>Велико Финландско княжество</item>
         <item>Мекленбург-Шверин</item>
         <item>Велико херцогство Тоскана</item>
         <item>Великобритания</item>
-        <item>Guildford</item>
+        <item>Гилдфорд</item>
         <item>Гупта</item>
         <item>Хабсбургска монархия</item>
         <item>Халикарнас</item>
@@ -256,7 +256,7 @@
         <item>Хампстед</item>
         <item>Хановер</item>
         <item>Холивуд</item>
-        <item>Icelandic Commonwealth</item>
+        <item>Исландска общност</item>
         <item>Илинойс</item>
         <item>Йонийски съюз</item>
         <item>Ирландска свободна държава</item>
@@ -280,8 +280,8 @@
         <item>Сардинско кралство</item>
         <item>Кралство Вюртемберг</item>
         <item>Ла Хоя</item>
-        <item>Laarbeek</item>
-        <item>Lakota</item>
+        <item>Ларбек</item>
+        <item>лакота</item>
         <item>Лозана</item>
         <item>Левантийски арабски език</item>
         <item>Лисабон</item>
@@ -295,13 +295,13 @@
         <item>Мейн</item>
         <item>мандарин</item>
         <item>Манхатън</item>
-        <item>Mars</item>
+        <item>Марс</item>
         <item>Мериленд</item>
         <item>Масачузетс</item>
         <item>Мексико</item>
         <item>Близък изток</item>
-        <item>Middle French</item>
-        <item>Middle High German</item>
+        <item>среднофренски</item>
+        <item>средновисоконемски</item>
         <item>Милано</item>
         <item>Минеаполис</item>
         <item>Минесота</item>
@@ -313,7 +313,7 @@
         <item>Митилини</item>
         <item>Неапол</item>
         <item>Небраска</item>
-        <item>Neo-Latin</item>
+        <item>новолатински</item>
         <item>Ньой сюр Сен</item>
         <item>Невада</item>
         <item>Нова Англия</item>
@@ -322,20 +322,20 @@
         <item>Ню Джърси</item>
         <item>Ню Мексико</item>
         <item>Ню Йорк</item>
-        <item>New York dialect</item>
+        <item>нюйоркски диалект</item>
         <item>Ница</item>
-        <item>Nigerian Pidgin</item>
+        <item>нигерийски пиджин</item>
         <item>Северна Африка</item>
         <item>Северна Каролина</item>
         <item>Нортхамптън</item>
         <item>Норич</item>
-        <item>Nzema</item>
+        <item>нзема</item>
         <item>Охайо</item>
-        <item>Old Chinese</item>
+        <item>старокитайски</item>
         <item>Нордически език</item>
         <item>Орегон</item>
         <item>Оксфорд</item>
-        <item>Pacific Northwest</item>
+        <item>Тихоокеански северозапад</item>
         <item>Пало Алто</item>
         <item>Папска държава</item>
         <item>Париж</item>
@@ -349,8 +349,8 @@
         <item>Княжество Молдова</item>
         <item>Прусия</item>
         <item>Пунически език</item>
-        <item>Putonghua</item>
-        <item>Republic of Egypt</item>
+        <item>путунхуа</item>
+        <item>Република Египет</item>
         <item>Женевска република</item>
         <item>Генуезка република</item>
         <item>Ирландия</item>
@@ -361,7 +361,7 @@
         <item>Рим</item>
         <item>Руска република</item>
         <item>Съветска Русия</item>
-        <item>Russian standard language</item>
+        <item>стандартен руски език</item>
         <item>Санкт Петербург</item>
         <item>Саманидска държава</item>
         <item>Сан Диего</item>
@@ -379,13 +379,13 @@
         <item>Социалистическа федеративна република Югославия</item>
         <item>Южна Америка</item>
         <item>Югоизточна Азия</item>
-        <item>Southern Netherlands</item>
+        <item>Южна Нидерландия</item>
         <item>Испанска империя</item>
         <item>Сейнт Луис</item>
-        <item>Standard High German</item>
+        <item>стандартен немски</item>
         <item>Дамаск</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>Държава Велик Ливан</item>
+        <item>Държава Сирия</item>
         <item>Стокхолм</item>
         <item>Египетски султанат</item>
         <item>Съсекс</item>
@@ -403,7 +403,7 @@
         <item>Украинска съветска социалистическа република</item>
         <item>Обединена арабска република</item>
         <item>Обединено княжество Влашко и Молдова</item>
-        <item>United Provinces of Central Italy</item>
+        <item>Обединени провинции на Централна Италия</item>
         <item>Ванкувър</item>
         <item>Венециански език</item>
         <item>Венеция</item>
@@ -411,44 +411,44 @@
         <item>Виена</item>
         <item>Ваймар</item>
         <item>Западна Германия</item>
-        <item>Western Han</item>
+        <item>Западна Хан</item>
         <item>Уисконсин</item>
-        <item>Xiang Chinese</item>
+        <item>сянски китайски</item>
         <item>Йоркшър</item>
         <item>Джоу</item>
         <item>Цюрих</item>
         <item>общественик</item>
         <item>адмирал</item>
-        <item>advertising person</item>
+        <item>рекламист</item>
         <item>пилот</item>
         <item>Посланик</item>
-        <item>anarchist</item>
+        <item>анархист</item>
         <item>аниматор</item>
         <item>антрополог</item>
-        <item>aphorist</item>
-        <item>apologist</item>
+        <item>афорист</item>
+        <item>апологет</item>
         <item>археолог</item>
         <item>архитект</item>
         <item>чертожник, архитектура</item>
-        <item>architectural historian</item>
-        <item>architectural theoretician</item>
+        <item>историк на архитектурата</item>
+        <item>теоретик на архитектурата</item>
         <item>колекционер на картини</item>
         <item>Художествен критик</item>
         <item>изкуствовед</item>
-        <item>art theorist</item>
+        <item>теоретик на изкуството</item>
         <item>астролог</item>
         <item>астроном</item>
         <item>астрофизик</item>
         <item>спортист</item>
-        <item>bandleader</item>
+        <item>ръководител на оркестър</item>
         <item>банкер</item>
-        <item>barrister</item>
+        <item>баристър</item>
         <item>биохимик</item>
         <item>биолог</item>
         <item>книжар</item>
         <item>ботаник</item>
         <item>бизнес консултант</item>
-        <item>business executive</item>
+        <item>бизнес ръководител</item>
         <item>управител</item>
         <item>калиграф</item>
         <item>карикатурист</item>
@@ -456,22 +456,22 @@
         <item>химик</item>
         <item>Главен изпълнителен директор</item>
         <item>хореограф</item>
-        <item>chronicler</item>
-        <item>church historian</item>
+        <item>хронист</item>
+        <item>църковен историк</item>
         <item>държавен служител</item>
-        <item>classical composer</item>
+        <item>композитор на класическа музика</item>
         <item>класически филолог</item>
-        <item>classical scholar</item>
+        <item>специалист по антична култура</item>
         <item>клирик</item>
-        <item>climate activist</item>
-        <item>collector</item>
-        <item>collector of fairy tales</item>
+        <item>климатичен активист</item>
+        <item>колекционер</item>
+        <item>събирач на приказки</item>
         <item>комедиант</item>
         <item>диригент</item>
-        <item>conservationist</item>
-        <item>correspondent</item>
+        <item>природозащитник</item>
+        <item>кореспондент</item>
         <item>художник на костюми</item>
-        <item>crime fiction writer</item>
+        <item>автор на криминални романи</item>
         <item>криминолог</item>
         <item>критик</item>
         <item>културолог</item>
@@ -480,47 +480,47 @@
         <item>Дизайнер</item>
         <item>Дисидент</item>
         <item>доцент</item>
-        <item>documentary filmmaker</item>
-        <item>draftsperson</item>
+        <item>документалист</item>
+        <item>чертожник</item>
         <item>еколог</item>
-        <item>economic historian</item>
-        <item>economic journalist</item>
+        <item>историк на икономиката</item>
+        <item>икономически журналист</item>
         <item>Редактор</item>
         <item>възпитател</item>
-        <item>elegist</item>
-        <item>environmentalist</item>
-        <item>epistemologist</item>
-        <item>etcher</item>
+        <item>елегик</item>
+        <item>еколог активист</item>
+        <item>епистемолог</item>
+        <item>офортист</item>
         <item>етнолог</item>
-        <item>ethologist</item>
-        <item>evangelist</item>
-        <item>evolutionary biologist</item>
+        <item>етолог</item>
+        <item>евангелизатор</item>
+        <item>еволюционен биолог</item>
         <item>куратор</item>
-        <item>existential therapist</item>
-        <item>fabulist</item>
-        <item>fantasy author</item>
+        <item>екзистенциален терапевт</item>
+        <item>баснописец</item>
+        <item>автор на фентъзи</item>
         <item>феминист</item>
         <item>филмов актьор</item>
-        <item>film critic</item>
-        <item>filmmaker</item>
+        <item>филмов критик</item>
+        <item>кинотворец</item>
         <item>финансист</item>
         <item>фолклорист</item>
         <item>международен кореспондент</item>
-        <item>founder</item>
-        <item>futurist</item>
+        <item>основател</item>
+        <item>футуролог</item>
         <item>генетик</item>
         <item>географ</item>
         <item>геолог</item>
         <item>геополитик</item>
-        <item>governess</item>
+        <item>гувернантка</item>
         <item>график</item>
         <item>графичен дизайнер</item>
         <item>китарист</item>
-        <item>harpsichordist</item>
-        <item>historian of religion</item>
-        <item>historian of the modern period</item>
-        <item>human rights defender</item>
-        <item>humorist</item>
+        <item>клавесинист</item>
+        <item>историк на религията</item>
+        <item>историк на новото време</item>
+        <item>правозащитник</item>
+        <item>хуморист</item>
         <item>джаз музикант</item>
         <item>съдия</item>
         <item>лексикограф</item>
@@ -528,13 +528,13 @@
         <item>литературен редактор</item>
         <item>литературен историк</item>
         <item>литограф</item>
-        <item>logician</item>
-        <item>magazine writer</item>
+        <item>логик</item>
+        <item>автор в списания</item>
         <item>магьосник</item>
         <item>pъководители</item>
         <item>Мангака</item>
-        <item>medical author</item>
-        <item>medieval Italian</item>
+        <item>медицински автор</item>
+        <item>средновековен италиански</item>
         <item>средновековен латински</item>
         <item>медиевист</item>
         <item>мемоарист</item>
@@ -549,105 +549,105 @@
         <item>аранжор</item>
         <item>музикален критик</item>
         <item>музикален педагог</item>
-        <item>music historian</item>
-        <item>music journalist</item>
-        <item>music theorist</item>
+        <item>историк на музиката</item>
+        <item>музикален журналист</item>
+        <item>теоретик на музиката</item>
         <item>музиколог</item>
         <item>миколог</item>
-        <item>mystic</item>
-        <item>mythographer</item>
+        <item>мистик</item>
+        <item>митограф</item>
         <item>естественик</item>
         <item>военноморски офицер</item>
         <item>невробиолог</item>
         <item>атомен физик</item>
         <item>окултист</item>
         <item>оперен певец</item>
-        <item>opinion journalist</item>
+        <item>публицист коментатор</item>
         <item>Оратор</item>
-        <item>organist</item>
+        <item>органист</item>
         <item>ориенталист</item>
         <item>орнитолог</item>
-        <item>parson</item>
+        <item>енорийски свещеник</item>
         <item>Пастор</item>
         <item>Меценат</item>
-        <item>peace activist</item>
+        <item>активист за мир</item>
         <item>педиатър</item>
-        <item>penciller</item>
+        <item>художник на комикси с молив</item>
         <item>фармацевт</item>
         <item>Филантроп</item>
         <item>филолог</item>
-        <item>philosopher of science</item>
+        <item>философ на науката</item>
         <item>фотожурналист</item>
-        <item>physician writer</item>
+        <item>лекар и писател</item>
         <item>физиолог</item>
         <item>пианист</item>
-        <item>picture book writer</item>
-        <item>poet lawyer</item>
+        <item>автор на книжки с картинки</item>
+        <item>поет и юрист</item>
         <item>полярен изследовател</item>
-        <item>political activist</item>
+        <item>политически активист</item>
         <item>политолог</item>
-        <item>political writer</item>
-        <item>postage stamp designer</item>
-        <item>preacher</item>
+        <item>политически писател</item>
+        <item>дизайнер на пощенски марки</item>
+        <item>проповедник</item>
         <item>водещ на предаване</item>
         <item>свещеник</item>
         <item>учител, начален етап на основното образование</item>
         <item>художник-гравьор</item>
         <item>Програмист</item>
-        <item>psychoanalyst</item>
+        <item>психоаналитик</item>
         <item>общественик</item>
         <item>Коментатор</item>
         <item>Равин</item>
         <item>радио водещ</item>
         <item>Музикален продуцент</item>
-        <item>recording artist</item>
-        <item>religious studies scholar</item>
-        <item>renaissance Latin</item>
+        <item>звукозаписен изпълнител</item>
+        <item>религиовед</item>
+        <item>ренесансов латински</item>
         <item>репортер</item>
         <item>изследовател</item>
-        <item>resistance fighter</item>
+        <item>борец от съпротивата</item>
         <item>революционер</item>
         <item>Моряк</item>
-        <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>домакиня на литературен салон</item>
+        <item>автор на сатирични романи</item>
         <item>сценограф</item>
-        <item>scholar</item>
+        <item>учен хуманитарист</item>
         <item>учител</item>
-        <item>science journalist</item>
+        <item>научен журналист</item>
         <item>скулптор</item>
         <item>гимназиален учител</item>
-        <item>sex educator</item>
+        <item>сексуален педагог</item>
         <item>певец</item>
         <item>певец-композитор</item>
-        <item>social critic</item>
-        <item>social scientist</item>
+        <item>социален критик</item>
+        <item>социален учен</item>
         <item>социален работник</item>
         <item>Софтуерен разработчик</item>
         <item>Автор на песен</item>
-        <item>spy</item>
+        <item>шпионин</item>
         <item>театрален актьор</item>
         <item>Държавник</item>
         <item>статистик</item>
-        <item>statutory auditor</item>
+        <item>регистриран одитор</item>
         <item>стратег</item>
         <item>уличен артист</item>
         <item>хирург</item>
         <item>телевизионен актьор</item>
         <item>Телевизионен режисьор</item>
         <item>телевизионен водещ</item>
-        <item>theatre designer</item>
+        <item>театрален дизайнер</item>
         <item>театрален режисьор</item>
-        <item>theatre manager</item>
+        <item>театрален управител</item>
         <item>театровед</item>
         <item>теоретичен физик</item>
         <item>профсъюзен деец</item>
-        <item>traveler</item>
+        <item>пътешественик</item>
         <item>типограф</item>
         <item>уфолог</item>
         <item>урбанист</item>
         <item>цигулар</item>
         <item>творци в областта на изобразителното изкуство</item>
-        <item>women\'s rights activist</item>
-        <item>world traveler</item>
+        <item>активист за правата на жените</item>
+        <item>околосветски пътешественик</item>
     </string-array>
 </resources>

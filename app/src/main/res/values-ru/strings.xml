@@ -409,9 +409,9 @@
     <string name="free_books_header_value">Значение</string>
     <string name="free_books_languages">Языки</string>
     <string name="free_books_attribute">Атрибут</string>
-    <string name="free_books_form_help">{name} подставляет переменную с URL-кодированием, {+name} — как есть. В поиске доступны {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} и {isbns}; каждое правило добавляет своё имя. Поиск с {isbn} пробует ISBN книги по очереди и сохраняет все результаты. Правила выполняются так: CSS, затем путь JSON, затем атрибут, затем регулярное выражение (первая группа); XML-страницы разбираются как XML. Правила size (в байтах) и format описывают файл, skip отбрасывает элемент. Относительные ссылки разрешаются относительно предыдущей страницы.</string>
+    <string name="free_books_form_help">{name} подставляет переменную с URL-кодированием, {+name} — как есть. В поиске доступны {query}, {title}, {author}, {surname}, {language}, {isbn} и другие; каждое правило добавляет своё имя. Относительные ссылки разрешаются относительно предыдущей страницы. Файл умеет больше: сначала войти в аккаунт, сохранять cookie, отправлять формы и JSON, использовать прокси.</string>
     <string name="free_books_test">Тест</string>
-    <string name="free_books_test_hint">Выполняет поиск, все шаги для первого элемента и открывает файл без загрузки. Отладочный тест также записывает заголовки, страницы и каждый элемент и сохраняет журнал; значения заголовков скрыты, проверьте URL перед отправкой.</string>
+    <string name="free_books_test_hint">Выполняет поиск, все шаги для первого элемента и открывает файл без загрузки.</string>
     <plurals name="free_books_imported">
         <item quantity="one">Импортирован %1$d источник из %2$d</item>
         <item quantity="few">Импортировано %1$d источника из %2$d</item>

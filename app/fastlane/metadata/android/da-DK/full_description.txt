@@ -10,6 +10,6 @@ Shelf er en privat bogapp, der virker offline. Hele kataloget ligger på din tel
 * Lån bøger ud, og hold styr på, hvem der har dem
 * Læsestatistik, et varmekort over dine læsedage og et årsoverblik at dele
 * Importér fra Goodreads og StoryGraph
-* Kataloger på 33 sprog, selve appen på 37
+* Kataloger på 33 sprog, selve appen på 38
 
 Én kontakt slår al netværkstrafik fra. Dit bibliotek forlader aldrig din telefon.

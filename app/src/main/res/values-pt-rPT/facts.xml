@@ -162,7 +162,7 @@
         <item>Alexandria</item>
         <item>Amesterdão</item>
         <item>crioulo antilhano</item>
-        <item>Appalachian English</item>
+        <item>inglês dos Apalaches</item>
         <item>aramaico</item>
         <item>Arquiducado da Áustria</item>
         <item>Ártico</item>
@@ -177,7 +177,7 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlim</item>
-        <item>Bernese German</item>
+        <item>alemão bernês</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>Hebraico bíblico</item>
@@ -186,7 +186,7 @@
         <item>América Britânica</item>
         <item>Brooklyn</item>
         <item>Bruxelas</item>
-        <item>Brussels Dutch</item>
+        <item>neerlandês de Bruxelas</item>
         <item>Bucareste</item>
         <item>Budapeste</item>
         <item>Buenos Aires</item>
@@ -218,11 +218,11 @@
         <item>Ducado de Florença</item>
         <item>Ducado de Milão</item>
         <item>Ducado de Parma e Piacenza</item>
-        <item>Duchy of Saxe-Eisenach</item>
+        <item>Ducado de Saxe-Eisenach</item>
         <item>Grão-Ducado de Saxe-Weimar-Eisenach</item>
         <item>Ducado de Württemberg</item>
-        <item>Early Modern English</item>
-        <item>Early Modern Spanish</item>
+        <item>inglês moderno inicial</item>
+        <item>espanhol moderno inicial</item>
         <item>Alemanha Oriental</item>
         <item>East Hampton</item>
         <item>Edimburgo</item>
@@ -322,7 +322,7 @@
         <item>Nova Jérsia</item>
         <item>Novo México</item>
         <item>Nova Iorque</item>
-        <item>New York dialect</item>
+        <item>dialeto de Nova Iorque</item>
         <item>Nice</item>
         <item>Língua naijá</item>
         <item>Norte de África</item>
@@ -351,7 +351,7 @@
         <item>púnico</item>
         <item>Putonghua</item>
         <item>República do Egito</item>
-        <item>Republic of Geneva</item>
+        <item>República de Genebra</item>
         <item>República de Gênova</item>
         <item>Irlanda</item>
         <item>República de Veneza</item>
@@ -361,7 +361,7 @@
         <item>Roma</item>
         <item>República Russa</item>
         <item>Rússia bolchevique</item>
-        <item>Russian standard language</item>
+        <item>língua russa padrão</item>
         <item>São Petersburgo</item>
         <item>Império Samânida</item>
         <item>San Diego</item>
@@ -384,7 +384,7 @@
         <item>St. Louis</item>
         <item>Hochdeutsch</item>
         <item>Estado de Damasco</item>
-        <item>State of Greater Lebanon</item>
+        <item>Estado do Grande Líbano</item>
         <item>Estado da Síria</item>
         <item>Estocolmo</item>
         <item>Sultanato do Egipto</item>
@@ -413,7 +413,7 @@
         <item>Alemanha Ocidental</item>
         <item>Han do Oeste</item>
         <item>Wisconsin</item>
-        <item>Xiang Chinese</item>
+        <item>chinês xiang</item>
         <item>Yorkshire</item>
         <item>Dinastia Zhou</item>
         <item>Zurique</item>
@@ -425,12 +425,12 @@
         <item>anarquista</item>
         <item>animador</item>
         <item>antropólogo</item>
-        <item>aphorist</item>
+        <item>aforista</item>
         <item>apologista</item>
         <item>arqueólogo</item>
         <item>arquiteto</item>
         <item>Projetista de arquitetura</item>
-        <item>architectural historian</item>
+        <item>historiador da arquitetura</item>
         <item>teórico da arquitetura</item>
         <item>colecionador de arte</item>
         <item>crítico de arte</item>
@@ -442,7 +442,7 @@
         <item>desportista</item>
         <item>líder de banda</item>
         <item>banqueiro</item>
-        <item>barrister</item>
+        <item>advogado de tribunal</item>
         <item>bioquímico</item>
         <item>biólogo</item>
         <item>livreiro</item>
@@ -465,13 +465,13 @@
         <item>eclesiástico</item>
         <item>ativista do clima</item>
         <item>colecionista</item>
-        <item>collector of fairy tales</item>
+        <item>coletor de contos de fadas</item>
         <item>comediante</item>
         <item>maestro</item>
         <item>conservacionista</item>
         <item>jornalista correspondente</item>
         <item>figurinista</item>
-        <item>crime fiction writer</item>
+        <item>escritor de policiais</item>
         <item>criminologista</item>
         <item>crítico</item>
         <item>culturologista</item>
@@ -484,21 +484,21 @@
         <item>desenhador</item>
         <item>ecologista</item>
         <item>historiador da economia</item>
-        <item>economic journalist</item>
+        <item>jornalista económico</item>
         <item>redactor</item>
         <item>educador</item>
-        <item>elegist</item>
+        <item>elegista</item>
         <item>ambientalista</item>
         <item>epistemologista</item>
         <item>aquafortista</item>
         <item>etnologista</item>
         <item>etólogo</item>
-        <item>evangelist</item>
+        <item>evangelista</item>
         <item>biólogo evolutivo</item>
         <item>comissário de exposições</item>
-        <item>existential therapist</item>
+        <item>terapeuta existencial</item>
         <item>fabulista</item>
-        <item>fantasy author</item>
+        <item>autor de fantasia</item>
         <item>feminista</item>
         <item>ator de cinema</item>
         <item>crítico de cinema</item>
@@ -507,18 +507,18 @@
         <item>folclorista</item>
         <item>correspondente internacional</item>
         <item>fundador</item>
-        <item>futurist</item>
+        <item>futurista</item>
         <item>geneticista</item>
-        <item>geographer</item>
+        <item>geógrafo</item>
         <item>geólogo</item>
-        <item>geopolitical analyst</item>
+        <item>analista geopolítico</item>
         <item>governante</item>
         <item>artista gráfico</item>
         <item>designer gráfico</item>
         <item>guitarrista</item>
         <item>cravista</item>
         <item>historiador da religião</item>
-        <item>historian of the modern period</item>
+        <item>historiador da época moderna</item>
         <item>ativista de direitos humanos</item>
         <item>humorista</item>
         <item>músico de jazz</item>
@@ -529,12 +529,12 @@
         <item>historiador literário</item>
         <item>litógrafo</item>
         <item>lógico</item>
-        <item>magazine writer</item>
+        <item>autor de revistas</item>
         <item>mago</item>
         <item>gerente</item>
         <item>mangaká</item>
-        <item>medical author</item>
-        <item>medieval Italian</item>
+        <item>autor médico</item>
+        <item>italiano medieval</item>
         <item>latim medieval</item>
         <item>medievalista</item>
         <item>memorialista</item>
@@ -550,12 +550,12 @@
         <item>crítico de música</item>
         <item>professor de música</item>
         <item>historiador da música</item>
-        <item>music journalist</item>
+        <item>jornalista musical</item>
         <item>teórico musical</item>
         <item>musicólogo</item>
         <item>micologista</item>
         <item>místico</item>
-        <item>mythographer</item>
+        <item>mitógrafo</item>
         <item>naturalista</item>
         <item>oficial de marinha</item>
         <item>neurocientista</item>
@@ -572,7 +572,7 @@
         <item>mecenas</item>
         <item>ativista pela paz</item>
         <item>pediatra</item>
-        <item>penciller</item>
+        <item>desenhador a lápis</item>
         <item>farmacêutico</item>
         <item>filantropo</item>
         <item>filólogo</item>
@@ -581,13 +581,13 @@
         <item>médico escritor</item>
         <item>fisiólogo</item>
         <item>pianista</item>
-        <item>picture book writer</item>
+        <item>autor de livros ilustrados</item>
         <item>poeta advogado</item>
-        <item>polar explorer</item>
+        <item>explorador polar</item>
         <item>activista político</item>
         <item>cientista político</item>
         <item>escritor político</item>
-        <item>postage stamp designer</item>
+        <item>desenhador de selos postais</item>
         <item>pregador</item>
         <item>apresentador</item>
         <item>sacerdote</item>
@@ -599,17 +599,17 @@
         <item>comentador</item>
         <item>rabino</item>
         <item>locutor de rádio</item>
-        <item>record producer</item>
+        <item>produtor discográfico</item>
         <item>artista discográfico</item>
         <item>cientista da religião</item>
-        <item>renaissance Latin</item>
+        <item>latim renascentista</item>
         <item>repórter</item>
         <item>investigador</item>
         <item>membro da resistência</item>
         <item>revolucionário</item>
         <item>marinheiro</item>
-        <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>anfitriã de salão literário</item>
+        <item>romancista satírico</item>
         <item>cenógrafo</item>
         <item>erudito</item>
         <item>professor do ensino secundário</item>
@@ -619,7 +619,7 @@
         <item>educador sexual</item>
         <item>cantor</item>
         <item>cantor-compositor</item>
-        <item>social critic</item>
+        <item>crítico social</item>
         <item>cientista social</item>
         <item>assistente social</item>
         <item>desenvolvedor de software</item>
@@ -628,21 +628,21 @@
         <item>ator de teatro</item>
         <item>estadista</item>
         <item>estatístico</item>
-        <item>statutory auditor</item>
-        <item>strategist</item>
+        <item>revisor oficial de contas</item>
+        <item>estratega</item>
         <item>artista de rua</item>
         <item>cirurgião</item>
         <item>ator de televisão</item>
         <item>realizador de televisão</item>
         <item>apresentador de televisão</item>
-        <item>theatre designer</item>
+        <item>cenógrafo de teatro</item>
         <item>encenador</item>
         <item>gerente de teatro</item>
         <item>teatrólogo</item>
         <item>físico teórico</item>
         <item>sindicalista</item>
-        <item>traveler</item>
-        <item>type designer</item>
+        <item>viajante</item>
+        <item>desenhador de tipos</item>
         <item>ufólogo</item>
         <item>urbanista</item>
         <item>violinista</item>

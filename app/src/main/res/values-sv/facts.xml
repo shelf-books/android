@@ -162,7 +162,7 @@
         <item>Alexandria</item>
         <item>Amsterdam</item>
         <item>antillisk kreol</item>
-        <item>Appalachian English</item>
+        <item>appalachisk engelska</item>
         <item>arameiska</item>
         <item>Ärkehertigdömet Österrike</item>
         <item>Arktis</item>
@@ -170,14 +170,14 @@
         <item>Atlanten</item>
         <item>Auschwitz</item>
         <item>Azerbajdzjanska SSR</item>
-        <item>Ba\'athist Syria</item>
+        <item>baathistiska Syrien</item>
         <item>Baltimore</item>
         <item>Barcelona</item>
         <item>Bel Air</item>
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlin</item>
-        <item>Bernese German</item>
+        <item>berntyska</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>bibelhebreiska</item>
@@ -186,7 +186,7 @@
         <item>Brittiska Amerika</item>
         <item>Brooklyn</item>
         <item>Bryssel</item>
-        <item>Brussels Dutch</item>
+        <item>brysselnederländska</item>
         <item>Bukarest</item>
         <item>Budapest</item>
         <item>Buenos Aires</item>
@@ -237,7 +237,7 @@
         <item>Florida</item>
         <item>Fort Worth</item>
         <item>Fria staden Danzig</item>
-        <item>Gascon</item>
+        <item>gascognska</item>
         <item>Genève</item>
         <item>Tyska riket</item>
         <item>Ghaznaviderna</item>
@@ -322,7 +322,7 @@
         <item>New Jersey</item>
         <item>New Mexico</item>
         <item>New York</item>
-        <item>New York dialect</item>
+        <item>New York-dialekt</item>
         <item>Nice</item>
         <item>nigeriansk pidgin</item>
         <item>Nordafrika</item>
@@ -335,7 +335,7 @@
         <item>fornnordiska</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Nordvästra USA</item>
         <item>Palo Alto</item>
         <item>Kyrkostaten</item>
         <item>Paris</item>
@@ -361,7 +361,7 @@
         <item>Rom</item>
         <item>Ryska republiken</item>
         <item>Sovjetryssland</item>
-        <item>Russian standard language</item>
+        <item>ryskt standardspråk</item>
         <item>Sankt Petersburg</item>
         <item>Samanidiska riket</item>
         <item>San Diego</item>
@@ -382,8 +382,8 @@
         <item>Södra Nederländerna</item>
         <item>Spanska imperiet</item>
         <item>Saint Louis</item>
-        <item>Standard High German</item>
-        <item>State of Damascus</item>
+        <item>standardtyska</item>
+        <item>Staten Damaskus</item>
         <item>Storlibanon</item>
         <item>Staten Syrien</item>
         <item>Stockholm</item>
@@ -484,7 +484,7 @@
         <item>tecknare</item>
         <item>ekolog</item>
         <item>ekonomihistoriker</item>
-        <item>economic journalist</item>
+        <item>ekonomijournalist</item>
         <item>redaktör</item>
         <item>pedagog</item>
         <item>elegiker</item>
@@ -497,7 +497,7 @@
         <item>evolutionsbiolog</item>
         <item>kurator</item>
         <item>existentiell terapeut</item>
-        <item>fabulist</item>
+        <item>fabeldiktare</item>
         <item>fantasyförfattare</item>
         <item>feminist</item>
         <item>filmskådespelare</item>
@@ -534,7 +534,7 @@
         <item>manager</item>
         <item>mangaka</item>
         <item>medicinsk författare</item>
-        <item>medieval Italian</item>
+        <item>medeltida italienska</item>
         <item>medeltidslatin</item>
         <item>medeltidshistoriker</item>
         <item>memoarförfattare</item>
@@ -562,8 +562,8 @@
         <item>kärnfysiker</item>
         <item>ockultist</item>
         <item>operasångare</item>
-        <item>opinion journalist</item>
-        <item>orator</item>
+        <item>åsiktsjournalist</item>
+        <item>talare</item>
         <item>organist</item>
         <item>orientalist</item>
         <item>ornitolog</item>
@@ -602,14 +602,14 @@
         <item>musikproducent</item>
         <item>skivartist</item>
         <item>religionsvetare</item>
-        <item>renaissance Latin</item>
+        <item>renässanslatin</item>
         <item>reporter</item>
         <item>forskare</item>
         <item>motståndskämpe</item>
         <item>revolutionär</item>
         <item>sjöman</item>
         <item>salongsvärd</item>
-        <item>satirical novelist</item>
+        <item>satirisk romanförfattare</item>
         <item>scenograf</item>
         <item>vitter</item>
         <item>skollärare</item>

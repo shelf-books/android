@@ -409,9 +409,9 @@
     <string name="free_books_header_value">Hodnota</string>
     <string name="free_books_languages">Jazyky</string>
     <string name="free_books_attribute">Atribut</string>
-    <string name="free_books_form_help">{name} vloží proměnnou zakódovanou pro URL, {+name} beze změny. Hledání zná {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} a {isbns}; každé pravidlo přidá svůj název. Hledání s {isbn} zkouší ISBN knihy jedno po druhém a ponechá všechny výsledky. Pravidla spouštějí CSS, pak cestu JSON, pak atribut, pak regex (první skupina); stránky XML se zpracují jako XML. Pravidla s názvy size (bajty) a format popisují soubor, skip položku vynechá. Relativní odkazy se řeší vůči předchozí stránce.</string>
+    <string name="free_books_form_help">{name} vloží proměnnou zakódovanou pro URL, {+name} beze změny. Hledání zná {query}, {title}, {author}, {surname}, {language}, {isbn} a další; každé pravidlo přidá svůj název. Relativní odkazy se řeší vůči předchozí stránce. Soubor umí víc: nejdřív se přihlásit, uchovat cookies, odesílat formuláře a JSON, použít proxy.</string>
     <string name="free_books_test">Otestovat</string>
-    <string name="free_books_test_hint">Vyhledá, provede každý krok pro první položku a otevře soubor bez stažení. Ladicí test také zaznamená hlavičky, stránky a všechny položky a pak log uloží; hodnoty hlaviček jsou skryté, před sdílením zkontrolujte URL.</string>
+    <string name="free_books_test_hint">Vyhledá, provede každý krok pro první položku a otevře soubor bez stažení.</string>
     <plurals name="free_books_imported">
         <item quantity="one">Importován %1$d z %2$d zdroje</item>
         <item quantity="few">Importovány %1$d z %2$d zdrojů</item>

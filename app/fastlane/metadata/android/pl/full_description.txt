@@ -10,6 +10,6 @@ Shelf to prywatna aplikacja do książek offline. Cały katalog jest w twoim tel
 * Pożyczaj książki i pamiętaj, kto je ma
 * Statystyki czytania, mapa cieplna dni czytania i podsumowanie roku do udostępnienia
 * Import z Goodreads i StoryGraph
-* Katalogi w 33 językach, sama aplikacja w 37
+* Katalogi w 33 językach, sama aplikacja w 38
 
 Jeden przełącznik odcina całą sieć. Twoja biblioteka nigdy nie opuszcza telefonu.

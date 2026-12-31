@@ -404,9 +404,9 @@
     <string name="free_books_header_value">Değer</string>
     <string name="free_books_languages">Diller</string>
     <string name="free_books_attribute">Öznitelik</string>
-    <string name="free_books_form_help">{name} bir değişkeni URL kodlamalı, {+name} olduğu gibi ekler. Arama şunları tanır: {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} ve {isbns}; her kural kendi adını ekler. {isbn} içeren bir arama, kitabın ISBN’lerini sırayla dener ve tüm sonuçları tutar. Kurallar önce CSS, sonra JSON yolu, sonra öznitelik, sonra regex (ilk grup) çalıştırır; XML sayfaları XML olarak ayrıştırılır. size (bayt) ve format adlı kurallar dosyayı tanımlar, skip öğeyi atlar. Göreli bağlantılar önceki sayfaya göre çözümlenir.</string>
+    <string name="free_books_form_help">{name} bir değişkeni URL kodlamalı, {+name} olduğu gibi ekler. Arama şunları tanır: {query}, {title}, {author}, {surname}, {language}, {isbn} ve daha fazlası; her kural kendi adını ekler. Göreli bağlantılar önceki sayfaya göre çözümlenir. Dosya daha fazlasını yapabilir: önce oturum açmak, çerezleri saklamak, form ve JSON göndermek, proxy kullanmak.</string>
     <string name="free_books_test">Test et</string>
-    <string name="free_books_test_hint">Arar, ilk öğe için her adımı çalıştırır ve dosyayı indirmeden açar. Hata ayıklama testi ayrıca başlıkları, sayfaları ve tüm öğeleri günlüğe yazar, ardından günlüğü kaydeder; başlık değerleri gizlenir, paylaşmadan önce URL’leri kontrol et.</string>
+    <string name="free_books_test_hint">Arar, ilk öğe için her adımı çalıştırır ve dosyayı indirmeden açar.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%2$d kaynaktan biri içe aktarıldı</item>
         <item quantity="other">%2$d kaynaktan %1$d tanesi içe aktarıldı</item>

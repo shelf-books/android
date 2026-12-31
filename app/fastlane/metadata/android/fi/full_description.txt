@@ -10,6 +10,6 @@ Shelf on yksityinen offline-kirjasovellus. Koko luettelo on puhelimessasi, koott
 * Lainaa kirjoja ja pidä kirjaa siitä, kenellä ne ovat
 * Lukutilastot, lukupäivien lämpökartta ja jaettava vuosikatsaus
 * Tuonti Goodreadsista ja StoryGraphista
-* Luettelot 33 kielellä, itse sovellus 37 kielellä
+* Luettelot 33 kielellä, itse sovellus 38 kielellä
 
 Yksi kytkin katkaisee kaiken verkon. Kirjastosi ei koskaan poistu puhelimesta.

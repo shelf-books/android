@@ -161,8 +161,8 @@
         <item>Alaska</item>
         <item>Alexandria</item>
         <item>Amsterdam</item>
-        <item>Antillean Creole</item>
-        <item>Appalachian English</item>
+        <item>antillekreolsk</item>
+        <item>appalachisk engelsk</item>
         <item>aramæisk</item>
         <item>Ærkehertugdømmet Østrig</item>
         <item>Arktis</item>
@@ -183,10 +183,10 @@
         <item>klassisk hebraisk</item>
         <item>Boston</item>
         <item>Brandenburg-Preussen</item>
-        <item>British America</item>
+        <item>Britisk Amerika</item>
         <item>Brooklyn</item>
         <item>Bruxelles</item>
-        <item>Brussels Dutch</item>
+        <item>bruxellesnederlandsk</item>
         <item>Bukarest</item>
         <item>Budapest</item>
         <item>Buenos Aires</item>
@@ -194,8 +194,8 @@
         <item>Cambridge</item>
         <item>canadisk engelsk</item>
         <item>canadisk fransk</item>
-        <item>Chagatai</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>tjagataisk</item>
+        <item>kaldæisk nyaramæisk</item>
         <item>nyanja</item>
         <item>Chicago</item>
         <item>Kinesiske sovjetrepublik</item>
@@ -222,7 +222,7 @@
         <item>Sachsen-Weimar-Eisenach</item>
         <item>Hertugdømmet Württemberg</item>
         <item>tidlig moderne engelsk</item>
-        <item>Early Modern Spanish</item>
+        <item>tidlig moderne spansk</item>
         <item>DDR</item>
         <item>East Hampton</item>
         <item>Edinburgh</item>
@@ -232,7 +232,7 @@
         <item>Europa</item>
         <item>Exeter</item>
         <item>Fante</item>
-        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Den Føderative Folkerepublik Jugoslavien</item>
         <item>Firenze</item>
         <item>Florida</item>
         <item>Fort Worth</item>
@@ -241,7 +241,7 @@
         <item>Genève</item>
         <item>Tyske Rige</item>
         <item>Ghaznavideriget</item>
-        <item>Gikuyu</item>
+        <item>kikuyu</item>
         <item>Guldkysten</item>
         <item>Storhertugdømmet Baden</item>
         <item>Storfyrstendømmet Finland</item>
@@ -258,7 +258,7 @@
         <item>Hollywood</item>
         <item>Den islandske fristat</item>
         <item>Illinois</item>
-        <item>Ionian League</item>
+        <item>Det Joniske Forbund</item>
         <item>Den irske fristat</item>
         <item>Istanbul</item>
         <item>Jerusalem</item>
@@ -266,7 +266,7 @@
         <item>Kharkiv</item>
         <item>Khedivet Egypten</item>
         <item>Kongeriget Bayern</item>
-        <item>Kingdom of Croatia</item>
+        <item>Kongeriget Kroatien</item>
         <item>Kongeriget Danmark</item>
         <item>Kongeriget Egypten</item>
         <item>Kongeriget Hannover</item>
@@ -283,7 +283,7 @@
         <item>Laarbeek</item>
         <item>Lakota</item>
         <item>Lausanne</item>
-        <item>Levantine Arabic</item>
+        <item>levantinsk arabisk</item>
         <item>Lissabon</item>
         <item>Little Rock</item>
         <item>Liverpool</item>
@@ -313,7 +313,7 @@
         <item>Mytilini</item>
         <item>Napoli</item>
         <item>Nebraska</item>
-        <item>Neo-Latin</item>
+        <item>nylatin</item>
         <item>Neuilly-sur-Seine</item>
         <item>Nevada</item>
         <item>New England</item>
@@ -331,11 +331,11 @@
         <item>Norwich</item>
         <item>Nzema</item>
         <item>Ohio</item>
-        <item>Old Chinese</item>
+        <item>oldkinesisk</item>
         <item>oldnordisk</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Det nordvestlige USA</item>
         <item>Palo Alto</item>
         <item>Kirkestaten</item>
         <item>Paris</item>
@@ -348,7 +348,7 @@
         <item>Princeton</item>
         <item>Moldavien</item>
         <item>Preussen</item>
-        <item>Punic</item>
+        <item>punisk</item>
         <item>Putonghua</item>
         <item>Republikken Egypten</item>
         <item>Republikken Genève</item>
@@ -356,21 +356,21 @@
         <item>Irland</item>
         <item>Republikken Venedig</item>
         <item>Romerske Kejserrige</item>
-        <item>Romani</item>
-        <item>Romanian People\'s Republic</item>
+        <item>romani</item>
+        <item>Folkerepublikken Rumænien</item>
         <item>Rom</item>
         <item>Russiske Republik</item>
         <item>Sovjetrusland</item>
-        <item>Russian standard language</item>
+        <item>russisk standardsprog</item>
         <item>Sankt Petersborg</item>
-        <item>Samanid Empire</item>
+        <item>Samaniderriget</item>
         <item>San Diego</item>
         <item>San Francisco</item>
         <item>Santa Monica</item>
         <item>skotsk</item>
         <item>Det skotske højland</item>
         <item>Seattle</item>
-        <item>Second Syrian Republic</item>
+        <item>Den Anden Syriske Republik</item>
         <item>Seljuk imperium</item>
         <item>serbokroatisk</item>
         <item>De sytten provinser</item>
@@ -383,9 +383,9 @@
         <item>Spanske imperium</item>
         <item>St. Louis</item>
         <item>Standardtysk</item>
-        <item>State of Damascus</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>Staten Damaskus</item>
+        <item>Staten Storlibanon</item>
+        <item>Staten Syrien</item>
         <item>Stockholm</item>
         <item>Sultanatet Egypten</item>
         <item>Sussex</item>
@@ -397,7 +397,7 @@
         <item>Trinidad og Tobago</item>
         <item>Tucson</item>
         <item>Tus</item>
-        <item>Tuscan</item>
+        <item>toskansk</item>
         <item>Tübingen</item>
         <item>Den ukrainske folkerepublik</item>
         <item>Ukrainske SSR</item>
@@ -411,7 +411,7 @@
         <item>Wien</item>
         <item>Weimar</item>
         <item>Vesttyskland</item>
-        <item>Western Han</item>
+        <item>Vestlige Han</item>
         <item>Wisconsin</item>
         <item>xiang</item>
         <item>Yorkshire</item>
@@ -440,7 +440,7 @@
         <item>astronom</item>
         <item>astrofysiker</item>
         <item>sportsudøver</item>
-        <item>bandleader</item>
+        <item>orkesterleder</item>
         <item>bankier</item>
         <item>barrister</item>
         <item>biokemiker</item>
@@ -487,7 +487,7 @@
         <item>økonomisk journalist</item>
         <item>redaktør</item>
         <item>underviser</item>
-        <item>elegist</item>
+        <item>elegiker</item>
         <item>miljøaktivist</item>
         <item>epistemolog</item>
         <item>raderer</item>
@@ -497,7 +497,7 @@
         <item>evolutionsbiolog</item>
         <item>kurator</item>
         <item>eksistentialistisk terapeut</item>
-        <item>fabulist</item>
+        <item>fabeldigter</item>
         <item>fantasyforfatter</item>
         <item>feminist</item>
         <item>filmskuespiller</item>
@@ -533,8 +533,8 @@
         <item>magiker</item>
         <item>leder</item>
         <item>mangaka</item>
-        <item>medical author</item>
-        <item>medieval Italian</item>
+        <item>medicinsk forfatter</item>
+        <item>middelalderitaliensk</item>
         <item>Middelalderlatin</item>
         <item>middelalderforsker</item>
         <item>selvbiograf</item>
@@ -562,13 +562,13 @@
         <item>kernefysiker</item>
         <item>okkultist</item>
         <item>operasanger</item>
-        <item>opinion journalist</item>
-        <item>orator</item>
+        <item>meningsjournalist</item>
+        <item>taler</item>
         <item>organist</item>
         <item>orientalist</item>
         <item>ornitolog</item>
         <item>sognepræst</item>
-        <item>pastor</item>
+        <item>præst</item>
         <item>mæcen</item>
         <item>fredsaktivist</item>
         <item>børnelæge</item>
@@ -602,7 +602,7 @@
         <item>musikproducer</item>
         <item>pladeartist</item>
         <item>religionsforsker</item>
-        <item>renaissance Latin</item>
+        <item>renæssancelatin</item>
         <item>nyhedsreporter</item>
         <item>forsker</item>
         <item>modstandskæmper</item>

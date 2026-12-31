@@ -161,7 +161,7 @@
         <item>Alaska</item>
         <item>Alexandria</item>
         <item>Amsterdam</item>
-        <item>Antillean Creole</item>
+        <item>creolă antileză</item>
         <item>engleză apalașiană</item>
         <item>aramaică</item>
         <item>Arhiducatul Austriei</item>
@@ -177,7 +177,7 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlin</item>
-        <item>Bernese German</item>
+        <item>germană berneză</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>ebraică biblică</item>
@@ -195,7 +195,7 @@
         <item>Engleză canadiană</item>
         <item>franceza canadiană</item>
         <item>Limba ciagatai</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>neoaramaică caldeeană</item>
         <item>chewa</item>
         <item>Chicago</item>
         <item>Republica Sovietică Chineză</item>
@@ -222,7 +222,7 @@
         <item>Saxa-Weimar-Eisenach</item>
         <item>Ducatul de Württemberg</item>
         <item>Limba engleză modernă timpurie</item>
-        <item>Early Modern Spanish</item>
+        <item>spaniolă modernă timpurie</item>
         <item>Republica Democrată Germană</item>
         <item>East Hampton</item>
         <item>Edinburgh</item>
@@ -237,10 +237,10 @@
         <item>Florida</item>
         <item>Fort Worth</item>
         <item>Orașul Liber Danzig</item>
-        <item>Gascon</item>
+        <item>gasconă</item>
         <item>Geneva</item>
         <item>Imperiul German</item>
-        <item>Ghaznavid Empire</item>
+        <item>Imperiul Ghaznavid</item>
         <item>Gikuyu</item>
         <item>Coasta de Aur</item>
         <item>Marele Ducat de Baden</item>
@@ -301,7 +301,7 @@
         <item>Ciudad de México</item>
         <item>Orientul Mijlociu</item>
         <item>franceza medie</item>
-        <item>Middle High German</item>
+        <item>germană de sus mijlocie</item>
         <item>Milano</item>
         <item>Minneapolis</item>
         <item>Minnesota</item>
@@ -321,10 +321,10 @@
         <item>New Haven</item>
         <item>New Jersey</item>
         <item>New Mexico</item>
-        <item>New York City</item>
-        <item>New York dialect</item>
+        <item>New York</item>
+        <item>dialect newyorkez</item>
         <item>Nisa</item>
-        <item>Nigerian Pidgin</item>
+        <item>pidgin nigerian</item>
         <item>Africa Nordică</item>
         <item>Carolina de Nord</item>
         <item>Northampton</item>
@@ -335,7 +335,7 @@
         <item>nordică veche</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Nord-Vestul Pacific</item>
         <item>Palo Alto</item>
         <item>Statele Papale</item>
         <item>Paris</item>
@@ -361,7 +361,7 @@
         <item>Roma</item>
         <item>Republica Rusă</item>
         <item>Rusia bolșevică</item>
-        <item>Russian standard language</item>
+        <item>limba rusă standard</item>
         <item>Sankt Petersburg</item>
         <item>Imperiul Samanid</item>
         <item>San Diego</item>
@@ -382,10 +382,10 @@
         <item>Țările de Jos de Sud</item>
         <item>Imperiul Spaniol</item>
         <item>Saint Louis</item>
-        <item>Standard High German</item>
-        <item>State of Damascus</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>germană standard</item>
+        <item>Statul Damasc</item>
+        <item>Statul Libanului Mare</item>
+        <item>Statul Siria</item>
         <item>Stockholm</item>
         <item>Sultanatul Egiptului</item>
         <item>Sussex</item>
@@ -411,9 +411,9 @@
         <item>Viena</item>
         <item>Weimar</item>
         <item>Germania de Vest</item>
-        <item>Western Han</item>
+        <item>Hanul de Vest</item>
         <item>Wisconsin</item>
-        <item>Xiang Chinese</item>
+        <item>chineză xiang</item>
         <item>Yorkshire</item>
         <item>dinastia Zhou</item>
         <item>Zürich</item>
@@ -426,12 +426,12 @@
         <item>animator</item>
         <item>antropolog</item>
         <item>aforist</item>
-        <item>apologist</item>
+        <item>apologet</item>
         <item>arheolog</item>
         <item>arhitect</item>
         <item>desenator tehnic arhitectură</item>
         <item>istoric de arhitectură</item>
-        <item>architectural theoretician</item>
+        <item>teoretician al arhitecturii</item>
         <item>colecționar de artă</item>
         <item>critic de artă</item>
         <item>istoric de artă</item>
@@ -484,7 +484,7 @@
         <item>desenator</item>
         <item>ecologist</item>
         <item>istoric al economiei</item>
-        <item>economic journalist</item>
+        <item>jurnalist economic</item>
         <item>editor asociat</item>
         <item>educator</item>
         <item>elegist</item>
@@ -493,10 +493,10 @@
         <item>aquafortist</item>
         <item>etnolog</item>
         <item>etolog</item>
-        <item>evangelist</item>
+        <item>evanghelist</item>
         <item>biolog evoluționist</item>
         <item>curator de muzeu sau de galerie de artă</item>
-        <item>existential therapist</item>
+        <item>terapeut existențial</item>
         <item>fabulist</item>
         <item>scriitor de literatură fantastică</item>
         <item>feminist</item>
@@ -529,12 +529,12 @@
         <item>istoric literar</item>
         <item>litograf</item>
         <item>logician</item>
-        <item>magazine writer</item>
+        <item>autor de reviste</item>
         <item>magician</item>
         <item>manager</item>
         <item>mangaka</item>
         <item>autor de literatură medicală</item>
-        <item>medieval Italian</item>
+        <item>italiană medievală</item>
         <item>latina medievală</item>
         <item>medievist</item>
         <item>memorialist</item>
@@ -562,7 +562,7 @@
         <item>fizician nuclear</item>
         <item>ocultist</item>
         <item>cântăreț de operă</item>
-        <item>opinion journalist</item>
+        <item>jurnalist de opinie</item>
         <item>orator</item>
         <item>organist</item>
         <item>orientalist</item>
@@ -581,7 +581,7 @@
         <item>medic scriitor</item>
         <item>fiziolog</item>
         <item>pianist</item>
-        <item>picture book writer</item>
+        <item>autor de cărți ilustrate</item>
         <item>jurist-poet</item>
         <item>explorator polar</item>
         <item>activist politic</item>
@@ -609,11 +609,11 @@
         <item>revoluționar</item>
         <item>marinar</item>
         <item>salonier</item>
-        <item>satirical novelist</item>
+        <item>romancier satiric</item>
         <item>scenograf</item>
         <item>savant</item>
         <item>profesor de liceu</item>
-        <item>science journalist</item>
+        <item>jurnalist științific</item>
         <item>sculptor</item>
         <item>profesor de liceu</item>
         <item>educator sexual</item>
@@ -635,7 +635,7 @@
         <item>actor de televiziune</item>
         <item>regizor de televiziune</item>
         <item>prezentator de televiziune</item>
-        <item>theatre designer</item>
+        <item>designer de teatru</item>
         <item>regizor de teatru</item>
         <item>director de teatru</item>
         <item>teatrolog</item>

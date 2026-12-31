@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Vrijednost</string>
     <string name="free_books_languages">Jezici</string>
     <string name="free_books_attribute">Atribut</string>
-    <string name="free_books_form_help">{name} umeće varijablu kodiranu za URL, {+name} bez promjena. Pretraživanje poznaje {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} i {isbns}; svako pravilo dodaje svoj naziv. Pretraživanje s {isbn} isprobava ISBN-ove knjige jedan po jedan i zadržava sve rezultate. Pravila izvode CSS, zatim JSON putanju, zatim atribut, zatim regex (prva grupa); XML stranice parsiraju se kao XML. Pravila nazvana size (bajtovi) i format opisuju datoteku, skip preskače stavku. Relativne poveznice razrješavaju se u odnosu na prethodnu stranicu.</string>
+    <string name="free_books_form_help">{name} umeće varijablu kodiranu za URL, {+name} bez promjena. Pretraživanje poznaje {query}, {title}, {author}, {surname}, {language}, {isbn} i još neke; svako pravilo dodaje svoj naziv. Relativne poveznice razrješavaju se u odnosu na prethodnu stranicu. Datoteka može i više: prvo se prijaviti, čuvati kolačiće, slati obrasce i JSON, koristiti proxy.</string>
     <string name="free_books_test">Testiraj</string>
-    <string name="free_books_test_hint">Pretražuje, izvodi svaki korak za prvu stavku i otvara datoteku bez preuzimanja. Test za otklanjanje pogrešaka bilježi i zaglavlja, stranice i svaku stavku, a zatim sprema zapisnik; vrijednosti zaglavlja su skrivene, provjeri URL-ove prije dijeljenja.</string>
+    <string name="free_books_test_hint">Pretražuje, izvodi svaki korak za prvu stavku i otvara datoteku bez preuzimanja.</string>
     <plurals name="free_books_imported">
         <item quantity="one">Uvezen je %1$d od %2$d izvora</item>
         <item quantity="few">Uvezena su %1$d od %2$d izvora</item>

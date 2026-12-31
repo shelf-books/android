@@ -404,9 +404,9 @@
     <string name="free_books_header_value">Стойност</string>
     <string name="free_books_languages">Езици</string>
     <string name="free_books_attribute">Атрибут</string>
-    <string name="free_books_form_help">{name} вмъква променлива с URL кодиране, {+name} – без промяна. Търсенето познава {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} и {isbns}; всяко правило добавя своето име. Търсене с {isbn} пробва ISBN номерата на книгата един по един и пази всички резултати. Правилата изпълняват CSS, после JSON път, после атрибут, после regex (първа група); XML страниците се разчитат като XML. Правилата с имена size (байтове) и format описват файла, skip пропуска елемента. Относителните връзки се разрешават спрямо предишната страница.</string>
+    <string name="free_books_form_help">{name} вмъква променлива с URL кодиране, {+name} – без промяна. Търсенето познава {query}, {title}, {author}, {surname}, {language}, {isbn} и още; всяко правило добавя своето име. Относителните връзки се разрешават спрямо предишната страница. Файлът може повече: първо да влезе в профил, да пази бисквитки, да изпраща формуляри и JSON, да използва прокси.</string>
     <string name="free_books_test">Тест</string>
-    <string name="free_books_test_hint">Търси, изпълнява всяка стъпка за първия елемент и отваря файла, без да го изтегля. Тестът за отстраняване на грешки записва и заглавките, страниците и всеки елемент, после запазва дневника; стойностите на заглавките са скрити, провери URL адресите, преди да споделиш.</string>
+    <string name="free_books_test_hint">Търси, изпълнява всяка стъпка за първия елемент и отваря файла, без да го изтегля.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d от %2$d източник е импортиран</item>
         <item quantity="other">%1$d от %2$d източника са импортирани</item>

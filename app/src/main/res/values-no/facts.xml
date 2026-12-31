@@ -162,7 +162,7 @@
         <item>Alexandria</item>
         <item>Amsterdam</item>
         <item>antiller-kreolsk</item>
-        <item>Appalachian English</item>
+        <item>appalachisk engelsk</item>
         <item>arameisk</item>
         <item>Erkehertugdømmet Østerrike</item>
         <item>Arktis</item>
@@ -177,16 +177,16 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlin</item>
-        <item>Bernese German</item>
+        <item>berntysk</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>klassisk hebraisk</item>
         <item>Boston</item>
         <item>Brandenburg-Preussen</item>
-        <item>British America</item>
+        <item>Britisk Amerika</item>
         <item>Brooklyn</item>
         <item>Brussel</item>
-        <item>Brussels Dutch</item>
+        <item>brusselnederlandsk</item>
         <item>București</item>
         <item>Budapest</item>
         <item>Buenos Aires</item>
@@ -194,8 +194,8 @@
         <item>Cambridge</item>
         <item>canadisk engelsk</item>
         <item>canadisk-fransk</item>
-        <item>Chagatai</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>tsjagataisk</item>
+        <item>kaldeisk nyarameisk</item>
         <item>chewa</item>
         <item>Chicago</item>
         <item>Den kinesiske sovjetrepublikk</item>
@@ -205,7 +205,7 @@
         <item>Colorado</item>
         <item>Kongress-Polen</item>
         <item>Connecticut</item>
-        <item>Crown Colony of Malta</item>
+        <item>Kronkolonien Malta</item>
         <item>Aragóns kronvelde</item>
         <item>kronregionen Castilla</item>
         <item>Cyme</item>
@@ -266,10 +266,10 @@
         <item>Kharkiv</item>
         <item>Khedivatet Egypt</item>
         <item>Kongeriket Bayern</item>
-        <item>Kingdom of Croatia</item>
+        <item>Kongeriket Kroatia</item>
         <item>Kongeriket Danmark</item>
         <item>Kongedømmet Egypt</item>
-        <item>Kingdom of Hanover</item>
+        <item>Kongeriket Hannover</item>
         <item>Kongeriket Irland</item>
         <item>Kongedømmet Lombardia-Venetia</item>
         <item>Kongeriket Montenegro</item>
@@ -283,7 +283,7 @@
         <item>Laarbeek</item>
         <item>lakota</item>
         <item>Lausanne</item>
-        <item>Levantine Arabic</item>
+        <item>levantinsk arabisk</item>
         <item>Lisboa</item>
         <item>Little Rock</item>
         <item>Liverpool</item>
@@ -291,7 +291,7 @@
         <item>Los Angeles</item>
         <item>Louisiana</item>
         <item>Madrid</item>
-        <item>Maghrebi Arabic</item>
+        <item>maghrebinsk arabisk</item>
         <item>Maine</item>
         <item>mandarin</item>
         <item>Manhattan</item>
@@ -335,7 +335,7 @@
         <item>norrønt</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Det nordvestlige USA</item>
         <item>Palo Alto</item>
         <item>Kirkestaten</item>
         <item>Paris</item>
@@ -357,11 +357,11 @@
         <item>Republikken Venezia</item>
         <item>Det romerske keiserriket</item>
         <item>romanés</item>
-        <item>Romanian People\'s Republic</item>
+        <item>Folkerepublikken Romania</item>
         <item>Roma</item>
         <item>Den russiske republikk</item>
         <item>Sovjet-Russland</item>
-        <item>Russian standard language</item>
+        <item>russisk standardspråk</item>
         <item>St. Petersburg</item>
         <item>Samanidene</item>
         <item>San Diego</item>
@@ -383,9 +383,9 @@
         <item>Det spanske imperiet</item>
         <item>St. Louis</item>
         <item>standardtysk</item>
-        <item>State of Damascus</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>Staten Damaskus</item>
+        <item>Staten Stor-Libanon</item>
+        <item>Staten Syria</item>
         <item>Stockholm</item>
         <item>Sultanatet Egypt</item>
         <item>Sussex</item>
@@ -403,7 +403,7 @@
         <item>Den ukrainske sosialistiske sovjetrepublikk</item>
         <item>Den forente arabiske republikk</item>
         <item>De forenede fyrstedømmene Moldavia og Vallakia</item>
-        <item>United Provinces of Central Italy</item>
+        <item>De forente provinser i Sentral-Italia</item>
         <item>Vancouver</item>
         <item>venetiansk</item>
         <item>Venezia</item>
@@ -484,7 +484,7 @@
         <item>tegner</item>
         <item>økolog</item>
         <item>økonomisk historiker</item>
-        <item>economic journalist</item>
+        <item>økonomijournalist</item>
         <item>redaktør</item>
         <item>lærer</item>
         <item>elegiker</item>
@@ -497,7 +497,7 @@
         <item>evolusjonsbiolog</item>
         <item>kurator</item>
         <item>eksistentialistisk terapeut</item>
-        <item>fabulist</item>
+        <item>fabeldikter</item>
         <item>fantasy-forfatter</item>
         <item>feminist</item>
         <item>filmskuespiller</item>
@@ -529,7 +529,7 @@
         <item>litteraturhistoriker</item>
         <item>litograf</item>
         <item>logiker</item>
-        <item>magazine writer</item>
+        <item>magasinskribent</item>
         <item>trollperson</item>
         <item>næringslivsleder</item>
         <item>mangaartist</item>
@@ -562,8 +562,8 @@
         <item>kjernefysiker</item>
         <item>okkultist</item>
         <item>operasanger</item>
-        <item>opinion journalist</item>
-        <item>orator</item>
+        <item>meningsjournalist</item>
+        <item>taler</item>
         <item>organist</item>
         <item>orientalist</item>
         <item>ornitolog</item>
@@ -581,7 +581,7 @@
         <item>medisinsk forfatter</item>
         <item>fysiolog</item>
         <item>pianist</item>
-        <item>picture book writer</item>
+        <item>billedbokforfatter</item>
         <item>dikterjurist</item>
         <item>polfarer</item>
         <item>politisk aktivist</item>
@@ -602,14 +602,14 @@
         <item>plateprodusent</item>
         <item>plateartist</item>
         <item>religionsviter</item>
-        <item>renaissance Latin</item>
+        <item>renessanselatin</item>
         <item>reporter</item>
         <item>forsker</item>
         <item>motstandskjemper</item>
         <item>revolusjonær</item>
         <item>sjømann</item>
         <item>salongvertinne</item>
-        <item>satirical novelist</item>
+        <item>satirisk romanforfatter</item>
         <item>scenograf</item>
         <item>lærd</item>
         <item>skolelærer</item>
@@ -635,7 +635,7 @@
         <item>fjernsynsskuespiller</item>
         <item>TV-regissør</item>
         <item>TV-programleder</item>
-        <item>theatre designer</item>
+        <item>teaterdesigner</item>
         <item>sceneinstruktør</item>
         <item>teatersjef</item>
         <item>teaterviter</item>

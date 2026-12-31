@@ -32,7 +32,7 @@ val LANGUAGES =
         "da", "no", "hu", "ro", "tr", "hr", "ca", "el", "uk", "bg",
         "sr", "ar", "he", "lt",
     )
-val APP_LANGUAGES = LANGUAGES + listOf("ta", "kn", "ml", "vi")
+val APP_LANGUAGES = LANGUAGES + listOf("ta", "kn", "ml", "vi", "bn")
 private val REGIONS = mapOf("pt" to listOf("pt-PT"))
 val APP_LOCALES = APP_LANGUAGES.flatMap { listOf(it) + REGIONS[it].orEmpty() }
 val MAIN_LANGUAGES = listOf("en", "de", "fr", "es")

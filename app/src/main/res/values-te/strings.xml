@@ -403,9 +403,9 @@
     <string name="free_books_header_value">విలువ</string>
     <string name="free_books_languages">భాషలు</string>
     <string name="free_books_attribute">లక్షణం</string>
-    <string name="free_books_form_help">{name} వేరియబుల్‌ను URL-ఎన్‌కోడ్ చేసి చొప్పిస్తుంది, {+name} ఉన్నది ఉన్నట్లుగా. శోధనకు {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn}, {isbns} తెలుసు; ప్రతి నియమం దాని పేరును జోడిస్తుంది. {isbn}తో శోధన పుస్తకం యొక్క ISBNలను ఒక్కొక్కటిగా ప్రయత్నించి ప్రతి ఫలితాన్ని ఉంచుతుంది. నియమాలు CSS, తర్వాత JSON path, తర్వాత లక్షణం, తర్వాత regex (మొదటి గ్రూప్) నడుపుతాయి; XML పేజీలు XMLగా పార్స్ అవుతాయి. size (బైట్‌లు), format అనే నియమాలు ఫైల్‌ను వివరిస్తాయి, skip అంశాన్ని వదిలేస్తుంది. సాపేక్ష లింక్‌లు మునుపటి పేజీ ఆధారంగా పరిష్కరించబడతాయి.</string>
+    <string name="free_books_form_help">{name} వేరియబుల్‌ను URL-ఎన్‌కోడ్ చేసి చొప్పిస్తుంది, {+name} ఉన్నది ఉన్నట్లుగా. శోధనకు {query}, {title}, {author}, {surname}, {language}, {isbn} మరియు మరిన్ని తెలుసు; ప్రతి నియమం దాని పేరును జోడిస్తుంది. సాపేక్ష లింక్‌లు మునుపటి పేజీ ఆధారంగా పరిష్కరించబడతాయి. ఫైల్ ఇంకా ఎక్కువ చేయగలదు: ముందు సైన్ ఇన్ చేయడం, కుకీలను ఉంచడం, ఫారమ్‌లు మరియు JSON పంపడం, ప్రాక్సీ ఉపయోగించడం.</string>
     <string name="free_books_test">పరీక్షించండి</string>
-    <string name="free_books_test_hint">శోధిస్తుంది, మొదటి అంశం కోసం ప్రతి దశను నడుపుతుంది, ఫైల్‌ను డౌన్‌లోడ్ చేయకుండా తెరుస్తుంది. డీబగ్ పరీక్ష హెడర్‌లు, పేజీలు, ప్రతి అంశాన్ని కూడా లాగ్ చేసి, లాగ్‌ను సేవ్ చేస్తుంది; హెడర్ విలువలు దాచబడతాయి, షేర్ చేసే ముందు URLలను తనిఖీ చేయండి.</string>
+    <string name="free_books_test_hint">శోధిస్తుంది, మొదటి అంశం కోసం ప్రతి దశను నడుపుతుంది, ఫైల్‌ను డౌన్‌లోడ్ చేయకుండా తెరుస్తుంది.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%2$dలో %1$d మూలం దిగుమతి అయింది</item>
         <item quantity="other">%2$dలో %1$d మూలాలు దిగుమతి అయ్యాయి</item>

@@ -391,9 +391,9 @@
     <string name="free_books_header_value">Värde</string>
     <string name="free_books_languages">Källans språk</string>
     <string name="free_books_attribute">Attribut</string>
-    <string name="free_books_form_help">{name} infogar en variabel URL-kodad, {+name} som den är. Sökningen känner till {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} och {isbns}; varje regel lägger till sitt namn. En sökning med {isbn} provar bokens ISBN ett i taget och behåller alla resultat. Regler kör CSS, sedan JSON-sökväg, sedan attribut, sedan regex (första gruppen); XML-sidor tolkas som XML. Regler med namnen size (byte) och format beskriver filen, skip hoppar över posten. Relativa länkar tolkas mot föregående sida.</string>
+    <string name="free_books_form_help">{name} infogar en variabel URL-kodad, {+name} som den är. Sökningen känner till {query}, {title}, {author}, {surname}, {language}, {isbn} med flera; varje regel lägger till sitt namn. Relativa länkar tolkas mot föregående sida. Filen kan mer: logga in först, behålla cookies, skicka formulär och JSON, använda en proxy.</string>
     <string name="free_books_test">Testa</string>
-    <string name="free_books_test_hint">Söker, kör varje steg för första posten och öppnar filen utan att ladda ner den. Felsökningstest loggar även headers, sidor och alla poster och sparar sedan loggen; headervärden döljs, kontrollera URL:er innan du delar.</string>
+    <string name="free_books_test_hint">Söker, kör varje steg för första posten och öppnar filen utan att ladda ner den.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d av %2$d källa importerad</item>
         <item quantity="other">%1$d av %2$d källor importerade</item>

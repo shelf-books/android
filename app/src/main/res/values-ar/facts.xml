@@ -162,7 +162,7 @@
         <item>الإسكندرية</item>
         <item>أمستردام</item>
         <item>كريولية أنتيلية</item>
-        <item>Appalachian English</item>
+        <item>إنجليزية أبالاشيا</item>
         <item>الآرامية</item>
         <item>أرشيدوقية النمسا</item>
         <item>المنطقة القطبية الشمالية</item>
@@ -177,7 +177,7 @@
         <item>بيركيلي</item>
         <item>باركشير</item>
         <item>برلين</item>
-        <item>Bernese German</item>
+        <item>ألمانية برن</item>
         <item>بيثيسدا</item>
         <item>بيفرلي هيلز</item>
         <item>العبرانية</item>
@@ -186,7 +186,7 @@
         <item>أمريكا البريطانية</item>
         <item>بروكلين</item>
         <item>مدينة بروكسل</item>
-        <item>Brussels Dutch</item>
+        <item>هولندية بروكسل</item>
         <item>بوخارست</item>
         <item>بودابست</item>
         <item>بوينس آيرس</item>
@@ -205,10 +205,10 @@
         <item>كولورادو</item>
         <item>كونغرس بولندا</item>
         <item>كونيتيكت</item>
-        <item>Crown Colony of Malta</item>
+        <item>مستعمرة التاج في مالطا</item>
         <item>تاج أرغون</item>
         <item>تاج قشتالة</item>
-        <item>Cyme</item>
+        <item>كيمي</item>
         <item>دايتون</item>
         <item>ديري</item>
         <item>ديفون</item>
@@ -218,11 +218,11 @@
         <item>دوقية فلورنسا</item>
         <item>دوقية ميلانو</item>
         <item>دوقية بارما</item>
-        <item>Duchy of Saxe-Eisenach</item>
+        <item>دوقية ساكسونيا أيزناخ</item>
         <item>دوقية ساكسونيا فايمر أيزيناخ الكبرى</item>
-        <item>Duchy of Württemberg</item>
+        <item>دوقية فورتمبيرغ</item>
         <item>الإنجليزية الحديثة المبكرة</item>
-        <item>Early Modern Spanish</item>
+        <item>الإسبانية الحديثة المبكرة</item>
         <item>ألمانيا الشرقية</item>
         <item>إيست هامبتون</item>
         <item>إدنبرة</item>
@@ -232,12 +232,12 @@
         <item>أوروبا</item>
         <item>إكستر</item>
         <item>الفانتية</item>
-        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>جمهورية يوغوسلافيا الشعبية الاتحادية</item>
         <item>فلورنسا</item>
         <item>فلوريدا</item>
         <item>فورت وورث</item>
         <item>مدينة دانزيغ الحرة</item>
-        <item>Gascon</item>
+        <item>الغاسكونية</item>
         <item>جنيف</item>
         <item>الرايخ الألماني</item>
         <item>الدولة الغزنوية</item>
@@ -258,7 +258,7 @@
         <item>هوليوود</item>
         <item>كومنولث آيسلندي</item>
         <item>إلينوي</item>
-        <item>Ionian League</item>
+        <item>الرابطة الأيونية</item>
         <item>الدولة الأيرلندية الحرة</item>
         <item>إسطنبول</item>
         <item>القدس</item>
@@ -266,7 +266,7 @@
         <item>خاركيف</item>
         <item>الخديوية المصرية</item>
         <item>مملكة بافاريا</item>
-        <item>Kingdom of Croatia</item>
+        <item>مملكة كرواتيا</item>
         <item>مملكة الدنمارك</item>
         <item>المملكة المصرية</item>
         <item>مملكة هانوفر</item>
@@ -295,7 +295,7 @@
         <item>مين</item>
         <item>الصينية المندرينية</item>
         <item>مانهاتن</item>
-        <item>Mars</item>
+        <item>مارس</item>
         <item>ماريلند</item>
         <item>ماساتشوستس</item>
         <item>مدينة مكسيكو</item>
@@ -322,7 +322,7 @@
         <item>نيوجيرسي</item>
         <item>نيو مكسيكو</item>
         <item>نيويورك</item>
-        <item>New York dialect</item>
+        <item>لهجة نيويورك</item>
         <item>نيس</item>
         <item>البيدغينية النيجيرية</item>
         <item>شمال إفريقيا</item>
@@ -349,7 +349,7 @@
         <item>إمارة ملداوة</item>
         <item>بروسيا</item>
         <item>البونيقية</item>
-        <item>Putonghua</item>
+        <item>بوتونغهوا</item>
         <item>جمهورية مصر</item>
         <item>جمهورية جنيف</item>
         <item>جمهورية جنوة</item>
@@ -361,7 +361,7 @@
         <item>روما</item>
         <item>الجمهورية الروسية</item>
         <item>جمهورية روسيا الاتحادية الاشتراكية السوفيتية</item>
-        <item>Russian standard language</item>
+        <item>اللغة الروسية المعيارية</item>
         <item>سانت بطرسبرغ</item>
         <item>الدولة السامانية</item>
         <item>سان دييغو</item>
@@ -411,7 +411,7 @@
         <item>فيينا</item>
         <item>فايمار</item>
         <item>ألمانيا الغربية</item>
-        <item>Western Han</item>
+        <item>هان الغربية</item>
         <item>ويسكونسن</item>
         <item>الصينية الشيانغية</item>
         <item>يوركشاير</item>
@@ -426,7 +426,7 @@
         <item>رسام رسوم متحركة</item>
         <item>عالم إنسان</item>
         <item>حكيم</item>
-        <item>apologist</item>
+        <item>مدافع عن العقيدة</item>
         <item>عالم آثار</item>
         <item>معمار</item>
         <item>رسام معماري</item>
@@ -465,7 +465,7 @@
         <item>رجل دين</item>
         <item>ناشط مناخي</item>
         <item>جامع مقتنيات</item>
-        <item>collector of fairy tales</item>
+        <item>جامع حكايات خرافية</item>
         <item>فنان كوميدي</item>
         <item>قائد أوركسترا</item>
         <item>محافظ على الطبيعة</item>
@@ -484,19 +484,19 @@
         <item>راسم</item>
         <item>عالم بيئة</item>
         <item>مؤرخ اقتصادي</item>
-        <item>economic journalist</item>
+        <item>صحفي اقتصادي</item>
         <item>محرر</item>
         <item>تربوي</item>
-        <item>elegist</item>
+        <item>شاعر مراث</item>
         <item>عالم بيئة</item>
         <item>فيلسوف نظرية المعرفة</item>
         <item>نقاش</item>
         <item>عالم بالشعوب</item>
         <item>عالم سلوك الحيوان</item>
-        <item>evangelist</item>
+        <item>مبشر إنجيلي</item>
         <item>عالم أحياء تطورية</item>
         <item>أمين فني</item>
-        <item>existential therapist</item>
+        <item>معالج نفسي وجودي</item>
         <item>كاتب رمزي</item>
         <item>مؤلف فنتازيا</item>
         <item>نسوي</item>
@@ -529,12 +529,12 @@
         <item>مؤرخ أدبي</item>
         <item>طباع حجري</item>
         <item>منطقي</item>
-        <item>magazine writer</item>
+        <item>كاتب مجلات</item>
         <item>ساحر</item>
         <item>مدير</item>
         <item>مانغاكا</item>
         <item>كاتب في مجال الطب</item>
-        <item>medieval Italian</item>
+        <item>الإيطالية في العصور الوسطى</item>
         <item>لاتينية العصور الوسطى</item>
         <item>مختص في الدراسات القروسطية</item>
         <item>كاتب مذكرات</item>
@@ -562,7 +562,7 @@
         <item>عالم نووي</item>
         <item>خفياني</item>
         <item>مغني أوبرا</item>
-        <item>opinion journalist</item>
+        <item>صحفي رأي</item>
         <item>خطيب</item>
         <item>عازف أرغن</item>
         <item>مستشرق</item>
@@ -581,9 +581,9 @@
         <item>كاتب طبي</item>
         <item>عالم وظائف الأعضاء</item>
         <item>عازف بيانو</item>
-        <item>picture book writer</item>
+        <item>كاتب كتب مصورة</item>
         <item>شاعر قانوني</item>
-        <item>polar explorer</item>
+        <item>مستكشف قطبي</item>
         <item>ناشط سياسي</item>
         <item>عالم سياسة</item>
         <item>كاتب سياسي</item>
@@ -609,14 +609,14 @@
         <item>ثوري</item>
         <item>بحار</item>
         <item>صاحب صالون أدبي</item>
-        <item>satirical novelist</item>
+        <item>روائي ساخر</item>
         <item>مصمم مشاهد</item>
         <item>باحث علمي</item>
         <item>معلم مدرسي</item>
         <item>صحفي علمي</item>
         <item>نحات</item>
         <item>مدرس ثانوي</item>
-        <item>sex educator</item>
+        <item>مثقف جنسي</item>
         <item>مغنٍّ</item>
         <item>مغن مؤلف</item>
         <item>ناقد اجتماعي</item>

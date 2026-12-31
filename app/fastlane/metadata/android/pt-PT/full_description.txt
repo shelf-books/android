@@ -10,6 +10,6 @@ O Shelf é uma app de livros privada e offline. O catálogo inteiro fica no seu 
 * Empreste livros e saiba sempre quem os tem
 * Estatísticas de leitura, um mapa de calor dos seus dias de leitura e um resumo do ano para partilhar
 * Importe do Goodreads e do StoryGraph
-* Catálogos em 33 línguas, a própria app em 37
+* Catálogos em 33 línguas, a própria app em 38
 
 Um único interruptor desliga toda a rede. A sua biblioteca nunca sai do seu telemóvel.

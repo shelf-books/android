@@ -152,62 +152,62 @@
         <item>Škotija</item>
         <item>Velsas</item>
         <item>Šiaurės Airija</item>
-        <item>13th arrondissement of Paris</item>
-        <item>14th arrondissement of Paris</item>
-        <item>15th arrondissement of Paris</item>
-        <item>16th arrondissement of Paris</item>
-        <item>7th arrondissement of Paris</item>
+        <item>13-asis Paryžiaus rajonas</item>
+        <item>14-asis Paryžiaus rajonas</item>
+        <item>15-asis Paryžiaus rajonas</item>
+        <item>16-asis Paryžiaus rajonas</item>
+        <item>7-asis Paryžiaus rajonas</item>
         <item>Afrika</item>
         <item>Aliaska</item>
         <item>Aleksandrija</item>
         <item>Amsterdamas</item>
-        <item>Antillean Creole</item>
-        <item>Appalachian English</item>
+        <item>Antilų kreolų kalba</item>
+        <item>Apalačų anglų kalba</item>
         <item>aramėjų kalba</item>
-        <item>Archduchy of Austria</item>
+        <item>Austrijos erchercogystė</item>
         <item>Arktis</item>
         <item>Atlanta</item>
         <item>Atlanto vandenynas</item>
         <item>Aušvico koncentracijos stovykla</item>
         <item>Azerbaidžano TSR</item>
-        <item>Ba\'athist Syria</item>
+        <item>Baaso partijos Sirija</item>
         <item>Baltimorė</item>
         <item>Barselona</item>
         <item>Bel Eiras</item>
         <item>Berklis</item>
         <item>Berkšyras</item>
         <item>Berlynas</item>
-        <item>Bernese German</item>
+        <item>Berno vokiečių kalba</item>
         <item>Betesda</item>
         <item>Beverli Hilsas</item>
-        <item>Biblical Hebrew</item>
+        <item>biblinė hebrajų kalba</item>
         <item>Bostonas</item>
         <item>Brandenburgas-Prūsija</item>
         <item>Britų Amerika</item>
         <item>Bruklinas</item>
         <item>Briuselis</item>
-        <item>Brussels Dutch</item>
+        <item>Briuselio olandų kalba</item>
         <item>Bukareštas</item>
         <item>Budapeštas</item>
         <item>Buenos Airės</item>
         <item>Kalifornija</item>
         <item>Kembridžas</item>
         <item>Kanados anglų kalba</item>
-        <item>Canadian French</item>
-        <item>Chagatai</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>Kanados prancūzų kalba</item>
+        <item>čagatajų kalba</item>
+        <item>chaldėjų naujoji aramėjų kalba</item>
         <item>čevų kalba</item>
         <item>Čikaga</item>
-        <item>Chinese Soviet Republic</item>
+        <item>Kinijos Tarybų Respublika</item>
         <item>Cisleitanija</item>
-        <item>Classical Athens</item>
+        <item>klasikiniai Atėnai</item>
         <item>Nigerijos protektoratas</item>
         <item>Koloradas</item>
         <item>Lenkijos Kongreso karalystė</item>
         <item>Konektikutas</item>
-        <item>Crown Colony of Malta</item>
-        <item>Crown of Aragon</item>
-        <item>Crown of Castile</item>
+        <item>Maltos karūnos kolonija</item>
+        <item>Aragono karūna</item>
+        <item>Kastilijos karūna</item>
         <item>Cyme</item>
         <item>Deitonas</item>
         <item>Deris</item>
@@ -215,29 +215,29 @@
         <item>Indijos dominija</item>
         <item>Dublinas</item>
         <item>Bavarijos kunigaikštystė</item>
-        <item>Duchy of Florence</item>
+        <item>Florencijos hercogystė</item>
         <item>Milano hercogystė</item>
         <item>Parmos hercogystė</item>
-        <item>Duchy of Saxe-Eisenach</item>
+        <item>Saksonijos-Eizenacho hercogystė</item>
         <item>Saksonijos didžioji hercogystė</item>
-        <item>Duchy of Württemberg</item>
-        <item>Early Modern English</item>
-        <item>Early Modern Spanish</item>
+        <item>Viurtembergo hercogystė</item>
+        <item>ankstyvoji naujoji anglų kalba</item>
+        <item>ankstyvoji naujoji ispanų kalba</item>
         <item>Vokietijos Demokratinė Respublika</item>
         <item>East Hampton</item>
         <item>Edinburgas</item>
         <item>Egipto arabų kalba</item>
-        <item>Electorate of Cologne</item>
-        <item>Electorate of Saxony</item>
+        <item>Kelno kurfiurstystė</item>
+        <item>Saksonijos kurfiurstystė</item>
         <item>Europa</item>
         <item>Ekseteris</item>
         <item>Fante</item>
-        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Jugoslavijos Federacinė Liaudies Respublika</item>
         <item>Florencija</item>
         <item>Florida</item>
         <item>Fortvortas</item>
         <item>Laisvasis Dancigo miestas</item>
-        <item>Gascon</item>
+        <item>gaskonų kalba</item>
         <item>Ženeva</item>
         <item>Vokietijos Reichas</item>
         <item>Gaznevidai</item>
@@ -245,7 +245,7 @@
         <item>Britų Aukso krantas</item>
         <item>Badeno didžioji kunigaikštystė</item>
         <item>Suomijos Didžioji Kunigaikštystė</item>
-        <item>Grand Duchy of Mecklenburg-Schwerin</item>
+        <item>Meklenburgo-Šverino didžioji hercogystė</item>
         <item>Toskanos didžioji kunigaikštystė</item>
         <item>Didžioji Britanija</item>
         <item>Gildfordas</item>
@@ -256,34 +256,34 @@
         <item>Hampstead</item>
         <item>Hanoveris</item>
         <item>Holivudas</item>
-        <item>Icelandic Commonwealth</item>
+        <item>Islandijos Tautos Sandrauga</item>
         <item>Ilinojus</item>
-        <item>Ionian League</item>
-        <item>Irish Free State</item>
+        <item>Jonijos lyga</item>
+        <item>Airijos laisvoji valstybė</item>
         <item>Stambulas</item>
         <item>Jeruzalė</item>
         <item>Kensington</item>
         <item>Charkivas</item>
-        <item>Khedivate of Egypt</item>
-        <item>Kingdom of Bavaria</item>
+        <item>Egipto kedivatas</item>
+        <item>Bavarijos karalystė</item>
         <item>Kroatijos karalystė</item>
         <item>Danija</item>
-        <item>Kingdom of Egypt</item>
-        <item>Kingdom of Hanover</item>
-        <item>Kingdom of Ireland</item>
+        <item>Egipto karalystė</item>
+        <item>Hanoverio karalystė</item>
+        <item>Airijos karalystė</item>
         <item>Lombardijos–Venecijos karalystė</item>
         <item>Juodkalnijos karalystė</item>
         <item>Neapolio karalystė</item>
         <item>Nortumbrija</item>
-        <item>Kingdom of Portugal</item>
+        <item>Portugalijos karalystė</item>
         <item>Rumunijos karalystė</item>
         <item>Sardinijos karalystė</item>
-        <item>Kingdom of Württemberg</item>
+        <item>Viurtembergo karalystė</item>
         <item>La Jolla</item>
         <item>Laarbeek</item>
         <item>Lakotų kalba</item>
         <item>Lozana</item>
-        <item>Levantine Arabic</item>
+        <item>Levanto arabų kalba</item>
         <item>Lisabona</item>
         <item>Litl Rokas</item>
         <item>Liverpulis</item>
@@ -291,7 +291,7 @@
         <item>Los Andželas</item>
         <item>Luiziana</item>
         <item>Madridas</item>
-        <item>Maghrebi Arabic</item>
+        <item>Magribo arabų kalba</item>
         <item>Meinas</item>
         <item>Kinų mandarinų kalba</item>
         <item>Manhatanas</item>
@@ -300,8 +300,8 @@
         <item>Masačusetsas</item>
         <item>Meksikas</item>
         <item>Vidurinieji Rytai</item>
-        <item>Middle French</item>
-        <item>Middle High German</item>
+        <item>vidurinė prancūzų kalba</item>
+        <item>vidurinė vokiečių aukštaičių kalba</item>
         <item>Milanas</item>
         <item>Mineapolis</item>
         <item>Minesota</item>
@@ -313,7 +313,7 @@
         <item>Mitilėnė</item>
         <item>Neapolis</item>
         <item>Nebraska</item>
-        <item>Neo-Latin</item>
+        <item>naujoji lotynų kalba</item>
         <item>Neuilly-sur-Seine</item>
         <item>Nevada</item>
         <item>Naujoji Anglija</item>
@@ -322,20 +322,20 @@
         <item>Naujasis Džersis</item>
         <item>Naujoji Meksika</item>
         <item>Niujorkas</item>
-        <item>New York dialect</item>
+        <item>Niujorko dialektas</item>
         <item>Nica</item>
-        <item>Nigerian Pidgin</item>
+        <item>Nigerijos pidžinas</item>
         <item>Šiaurės Afrika</item>
         <item>Šiaurės Karolina</item>
         <item>Nortamptonas</item>
         <item>Noridžas</item>
         <item>Nzema</item>
         <item>Ohajas</item>
-        <item>Old Chinese</item>
+        <item>senoji kinų kalba</item>
         <item>Senovės skandinavų kalba</item>
         <item>Oregonas</item>
         <item>Oksfordas</item>
-        <item>Pacific Northwest</item>
+        <item>Ramiojo vandenyno šiaurės vakarai</item>
         <item>Palo Altas</item>
         <item>Popiežiaus sritis</item>
         <item>Paryžius</item>
@@ -344,24 +344,24 @@
         <item>Lenkijos Liaudies Respublika</item>
         <item>Portlandas</item>
         <item>Princo Edvardo sala</item>
-        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Zalcburgo kunigaikštystė-arkivyskupystė</item>
         <item>Princeton</item>
         <item>Moldavijos kunigaikštystė</item>
         <item>Prūsija</item>
-        <item>Punic</item>
+        <item>pūnų kalba</item>
         <item>Putonghua</item>
-        <item>Republic of Egypt</item>
-        <item>Republic of Geneva</item>
+        <item>Egipto Respublika</item>
+        <item>Ženevos Respublika</item>
         <item>Genujos respublika</item>
         <item>Airija</item>
         <item>Venecijos respublika</item>
         <item>Romos imperija</item>
         <item>čigonų kalba</item>
-        <item>Romanian People\'s Republic</item>
+        <item>Rumunijos Liaudies Respublika</item>
         <item>Roma</item>
         <item>Rusijos Respublika</item>
-        <item>Russian Socialist Federative Soviet Republic</item>
-        <item>Russian standard language</item>
+        <item>Rusijos Socialistinė Federacinė Sovietų Respublika</item>
+        <item>bendrinė rusų kalba</item>
         <item>Sankt Peterburgas</item>
         <item>Samanidų imperija</item>
         <item>San Diegas</item>
@@ -370,10 +370,10 @@
         <item>škotų kalba</item>
         <item>Škotijos aukštumos</item>
         <item>Sietlas</item>
-        <item>Second Syrian Republic</item>
-        <item>Seljuk Empire</item>
+        <item>Antroji Sirijos Respublika</item>
+        <item>Seldžiukų imperija</item>
         <item>Serbų-kroatų kalba</item>
-        <item>Seventeen Provinces</item>
+        <item>Septyniolika provincijų</item>
         <item>slavų kalbos</item>
         <item>slovėnų kalba</item>
         <item>Jugoslavija</item>
@@ -382,12 +382,12 @@
         <item>Pietiniai Nyderlandai</item>
         <item>Ispanijos imperija</item>
         <item>Sent Luisas</item>
-        <item>Standard High German</item>
-        <item>State of Damascus</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>bendrinė vokiečių kalba</item>
+        <item>Damasko valstybė</item>
+        <item>Didžiojo Libano valstybė</item>
+        <item>Sirijos valstybė</item>
         <item>Stokholmas</item>
-        <item>Sultanate of Egypt</item>
+        <item>Egipto sultonatas</item>
         <item>Saseksas</item>
         <item>Sirų kalba</item>
         <item>Teksasas</item>
@@ -397,13 +397,13 @@
         <item>Trinidadas ir Tobagas</item>
         <item>Tuksonas</item>
         <item>Tus</item>
-        <item>Tuscan</item>
+        <item>toskaniečių kalba</item>
         <item>Tiubingenas</item>
         <item>Ukrainos Liaudies Respublika</item>
         <item>Ukrainos TSR</item>
         <item>Jungtinė Arabų Respublika</item>
-        <item>United Principalities of Moldavia and Wallachia</item>
-        <item>United Provinces of Central Italy</item>
+        <item>Jungtinės Moldavijos ir Valachijos kunigaikštystės</item>
+        <item>Centrinės Italijos jungtinės provincijos</item>
         <item>Vankuveris</item>
         <item>Venetų kalba</item>
         <item>Venecija</item>
@@ -411,36 +411,36 @@
         <item>Viena</item>
         <item>Veimaras</item>
         <item>Vakarų Vokietija</item>
-        <item>Western Han</item>
+        <item>Vakarų Han</item>
         <item>Viskonsinas</item>
-        <item>Xiang Chinese</item>
+        <item>siang kinų kalba</item>
         <item>Jorkšyras</item>
         <item>Džou dinastija</item>
         <item>Ciurichas</item>
         <item>aktyvistas</item>
         <item>admirolas</item>
-        <item>advertising person</item>
+        <item>reklamos specialistas</item>
         <item>lakūnas</item>
         <item>ambasadorius</item>
         <item>anarchistas</item>
         <item>animatorius</item>
         <item>antropologas</item>
-        <item>aphorist</item>
+        <item>aforistas</item>
         <item>Apologetas</item>
         <item>archeologas</item>
         <item>architektas</item>
         <item>architektas projektuotojas</item>
         <item>architektūros istorikas</item>
-        <item>architectural theoretician</item>
+        <item>architektūros teoretikas</item>
         <item>meno kolekcininkas</item>
         <item>meno kritikas</item>
         <item>meno istorikas</item>
-        <item>art theorist</item>
+        <item>meno teoretikas</item>
         <item>astrologas</item>
         <item>astronomas</item>
         <item>astrofizikas</item>
         <item>sportininkas</item>
-        <item>bandleader</item>
+        <item>orkestro vadovas</item>
         <item>bankininkas</item>
         <item>baristeris</item>
         <item>biochemikas</item>
@@ -448,7 +448,7 @@
         <item>knygų pardavėjas</item>
         <item>botanikas</item>
         <item>konsultacijų įmonė</item>
-        <item>business executive</item>
+        <item>verslo vadovas</item>
         <item>verslo vadybininkas</item>
         <item>kaligrafas</item>
         <item>karikaturistas</item>
@@ -456,22 +456,22 @@
         <item>chemikas</item>
         <item>generalinis direktorius</item>
         <item>choreografas</item>
-        <item>chronicler</item>
-        <item>church historian</item>
+        <item>metraštininkas</item>
+        <item>bažnyčios istorikas</item>
         <item>valstybės tarnautojas</item>
-        <item>classical composer</item>
+        <item>klasikinės muzikos kompozitorius</item>
         <item>klasikinis filologas</item>
-        <item>classical scholar</item>
-        <item>cleric</item>
-        <item>climate activist</item>
+        <item>antikos tyrinėtojas</item>
+        <item>dvasininkas</item>
+        <item>klimato aktyvistas</item>
         <item>kolekcininkas</item>
-        <item>collector of fairy tales</item>
+        <item>pasakų rinkėjas</item>
         <item>komikas</item>
         <item>dirigentas</item>
         <item>gamtosaugininkas</item>
         <item>korespondentas</item>
         <item>kostiumu dizaineris</item>
-        <item>crime fiction writer</item>
+        <item>detektyvų rašytojas</item>
         <item>kriminologas</item>
         <item>kritikas</item>
         <item>kultūrologas</item>
@@ -484,21 +484,21 @@
         <item>piešėjas</item>
         <item>ekologas</item>
         <item>ekonomikos istorikas</item>
-        <item>economic journalist</item>
+        <item>ekonomikos žurnalistas</item>
         <item>redaktorius</item>
         <item>auklėtojas</item>
-        <item>elegist</item>
+        <item>elegijų poetas</item>
         <item>aplinkosaugos aktyvistas</item>
         <item>epistemologas</item>
-        <item>etcher</item>
+        <item>ofortininkas</item>
         <item>etnologas</item>
         <item>etologas</item>
         <item>evangelistas</item>
-        <item>evolutionary biologist</item>
+        <item>evoliucijos biologas</item>
         <item>meno kuratorius</item>
-        <item>existential therapist</item>
-        <item>fabulist</item>
-        <item>fantasy author</item>
+        <item>egzistencinis terapeutas</item>
+        <item>pasakėčių autorius</item>
+        <item>fantastikos autorius</item>
         <item>feministė</item>
         <item>kino aktorius</item>
         <item>kino kritikas</item>
@@ -511,14 +511,14 @@
         <item>genetikas</item>
         <item>geografas</item>
         <item>geologas</item>
-        <item>geopolitical analyst</item>
-        <item>governess</item>
+        <item>geopolitikos analitikas</item>
+        <item>guvernantė</item>
         <item>dailininkas grafikas</item>
         <item>grafikos dizaineris</item>
         <item>gitaristas</item>
         <item>klavesinininkas</item>
         <item>religijos istorikas</item>
-        <item>historian of the modern period</item>
+        <item>naujųjų laikų istorikas</item>
         <item>žmogaus teisių gynėjas</item>
         <item>humoristas</item>
         <item>džiazo muzikantas</item>
@@ -529,15 +529,15 @@
         <item>literatūros istorikas</item>
         <item>litografas</item>
         <item>logikas</item>
-        <item>magazine writer</item>
+        <item>žurnalų autorius</item>
         <item>burtininkas</item>
         <item>vadybininkas</item>
         <item>manga kūrėjas</item>
         <item>medicinos rašytojas</item>
-        <item>medieval Italian</item>
-        <item>medieval Latin</item>
-        <item>medievalist</item>
-        <item>memoirist</item>
+        <item>viduramžių italų kalba</item>
+        <item>viduramžių lotynų kalba</item>
+        <item>medievistas</item>
+        <item>memuaristas</item>
         <item>pirklys</item>
         <item>karo istorikas</item>
         <item>kareivis</item>
@@ -554,15 +554,15 @@
         <item>muzikos teoretikas</item>
         <item>muzikologas</item>
         <item>mikologas</item>
-        <item>mystic</item>
-        <item>mythographer</item>
+        <item>mistikas</item>
+        <item>mitografas</item>
         <item>gamtininkas</item>
-        <item>naval officer</item>
-        <item>neuroscientist</item>
+        <item>karinio jūrų laivyno karininkas</item>
+        <item>neuromokslininkas</item>
         <item>branduolio fizikas</item>
         <item>okultistas</item>
         <item>operos dainininkas</item>
-        <item>opinion journalist</item>
+        <item>publicistas komentatorius</item>
         <item>oratorius</item>
         <item>vargonininkas</item>
         <item>orientalistas</item>
@@ -578,16 +578,16 @@
         <item>filologas</item>
         <item>mokslo filosofas</item>
         <item>fotožurnalistas</item>
-        <item>physician writer</item>
+        <item>gydytojas rašytojas</item>
         <item>fiziologas</item>
         <item>pianistas</item>
-        <item>picture book writer</item>
+        <item>paveikslėlių knygų autorius</item>
         <item>poetas teisininkas</item>
-        <item>polar explorer</item>
+        <item>poliarinis tyrinėtojas</item>
         <item>politinis aktyvistas</item>
         <item>politologas</item>
-        <item>political writer</item>
-        <item>postage stamp designer</item>
+        <item>politikos rašytojas</item>
+        <item>pašto ženklų dizaineris</item>
         <item>pamokslininkas</item>
         <item>vedėjas</item>
         <item>kunigas</item>
@@ -600,26 +600,26 @@
         <item>rabinas</item>
         <item>radijo laidų vedėjas</item>
         <item>muzikos prodiuseris</item>
-        <item>recording artist</item>
-        <item>religious studies scholar</item>
-        <item>renaissance Latin</item>
+        <item>įrašų atlikėjas</item>
+        <item>religijotyrininkas</item>
+        <item>Renesanso lotynų kalba</item>
         <item>reporteris</item>
         <item>tyrėjas</item>
         <item>sukilėlių kovotojas</item>
         <item>revoliucionierius</item>
         <item>jūreivis</item>
-        <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>literatūrinio salono šeimininkė</item>
+        <item>satyrinių romanų autorius</item>
         <item>scenografas</item>
         <item>eruditas</item>
         <item>mokyklos mokytojas</item>
         <item>mokslo žurnalistas</item>
         <item>skulptorius</item>
         <item>vidurinės mokyklos mokytojas</item>
-        <item>sex educator</item>
+        <item>lytinio švietimo specialistas</item>
         <item>dainininkas</item>
         <item>dainininkas ir dainų rašytojas</item>
-        <item>social critic</item>
+        <item>visuomenės kritikas</item>
         <item>socialinis mokslininkas</item>
         <item>socialinis darbuotojas</item>
         <item>programinės įrangos kūrėjas</item>
@@ -629,7 +629,7 @@
         <item>valstybės veikėjas</item>
         <item>statistikas</item>
         <item>Auditorius</item>
-        <item>strategist</item>
+        <item>strategas</item>
         <item>gatvės menininkas</item>
         <item>chirurgas</item>
         <item>televizijos aktorius</item>
@@ -642,12 +642,12 @@
         <item>fizikas teoretikas</item>
         <item>profsąjungos aktyvistas</item>
         <item>keliautojas</item>
-        <item>type designer</item>
+        <item>šriftų dizaineris</item>
         <item>ufologas</item>
         <item>miestų planuotojas</item>
         <item>smuikininkas</item>
         <item>vizualiųjų kūrinių autorius</item>
         <item>moterų teisių aktyvistas</item>
-        <item>world traveler</item>
+        <item>pasaulio keliautojas</item>
     </string-array>
 </resources>

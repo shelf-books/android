@@ -162,7 +162,7 @@
         <item>Aleksandria</item>
         <item>Amsterdam</item>
         <item>Język antylski</item>
-        <item>Appalachian English</item>
+        <item>angielski appalachijski</item>
         <item>język aramejski</item>
         <item>Arcyksięstwo Austriackie</item>
         <item>Arktyka</item>
@@ -177,7 +177,7 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlin</item>
-        <item>Bernese German</item>
+        <item>niemiecki berneński</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>biblijny hebrajski</item>
@@ -186,7 +186,7 @@
         <item>Ameryka Brytyjska</item>
         <item>Brooklyn</item>
         <item>Bruksela</item>
-        <item>Brussels Dutch</item>
+        <item>niderlandzki brukselski</item>
         <item>Bukareszt</item>
         <item>Budapeszt</item>
         <item>Buenos Aires</item>
@@ -201,7 +201,7 @@
         <item>Chińska Republika Rad</item>
         <item>Przedlitawia</item>
         <item>starożytne Ateny</item>
-        <item>Colonial Nigeria</item>
+        <item>Nigeria kolonialna</item>
         <item>Kolorado</item>
         <item>Królestwo Polskie</item>
         <item>Connecticut</item>
@@ -222,7 +222,7 @@
         <item>Saksonia-Weimar-Eisenach</item>
         <item>Księstwo Wirtembergii</item>
         <item>język wczesny nowoangielski</item>
-        <item>Early Modern Spanish</item>
+        <item>wczesny nowożytny hiszpański</item>
         <item>Niemiecka Republika Demokratyczna</item>
         <item>East Hampton</item>
         <item>Edynburg</item>
@@ -232,7 +232,7 @@
         <item>Europa</item>
         <item>Exeter</item>
         <item>Fante</item>
-        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Federacyjna Ludowa Republika Jugosławii</item>
         <item>Florencja</item>
         <item>Floryda</item>
         <item>Fort Worth</item>
@@ -258,7 +258,7 @@
         <item>Hollywood</item>
         <item>Wolna Wspólnota Islandzka</item>
         <item>Illinois</item>
-        <item>Ionian League</item>
+        <item>Związek Joński</item>
         <item>Wolne Państwo Irlandzkie</item>
         <item>Stambuł</item>
         <item>Jerozolima</item>
@@ -322,7 +322,7 @@
         <item>New Jersey</item>
         <item>Nowy Meksyk</item>
         <item>Nowy Jork</item>
-        <item>New York dialect</item>
+        <item>dialekt nowojorski</item>
         <item>Nicea</item>
         <item>Pidżyn nigeryjski</item>
         <item>Afryka Północna</item>
@@ -344,14 +344,14 @@
         <item>Polska Rzeczpospolita Ludowa</item>
         <item>Portland</item>
         <item>Wyspa Księcia Edwarda</item>
-        <item>Prince-Archbishopric of Salzburg</item>
+        <item>Arcybiskupie Księstwo Salzburga</item>
         <item>Princeton</item>
         <item>Hospodarstwo Mołdawskie</item>
         <item>Prusy</item>
         <item>język punicki</item>
         <item>Putonghua</item>
         <item>Republika Egiptu</item>
-        <item>Republic of Geneva</item>
+        <item>Republika Genewska</item>
         <item>Republika Genui</item>
         <item>Irlandia</item>
         <item>Republika Wenecka</item>
@@ -360,10 +360,10 @@
         <item>Rumuńska Republika Ludowa</item>
         <item>Rzym</item>
         <item>Republika Rosyjska</item>
-        <item>Russian Socialist Federative Soviet Republic</item>
-        <item>Russian standard language</item>
+        <item>Rosyjska Socjalistyczna Federacyjna Republika Radziecka</item>
+        <item>standardowy język rosyjski</item>
         <item>Petersburg</item>
-        <item>Samanid Empire</item>
+        <item>Imperium Samanidów</item>
         <item>San Diego</item>
         <item>San Francisco</item>
         <item>Santa Monica</item>
@@ -384,8 +384,8 @@
         <item>St. Louis</item>
         <item>język ogólnoniemiecki</item>
         <item>Okręg Damaszek</item>
-        <item>State of Greater Lebanon</item>
-        <item>State of Syria</item>
+        <item>Państwo Wielki Liban</item>
+        <item>Państwo Syryjskie</item>
         <item>Sztokholm</item>
         <item>Sułtanat Egiptu</item>
         <item>Sussex</item>
@@ -403,15 +403,15 @@
         <item>Ukraińska Socjalistyczna Republika Radziecka</item>
         <item>Zjednoczona Republika Arabska</item>
         <item>Zjednoczone Księstwa Mołdawii i Wołoszczyzny</item>
-        <item>United Provinces of Central Italy</item>
+        <item>Zjednoczone Prowincje Włoch Środkowych</item>
         <item>Vancouver</item>
         <item>język wenecki</item>
         <item>Wenecja</item>
         <item>Vermont</item>
         <item>Wiedeń</item>
         <item>Weimar</item>
-        <item>West Germany</item>
-        <item>Western Han</item>
+        <item>Niemcy Zachodnie</item>
+        <item>Zachodnia dynastia Han</item>
         <item>Wisconsin</item>
         <item>język xiang</item>
         <item>Yorkshire</item>
@@ -419,19 +419,19 @@
         <item>Zurych</item>
         <item>aktywista</item>
         <item>admirał</item>
-        <item>advertising person</item>
+        <item>specjalista od reklamy</item>
         <item>pilot statku powietrznego</item>
         <item>ambasador</item>
         <item>anarchista</item>
         <item>animator</item>
         <item>antropolog</item>
         <item>aforysta</item>
-        <item>apologist</item>
+        <item>apologeta</item>
         <item>archeolog</item>
         <item>architekt</item>
         <item>kreślarz w pracowni architektonicznej</item>
         <item>historyk architektury</item>
-        <item>architectural theoretician</item>
+        <item>teoretyk architektury</item>
         <item>kolekcjoner sztuki</item>
         <item>krytyk sztuki</item>
         <item>historyk sztuki</item>
@@ -454,24 +454,24 @@
         <item>karykaturzysta</item>
         <item>ceramik</item>
         <item>chemik</item>
-        <item>chief executive officer</item>
+        <item>dyrektor generalny</item>
         <item>choreograf</item>
         <item>kronikarz</item>
         <item>historyk Kościoła</item>
         <item>funkcjonariusz publiczny</item>
         <item>kompozytor muzyki poważnej</item>
         <item>filolog klasyczny</item>
-        <item>classical scholar</item>
+        <item>badacz antyku</item>
         <item>duchowny</item>
         <item>aktywista klimatyczny</item>
         <item>kolekcjoner</item>
         <item>zbieracz baśni</item>
         <item>komik</item>
         <item>dyrygent</item>
-        <item>conservationist</item>
+        <item>działacz ochrony przyrody</item>
         <item>korespondent</item>
         <item>kostiumograf</item>
-        <item>crime fiction writer</item>
+        <item>autor kryminałów</item>
         <item>kryminolog</item>
         <item>krytyk</item>
         <item>kulturoznawca</item>
@@ -484,7 +484,7 @@
         <item>rysownik</item>
         <item>ekolog</item>
         <item>historyk gospodarczy</item>
-        <item>economic journalist</item>
+        <item>dziennikarz ekonomiczny</item>
         <item>redaktor</item>
         <item>edukator</item>
         <item>elegik</item>
@@ -492,12 +492,12 @@
         <item>epistemolog</item>
         <item>akwaforcista</item>
         <item>etnolog</item>
-        <item>ethologist</item>
+        <item>etolog</item>
         <item>ewangelizator</item>
         <item>biolog ewolucyjny</item>
         <item>kurator sztuki</item>
-        <item>existential therapist</item>
-        <item>fabulist</item>
+        <item>terapeuta egzystencjalny</item>
+        <item>bajkopisarz</item>
         <item>autor fantastyki</item>
         <item>działacz praw kobiet</item>
         <item>aktor filmowy</item>
@@ -529,12 +529,12 @@
         <item>historyk literatury</item>
         <item>litograf</item>
         <item>logik</item>
-        <item>magazine writer</item>
+        <item>autor czasopism</item>
         <item>czarodziej</item>
         <item>menedżer</item>
         <item>mangaka</item>
-        <item>medical author</item>
-        <item>medieval Italian</item>
+        <item>autor medyczny</item>
+        <item>średniowieczny włoski</item>
         <item>średniowieczna łacina</item>
         <item>mediewista</item>
         <item>autor wspomnień</item>
@@ -562,7 +562,7 @@
         <item>fizyk jądrowy</item>
         <item>okultysta</item>
         <item>śpiewak operowy</item>
-        <item>opinion journalist</item>
+        <item>publicysta</item>
         <item>mówca</item>
         <item>organista</item>
         <item>orientalista</item>
@@ -576,12 +576,12 @@
         <item>farmaceuta</item>
         <item>filantrop</item>
         <item>filolog</item>
-        <item>philosopher of science</item>
+        <item>filozof nauki</item>
         <item>fotoreporter</item>
         <item>lekarz pisarz</item>
         <item>fizjolog</item>
         <item>pianista</item>
-        <item>picture book writer</item>
+        <item>autor książek obrazkowych</item>
         <item>poeta i prawnik</item>
         <item>polarnik</item>
         <item>działacz polityczny</item>
@@ -602,25 +602,25 @@
         <item>producent muzyczny</item>
         <item>muzyk studyjny</item>
         <item>religioznawca</item>
-        <item>renaissance Latin</item>
+        <item>łacina renesansowa</item>
         <item>reporter</item>
         <item>badacz</item>
         <item>bojownik ruchu oporu</item>
         <item>rewolucjonista</item>
         <item>marynarz</item>
         <item>właściciel salonu literackiego</item>
-        <item>satirical novelist</item>
+        <item>autor powieści satyrycznych</item>
         <item>scenograf</item>
         <item>uczony</item>
         <item>nauczyciel</item>
         <item>dziennikarz naukowy</item>
         <item>rzeźbiarz</item>
         <item>nauczyciel w szkole średniej</item>
-        <item>sex educator</item>
+        <item>edukator seksualny</item>
         <item>piosenkarz</item>
         <item>piosenkarz i autor piosenek</item>
         <item>komentator społeczny</item>
-        <item>social scientist</item>
+        <item>badacz nauk społecznych</item>
         <item>pracownik socjalny</item>
         <item>deweloper oprogramowania</item>
         <item>autor piosenek</item>
@@ -635,7 +635,7 @@
         <item>aktor telewizyjny</item>
         <item>reżyser telewizyjny</item>
         <item>prezenter telewizyjny</item>
-        <item>theatre designer</item>
+        <item>projektant teatralny</item>
         <item>reżyser teatralny</item>
         <item>manager teatralny</item>
         <item>teatrolog</item>

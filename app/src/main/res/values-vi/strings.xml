@@ -394,9 +394,9 @@
     <string name="free_books_header_value">Giá trị</string>
     <string name="free_books_languages">Ngôn ngữ</string>
     <string name="free_books_attribute">Thuộc tính</string>
-    <string name="free_books_form_help">{name} chèn một biến đã mã hóa URL, {+name} chèn nguyên dạng. Tìm kiếm hiểu {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} và {isbns}; mỗi quy tắc bổ sung tên của nó. Tìm kiếm có {isbn} sẽ thử lần lượt từng ISBN của sách và giữ lại mọi kết quả. Quy tắc áp dụng CSS, rồi đường dẫn JSON, rồi thuộc tính, rồi regex (nhóm đầu tiên); trang XML được phân tích dưới dạng XML. Các quy tắc tên size (byte) và format mô tả tệp, skip bỏ qua mục đó. Liên kết tương đối được tính theo trang trước.</string>
+    <string name="free_books_form_help">{name} chèn một biến đã mã hóa URL, {+name} chèn nguyên dạng. Tìm kiếm hiểu {query}, {title}, {author}, {surname}, {language}, {isbn} và nhiều biến khác; mỗi quy tắc bổ sung tên của nó. Liên kết tương đối được tính theo trang trước. Tệp có thể làm nhiều hơn: đăng nhập trước, giữ cookie, gửi biểu mẫu và JSON, dùng proxy.</string>
     <string name="free_books_test">Kiểm tra</string>
-    <string name="free_books_test_hint">Tìm kiếm, chạy mọi bước cho mục đầu tiên và mở tệp mà không tải xuống. Kiểm tra gỡ lỗi còn ghi lại header, các trang và mọi mục, rồi lưu nhật ký; giá trị header được ẩn, hãy kiểm tra các URL trước khi chia sẻ.</string>
+    <string name="free_books_test_hint">Tìm kiếm, chạy mọi bước cho mục đầu tiên và mở tệp mà không tải xuống.</string>
     <plurals name="free_books_imported">
         <item quantity="other">Đã nhập %1$d/%2$d nguồn</item>
     </plurals>
