@@ -6,6 +6,7 @@ package dev.tn3w.shelf.data
 import org.jsoup.Jsoup
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -107,6 +108,23 @@ class FormattingTest {
         assertEquals(1, block.styleOf("2").raised)
         assertTrue(block.styleOf("run").monospace)
         assertTrue(block.styleOf("caps").smallCaps)
+    }
+
+    @Test
+    fun onlyFixedWidthFontNamesAreMonospaced() {
+        fun isMonospaced(family: String) =
+            html("<p style=\"font-family:$family\">Mira left.</p>").single()
+                .styleOf("Mira").monospace
+        assertTrue(isMonospaced("DejaVu Sans Mono, monospace"))
+        assertFalse(isMonospaced("Noto Serif, serif, Monomakh Unicode"))
+    }
+
+    @Test
+    fun escapedSelectorsStayWhole() {
+        val css = ".box&gt;p { font-weight: bold }"
+        val blocks = html("<p>Mira left.</p><div class=\"box\"><p>Alone.</p></div>", css)
+        assertFalse(blocks[0].styleOf("Mira").bold)
+        assertTrue(blocks[1].styleOf("Alone").bold)
     }
 
     @Test

@@ -6,6 +6,7 @@ package dev.tn3w.shelf.data
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
+import org.jsoup.parser.Parser
 import org.jsoup.select.Evaluator
 import org.jsoup.select.Selector
 
@@ -93,7 +94,7 @@ private val CELL_TAGS = setOf("td", "th")
 private val ALIGNED_ELSEWHERE = setOf("img", "table", "hr")
 private val PARAGRAPH_BREAKS = setOf("always", "page", "left", "right", "recto", "verso")
 private val INITIAL = 1..3
-private val MONOSPACE = Regex("mono|courier|consolas")
+private val MONOSPACE = Regex("mono(space)?\\b|courier|consolas")
 private val IMAGE_NAME = Regex(
     "(image|img|picture|illustration)[\\s_-]*\\d*|\\S+\\.(jpe?g|png|gif|svg|webp)",
     RegexOption.IGNORE_CASE,
@@ -253,7 +254,9 @@ internal class StyleSheets(
         val rules = sources
             .filter { MEDIA.matches("@media ${it.attr("media").ifBlank { "all" }}") }
             .flatMap {
-                if (it.normalName() == "style") return@flatMap parsed(it.data(), path)
+                // XHTML may escape the > of selectors, which jsoup keeps as it is.
+                val css = Parser.unescapeEntities(it.data(), false)
+                if (it.normalName() == "style") return@flatMap parsed(css, path)
                 if (!it.attr("rel").equals("stylesheet", true)) return@flatMap emptyList()
                 file(resolve(path, it.attr("href")))
             }
