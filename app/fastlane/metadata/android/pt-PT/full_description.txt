@@ -1,15 +1,14 @@
 O Shelf é uma app de livros privada e offline. O catálogo inteiro fica no seu telemóvel, criado a partir do Open Library, da British Library e de bibliotecas nacionais. Sem conta, sem anúncios, sem rastreio.
 
 * Pesquisa tolerante a erros por títulos, autores, séries e ISBN, com filtros de género e ano
-* Digitalize a capa ou o código de barras de um livro para o encontrar
+* Digitalize uma capa, um código de barras ou uma estante inteira, ou encontre uma página impressa no e-book ou audiolivro
 * Estantes Quero ler, A ler e Lidos, objetivos diário e anual, sequências e um lembrete
 * Explore géneros, séries e autores, com recomendações feitas no seu telemóvel
 * Leia EPUB, Kindle, PDF, banda desenhada, ficheiros Word e mais, página a página ou em deslocamento contínuo
-* Ouça audiolivros ou qualquer livro em voz alta, com vozes que funcionam no seu telemóvel
-* Destaques, notas, classificações, críticas e listas próprias
-* Empreste livros e saiba sempre quem os tem
+* Ouça audiolivros acompanhando o texto ou qualquer livro em voz alta, com vozes que funcionam no seu telemóvel
+* Destaques, notas, classificações, listas e livros emprestados, com dicionário e tradução offline
+* Sincronize diretamente entre os seus dispositivos ou com o KOReader e importe do Goodreads e do StoryGraph
 * Estatísticas de leitura, um mapa de calor dos seus dias de leitura e um resumo do ano para partilhar
-* Importe do Goodreads e do StoryGraph
 * Catálogos em 33 línguas, a própria app em 38
 
-Um único interruptor desliga toda a rede. A sua biblioteca nunca sai do seu telemóvel.
+Um único interruptor desliga toda a rede. A sua biblioteca só sai do seu telemóvel se a sincronizar, partilhar ou guardar numa cópia de segurança.

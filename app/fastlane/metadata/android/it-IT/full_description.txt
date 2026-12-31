@@ -1,15 +1,14 @@
 Shelf è un’app privata per i libri che funziona offline. L’intero catalogo vive sul tuo telefono, costruito da Open Library, dalla British Library e dalle biblioteche nazionali. Nessun account, nessuna pubblicità, nessun tracciamento.
 
 * Ricerca tollerante agli errori per titoli, autori, serie e ISBN, con filtri per genere e anno
-* Scansiona la copertina o il codice a barre di un libro per trovarlo
+* Scansiona una copertina, un codice a barre o un intero scaffale, o trova una pagina stampata nell’ebook o nell’audiolibro
 * Scaffali Da leggere, In lettura e Letti, obiettivi giornaliero e annuale, serie di lettura e un promemoria
 * Esplora generi, saghe e autori, con consigli creati sul tuo telefono
 * Leggi EPUB, Kindle, PDF, fumetti, file Word e altro, pagina per pagina o a scorrimento continuo
-* Ascolta audiolibri o fatti leggere qualsiasi libro con voci che funzionano sul tuo telefono
-* Evidenziazioni, note, valutazioni, recensioni ed elenchi personali
-* Presta i libri e tieni traccia di chi li ha
+* Ascolta audiolibri seguendo il testo o fatti leggere qualsiasi libro con voci che funzionano sul tuo telefono
+* Evidenziazioni, note, valutazioni, elenchi e libri prestati, con dizionario e traduzione offline
+* Sincronizza direttamente tra i tuoi dispositivi o con KOReader e importa da Goodreads e StoryGraph
 * Statistiche di lettura, una mappa di calore dei tuoi giorni di lettura e un riepilogo annuale da condividere
-* Importa da Goodreads e StoryGraph
 * Cataloghi in 33 lingue, l’app stessa in 38
 
-Un solo interruttore spegne tutta la rete. La tua libreria non lascia mai il tuo telefono.
+Un solo interruttore spegne tutta la rete. La tua libreria lascia il telefono solo se la sincronizzi, la condividi o ne fai un backup.

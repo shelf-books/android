@@ -177,6 +177,14 @@ and move your library to a new phone.
 </details>
 
 <details>
+<summary><b>Can I sync my devices?</b></summary>
+
+Yes. Under Settings › Connect a device, scan or type the code of your other phone or
+computer. Books, progress and notes then go directly between them, encrypted and without
+an account, while Shelf is open. Audiobook files are not copied.
+</details>
+
+<details>
 <summary><b>Does it sync with KOReader?</b></summary>
 
 Yes. Sign in under Settings › Your data with the progress sync account you use in
