@@ -92,11 +92,12 @@ class SmokeTest : AppInstrumentation() {
         files.forEach { it.writeText("# ${it.nameWithoutExtension}\n\n$SENTENCE\n") }
         val uris = files.map { it.toUri() }
         check(library.importFiles(uris) { _, _ -> null }) { "books not imported" }
-        withTimeout(10.seconds) {
+        val books = withTimeout(10.seconds) {
             library.saved.first { saved -> saved.map { it.title }.containsAll(names) }
         }
         val broken = targetContext.cacheDir.resolve("photo.jpg").toUri()
         check(!library.importFiles(uris + broken) { _, _ -> null }) { "failure hidden" }
+        books.forEach { library.deleteBook(it.work) }
     }
 
     private fun importBook(): Int {
