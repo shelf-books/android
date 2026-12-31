@@ -5,7 +5,7 @@ package dev.tn3w.shelf.ui
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
+import androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
@@ -64,7 +64,7 @@ class LibraryViewModel(app: ShelfApp) : ShelfViewModel(app) {
     val words = library.words.asState()
     val highlights = library.highlights.asState()
 
-    fun importFile(uri: Uri) = app.openFile(uri)
+    fun importFiles(uris: List<Uri>) = app.openFiles(uris)
 
     fun renameList(from: String, to: String?) = detached { library.renameList(from, to) }
 
@@ -136,8 +136,8 @@ fun LibraryScreen(navigator: Navigator) {
             languageOf = { languagesByWork?.get(it.work).orEmpty() },
         ) { tagsByWork?.get(it).orEmpty() }
         ?.sorted(sort) { lastRead?.get(it) ?: 0 }
-    val picker = rememberLauncherForActivityResult(OpenDocument()) {
-        it?.let(viewModel::importFile)
+    val picker = rememberLauncherForActivityResult(OpenMultipleDocuments()) {
+        viewModel.importFiles(it)
     }
     val import = { picker.launch(arrayOf("*/*")) }
     val scan = rememberScan(R.string.scan, onScan = navigator::scan)

@@ -469,7 +469,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
             written.delete()
             return null
         }
-        val entries = saved.first()
+        val entries = state.first().entries
         val known = entries.firstOrNull { it.work == hashed }
         val metadata = readMetadata(written)
         val (title, author) = importedName(known, metadata, fileName, fallbackAuthor)
@@ -502,17 +502,33 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val files = runCatching { context.filesIn(folder.toUri()) }
             .getOrElse { return@withContext 0 }
         val groups = folderImports(files, state.first().watched)
-        val imported = groups.count { importGroup(it, find) != null }
+        val imported = groups.count { importGroup(it, find, context::audioFile) != null }
         val seen = groups.flatten().map(FolderFile::uri)
         libraryStore.change { it.copy(watched = it.watched + seen) }
         imported
     }
 
-    private suspend fun importGroup(group: List<FolderFile>, find: BookFinder): Int? {
+    suspend fun importFiles(uris: List<Uri>, find: BookFinder): Boolean =
+        withContext(Dispatchers.IO) {
+            // Sharing a folder makes chapters picked together one audiobook.
+            val files = uris.map { uri ->
+                val name = runCatching { context.displayName(uri) }.getOrDefault("")
+                FolderFile(uri.toString(), name, folder = "/")
+            }
+            val groups = folderImports(files, known = emptySet())
+            val imported = groups.filter { importGroup(it, find, ::keptAudio) != null }
+            imported.sumOf { it.size } == files.size
+        }
+
+    private suspend fun importGroup(
+        group: List<FolderFile>,
+        find: BookFinder,
+        audioFile: (Uri) -> AudioFile?,
+    ): Int? {
         val first = group.first()
         val audio = first.extension in AUDIO_EXTENSIONS
         if (!audio) return importFile(first.uri.toUri(), find)
-        val files = group.mapNotNull { context.audioFile(it.uri.toUri()) }
+        val files = group.mapNotNull { audioFile(it.uri.toUri()) }
         return if (files.isEmpty()) null else importAudio(files, find)
     }
 
@@ -547,7 +563,9 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     suspend fun importAudio(files: List<AudioFile>, find: BookFinder): Int {
         val title = titleOf(files)
         val author = authorOf(files)
-        val match = matchingBook(saved.first(), title, author)
+        // Unlike saved, this already has a book imported just before its audiobook.
+        val entries = state.first().entries.sortedByDescending(Saved::updated)
+        val match = matchingBook(entries, title, author)
         val book = match?.toBook() ?: find(title, author) ?: ownBook(title, author)
         if (match == null) place(book, Shelf.Reading)
         storeAudio(book.work, files)
