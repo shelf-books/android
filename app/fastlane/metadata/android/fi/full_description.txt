@@ -1,15 +1,14 @@
 Shelf on yksityinen offline-kirjasovellus. Koko luettelo on puhelimessasi, koottu Open Librarysta, British Librarysta ja kansalliskirjastoista. Ei tiliä, ei mainoksia, ei seurantaa.
 
 * Kirjoitusvirheitä sietävä haku nimille, kirjailijoille, sarjoille ja ISBN-tunnuksille, suodattimina lajityyppi ja vuosi
-* Skannaa kirjan kansi tai viivakoodi ja löydä kirja
+* Skannaa kansi, viivakoodi tai koko hylly tai etsi painettu sivu e-kirjasta tai äänikirjasta
 * Hyllyt Haluan lukea, Luen ja Luettu, päivä- ja vuositavoite, lukuputket ja muistutus
 * Tutustu lajityyppeihin, sarjoihin ja kirjailijoihin, suositukset lasketaan puhelimessa
 * Lue EPUB-, Kindle-, PDF-, sarjakuva-, Word- ja muita tiedostoja sivu kerrallaan tai yhtenä jatkuvana vierityksenä
-* Kuuntele äänikirjoja tai anna minkä tahansa kirjan lukea ääneen puhelimessa toimivilla äänillä
-* Korostukset, muistiinpanot, arviot, arvostelut ja omat listat
-* Lainaa kirjoja ja pidä kirjaa siitä, kenellä ne ovat
+* Kuuntele äänikirjoja ja seuraa tekstiä tai anna minkä tahansa kirjan lukea ääneen puhelimessa toimivilla äänillä
+* Korostukset, muistiinpanot, arviot, listat ja lainatut kirjat sekä sanakirja ja offline-käännös
+* Synkronoi suoraan laitteidesi välillä tai KOReaderin kanssa ja tuo kirjat Goodreadsista ja StoryGraphista
 * Lukutilastot, lukupäivien lämpökartta ja jaettava vuosikatsaus
-* Tuonti Goodreadsista ja StoryGraphista
 * Luettelot 33 kielellä, itse sovellus 38 kielellä
 
-Yksi kytkin katkaisee kaiken verkon. Kirjastosi ei koskaan poistu puhelimesta.
+Yksi kytkin katkaisee kaiken verkon. Kirjastosi poistuu puhelimesta vain, jos synkronoit, jaat tai varmuuskopioit sen.

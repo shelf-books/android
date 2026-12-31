@@ -1,0 +1,9 @@
+• Poveži uređaje i izravno sinkroniziraj knjige, napredak i bilješke
+• Knjige zadržavaju fontove, boje i izgled, a poveznice rade
+• Svi istaknuti dijelovi i bilješke na jednom mjestu
+• Kamerom pronađi tiskanu stranicu u e-knjizi ili zvučnoj knjizi
+• Skeniraj cijelu policu, uvezi više datoteka odjednom
+• Stripovi kao jedna duga traka
+• Prijedlozi što čitati dalje ili nijedan
+• Napredak u serijalima, poglavlja i brzina za svaku zvučnu knjigu
+• Aplikacija na bengalskom, veći katalog

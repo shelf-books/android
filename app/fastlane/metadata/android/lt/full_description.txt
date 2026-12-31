@@ -1,15 +1,14 @@
 Shelf – privati knygų programėlė, veikianti neprisijungus. Visas katalogas yra jūsų telefone, sudarytas iš „Open Library“, Britų bibliotekos ir nacionalinių bibliotekų duomenų. Be paskyros, be reklamų, be sekimo.
 
 * Rašybos klaidoms atlaidi paieška pagal pavadinimą, autorių, seriją ir ISBN, su žanro ir metų filtrais
-* Nuskaitykite viršelį ar brūkšninį kodą ir raskite knygą
+* Nuskaitykite viršelį, brūkšninį kodą ar visą lentyną arba raskite spausdintą puslapį el. ar garsinėje knygoje
 * Lentynos „Noriu perskaityti“, „Skaitoma“ ir „Perskaityta“, dienos ir metų tikslas, skaitymo serijos ir priminimas
 * Naršykite žanrus, serijas ir autorius su jūsų telefone parengtomis rekomendacijomis
 * Skaitykite EPUB, Kindle, PDF, komiksus, Word failus ir kt., puslapis po puslapio arba ištisai slinkdami
-* Klausykitės garsinių knygų arba leiskite bet kurią knygą perskaityti balsams, veikiantiems jūsų telefone
-* Paryškinimai, pastabos, įvertinimai, atsiliepimai ir savi sąrašai
-* Skolinkite knygas ir žinokite, kas jas turi
+* Klausykitės garsinių knygų sekdami tekstą arba leiskite bet kurią knygą perskaityti balsams, veikiantiems jūsų telefone
+* Paryškinimai, pastabos, įvertinimai, sąrašai ir paskolintos knygos, žodynas ir vertimas neprisijungus
+* Sinchronizuokite tiesiogiai tarp savo įrenginių ar su „KOReader“, importuokite iš „Goodreads“ ir „StoryGraph“
 * Skaitymo statistika, skaitymo dienų šilumos žemėlapis ir metų apžvalga, kuria galite pasidalyti
-* Importas iš „Goodreads“ ir „StoryGraph“
 * Katalogai 33 kalbomis, pati programėlė – 38
 
-Vienas jungiklis išjungia visą tinklą. Jūsų biblioteka niekada nepalieka telefono.
+Vienas jungiklis išjungia visą tinklą. Jūsų biblioteka palieka telefoną tik tada, kai ją sinchronizuojate, bendrinate ar kuriate atsarginę kopiją.

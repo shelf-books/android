@@ -47,11 +47,12 @@ Everything that comes from outside is untrusted:
 | Relays between devices | Reading along | They only pass on encrypted data, and see which devices talk, their addresses and how much they send |
 | Other apps | Misuse of what Shelf opens to them | Only opening and sharing files, and media playback, are open to them |
 
-The design keeps the attack surface small: only relays between devices are servers, no web
-view, no code loaded at runtime, and Android's sandbox around the whole app. Native code
-is built with stack protection, fortified functions and read-only relocations. CodeQL and
-Semgrep check every change. The libraries and the copy of libarchive are checked for known
-vulnerabilities every week.
+The design keeps the attack surface small: only relays between devices are servers, no code
+loaded at runtime, and Android's sandbox around the whole app. A web view draws only the
+pages of fixed-layout books, without scripts, internet or access to other files. Native
+code is built with stack protection, fortified functions and read-only relocations. CodeQL
+and Semgrep check every change. The libraries and the copy of libarchive are checked for
+known vulnerabilities every week.
 
 ## Verify a release
 

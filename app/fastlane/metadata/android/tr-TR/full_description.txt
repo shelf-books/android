@@ -1,15 +1,14 @@
 Shelf, çevrimdışı çalışan ve gizliliğini koruyan bir kitap uygulamasıdır. Open Library, British Library ve ulusal kütüphanelerin verilerinden oluşturulan kataloğun tamamı telefonunda durur. Hesap yok, reklam yok, izleme yok.
 
 * Kitap adı, yazar, seri ve ISBN için yazım hatalarını hoş gören arama, tür ve yıl filtreleriyle
-* Kitabı bulmak için kapağını veya barkodunu tara
+* Bir kapağı, barkodu veya bütün bir rafı tara ya da basılı bir sayfayı e-kitapta veya sesli kitapta bul
 * Okumak istiyorum, Okunuyor ve Bitirildi rafları, günlük ve yıllık hedef, okuma serileri ve hatırlatıcı
 * Türleri, serileri ve yazarları telefonunda hazırlanan önerilerle keşfet
 * EPUB, Kindle, PDF, çizgi roman, Word dosyaları ve daha fazlasını sayfa sayfa veya kesintisiz kaydırarak oku
-* Sesli kitap dinle veya telefonunda çalışan seslerle istediğin kitabı sesli okut
-* Vurgular, notlar, puanlar, incelemeler ve kendi listelerin
-* Kitaplarını ödünç ver ve kimde olduklarını takip et
+* Sesli kitapları metni izleyerek dinle veya telefonunda çalışan seslerle istediğin kitabı sesli okut
+* Vurgular, notlar, puanlar, listeler ve ödünç verilen kitaplar, sözlük ve çevrimdışı çeviriyle
+* Cihazların arasında veya KOReader ile doğrudan eşitle, Goodreads ve StoryGraph’tan içe aktar
 * Okuma istatistikleri, okuma günlerinin ısı haritası ve paylaşabileceğin bir yıl özeti
-* Goodreads ve StoryGraph’tan içe aktarma
 * 33 dilde katalog, 38 dilde uygulama
 
-Tek bir anahtar tüm ağ bağlantısını kapatır. Kitaplığın telefonundan asla çıkmaz.
+Tek bir anahtar tüm ağ bağlantısını kapatır. Kitaplığın telefonundan yalnızca eşitlersen, paylaşırsan veya yedeklersen çıkar.

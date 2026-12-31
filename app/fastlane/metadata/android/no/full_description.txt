@@ -1,15 +1,14 @@
 Shelf er en privat bokapp som virker uten nett. Hele katalogen ligger på telefonen din, bygd av data fra Open Library, British Library og nasjonalbiblioteker. Ingen konto, ingen reklame, ingen sporing.
 
 * Søk som tåler skrivefeil i titler, forfattere, serier og ISBN, med filtre for sjanger og år
-* Skann et omslag eller en strekkode for å finne boken
+* Skann et omslag, en strekkode eller en hel hylle, eller finn en trykt side i e-boken eller lydboken
 * Hyllene Vil lese, Leser og Lest, dagsmål og årsmål, leserekker og en påminnelse
 * Utforsk sjangre, serier og forfattere, med anbefalinger laget på telefonen din
 * Les EPUB, Kindle, PDF, tegneserier, Word-filer og mer, side for side eller med sammenhengende rulling
-* Lytt til lydbøker, eller få hvilken som helst bok lest høyt med stemmer som kjører på telefonen din
-* Markeringer, notater, vurderinger, anmeldelser og egne lister
-* Lån bort bøker og hold styr på hvem som har dem
+* Lytt til lydbøker og les med, eller få hvilken som helst bok lest høyt med stemmer som kjører på telefonen din
+* Markeringer, notater, vurderinger, lister og utlånte bøker, med ordbok og oversettelse uten nett
+* Synkroniser direkte mellom enhetene dine eller med KOReader, og importer fra Goodreads og StoryGraph
 * Lesestatistikk, et varmekart over lesedagene dine og en årsoppsummering å dele
-* Importer fra Goodreads og StoryGraph
 * Kataloger på 33 språk, selve appen på 38
 
-Én bryter slår av all nettverkstrafikk. Biblioteket ditt forlater aldri telefonen.
+Én bryter slår av all nettverkstrafikk. Biblioteket ditt forlater telefonen bare hvis du synkroniserer, deler eller sikkerhetskopierer det.

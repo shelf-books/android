@@ -1,15 +1,14 @@
 Shelf este o aplicație de cărți privată și offline. Întregul catalog se află pe telefonul tău, creat din datele Open Library, British Library și ale bibliotecilor naționale. Fără cont, fără reclame, fără urmărire.
 
 * Căutare tolerantă la greșeli după titlu, autor, serie și ISBN, cu filtre de gen și an
-* Scanează coperta sau codul de bare al unei cărți ca să o găsești
+* Scanează o copertă, un cod de bare sau un raft întreg ori găsește o pagină tipărită în e-book sau în cartea audio
 * Rafturile Vreau să citesc, Citesc și Terminate, obiectiv zilnic și anual, serii de lectură și un memento
 * Explorează genuri, serii și autori, cu recomandări create pe telefonul tău
 * Citește EPUB, Kindle, PDF, benzi desenate, fișiere Word și altele, pagină cu pagină sau prin derulare continuă
-* Ascultă cărți audio sau orice carte citită cu voce tare de voci care rulează pe telefonul tău
-* Evidențieri, notițe, evaluări, recenzii și liste proprii
-* Împrumută cărți și ține minte la cine sunt
+* Ascultă cărți audio urmărind textul sau orice carte citită cu voce tare de voci care rulează pe telefonul tău
+* Evidențieri, notițe, evaluări, liste și cărți împrumutate, cu dicționar și traducere offline
+* Sincronizează direct între dispozitivele tale sau cu KOReader și importă din Goodreads și StoryGraph
 * Statistici de lectură, o hartă termică a zilelor de lectură și un rezumat al anului de distribuit
-* Importă din Goodreads și StoryGraph
 * Cataloage în 33 de limbi, aplicația în 38
 
-Un singur comutator oprește toată rețeaua. Biblioteca ta nu părăsește niciodată telefonul.
+Un singur comutator oprește toată rețeaua. Biblioteca ta părăsește telefonul doar dacă o sincronizezi, o distribui sau îi faci o copie de rezervă.

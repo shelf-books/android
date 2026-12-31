@@ -1,0 +1,9 @@
+• Kösd össze eszközeidet: könyvek, haladás és jegyzetek szinkronja
+• A könyvek megőrzik betűiket, színeiket és elrendezésüket
+• Minden kiemelés és jegyzet egy helyen
+• Nyomtatott oldal keresése az e-könyvben vagy hangoskönyvben kamerával
+• Egész polc beolvasása, több fájl importálása egyszerre
+• Képregények egyetlen hosszú szalagként
+• Javaslatok a következő könyvre, vagy semmi
+• Haladás a sorozatokban, fejezetek és sebesség hangoskönyvenként
+• Bengáli felület, nagyobb katalógus

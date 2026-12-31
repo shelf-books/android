@@ -1,15 +1,14 @@
 Shelf é um app de livros privado e offline. O catálogo inteiro fica no seu celular, montado a partir do Open Library, da British Library e de bibliotecas nacionais. Sem conta, sem anúncios, sem rastreamento.
 
 * Busca tolerante a erros por títulos, autores, séries e ISBNs, com filtros de gênero e ano
-* Escaneie a capa ou o código de barras de um livro para encontrá-lo
+* Escaneie uma capa, um código de barras ou uma estante inteira, ou encontre uma página impressa no e-book ou audiolivro
 * Estantes Quero ler, Lendo e Lidos, metas diária e anual, sequências e um lembrete
 * Explore gêneros, séries e autores, com recomendações feitas no seu celular
 * Leia EPUB, Kindle, PDF, quadrinhos, arquivos do Word e mais, página por página ou em rolagem contínua
-* Ouça audiolivros ou qualquer livro em voz alta, com vozes que rodam no seu celular
-* Destaques, notas, avaliações, resenhas e listas próprias
-* Empreste livros e saiba sempre com quem estão
+* Ouça audiolivros acompanhando o texto ou qualquer livro em voz alta, com vozes que rodam no seu celular
+* Destaques, notas, avaliações, listas e livros emprestados, com dicionário e tradução offline
+* Sincronize diretamente entre seus dispositivos ou com o KOReader e importe do Goodreads e do StoryGraph
 * Estatísticas de leitura, um mapa de calor dos seus dias de leitura e uma retrospectiva do ano para compartilhar
-* Importe do Goodreads e do StoryGraph
 * Catálogos em 33 idiomas, o próprio app em 38
 
-Um único botão desliga toda a rede. Sua biblioteca nunca sai do seu celular.
+Um único botão desliga toda a rede. Sua biblioteca só sai do seu celular se você sincronizar, compartilhar ou fizer backup.

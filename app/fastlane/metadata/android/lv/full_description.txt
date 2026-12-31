@@ -1,15 +1,14 @@
 Shelf ir privāta bezsaistes grāmatu lietotne. Viss katalogs atrodas jūsu tālrunī, veidots no Open Library, Britu bibliotēkas un nacionālo bibliotēku datiem. Bez konta, bez reklāmām, bez izsekošanas.
 
 * Kļūdas pieļaujoša meklēšana pēc nosaukumiem, autoriem, sērijām un ISBN, ar žanra un gada filtriem
-* Noskenējiet grāmatas vāku vai svītrkodu, lai to atrastu
+* Noskenējiet vāku, svītrkodu vai veselu plauktu vai atrodiet drukātu lappusi e-grāmatā vai audiogrāmatā
 * Plaukti “Gribu izlasīt”, “Lasu” un “Izlasīta”, dienas un gada mērķis, lasīšanas sērijas un atgādinājums
 * Pētiet žanrus, sērijas un autorus ar ieteikumiem, kas veidoti jūsu tālrunī
 * Lasiet EPUB, Kindle, PDF, komiksus, Word failus un citus pa lappusei vai nepārtraukti ritinot
-* Klausieties audiogrāmatas vai ļaujiet nolasīt jebkuru grāmatu ar balsīm, kas darbojas jūsu tālrunī
-* Izcēlumi, piezīmes, vērtējumi, atsauksmes un savi saraksti
-* Aizdodiet grāmatas un sekojiet, pie kā tās ir
+* Klausieties audiogrāmatas un sekojiet tekstam vai ļaujiet nolasīt jebkuru grāmatu ar balsīm, kas darbojas jūsu tālrunī
+* Izcēlumi, piezīmes, vērtējumi, saraksti un aizdotās grāmatas, kā arī vārdnīca un bezsaistes tulkošana
+* Sinhronizējiet tieši starp savām ierīcēm vai ar KOReader un importējiet no Goodreads un StoryGraph
 * Lasīšanas statistika, lasīšanas dienu siltumkarte un kopīgojams gada kopsavilkums
-* Importējiet no Goodreads un StoryGraph
 * Katalogi 33 valodās, pati lietotne 38
 
-Viens slēdzis izslēdz visu tīklu. Jūsu bibliotēka nekad nepamet tālruni.
+Viens slēdzis izslēdz visu tīklu. Jūsu bibliotēka pamet tālruni tikai tad, ja to sinhronizējat, kopīgojat vai dublējat.
