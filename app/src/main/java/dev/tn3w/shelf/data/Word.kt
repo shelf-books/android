@@ -3,11 +3,11 @@
 
 package dev.tn3w.shelf.data
 
+import org.jsoup.nodes.Element
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.nio.charset.Charset
 import java.util.TreeMap
 
 private const val DIRECTORY_ENTRY = 128
@@ -20,11 +20,18 @@ private const val SECOND_TABLE = 0x200
 private const val PIECE_TABLE: Byte = 2
 private const val SINGLE_BYTE_TEXT = 1 shl 30
 private const val STYLE_PAGE = 512
-private const val PARAGRAPH_ENDS = "\r\u0007\u000C"
+private const val PARAGRAPH_FORMATS = 0x102
+private const val CHARACTER_FORMATS = 0xFA
+private const val TABLE_DEFINITION = 0xD608
+private const val IN_TABLE = 0x2416
+private const val ENDS_ROW = 0x2417
+private const val CELL_END = '\u0007'
+private const val PAGE_END = '\u000C'
 private val HEADING_STYLES = 1..9
-private val FIELD_CODE = Regex("\u0013[^\u0013-\u0015]*\u0014?")
-private val CONTROL_CHARACTERS = Regex("[\u0000-\u0008\u000E-\u001F]")
-private val WINDOWS_1252 = Charset.forName("windows-1252")
+private val ALIGNMENTS = listOf("left", "center", "right", "justify")
+
+// How many bytes follow a property, by the upper three bits of its code.
+private val OPERAND_SIZES = listOf(1, 1, 2, 4, 2, 2, 0, 3)
 
 private fun ByteArray.littleEndian() =
     ByteBuffer.wrap(this).order(ByteOrder.LITTLE_ENDIAN)
@@ -100,36 +107,141 @@ internal fun readWord(file: File): TextDocument {
     check(flags and ENCRYPTED == 0) { "password protected" }
     val tableName = if (flags and SECOND_TABLE != 0) "1Table" else "0Table"
     val table = compound.stream(tableName).littleEndian()
-    val styles = paragraphStyles(document, table)
-    return byHeadings(wordBlocks(pieces(document, table), styles))
+    val plain = WordParagraph(0, emptyList())
+    val paragraphs =
+        formats(document, table, PARAGRAPH_FORMATS, 13, plain, ::paragraphAt)
+    val runs = formats(document, table, CHARACTER_FORMATS, 1, "", ::charactersAt)
+    val body = WordReader(paragraphs, runs).read(pieces(document, table))
+    return byHeadings(htmlBlocks(body))
 }
 
-private fun wordBlocks(pieces: List<TextPiece>, styles: TreeMap<Int, Int>): List<Block> {
-    val blocks = mutableListOf<Block>()
-    val paragraph = StringBuilder()
-    for (piece in pieces) {
-        piece.text.forEachIndexed { index, character ->
-            if (character !in PARAGRAPH_ENDS) {
-                paragraph.append(character)
-                return@forEachIndexed
+private class WordParagraph(val style: Int, val properties: List<Pair<Int, Int>>) {
+    val css = properties.joinToString("") { (code, value) -> paragraphCss(code, value) }
+
+    fun has(code: Int) = properties.any { it.first == code && it.second != 0 }
+}
+
+private class WordReader(
+    private val paragraphs: TreeMap<Int, WordParagraph>,
+    private val runs: TreeMap<Int, String>,
+) {
+    private val body = Element("body")
+    private var block = Element("p")
+    private var row = Element("tr")
+    private val text = StringBuilder()
+    private var css = ""
+
+    // Fields hold a code, which is not shown, and then its result.
+    private val fields = ArrayDeque<Boolean>()
+
+    fun read(pieces: List<TextPiece>): Element {
+        for (piece in pieces) {
+            piece.text.forEachIndexed { index, character ->
+                add(character, piece.offset + index * piece.characterSize)
             }
-            val position = piece.offset + index * piece.characterSize
-            val style = styles.floorEntry(position)?.value
-            val level = style?.takeIf { it in HEADING_STYLES }?.coerceAtMost(6) ?: 0
-            blocks += Block(wordText(paragraph), level, centered = level > 0)
-            paragraph.clear()
+        }
+        endParagraph(null)
+        return body
+    }
+
+    private fun add(character: Char, position: Int) {
+        when (character) {
+            '\u0013' -> fields.addLast(true)
+
+            '\u0014' -> if (fields.removeLastOrNull() != null) fields.addLast(false)
+
+            '\u0015' -> fields.removeLastOrNull()
+
+            '\r', CELL_END, PAGE_END -> {
+                val paragraph = paragraphs.floorEntry(position)?.value
+                if (character == CELL_END) endCell(paragraph) else endLine(paragraph)
+                if (character ==
+                    PAGE_END
+                ) {
+                    block.attr("style", "page-break-before:always;")
+                }
+            }
+
+            else -> if (true !in fields) addShown(character, position)
         }
     }
-    blocks += Block(wordText(paragraph))
-    return blocks.filter { it.text.isNotEmpty() }
+
+    private fun addShown(character: Char, position: Int) {
+        val style = runs.floorEntry(position)?.value.orEmpty()
+        if (style != css) endRun()
+        css = style
+        when (character) {
+            '\u000B' -> {
+                endRun()
+                block.appendElement("br")
+            }
+
+            '\u001E' -> text.append('-')
+
+            '\t' -> text.append(' ')
+
+            else -> if (character >= ' ') text.append(character)
+        }
+    }
+
+    private fun endRun() {
+        if (text.isEmpty()) return
+        block.appendElement("span").attr("style", css).appendText(text.toString())
+        text.clear()
+    }
+
+    private fun endLine(paragraph: WordParagraph?) {
+        if (paragraph?.has(IN_TABLE) != true) return endParagraph(paragraph)
+        endRun()
+        block.appendElement("br")
+    }
+
+    private fun endParagraph(paragraph: WordParagraph?) {
+        endRun()
+        val level = paragraph?.style?.takeIf { it in HEADING_STYLES } ?: 0
+        block.tagName(headingTag(level))
+        block.attr("style", paragraph?.css.orEmpty() + block.attr("style"))
+        body.appendChild(block)
+        block = Element("p")
+    }
+
+    private fun endCell(paragraph: WordParagraph?) {
+        endRun()
+        if (paragraph?.has(ENDS_ROW) == true) {
+            body.appendElement("table").appendChild(row)
+            row = Element("tr")
+        } else {
+            row.appendElement("td").appendChild(block)
+        }
+        block = Element("p")
+    }
 }
 
-private fun wordText(paragraph: CharSequence) = paragraph.replace(FIELD_CODE, "")
-    .replace('\u000B', '\n')
-    .replace('\u001E', '-')
-    .replace('\t', ' ')
-    .replace(CONTROL_CHARACTERS, "")
-    .trim()
+private fun paragraphCss(code: Int, value: Int) = when (code) {
+    0x2403, 0x2461 -> ALIGNMENTS.getOrNull(value)?.let { "text-align:$it;" }.orEmpty()
+    0x840F, 0x845E -> "margin-left:${value / 20f}pt;"
+    0x8411, 0x8460 -> "text-indent:${value / 20f}pt;"
+    0xA413 -> "margin-top:${value / 20f}pt;"
+    0xA414 -> "margin-bottom:${value / 20f}pt;"
+    0x2407 -> if (value != 0) "page-break-before:always;" else ""
+    else -> ""
+}
+
+private fun characterCss(code: Int, value: Int): String {
+    // Bit 7 refers to the style of the paragraph, which is plain for these.
+    val isOn = value and 1 != 0
+    return when (code) {
+        0x0835 -> if (isOn) "font-weight:bold;" else ""
+        0x0836 -> if (isOn) "font-style:italic;" else ""
+        0x0837 -> if (isOn) "text-decoration:line-through;" else ""
+        0x083A -> if (isOn) "font-variant:small-caps;" else ""
+        0x083C -> if (isOn) "display:none;" else ""
+        0x2A3E -> if (value != 0) "text-decoration:underline;" else ""
+        0x2A48 -> listOf("", "super", "sub").getOrNull(value)?.let(::raisedCss).orEmpty()
+        0x4A43 -> "font-size:${value / 2f}pt;"
+        else -> ""
+    }
+}
 
 private fun pieces(document: ByteBuffer, table: ByteBuffer): List<TextPiece> {
     var start = document.getInt(0x1A2)
@@ -154,23 +266,53 @@ private fun pieces(document: ByteBuffer, table: ByteBuffer): List<TextPiece> {
     }
 }
 
-private fun paragraphStyles(document: ByteBuffer, table: ByteBuffer): TreeMap<Int, Int> {
-    val start = document.getInt(0x102)
-    val count = (document.getInt(0x106) - 4) / 8
-    val styles = TreeMap<Int, Int>()
+/** The formats of all paragraphs or characters by where in the file they start. */
+private fun <T> formats(
+    document: ByteBuffer,
+    table: ByteBuffer,
+    location: Int,
+    entrySize: Int,
+    plain: T,
+    read: (ByteBuffer, Int) -> T,
+): TreeMap<Int, T> {
+    val start = document.getInt(location)
+    val count = (document.getInt(location + 4) - 4) / 8
+    val formats = TreeMap<Int, T>()
     for (index in 0 until count) {
         val page = table.getInt(start + (count + 1 + index) * 4) * STYLE_PAGE
         val runs = document.byte(page + STYLE_PAGE - 1)
         for (run in 0 until runs) {
-            val offset = document.byte(page + (runs + 1) * 4 + run * 13) * 2
-            val properties = page + offset
-            val style = when {
-                offset == 0 -> 0
-                document.byte(properties) == 0 -> document.short(properties + 2)
-                else -> document.short(properties + 1)
-            }
-            styles[document.getInt(page + run * 4)] = style
+            val offset = document.byte(page + (runs + 1) * 4 + run * entrySize) * 2
+            val position = document.getInt(page + run * 4)
+            formats[position] = if (offset == 0) plain else read(document, page + offset)
         }
     }
-    return styles
+    return formats
+}
+
+private fun paragraphAt(document: ByteBuffer, start: Int): WordParagraph {
+    val isLong = document.byte(start) == 0
+    val from = if (isLong) start + 2 else start + 1
+    val size = if (isLong) document.byte(start + 1) * 2 else document.byte(start) * 2 - 1
+    val properties = properties(document, from + 2, from + size)
+    return WordParagraph(document.short(from), properties)
+}
+
+private fun charactersAt(document: ByteBuffer, start: Int) =
+    properties(document, start + 1, start + 1 + document.byte(start))
+        .joinToString("") { (code, value) -> characterCss(code, value) }
+
+private fun properties(document: ByteBuffer, start: Int, end: Int) = buildList {
+    var at = start
+    while (at + 2 < end) {
+        val code = document.short(at)
+        at += 2
+        val size = OPERAND_SIZES[code ushr 13]
+        add(code to if (size == 2) document.getShort(at).toInt() else document.byte(at))
+        at += when {
+            size > 0 -> size
+            code == TABLE_DEFINITION -> document.short(at) + 1
+            else -> document.byte(at) + 1
+        }
+    }
 }

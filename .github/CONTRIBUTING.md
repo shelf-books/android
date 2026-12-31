@@ -96,6 +96,7 @@ And next to it:
 |---|---|
 | The reader | `ui/ReaderScreen.kt` and the other `ui/Reader*.kt` |
 | A file format | `openDocument` in `data/Documents.kt` |
+| Text formatting, styles of books | `data/Html.kt`, which every text format goes through |
 | Shelves, progress, settings | `data/Library.kt`, `data/Saved.kt`, `data/Settings.kt`, `data/Stores.kt` |
 | Backups and sync | `data/Backup.kt` |
 | Sync with other devices | `sync/DeviceEngine.kt`, `data/LibrarySync.kt`, `data/DeviceSync.kt` |

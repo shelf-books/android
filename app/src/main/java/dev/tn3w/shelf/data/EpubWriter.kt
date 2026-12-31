@@ -75,6 +75,30 @@ private fun imageType(bytes: ByteArray): Pair<String, String>? {
     return IMAGE_TYPES.entries.firstOrNull { head.startsWith(it.key) }?.value
 }
 
+private fun cssOf(span: Span) = buildString {
+    val lines = listOfNotNull(
+        "underline".takeIf { span.underline }, "line-through".takeIf { span.strike },
+    )
+    if (lines.isNotEmpty()) append("text-decoration:${lines.joinToString(" ")};")
+    if (span.smallCaps) append("font-variant:small-caps;")
+    if (span.monospace) append("font-family:monospace;")
+    if (span.raised != 0) {
+        append("vertical-align:${if (span.raised > 0) "super" else "sub"};")
+    }
+    if (span.scale != 1f) append("font-size:${span.scale}em;")
+}
+
+private fun cssOf(block: Block) = buildString {
+    val style = block.style
+    block.align?.let { append("text-align:${it.name.lowercase()};") }
+    val indent = style.indent ?: if (block.align == null) null else 0f
+    indent?.let { append("text-indent:${it / style.scale}em;") }
+    if (style.scale != 1f) append("font-size:${style.scale}em;")
+    if (style.margin != 0f) append("margin-left:${style.margin / style.scale}em;")
+    if (style.gap != 0f) append("margin-top:${style.gap / style.scale}em;")
+    if (style.opensPage) append("page-break-before:always;")
+}
+
 fun writeEpub(book: VoicedBook, output: OutputStream) =
     ZipOutputStream(output).use { EpubWriter(book, it).write() }
 
@@ -167,7 +191,7 @@ $body
     ): String {
         block.image?.let { return imageMarkup(it) }
         val tag = if (block.heading > 0) "h${block.heading.coerceAtMost(6)}" else "p"
-        val style = if (block.centered) " class=\"centered\"" else ""
+        val style = " style=\"${cssOf(block)}\""
         val ends = start + block.text.length
         val inside = lines.filter { it.line.offset in start until ends }
         val content = StringBuilder()
@@ -197,6 +221,8 @@ $body
         return cuts.zipWithNext().joinToString("") { (start, end) ->
             val spans = block.spans.filter { it.start <= start && end <= it.end }
             var text = escaped(block.text.substring(start, end)).replace("\n", "<br/>")
+            val css = spans.joinToString("", transform = ::cssOf)
+            if (css.isNotEmpty()) text = "<span style=\"$css\">$text</span>"
             if (spans.any(Span::italic)) text = "<i>$text</i>"
             if (spans.any(Span::bold)) text = "<b>$text</b>"
             val note = block.notes.firstOrNull { it.start <= start && end <= it.end }

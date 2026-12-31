@@ -20,6 +20,7 @@ private const val EXTH_KF8_HEADER = 121
 private const val EXTH_LANGUAGE = 524
 private const val EXTH_TITLE = 503
 private val EMBED = Regex("kindle:embed:([0-9A-Va-v]{4})")
+private val FLOW = Regex("kindle:flow:([0-9A-Va-v]{4})")
 private val FILE_START = Regex("(?=<html[\\s>])", RegexOption.IGNORE_CASE)
 private val PAGE_BREAK = Regex("<mbp:pagebreak", RegexOption.IGNORE_CASE)
 private val TOC_REFERENCE =
@@ -140,23 +141,27 @@ private fun readMobi(database: PalmDatabase): TextDocument {
     val text = text(database, start, header)
     val images = MobiImages(database, first.firstImage)
     if (header.version < 8) return assemble(mobiParts(text, header.charset), images)
-    val parts = flow(database, start, header, text).split(FILE_START)
+    val flows = flows(database, start, header, text)
+    val sheets = StyleSheets({ _, link -> link }) { link ->
+        FLOW.find(link)?.let { flows.getOrNull(it.groupValues[1].toInt(32)) }
+    }
+    val parts = flows.first().split(FILE_START)
         .filter { it.isNotBlank() }
-        .flatMap { headingParts(mobiBlocks(it)) }
+        .flatMap { headingParts(mobiBlocks(it, sheets)) }
     return assemble(parts, images)
 }
 
 private fun palmText(text: String) =
     if (text.trimStart().startsWith("<html", ignoreCase = true)) {
-        byHeadings(htmlBlocks(Jsoup.parse(text).body()) { null })
+        byHeadings(htmlBlocks(Jsoup.parse(text).body()))
     } else {
         textDocument(text)
     }
 
-private fun mobiBlocks(html: String): List<Block> {
+private fun mobiBlocks(html: String, sheets: StyleSheets = StyleSheets()): List<Block> {
     val body = Jsoup.parse(html).body()
     body.select("img[recindex]").forEach { it.attr("src", it.attr("recindex")) }
-    return htmlBlocks(body, ::resourceIndex)
+    return htmlBlocks(body, sheets, imagePath = ::resourceIndex)
 }
 
 private fun mobiParts(
@@ -192,7 +197,8 @@ private fun tableOfContents(raw: String): List<Pair<Int, String?>> {
     return links.toList() + (start to null)
 }
 
-private fun flow(
+/** The text comes first, then the style sheets and drawings it links to. */
+private fun flows(
     database: PalmDatabase,
     start: Int,
     header: MobiHeader,
@@ -200,8 +206,11 @@ private fun flow(
 ) = runCatching {
     val table = ByteBuffer.wrap(database.record(start + header.fdst))
     check(String(table.array(), 0, 4, Charsets.ISO_8859_1) == "FDST")
-    String(text, table.getInt(12), table.getInt(16) - table.getInt(12), header.charset)
-}.getOrElse { String(text, header.charset) }
+    List(table.getInt(8)) {
+        val from = table.getInt(12 + it * 8)
+        String(text, from, table.getInt(16 + it * 8) - from, header.charset)
+    }.also { check(it.isNotEmpty()) }
+}.getOrElse { listOf(String(text, header.charset)) }
 
 private fun text(database: PalmDatabase, start: Int, header: MobiHeader): ByteArray {
     val decode: (ByteArray) -> ByteArray = when (header.compression) {

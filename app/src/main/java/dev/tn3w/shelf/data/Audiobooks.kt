@@ -166,8 +166,6 @@ fun matchingBook(books: List<Saved>, title: String, author: String): Saved? {
         .maxWithOrNull(compareBy({ sharesAuthor(it) }, { it.title.length }))
 }
 
-private val WINDOWS_1252 = charset("windows-1252")
-
 fun repairedText(text: String): String {
     val encoder = WINDOWS_1252.newEncoder()
     if (text.all { it.code < 0x80 } || !encoder.canEncode(text)) return text
