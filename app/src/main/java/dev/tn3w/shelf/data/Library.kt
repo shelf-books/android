@@ -502,17 +502,33 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         val files = runCatching { context.filesIn(folder.toUri()) }
             .getOrElse { return@withContext 0 }
         val groups = folderImports(files, state.first().watched)
-        val imported = groups.count { importGroup(it, find) != null }
+        val imported = groups.count { importGroup(it, find, context::audioFile) != null }
         val seen = groups.flatten().map(FolderFile::uri)
         libraryStore.change { it.copy(watched = it.watched + seen) }
         imported
     }
 
-    private suspend fun importGroup(group: List<FolderFile>, find: BookFinder): Int? {
+    suspend fun importFiles(uris: List<Uri>, find: BookFinder): Boolean =
+        withContext(Dispatchers.IO) {
+            // Sharing a folder makes chapters picked together one audiobook.
+            val files = uris.map { uri ->
+                val name = runCatching { context.displayName(uri) }.getOrDefault("")
+                FolderFile(uri.toString(), name, folder = "/")
+            }
+            val groups = folderImports(files, known = emptySet())
+            val imported = groups.filter { importGroup(it, find, ::keptAudio) != null }
+            imported.sumOf { it.size } == files.size
+        }
+
+    private suspend fun importGroup(
+        group: List<FolderFile>,
+        find: BookFinder,
+        audioFile: (Uri) -> AudioFile?,
+    ): Int? {
         val first = group.first()
         val audio = first.extension in AUDIO_EXTENSIONS
         if (!audio) return importFile(first.uri.toUri(), find)
-        val files = group.mapNotNull { context.audioFile(it.uri.toUri()) }
+        val files = group.mapNotNull { audioFile(it.uri.toUri()) }
         return if (files.isEmpty()) null else importAudio(files, find)
     }
 

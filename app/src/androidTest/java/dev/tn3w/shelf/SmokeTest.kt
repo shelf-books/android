@@ -67,6 +67,7 @@ class SmokeTest : AppInstrumentation() {
     private fun checkAll() {
         val activity = launch()
         recoverFromDamage()
+        importSeveralBooks()
         val work = importBook()
         app.open(work)
         awaitText(SENTENCE)
@@ -81,6 +82,18 @@ class SmokeTest : AppInstrumentation() {
         click(label(R.string.start_empty))
         click(label(R.string.start_empty_sure))
         awaitNode(label(R.string.home))
+    }
+
+    private fun importSeveralBooks() = runBlocking {
+        val names = listOf("First Harbour", "Second Harbour")
+        val files = names.map { targetContext.cacheDir.resolve("$it.md") }
+        files.forEach { it.writeText("# ${it.nameWithoutExtension}\n\n$SENTENCE\n") }
+        val uris = files.map { it.toUri() }
+        check(library.importFiles(uris) { _, _ -> null }) { "books not imported" }
+        val titles = library.saved.first().map { it.title }
+        check(titles.containsAll(names)) { "books missing: $titles" }
+        val broken = targetContext.cacheDir.resolve("photo.jpg").toUri()
+        check(!library.importFiles(uris + broken) { _, _ -> null }) { "failure hidden" }
     }
 
     private fun importBook(): Int {

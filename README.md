@@ -162,6 +162,13 @@ Shelf needs Android 8 or newer.
 </details>
 
 <details>
+<summary><b>Can I add many books at once?</b></summary>
+
+Yes. Pick several files when you import in the Library, or choose a watched folder under
+Settings › Your data. Books you put there join your library when you open Shelf.
+</details>
+
+<details>
 <summary><b>Can I back up my library?</b></summary>
 
 Yes. Shelf can save a daily backup to a folder you choose, for example a Syncthing

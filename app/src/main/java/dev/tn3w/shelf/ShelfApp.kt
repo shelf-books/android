@@ -360,6 +360,16 @@ class ShelfApp :
         open(content?.let { library.importFile(it, ::findInCatalogue) })
     }
 
+    fun openFiles(uris: List<Uri>) {
+        if (uris.size < 2) return uris.forEach(::openFile)
+        transfer {
+            library.awaitReadable()
+            books.filterNotNull().first()
+            val isComplete = library.importFiles(uris, ::findInCatalogue)
+            show(if (isComplete) R.string.csv_imported else R.string.unsupported_file)
+        }
+    }
+
     suspend fun findInCatalogue(title: String, author: String): Book? {
         val books = books.value ?: return null
         val answer = withTimeoutOrNull(ANSWER_MILLIS) {
