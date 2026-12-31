@@ -202,6 +202,8 @@
     <string name="not_for_me">Pole minu jaoks</string>
     <string name="show_again">Näita uuesti</string>
     <string name="unhide_all">Näita kõiki uuesti</string>
+    <string name="suggest_books">Soovita raamatuid</string>
+    <string name="suggest_books_hint">Näitab vaadet Avasta, soovitusi ja sarnaseid raamatuid. Lülita välja, et näha ainult oma raamatukogu. Otsing leiab endiselt kõik raamatud.</string>
     <string name="hidden_books">Peidetud raamatud</string>
     <string name="hidden_books_hint">Raamatud, mille märkisid Pole minu jaoks, ei ilmu soovitustes, žanrites ega sarnastes raamatutes. Otsing leiab need endiselt.</string>
     <string name="review_hidden">Vaata peidetud raamatuid</string>

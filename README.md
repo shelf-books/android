@@ -40,7 +40,7 @@ No account, no ads, no tracking · <a href="https://app.shlf.bid">app.shlf.bid</
 - 📖 **Read**: ebooks, PDFs and comics, with highlights and notes
 - 🎧 **Listen**: audiobooks, or any ebook read aloud
 - 🔎 **Find**: search that forgives typos, or scan a cover
-- ✨ **Discover**: recommendations worked out on your phone
+- ✨ **Discover**: recommendations worked out on your phone, or only your own library
 - 🔥 **Keep going**: goals, streaks and a yearly recap
 - ↪️ **Switch**: import your Goodreads library
 

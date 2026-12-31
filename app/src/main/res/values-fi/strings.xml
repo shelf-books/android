@@ -202,6 +202,8 @@
     <string name="not_for_me">Ei minulle</string>
     <string name="show_again">Näytä uudelleen</string>
     <string name="unhide_all">Näytä kaikki uudelleen</string>
+    <string name="suggest_books">Ehdota kirjoja</string>
+    <string name="suggest_books_hint">Näyttää Tutki-välilehden, suositukset ja samankaltaiset kirjat. Poista käytöstä, niin näet vain oman kirjastosi. Haku löytää yhä kaikki kirjat.</string>
     <string name="hidden_books">Piilotetut kirjat</string>
     <string name="hidden_books_hint">Ei minulle -merkityt kirjat eivät näy suosituksissa, lajityypeissä tai samankaltaisissa kirjoissa. Haku löytää ne yhä.</string>
     <string name="review_hidden">Tarkastele piilotettuja kirjoja</string>

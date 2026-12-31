@@ -202,6 +202,8 @@
     <string name="not_for_me">Inte för mig</string>
     <string name="show_again">Visa igen</string>
     <string name="unhide_all">Visa alla igen</string>
+    <string name="suggest_books">Föreslå böcker</string>
+    <string name="suggest_books_hint">Visar Utforska, rekommendationer och liknande böcker. Stäng av för att bara se ditt eget bibliotek. Sökningen hittar fortfarande alla böcker.</string>
     <string name="hidden_books">Dolda böcker</string>
     <string name="hidden_books_hint">Böcker som markerats som Inte för mig visas inte i rekommendationer, genrer och liknande böcker. Sökningen hittar dem fortfarande.</string>
     <string name="review_hidden">Visa dolda böcker</string>

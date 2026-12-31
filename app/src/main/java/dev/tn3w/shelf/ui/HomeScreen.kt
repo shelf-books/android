@@ -85,7 +85,10 @@ fun HomeScreen(navigator: Navigator) {
     val habit by viewModel.habit.collectAsStateWithLifecycle()
     val settings = loadedSettings() ?: Settings()
     val scope = rememberCoroutineScope()
-    val computed by viewModel.rows.collectAsStateWithLifecycle()
+    val suggestions = settings.suggestions
+    // Collecting the rows computes them and may ask the online catalogue.
+    val computed =
+        if (suggestions) viewModel.rows.collectAsStateWithLifecycle().value else null
     val cached by viewModel.cached.collectAsStateWithLifecycle()
     val online = settings.onlineCatalogue
     val rows = computed ?: cached?.takeUnless { online }
@@ -132,6 +135,15 @@ fun HomeScreen(navigator: Navigator) {
                     onMore = { navigator.library(Shelf.Want) }, curated = false,
                 )
             }
+        }
+        if (!suggestions) {
+            if (saved?.isEmpty() == true) {
+                item {
+                    val text = stringResource(R.string.library_empty)
+                    EmptyState(Icons.Rounded.CollectionsBookmark, text)
+                }
+            }
+            return@LazyColumn
         }
         if (missing == true) {
             item { NoCatalogue { navigator.settings(SettingsPage.Catalogue) } }

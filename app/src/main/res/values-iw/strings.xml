@@ -224,6 +224,8 @@
     <string name="not_for_me">לא בשבילי</string>
     <string name="show_again">להציג שוב</string>
     <string name="unhide_all">להציג את כולם שוב</string>
+    <string name="suggest_books">הצעת ספרים</string>
+    <string name="suggest_books_hint">מציג את „גילוי”, המלצות וספרים דומים. כשזה כבוי רואים רק את הספרייה שלך. החיפוש עדיין מוצא את כל הספרים.</string>
     <string name="hidden_books">ספרים מוסתרים</string>
     <string name="hidden_books_hint">ספרים שסומנו כ„לא בשבילי” לא מופיעים בהמלצות, בז׳אנרים ובספרים דומים. החיפוש עדיין מוצא אותם.</string>
     <string name="review_hidden">סקירת הספרים המוסתרים</string>

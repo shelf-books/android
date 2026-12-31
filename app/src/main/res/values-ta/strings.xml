@@ -214,6 +214,8 @@
     <string name="not_for_me">எனக்கு வேண்டாம்</string>
     <string name="show_again">மீண்டும் காட்டு</string>
     <string name="unhide_all">அனைத்தையும் மீண்டும் காட்டு</string>
+    <string name="suggest_books">புத்தகங்களைப் பரிந்துரை</string>
+    <string name="suggest_books_hint">ஆராய், பரிந்துரைகள் மற்றும் ஒத்த புத்தகங்களைக் காட்டும். உங்கள் நூலகத்தை மட்டும் காண அணைக்கவும். தேடலில் எல்லாப் புத்தகங்களும் இன்னும் கிடைக்கும்.</string>
     <string name="hidden_books">மறைத்த புத்தகங்கள்</string>
     <string name="hidden_books_hint">எனக்கல்ல எனக் குறித்த புத்தகங்கள் பரிந்துரைகள், வகைகள் மற்றும் ஒத்த புத்தகங்களில் தோன்றாது. தேடலில் அவை இன்னும் கிடைக்கும்.</string>
     <string name="review_hidden">மறைத்த புத்தகங்களைப் பார்</string>

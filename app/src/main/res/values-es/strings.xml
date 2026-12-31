@@ -210,6 +210,8 @@
     <string name="not_for_me">No es para mí</string>
     <string name="show_again">Volver a mostrar</string>
     <string name="unhide_all">Volver a mostrar todos</string>
+    <string name="suggest_books">Sugerir libros</string>
+    <string name="suggest_books_hint">Muestra Explorar, recomendaciones y libros similares. Desactívalo para ver solo tu biblioteca. La búsqueda sigue encontrando todos los libros.</string>
     <string name="hidden_books">Libros ocultos</string>
     <string name="hidden_books_hint">Los libros marcados como No es para mí no aparecen en recomendaciones, géneros ni libros similares. La búsqueda los sigue encontrando.</string>
     <string name="review_hidden">Revisar libros ocultos</string>

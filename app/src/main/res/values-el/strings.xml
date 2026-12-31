@@ -215,6 +215,8 @@
     <string name="not_for_me">Δεν είναι για μένα</string>
     <string name="show_again">Εμφάνιση ξανά</string>
     <string name="unhide_all">Εμφάνιση όλων ξανά</string>
+    <string name="suggest_books">Προτάσεις βιβλίων</string>
+    <string name="suggest_books_hint">Εμφανίζει την Εξερεύνηση, προτάσεις και παρόμοια βιβλία. Απενεργοποιήστε το για να βλέπετε μόνο τη δική σας βιβλιοθήκη. Η αναζήτηση βρίσκει ακόμη όλα τα βιβλία.</string>
     <string name="hidden_books">Κρυφά βιβλία</string>
     <string name="hidden_books_hint">Τα βιβλία με την ένδειξη Δεν είναι για μένα μένουν εκτός προτάσεων, ειδών και παρόμοιων βιβλίων. Η αναζήτηση τα βρίσκει ακόμη.</string>
     <string name="review_hidden">Έλεγχος κρυφών βιβλίων</string>

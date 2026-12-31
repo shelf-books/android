@@ -206,6 +206,8 @@
     <string name="not_for_me">Không hợp với tôi</string>
     <string name="show_again">Hiện lại</string>
     <string name="unhide_all">Hiện lại tất cả</string>
+    <string name="suggest_books">Gợi ý sách</string>
+    <string name="suggest_books_hint">Hiển thị Khám phá, đề xuất và sách tương tự. Tắt để chỉ xem thư viện của bạn. Tìm kiếm vẫn tìm thấy mọi cuốn sách.</string>
     <string name="hidden_books">Sách đã ẩn</string>
     <string name="hidden_books_hint">Sách được đánh dấu Không hợp với tôi sẽ không xuất hiện trong đề xuất, thể loại và sách tương tự. Bạn vẫn có thể tìm thấy chúng khi tìm kiếm.</string>
     <string name="review_hidden">Xem lại sách đã ẩn</string>

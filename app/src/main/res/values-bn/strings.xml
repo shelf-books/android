@@ -214,6 +214,8 @@
     <string name="not_for_me">আমার জন্য নয়</string>
     <string name="show_again">আবার দেখান</string>
     <string name="unhide_all">সব আবার দেখান</string>
+    <string name="suggest_books">বইয়ের পরামর্শ</string>
+    <string name="suggest_books_hint">“ঘুরে দেখুন”, সুপারিশ ও একই রকম বই দেখায়। শুধু নিজের লাইব্রেরি দেখতে বন্ধ করুন। অনুসন্ধানে তবু সব বই পাওয়া যায়।</string>
     <string name="hidden_books">লুকানো বই</string>
     <string name="hidden_books_hint">“আমার জন্য নয়” চিহ্নিত বই সুপারিশ, ঘরানা ও একই রকম বইয়ে আসে না। অনুসন্ধানে তবু পাওয়া যায়।</string>
     <string name="review_hidden">লুকানো বই দেখুন</string>

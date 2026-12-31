@@ -214,6 +214,8 @@
     <string name="not_for_me">मेरे लिए नहीं</string>
     <string name="show_again">फिर से दिखाएँ</string>
     <string name="unhide_all">सभी फिर से दिखाएँ</string>
+    <string name="suggest_books">किताबें सुझाएँ</string>
+    <string name="suggest_books_hint">एक्सप्लोर करें, सुझाव और मिलती-जुलती किताबें दिखाता है। सिर्फ़ अपनी लाइब्रेरी देखने के लिए बंद करें। खोज में सभी किताबें फिर भी मिलती हैं।</string>
     <string name="hidden_books">छिपी हुई किताबें</string>
     <string name="hidden_books_hint">मेरे लिए नहीं चिह्नित किताबें सुझावों, शैलियों और मिलती-जुलती किताबों में नहीं दिखतीं। खोज में वे फिर भी मिलती हैं।</string>
     <string name="review_hidden">छिपी हुई किताबें देखें</string>

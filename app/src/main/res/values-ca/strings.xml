@@ -224,6 +224,8 @@
     <string name="not_for_me">No és per a mi</string>
     <string name="show_again">Torna a mostrar</string>
     <string name="unhide_all">Torna a mostrar-ho tot</string>
+    <string name="suggest_books">Suggereix llibres</string>
+    <string name="suggest_books_hint">Mostra Explora, recomanacions i llibres semblants. Desactiva-ho per veure només la teva biblioteca. La cerca encara troba tots els llibres.</string>
     <string name="hidden_books">Llibres amagats</string>
     <string name="hidden_books_hint">Els llibres marcats amb No és per a mi queden fora de les recomanacions, els gèneres i els llibres semblants. La cerca encara els troba.</string>
     <string name="review_hidden">Revisa els llibres amagats</string>

@@ -49,6 +49,9 @@ fun CatalogueSettings() {
             installed = installedLanguages(),
             autoLanguage = language,
         ) { chosen -> update { it.copy(language = chosen) } }
+        SwitchRow(
+            R.string.suggest_books, R.string.suggest_books_hint, settings.suggestions,
+        ) { on -> update { it.copy(suggestions = on) } }
     }
 
     SettingsGroup(stringResource(R.string.online)) {

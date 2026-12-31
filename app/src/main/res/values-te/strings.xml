@@ -214,6 +214,8 @@
     <string name="not_for_me">నాకు వద్దు</string>
     <string name="show_again">మళ్లీ చూపించు</string>
     <string name="unhide_all">అన్నీ మళ్లీ చూపించు</string>
+    <string name="suggest_books">పుస్తకాలను సూచించు</string>
+    <string name="suggest_books_hint">అన్వేషించండి, సిఫార్సులు, ఇలాంటి పుస్తకాలను చూపుతుంది. మీ లైబ్రరీని మాత్రమే చూడటానికి ఆఫ్ చేయండి. శోధనలో అన్ని పుస్తకాలు ఇంకా దొరుకుతాయి.</string>
     <string name="hidden_books">దాచిన పుస్తకాలు</string>
     <string name="hidden_books_hint">నాకు కాదు అని గుర్తించిన పుస్తకాలు సిఫార్సులు, శైలులు, ఇలాంటి పుస్తకాల్లో కనిపించవు. శోధనలో అవి ఇంకా దొరుకుతాయి.</string>
     <string name="review_hidden">దాచిన పుస్తకాలు చూడండి</string>

@@ -205,6 +205,8 @@
     <string name="not_for_me">興味なし</string>
     <string name="show_again">再表示</string>
     <string name="unhide_all">すべて再表示</string>
+    <string name="suggest_books">本を提案</string>
+    <string name="suggest_books_hint">「探す」、おすすめ、似ている本を表示します。オフにすると自分のライブラリだけが表示されます。検索では引き続きすべての本が見つかります。</string>
     <string name="hidden_books">非表示の本</string>
     <string name="hidden_books_hint">「興味なし」にした本は、おすすめ、ジャンル、似ている本に表示されません。検索では引き続き見つかります。</string>
     <string name="review_hidden">非表示の本を確認</string>

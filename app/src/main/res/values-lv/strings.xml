@@ -224,6 +224,8 @@
     <string name="not_for_me">Nav man</string>
     <string name="show_again">Rādīt atkal</string>
     <string name="unhide_all">Rādīt visas atkal</string>
+    <string name="suggest_books">Ieteikt grāmatas</string>
+    <string name="suggest_books_hint">Rāda sadaļu Atklāt, ieteikumus un līdzīgas grāmatas. Izslēdz, lai redzētu tikai savu bibliotēku. Meklēšana joprojām atrod visas grāmatas.</string>
     <string name="hidden_books">Paslēptās grāmatas</string>
     <string name="hidden_books_hint">Grāmatas, kas atzīmētas kā Nav man, neparādās ieteikumos, žanros un līdzīgās grāmatās. Meklēšana tās joprojām atrod.</string>
     <string name="review_hidden">Skatīt paslēptās grāmatas</string>

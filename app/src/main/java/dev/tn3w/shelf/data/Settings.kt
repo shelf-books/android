@@ -69,6 +69,7 @@ enum class PageColor(@StringRes val label: Int) {
 data class Settings(
     val onboarded: Boolean = false,
     val language: String = "",
+    val suggestions: Boolean = true,
     val theme: ThemeMode = ThemeMode.System,
     val blackTheme: Boolean = false,
     val wallpaperColors: Boolean = true,

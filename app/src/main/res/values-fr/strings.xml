@@ -210,6 +210,8 @@
     <string name="not_for_me">Pas pour moi</string>
     <string name="show_again">Afficher à nouveau</string>
     <string name="unhide_all">Tout afficher à nouveau</string>
+    <string name="suggest_books">Suggérer des livres</string>
+    <string name="suggest_books_hint">Affiche Explorer, les recommandations et les livres similaires. Désactivez pour ne voir que votre bibliothèque. La recherche trouve toujours tous les livres.</string>
     <string name="hidden_books">Livres masqués</string>
     <string name="hidden_books_hint">Les livres marqués Pas pour moi n’apparaissent plus dans les recommandations, les genres et les livres similaires. La recherche les trouve toujours.</string>
     <string name="review_hidden">Voir les livres masqués</string>
