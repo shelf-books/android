@@ -400,9 +400,9 @@
     <string name="free_books_header_value">Valeur</string>
     <string name="free_books_languages">Langues</string>
     <string name="free_books_attribute">Attribut</string>
-    <string name="free_books_form_help">{name} insère une variable encodée pour l\'URL, {+name} telle quelle. La recherche connaît {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} et {isbns} ; chaque règle ajoute son nom. Une recherche avec {isbn} essaie les ISBN du livre un par un et garde tous les résultats. Les règles appliquent CSS, puis chemin JSON, puis attribut, puis regex (premier groupe) ; les pages XML sont lues en XML. Les règles nommées size (octets) et format décrivent le fichier, skip écarte l\'élément. Les liens relatifs se résolvent par rapport à la page précédente.</string>
+    <string name="free_books_form_help">{name} insère une variable encodée pour l\'URL, {+name} telle quelle. La recherche connaît {query}, {title}, {author}, {surname}, {language}, {isbn} et plus ; chaque règle ajoute son nom. Les liens relatifs se résolvent par rapport à la page précédente. Le fichier peut faire plus : se connecter d\'abord, garder les cookies, envoyer des formulaires et du JSON, utiliser un proxy.</string>
     <string name="free_books_test">Tester</string>
-    <string name="free_books_test_hint">Cherche, exécute toutes les étapes pour le premier élément et ouvre le fichier sans le télécharger. Le test de débogage journalise aussi en-têtes, pages et éléments, puis enregistre le journal ; les valeurs des en-têtes sont masquées, vérifiez les URL avant de partager.</string>
+    <string name="free_books_test_hint">Cherche, exécute toutes les étapes pour le premier élément et ouvre le fichier sans le télécharger.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d source sur %2$d importée</item>
         <item quantity="other">%1$d sources sur %2$d importées</item>

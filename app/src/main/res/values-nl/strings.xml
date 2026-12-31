@@ -404,9 +404,9 @@
     <string name="free_books_header_value">Waarde</string>
     <string name="free_books_languages">Talen</string>
     <string name="free_books_attribute">Attribuut</string>
-    <string name="free_books_form_help">{name} voegt een variabele URL-gecodeerd in, {+name} ongewijzigd. Zoeken kent {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} en {isbns}; elke regel voegt zijn naam toe. Een zoekopdracht met {isbn} probeert de ISBN’s van het boek één voor één en houdt elk resultaat. Regels voeren CSS uit, dan JSON-pad, dan attribuut, dan regex (eerste groep); XML-pagina’s worden als XML gelezen. Regels met de naam size (bytes) en format beschrijven het bestand, skip laat het item vallen. Relatieve links worden opgelost tegen de vorige pagina.</string>
+    <string name="free_books_form_help">{name} voegt een variabele URL-gecodeerd in, {+name} ongewijzigd. Zoeken kent {query}, {title}, {author}, {surname}, {language}, {isbn} en meer; elke regel voegt zijn naam toe. Relatieve links worden opgelost tegen de vorige pagina. Het bestand kan meer: eerst inloggen, cookies bewaren, formulieren en JSON versturen, een proxy gebruiken.</string>
     <string name="free_books_test">Testen</string>
-    <string name="free_books_test_hint">Zoekt, voert elke stap uit voor het eerste item en opent het bestand zonder het te downloaden. De debugtest logt ook headers, pagina’s en elk item en slaat het log op; headerwaarden zijn verborgen, controleer URL’s voor het delen.</string>
+    <string name="free_books_test_hint">Zoekt, voert elke stap uit voor het eerste item en opent het bestand zonder het te downloaden.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d van %2$d bron geïmporteerd</item>
         <item quantity="other">%1$d van %2$d bronnen geïmporteerd</item>

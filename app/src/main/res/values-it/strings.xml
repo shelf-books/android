@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Valore</string>
     <string name="free_books_languages">Lingue</string>
     <string name="free_books_attribute">Attributo</string>
-    <string name="free_books_form_help">{name} inserisce una variabile codificata per URL, {+name} così com’è. La ricerca conosce {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} e {isbns}; ogni regola aggiunge il proprio nome. Una ricerca con {isbn} prova gli ISBN del libro uno alla volta e tiene tutti i risultati. Le regole applicano CSS, poi percorso JSON, poi attributo, poi regex (primo gruppo); le pagine XML vengono lette come XML. Le regole chiamate size (byte) e format descrivono il file, skip scarta l’elemento. I link relativi si risolvono rispetto alla pagina precedente.</string>
+    <string name="free_books_form_help">{name} inserisce una variabile codificata per URL, {+name} così com’è. La ricerca conosce {query}, {title}, {author}, {surname}, {language}, {isbn} e altro; ogni regola aggiunge il proprio nome. I link relativi si risolvono rispetto alla pagina precedente. Il file può fare di più: accedere prima, conservare i cookie, inviare moduli e JSON, usare un proxy.</string>
     <string name="free_books_test">Prova</string>
-    <string name="free_books_test_hint">Cerca, esegue ogni passo per il primo elemento e apre il file senza scaricarlo. Il test di debug registra anche intestazioni, pagine e tutti gli elementi, poi salva il log; i valori delle intestazioni sono nascosti, controlla gli URL prima di condividere.</string>
+    <string name="free_books_test_hint">Cerca, esegue ogni passo per il primo elemento e apre il file senza scaricarlo.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d fonte su %2$d importata</item>
         <item quantity="many">%1$d di fonti su %2$d importate</item>

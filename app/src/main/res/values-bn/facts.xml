@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="fact_labels">
+        <item>লেখক</item>
+        <item>ঔপন্যাসিক</item>
+        <item>চিত্রনাট্যকার</item>
+        <item>শিশুসাহিত্যিক</item>
+        <item>সাংবাদিক</item>
+        <item>কবি</item>
+        <item>কল্পবিজ্ঞান লেখক</item>
+        <item>নাট্যকার</item>
+        <item>দার্শনিক</item>
+        <item>প্রাবন্ধিক</item>
+        <item>বিশ্ববিদ্যালয় শিক্ষক</item>
+        <item>গ্রন্থকার</item>
+        <item>ছোটগল্পকার</item>
+        <item>গদ্যকার</item>
+        <item>শিক্ষক</item>
+        <item>অনুবাদক</item>
+        <item>আত্মজীবনীকার</item>
+        <item>কিশোরসাহিত্যিক</item>
+        <item>চলচ্চিত্র প্রযোজক</item>
+        <item>অলংকরণশিল্পী</item>
+        <item>সাহিত্য সমালোচক</item>
+        <item>নন-ফিকশন লেখক</item>
+        <item>চিত্রকর</item>
+        <item>ব্লগার</item>
+        <item>আইনজীবী</item>
+        <item>গীতিনাট্যকার</item>
+        <item>মনোবিজ্ঞানী</item>
+        <item>অভিনয়শিল্পী</item>
+        <item>রাজনীতিবিদ</item>
+        <item>কম্পিউটার বিজ্ঞানী</item>
+        <item>আলোকচিত্রী</item>
+        <item>উদ্যোক্তা</item>
+        <item>জীবনীকার</item>
+        <item>চিকিৎসক</item>
+        <item>শিক্ষাবিজ্ঞানী</item>
+        <item>অর্থনীতিবিদ</item>
+        <item>কমিক্স লেখক</item>
+        <item>ব্যবসায়ী</item>
+        <item>দিনলিপিকার</item>
+        <item>চলচ্চিত্র চিত্রনাট্যকার</item>
+        <item>চলচ্চিত্র পরিচালক</item>
+        <item>প্রচারবিদ</item>
+        <item>প্রকৌশলী</item>
+        <item>অনুপ্রেরণাদায়ী বক্তা</item>
+        <item>অধ্যাপক</item>
+        <item>যুদ্ধ সংবাদদাতা</item>
+        <item>প্রভাষক</item>
+        <item>সুরকার</item>
+        <item>গণিতবিদ</item>
+        <item>নির্বাহী প্রযোজক</item>
+        <item>সঙ্গীতজ্ঞ</item>
+        <item>আইনবিদ</item>
+        <item>মনোচিকিৎসাবিদ</item>
+        <item>ইতিহাসবিদ</item>
+        <item>প্রকাশক</item>
+        <item>পডকাস্টার</item>
+        <item>কমিক্স শিল্পী</item>
+        <item>ভাষাবিজ্ঞানী</item>
+        <item>গীতিকার</item>
+        <item>টেলিভিশন প্রযোজক</item>
+        <item>কলাম লেখক</item>
+        <item>নাট্যতত্ত্ববিদ</item>
+        <item>সৈনিক</item>
+        <item>বিজ্ঞান লেখক</item>
+        <item>ব্যঙ্গরচয়িতা</item>
+        <item>লাইফ কোচ</item>
+        <item>সমাজবিজ্ঞানী</item>
+        <item>বিজ্ঞান প্রচারক</item>
+        <item>শিক্ষায়তনিক</item>
+        <item>পদার্থবিজ্ঞানী</item>
+        <item>সামরিক কর্মকর্তা</item>
+        <item>উপদেষ্টা</item>
+        <item>টেলিভিশন লেখক</item>
+        <item>ভ্রমণ লেখক</item>
+        <item>সম্পাদক</item>
+        <item>ধর্মতত্ত্ববিদ</item>
+        <item>রাজনৈতিক তাত্ত্বিক</item>
+        <item>কূটনীতিক</item>
+        <item>মনোরোগ বিশেষজ্ঞ</item>
+        <item>স্নায়ুরোগ বিশেষজ্ঞ</item>
+        <item>বিশ্বতত্ত্ববিদ</item>
+        <item>প্রাণিবিজ্ঞানী</item>
+        <item>বিজ্ঞানী</item>
+        <item>বিনিয়োগকারী</item>
+        <item>পরিচালক</item>
+        <item>শিল্পী</item>
+        <item>নাগরিক অধিকারকর্মী</item>
+        <item>কার্টুনিস্ট</item>
+        <item>উদ্ভাবক</item>
+        <item>অভিযাত্রী</item>
+        <item>পরামর্শক</item>
+        <item>কণ্ঠাভিনেতা</item>
+        <item>অস্ট্রিয়া-হাঙ্গেরি</item>
+        <item>গণচীন</item>
+        <item>রুশ সোভিয়েত যুক্তরাষ্ট্রীয় সমাজতান্ত্রিক প্রজাতন্ত্র</item>
+        <item>নাৎসি জার্মানি</item>
+        <item>ব্রিটিশ সাম্রাজ্য</item>
+        <item>ছিং রাজবংশ</item>
+        <item>প্রাচীন গ্রিস</item>
+        <item>বাইজেন্টাইন সাম্রাজ্য</item>
+        <item>পবিত্র রোমান সাম্রাজ্য</item>
+        <item>উসমানীয় সাম্রাজ্য</item>
+        <item>প্রুশিয়া রাজ্য</item>
+        <item>নেদারল্যান্ডস রাজ্য</item>
+        <item>রুশ সাম্রাজ্য</item>
+        <item>যুগোস্লাভিয়া</item>
+        <item>ভাইমার প্রজাতন্ত্র</item>
+        <item>জার্মান সাম্রাজ্য</item>
+        <item>ফ্রান্স রাজ্য</item>
+        <item>ব্রিটিশ ভারত</item>
+        <item>অস্ট্রীয় সাম্রাজ্য</item>
+        <item>ফ্লোরেন্স প্রজাতন্ত্র</item>
+        <item>গ্রেট ব্রিটেন রাজ্য</item>
+        <item>ওলন্দাজ প্রজাতন্ত্র</item>
+        <item>হাঙ্গেরি রাজ্য</item>
+        <item>ইতালি রাজ্য</item>
+        <item>গ্রেট ব্রিটেন ও আয়ারল্যান্ডের যুক্তরাজ্য</item>
+        <item>ইংল্যান্ড রাজ্য</item>
+        <item>জাপান সাম্রাজ্য</item>
+        <item>ম্যান্ডেটরি ফিলিস্তিন</item>
+        <item>দ্বিতীয় পোলীয় প্রজাতন্ত্র</item>
+        <item>চীন প্রজাতন্ত্র</item>
+        <item>প্রাচীন রোম</item>
+        <item>কোত দিভোয়ার</item>
+        <item>ফিলিস্তিন রাষ্ট্র</item>
+        <item>তুরস্ক</item>
+        <item>চেক প্রজাতন্ত্র</item>
+        <item>বসনিয়া ও হার্জেগোভিনা</item>
+        <item>মিয়ানমার</item>
+        <item>কঙ্গো গণতান্ত্রিক প্রজাতন্ত্র</item>
+        <item>হংকং</item>
+        <item>সোভিয়েত ইউনিয়ন</item>
+        <item>চেকোস্লোভাকিয়া</item>
+        <item>রাষ্ট্রহীনতা</item>
+        <item>জার্মান গণতান্ত্রিক প্রজাতন্ত্র</item>
+        <item>মার্কিন ইংরেজি</item>
+        <item>ব্রিটিশ ইংরেজি</item>
+        <item>প্রাচীন ফরাসি</item>
+        <item>প্রাচীন গ্রিক</item>
+        <item>মধ্য ইংরেজি</item>
+        <item>ধ্রুপদী চীনা</item>
+        <item>প্রাচীন ইংরেজি</item>
+        <item>অস্ট্রেলীয় ইংরেজি</item>
+        <item>অস্ট্রীয় জার্মান</item>
+        <item>সুইস জার্মান</item>
+        <item>প্রমিত চীনা</item>
+        <item>ব্রাজিলীয় পর্তুগিজ</item>
+        <item>ইংল্যান্ড</item>
+        <item>স্কটল্যান্ড</item>
+        <item>ওয়েলস</item>
+        <item>উত্তর আয়ারল্যান্ড</item>
+        <item>প্যারিসের ১৩তম আরোঁদিসমঁ</item>
+        <item>প্যারিসের ১৪তম আরোঁদিসমঁ</item>
+        <item>প্যারিসের ১৫তম আরোঁদিসমঁ</item>
+        <item>প্যারিসের ১৬তম আরোঁদিসমঁ</item>
+        <item>প্যারিসের ৭ম আরোঁদিসমঁ</item>
+        <item>আফ্রিকা</item>
+        <item>আলাস্কা</item>
+        <item>আলেকজান্দ্রিয়া</item>
+        <item>আমস্টারডাম</item>
+        <item>অ্যান্টিলীয় ক্রেওল</item>
+        <item>অ্যাপালাচীয় ইংরেজি</item>
+        <item>আরামীয়</item>
+        <item>অস্ট্রিয়া আর্চডাচি</item>
+        <item>আর্কটিক</item>
+        <item>আটলান্টা</item>
+        <item>আটলান্টিক মহাসাগর</item>
+        <item>আউশভিৎস</item>
+        <item>আজারবাইজান সোভিয়েত সমাজতান্ত্রিক প্রজাতন্ত্র</item>
+        <item>বাথপন্থী সিরিয়া</item>
+        <item>বাল্টিমোর</item>
+        <item>বার্সেলোনা</item>
+        <item>বেল এয়ার</item>
+        <item>বার্কলি</item>
+        <item>বার্কশায়ার</item>
+        <item>বার্লিন</item>
+        <item>বের্নীয় জার্মান</item>
+        <item>বেথেসডা</item>
+        <item>বেভারলি হিলস</item>
+        <item>বাইবেলীয় হিব্রু</item>
+        <item>বোস্টন</item>
+        <item>ব্রান্ডেনবুর্গ-প্রুশিয়া</item>
+        <item>ব্রিটিশ আমেরিকা</item>
+        <item>ব্রুকলিন</item>
+        <item>ব্রাসেলস</item>
+        <item>ব্রাসেলসীয় ওলন্দাজ</item>
+        <item>বুখারেস্ট</item>
+        <item>বুদাপেস্ট</item>
+        <item>বুয়েনোস আইরেস</item>
+        <item>ক্যালিফোর্নিয়া</item>
+        <item>কেমব্রিজ</item>
+        <item>কানাডীয় ইংরেজি</item>
+        <item>কানাডীয় ফরাসি</item>
+        <item>চাগাতাই</item>
+        <item>ক্যালডীয় নব্য-আরামীয়</item>
+        <item>চেওয়া</item>
+        <item>শিকাগো</item>
+        <item>চীনা সোভিয়েত প্রজাতন্ত্র</item>
+        <item>সিসলাইথানিয়া</item>
+        <item>ধ্রুপদী এথেন্স</item>
+        <item>ঔপনিবেশিক নাইজেরিয়া</item>
+        <item>কলোরাডো</item>
+        <item>কংগ্রেস পোল্যান্ড</item>
+        <item>কানেকটিকাট</item>
+        <item>মাল্টা ক্রাউন উপনিবেশ</item>
+        <item>আরাগন রাজমুকুট</item>
+        <item>কাস্তিল রাজমুকুট</item>
+        <item>কাইমি</item>
+        <item>ডেটন</item>
+        <item>ডেরি</item>
+        <item>ডেভন</item>
+        <item>ভারত অধিরাজ্য</item>
+        <item>ডাবলিন</item>
+        <item>বাভারিয়া ডাচি</item>
+        <item>ফ্লোরেন্স ডাচি</item>
+        <item>মিলান ডাচি</item>
+        <item>পারমা ও পিয়াচেনৎসা ডাচি</item>
+        <item>জ্যাক্সে-আইজেনাখ ডাচি</item>
+        <item>জ্যাক্সে-ভাইমার-আইজেনাখ ডাচি</item>
+        <item>ভ্যুর্টেমবের্গ ডাচি</item>
+        <item>প্রারম্ভিক আধুনিক ইংরেজি</item>
+        <item>প্রারম্ভিক আধুনিক স্পেনীয়</item>
+        <item>পূর্ব জার্মানি</item>
+        <item>ইস্ট হ্যাম্পটন</item>
+        <item>এডিনবরা</item>
+        <item>মিশরীয় আরবি</item>
+        <item>কোলন ইলেক্টোরেট</item>
+        <item>স্যাক্সনি ইলেক্টোরেট</item>
+        <item>ইউরোপ</item>
+        <item>এক্সেটার</item>
+        <item>ফান্তে</item>
+        <item>যুগোস্লাভিয়া যুক্তরাষ্ট্রীয় গণপ্রজাতন্ত্র</item>
+        <item>ফ্লোরেন্স</item>
+        <item>ফ্লোরিডা</item>
+        <item>ফোর্ট ওয়ার্থ</item>
+        <item>মুক্ত শহর ডানৎসিগ</item>
+        <item>গাসকোঁ</item>
+        <item>জেনেভা</item>
+        <item>জার্মান রাইখ</item>
+        <item>গজনভি সাম্রাজ্য</item>
+        <item>কিকুয়ু</item>
+        <item>গোল্ড কোস্ট উপনিবেশ</item>
+        <item>বাডেন গ্র্যান্ড ডাচি</item>
+        <item>ফিনল্যান্ড গ্র্যান্ড ডাচি</item>
+        <item>মেকলেনবুর্গ-শ্বেরিন গ্র্যান্ড ডাচি</item>
+        <item>তুসকানি গ্র্যান্ড ডাচি</item>
+        <item>গ্রেট ব্রিটেন</item>
+        <item>গিল্ডফোর্ড</item>
+        <item>গুপ্ত সাম্রাজ্য</item>
+        <item>হাবসবুর্গ রাজতন্ত্র</item>
+        <item>হালিকার্নাসাস</item>
+        <item>হামবুর্গ</item>
+        <item>হ্যাম্পস্টেড</item>
+        <item>হানোফার</item>
+        <item>হলিউড</item>
+        <item>আইসল্যান্ডীয় কমনওয়েলথ</item>
+        <item>ইলিনয়</item>
+        <item>আইওনীয় সংঘ</item>
+        <item>আইরিশ মুক্ত রাষ্ট্র</item>
+        <item>ইস্তাম্বুল</item>
+        <item>জেরুসালেম</item>
+        <item>কেনসিংটন</item>
+        <item>খারকিভ</item>
+        <item>মিশর খেদিভাত</item>
+        <item>বাভারিয়া রাজ্য</item>
+        <item>ক্রোয়েশিয়া রাজ্য</item>
+        <item>ডেনমার্ক রাজ্য</item>
+        <item>মিশর রাজ্য</item>
+        <item>হানোফার রাজ্য</item>
+        <item>আয়ারল্যান্ড রাজ্য</item>
+        <item>লোম্বার্দি-ভেনেৎসিয়া রাজ্য</item>
+        <item>মন্টিনিগ্রো রাজ্য</item>
+        <item>নেপলস রাজ্য</item>
+        <item>নর্থামব্রিয়া রাজ্য</item>
+        <item>পর্তুগাল রাজ্য</item>
+        <item>রোমানিয়া রাজ্য</item>
+        <item>সার্ডিনিয়া রাজ্য</item>
+        <item>ভ্যুর্টেমবের্গ রাজ্য</item>
+        <item>লা হোয়া</item>
+        <item>লারবেক</item>
+        <item>লাকোটা</item>
+        <item>লোজান</item>
+        <item>লেভান্তীয় আরবি</item>
+        <item>লিসবন</item>
+        <item>লিটল রক</item>
+        <item>লিভারপুল</item>
+        <item>লন্ডন</item>
+        <item>লস অ্যাঞ্জেলেস</item>
+        <item>লুইজিয়ানা</item>
+        <item>মাদ্রিদ</item>
+        <item>মাগরেবি আরবি</item>
+        <item>মেইন</item>
+        <item>ম্যান্ডারিন</item>
+        <item>ম্যানহাটন</item>
+        <item>মার্স</item>
+        <item>মেরিল্যান্ড</item>
+        <item>ম্যাসাচুসেটস</item>
+        <item>মেক্সিকো সিটি</item>
+        <item>মধ্যপ্রাচ্য</item>
+        <item>মধ্য ফরাসি</item>
+        <item>মধ্য উচ্চ জার্মান</item>
+        <item>মিলান</item>
+        <item>মিনিয়াপোলিস</item>
+        <item>মিনেসোটা</item>
+        <item>মিনস্ক</item>
+        <item>মিসিসিপি</item>
+        <item>আধুনিক গ্রিক</item>
+        <item>মস্কো</item>
+        <item>মিউনিখ</item>
+        <item>মাইটিলিনি</item>
+        <item>নেপলস</item>
+        <item>নেব্রাস্কা</item>
+        <item>নব্য লাতিন</item>
+        <item>নোয়ি-সুর-সেন</item>
+        <item>নেভাডা</item>
+        <item>নিউ ইংল্যান্ড</item>
+        <item>নিউ হ্যাম্পশায়ার</item>
+        <item>নিউ হেভেন</item>
+        <item>নিউ জার্সি</item>
+        <item>নিউ মেক্সিকো</item>
+        <item>নিউ ইয়র্ক সিটি</item>
+        <item>নিউ ইয়র্কের উপভাষা</item>
+        <item>নিস</item>
+        <item>নাইজেরীয় পিজিন</item>
+        <item>উত্তর আফ্রিকা</item>
+        <item>নর্থ ক্যারোলাইনা</item>
+        <item>নর্দাম্পটন</item>
+        <item>নরউইচ</item>
+        <item>নজেমা</item>
+        <item>ওহাইও</item>
+        <item>প্রাচীন চীনা</item>
+        <item>প্রাচীন নর্স</item>
+        <item>অরেগন</item>
+        <item>অক্সফোর্ড</item>
+        <item>প্রশান্ত মহাসাগরীয় উত্তর-পশ্চিমাঞ্চল</item>
+        <item>পালো আল্টো</item>
+        <item>পোপীয় রাষ্ট্র</item>
+        <item>প্যারিস</item>
+        <item>পেনসিলভানিয়া</item>
+        <item>ফিলাডেলফিয়া</item>
+        <item>পোলীয় গণপ্রজাতন্ত্র</item>
+        <item>পোর্টল্যান্ড</item>
+        <item>প্রিন্স এডওয়ার্ড দ্বীপ</item>
+        <item>জালৎসবুর্গ প্রিন্স-আর্চবিশপরিক</item>
+        <item>প্রিন্সটন</item>
+        <item>মলদাভিয়া প্রিন্সিপ্যালিটি</item>
+        <item>প্রুশিয়া</item>
+        <item>পিউনিক</item>
+        <item>পুথংহুয়া</item>
+        <item>মিশর প্রজাতন্ত্র</item>
+        <item>জেনেভা প্রজাতন্ত্র</item>
+        <item>জেনোয়া প্রজাতন্ত্র</item>
+        <item>আয়ারল্যান্ড প্রজাতন্ত্র</item>
+        <item>ভেনিস প্রজাতন্ত্র</item>
+        <item>রোমান সাম্রাজ্য</item>
+        <item>রোমানি</item>
+        <item>রোমানীয় গণপ্রজাতন্ত্র</item>
+        <item>রোম</item>
+        <item>রুশ প্রজাতন্ত্র</item>
+        <item>রুশ সমাজতান্ত্রিক যুক্তরাষ্ট্রীয় সোভিয়েত প্রজাতন্ত্র</item>
+        <item>প্রমিত রুশ ভাষা</item>
+        <item>সেন্ট পিটার্সবার্গ</item>
+        <item>সামানি সাম্রাজ্য</item>
+        <item>সান ডিয়েগো</item>
+        <item>সান ফ্রান্সিসকো</item>
+        <item>সান্তা মনিকা</item>
+        <item>স্কটস</item>
+        <item>স্কটিশ হাইল্যান্ডস</item>
+        <item>সিয়াটল</item>
+        <item>দ্বিতীয় সিরীয় প্রজাতন্ত্র</item>
+        <item>সেলজুক সাম্রাজ্য</item>
+        <item>সার্বো-ক্রোয়েশীয়</item>
+        <item>সতেরো প্রদেশ</item>
+        <item>স্লাভীয়</item>
+        <item>স্লোভেনীয়</item>
+        <item>যুগোস্লাভিয়া সমাজতান্ত্রিক যুক্তরাষ্ট্রীয় প্রজাতন্ত্র</item>
+        <item>দক্ষিণ আমেরিকা</item>
+        <item>দক্ষিণ-পূর্ব এশিয়া</item>
+        <item>দক্ষিণ নেদারল্যান্ডস</item>
+        <item>স্পেনীয় সাম্রাজ্য</item>
+        <item>সেন্ট লুইস</item>
+        <item>প্রমিত উচ্চ জার্মান</item>
+        <item>দামেস্ক রাষ্ট্র</item>
+        <item>বৃহত্তর লেবানন রাষ্ট্র</item>
+        <item>সিরিয়া রাষ্ট্র</item>
+        <item>স্টকহোম</item>
+        <item>মিশর সালতানাত</item>
+        <item>সাসেক্স</item>
+        <item>সিরীয় আরামীয়</item>
+        <item>টেক্সাস</item>
+        <item>তিব্বত</item>
+        <item>টোকিও</item>
+        <item>টরন্টো</item>
+        <item>ত্রিনিদাদ ও টোবাগো</item>
+        <item>টুসন</item>
+        <item>তুস</item>
+        <item>তুসকান</item>
+        <item>ট্যুবিঙেন</item>
+        <item>ইউক্রেনীয় গণপ্রজাতন্ত্র</item>
+        <item>ইউক্রেনীয় সোভিয়েত সমাজতান্ত্রিক প্রজাতন্ত্র</item>
+        <item>সংযুক্ত আরব প্রজাতন্ত্র</item>
+        <item>মলদাভিয়া ও ওয়ালাকিয়ার সংযুক্ত প্রিন্সিপ্যালিটি</item>
+        <item>মধ্য ইতালির সংযুক্ত প্রদেশসমূহ</item>
+        <item>ভ্যাঙ্কুভার</item>
+        <item>ভেনেতীয়</item>
+        <item>ভেনিস</item>
+        <item>ভারমন্ট</item>
+        <item>ভিয়েনা</item>
+        <item>ভাইমার</item>
+        <item>পশ্চিম জার্মানি</item>
+        <item>পশ্চিম হান</item>
+        <item>উইসকনসিন</item>
+        <item>শিয়াং চীনা</item>
+        <item>ইয়র্কশায়ার</item>
+        <item>চৌ রাজবংশ</item>
+        <item>জুরিখ</item>
+        <item>কর্মী</item>
+        <item>অ্যাডমিরাল</item>
+        <item>বিজ্ঞাপনকর্মী</item>
+        <item>বিমানচালক</item>
+        <item>রাষ্ট্রদূত</item>
+        <item>নৈরাজ্যবাদী</item>
+        <item>অ্যানিমেটর</item>
+        <item>নৃবিজ্ঞানী</item>
+        <item>প্রবচনকার</item>
+        <item>ধর্মপক্ষসমর্থক</item>
+        <item>প্রত্নতত্ত্ববিদ</item>
+        <item>স্থপতি</item>
+        <item>স্থাপত্য নকশাকার</item>
+        <item>স্থাপত্য ইতিহাসবিদ</item>
+        <item>স্থাপত্য তাত্ত্বিক</item>
+        <item>শিল্প সংগ্রাহক</item>
+        <item>শিল্প সমালোচক</item>
+        <item>শিল্প ইতিহাসবিদ</item>
+        <item>শিল্প তাত্ত্বিক</item>
+        <item>জ্যোতিষী</item>
+        <item>জ্যোতির্বিজ্ঞানী</item>
+        <item>জ্যোতিঃপদার্থবিজ্ঞানী</item>
+        <item>ক্রীড়াবিদ</item>
+        <item>ব্যান্ডনেতা</item>
+        <item>ব্যাংকার</item>
+        <item>ব্যারিস্টার</item>
+        <item>প্রাণরসায়নবিদ</item>
+        <item>জীববিজ্ঞানী</item>
+        <item>বই বিক্রেতা</item>
+        <item>উদ্ভিদবিজ্ঞানী</item>
+        <item>ব্যবসায় পরামর্শক</item>
+        <item>ব্যবসায় নির্বাহী</item>
+        <item>ব্যবসায় ব্যবস্থাপক</item>
+        <item>লিপিশিল্পী</item>
+        <item>ব্যঙ্গচিত্রশিল্পী</item>
+        <item>মৃৎশিল্পী</item>
+        <item>রসায়নবিদ</item>
+        <item>প্রধান নির্বাহী কর্মকর্তা</item>
+        <item>নৃত্য পরিচালক</item>
+        <item>ইতিবৃত্তকার</item>
+        <item>গির্জার ইতিহাসবিদ</item>
+        <item>সরকারি কর্মকর্তা</item>
+        <item>ধ্রুপদী সুরকার</item>
+        <item>ধ্রুপদী ভাষাতত্ত্ববিদ</item>
+        <item>ধ্রুপদী পণ্ডিত</item>
+        <item>ধর্মযাজক</item>
+        <item>জলবায়ু কর্মী</item>
+        <item>সংগ্রাহক</item>
+        <item>রূপকথা সংগ্রাহক</item>
+        <item>কৌতুকাভিনেতা</item>
+        <item>সঙ্গীত পরিচালক</item>
+        <item>সংরক্ষণবাদী</item>
+        <item>সংবাদদাতা</item>
+        <item>পোশাক পরিকল্পক</item>
+        <item>অপরাধ কাহিনি লেখক</item>
+        <item>অপরাধবিজ্ঞানী</item>
+        <item>সমালোচক</item>
+        <item>সংস্কৃতি গবেষক</item>
+        <item>কিউরেটর</item>
+        <item>নৃত্যশিল্পী</item>
+        <item>ডিজাইনার</item>
+        <item>ভিন্নমতাবলম্বী</item>
+        <item>ডোসেন্ট</item>
+        <item>প্রামাণ্যচিত্র নির্মাতা</item>
+        <item>নকশাকার</item>
+        <item>বাস্তুবিজ্ঞানী</item>
+        <item>অর্থনৈতিক ইতিহাসবিদ</item>
+        <item>অর্থনৈতিক সাংবাদিক</item>
+        <item>সম্পাদকীয় কর্মী</item>
+        <item>শিক্ষাবিদ</item>
+        <item>শোকগাথাকার</item>
+        <item>পরিবেশবাদী</item>
+        <item>জ্ঞানতত্ত্ববিদ</item>
+        <item>এচিং শিল্পী</item>
+        <item>জাতিতত্ত্ববিদ</item>
+        <item>প্রাণী আচরণবিজ্ঞানী</item>
+        <item>সুসমাচার প্রচারক</item>
+        <item>বিবর্তনীয় জীববিজ্ঞানী</item>
+        <item>প্রদর্শনী কিউরেটর</item>
+        <item>অস্তিত্ববাদী থেরাপিস্ট</item>
+        <item>উপকথাকার</item>
+        <item>ফ্যান্টাসি লেখক</item>
+        <item>নারীবাদী</item>
+        <item>চলচ্চিত্র অভিনেতা</item>
+        <item>চলচ্চিত্র সমালোচক</item>
+        <item>চলচ্চিত্র নির্মাতা</item>
+        <item>অর্থলগ্নিকারী</item>
+        <item>লোকসংস্কৃতিবিদ</item>
+        <item>বিদেশ সংবাদদাতা</item>
+        <item>প্রতিষ্ঠাতা</item>
+        <item>ভবিষ্যৎবিদ</item>
+        <item>বংশাণুবিজ্ঞানী</item>
+        <item>ভূগোলবিদ</item>
+        <item>ভূতত্ত্ববিদ</item>
+        <item>ভূরাজনৈতিক বিশ্লেষক</item>
+        <item>গৃহশিক্ষিকা</item>
+        <item>গ্রাফিক শিল্পী</item>
+        <item>গ্রাফিক ডিজাইনার</item>
+        <item>গিটারবাদক</item>
+        <item>হার্পসিকর্ড বাদক</item>
+        <item>ধর্মের ইতিহাসবিদ</item>
+        <item>আধুনিক যুগের ইতিহাসবিদ</item>
+        <item>মানবাধিকারকর্মী</item>
+        <item>রম্যলেখক</item>
+        <item>জ্যাজ সঙ্গীতজ্ঞ</item>
+        <item>বিচারক</item>
+        <item>অভিধানকার</item>
+        <item>গ্রন্থাগারিক</item>
+        <item>সাহিত্য সম্পাদক</item>
+        <item>সাহিত্যের ইতিহাসবিদ</item>
+        <item>লিথোগ্রাফার</item>
+        <item>যুক্তিবিদ</item>
+        <item>সাময়িকী লেখক</item>
+        <item>জাদুকর</item>
+        <item>ব্যবস্থাপক</item>
+        <item>মাঙ্গাশিল্পী</item>
+        <item>চিকিৎসাবিষয়ক লেখক</item>
+        <item>মধ্যযুগীয় ইতালীয়</item>
+        <item>মধ্যযুগীয় লাতিন</item>
+        <item>মধ্যযুগ বিশারদ</item>
+        <item>স্মৃতিকথাকার</item>
+        <item>বণিক</item>
+        <item>সামরিক ইতিহাসবিদ</item>
+        <item>সামরিক সদস্য</item>
+        <item>মিশনারি</item>
+        <item>মডেল</item>
+        <item>আণবিক জীববিজ্ঞানী</item>
+        <item>সন্ন্যাসী</item>
+        <item>পর্বতারোহী</item>
+        <item>সঙ্গীত আয়োজক</item>
+        <item>সঙ্গীত সমালোচক</item>
+        <item>সঙ্গীত শিক্ষক</item>
+        <item>সঙ্গীতের ইতিহাসবিদ</item>
+        <item>সঙ্গীত সাংবাদিক</item>
+        <item>সঙ্গীত তাত্ত্বিক</item>
+        <item>সঙ্গীততত্ত্ববিদ</item>
+        <item>ছত্রাকবিজ্ঞানী</item>
+        <item>মরমি সাধক</item>
+        <item>পুরাণকার</item>
+        <item>প্রকৃতিবিদ</item>
+        <item>নৌ কর্মকর্তা</item>
+        <item>স্নায়ুবিজ্ঞানী</item>
+        <item>পরমাণু পদার্থবিজ্ঞানী</item>
+        <item>গুপ্তবিদ্যাবিদ</item>
+        <item>অপেরা গায়ক</item>
+        <item>মতামত সাংবাদিক</item>
+        <item>বাগ্মী</item>
+        <item>অর্গানবাদক</item>
+        <item>প্রাচ্যবিদ</item>
+        <item>পক্ষীবিদ</item>
+        <item>প্যারিশ যাজক</item>
+        <item>পাস্টর</item>
+        <item>শিল্পের পৃষ্ঠপোষক</item>
+        <item>শান্তিকর্মী</item>
+        <item>শিশুরোগ বিশেষজ্ঞ</item>
+        <item>পেনসিলশিল্পী</item>
+        <item>ওষুধবিদ</item>
+        <item>জনহিতৈষী</item>
+        <item>ভাষাতত্ত্ববিদ</item>
+        <item>বিজ্ঞানের দার্শনিক</item>
+        <item>আলোকচিত্র সাংবাদিক</item>
+        <item>চিকিৎসক-লেখক</item>
+        <item>শারীরবিজ্ঞানী</item>
+        <item>পিয়ানোবাদক</item>
+        <item>ছবির বইয়ের লেখক</item>
+        <item>আইনজীবী-কবি</item>
+        <item>মেরু অভিযাত্রী</item>
+        <item>রাজনৈতিক কর্মী</item>
+        <item>রাষ্ট্রবিজ্ঞানী</item>
+        <item>রাজনৈতিক লেখক</item>
+        <item>ডাকটিকিট নকশাকার</item>
+        <item>ধর্মপ্রচারক</item>
+        <item>উপস্থাপক</item>
+        <item>পুরোহিত</item>
+        <item>প্রাথমিক বিদ্যালয় শিক্ষক</item>
+        <item>ছাপচিত্রশিল্পী</item>
+        <item>প্রোগ্রামার</item>
+        <item>মনঃসমীক্ষক</item>
+        <item>জনপরিচিত ব্যক্তিত্ব</item>
+        <item>বিশ্লেষক</item>
+        <item>রাব্বি</item>
+        <item>বেতার ব্যক্তিত্ব</item>
+        <item>রেকর্ড প্রযোজক</item>
+        <item>রেকর্ডিং শিল্পী</item>
+        <item>ধর্মবিদ্যা গবেষক</item>
+        <item>রেনেসাঁ লাতিন</item>
+        <item>প্রতিবেদক</item>
+        <item>গবেষক</item>
+        <item>প্রতিরোধ যোদ্ধা</item>
+        <item>বিপ্লবী</item>
+        <item>নাবিক</item>
+        <item>সাহিত্য আসরের আয়োজক</item>
+        <item>ব্যঙ্গ ঔপন্যাসিক</item>
+        <item>মঞ্চসজ্জাকার</item>
+        <item>পণ্ডিত</item>
+        <item>বিদ্যালয় শিক্ষক</item>
+        <item>বিজ্ঞান সাংবাদিক</item>
+        <item>ভাস্কর</item>
+        <item>মাধ্যমিক বিদ্যালয় শিক্ষক</item>
+        <item>যৌনশিক্ষক</item>
+        <item>গায়ক</item>
+        <item>গায়ক-গীতিকার</item>
+        <item>সমাজ সমালোচক</item>
+        <item>সমাজবিজ্ঞান গবেষক</item>
+        <item>সমাজকর্মী</item>
+        <item>সফটওয়্যার নির্মাতা</item>
+        <item>গান রচয়িতা</item>
+        <item>গুপ্তচর</item>
+        <item>মঞ্চ অভিনেতা</item>
+        <item>রাষ্ট্রনায়ক</item>
+        <item>পরিসংখ্যানবিদ</item>
+        <item>বিধিবদ্ধ নিরীক্ষক</item>
+        <item>কৌশলবিদ</item>
+        <item>পথশিল্পী</item>
+        <item>শল্যচিকিৎসক</item>
+        <item>টেলিভিশন অভিনেতা</item>
+        <item>টেলিভিশন পরিচালক</item>
+        <item>টেলিভিশন উপস্থাপক</item>
+        <item>থিয়েটার ডিজাইনার</item>
+        <item>নাট্য পরিচালক</item>
+        <item>থিয়েটার ব্যবস্থাপক</item>
+        <item>নাট্যবিদ্যাবিদ</item>
+        <item>তাত্ত্বিক পদার্থবিজ্ঞানী</item>
+        <item>ট্রেড ইউনিয়ন কর্মী</item>
+        <item>ভ্রমণকারী</item>
+        <item>হরফ নকশাকার</item>
+        <item>ইউএফও গবেষক</item>
+        <item>নগর পরিকল্পনাবিদ</item>
+        <item>বেহালাবাদক</item>
+        <item>দৃশ্যশিল্পী</item>
+        <item>নারী অধিকারকর্মী</item>
+        <item>বিশ্বভ্রমণকারী</item>
+    </string-array>
+</resources>

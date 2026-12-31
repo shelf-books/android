@@ -10,6 +10,6 @@ Shelf er en privat bokapp som virker uten nett. Hele katalogen ligger på telefo
 * Lån bort bøker og hold styr på hvem som har dem
 * Lesestatistikk, et varmekart over lesedagene dine og en årsoppsummering å dele
 * Importer fra Goodreads og StoryGraph
-* Kataloger på 33 språk, selve appen på 37
+* Kataloger på 33 språk, selve appen på 38
 
 Én bryter slår av all nettverkstrafikk. Biblioteket ditt forlater aldri telefonen.

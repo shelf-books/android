@@ -389,9 +389,9 @@
     <string name="free_books_header_value">Väärtus</string>
     <string name="free_books_languages">Keeled</string>
     <string name="free_books_attribute">Atribuut</string>
-    <string name="free_books_form_help">{name} lisab muutuja URL-kodeeritult, {+name} muutmata kujul. Otsing tunneb muutujaid {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} ja {isbns}; iga reegel lisab oma nime. Otsing muutujaga {isbn} proovib raamatu ISBN-e ükshaaval ja säilitab kõik tulemused. Reeglid rakendavad CSS-i, siis JSON-teed, siis atribuuti, siis regulaaravaldist (esimene grupp); XML-lehed parsitakse XML-ina. Reeglid nimega size (baitides) ja format kirjeldavad faili, skip jätab kirje vahele. Suhtelised lingid lahendatakse eelmise lehe suhtes.</string>
+    <string name="free_books_form_help">{name} lisab muutuja URL-kodeeritult, {+name} muutmata kujul. Otsing tunneb muutujaid {query}, {title}, {author}, {surname}, {language}, {isbn} ja muud; iga reegel lisab oma nime. Suhtelised lingid lahendatakse eelmise lehe suhtes. Fail oskab rohkemat: enne sisse logida, küpsiseid säilitada, vorme ja JSON-i saata, puhverserverit kasutada.</string>
     <string name="free_books_test">Testi</string>
-    <string name="free_books_test_hint">Otsib, käivitab esimese kirje jaoks kõik sammud ja avab faili seda alla laadimata. Silumistest logib ka päised, lehed ja kõik kirjed ning salvestab logi; päiste väärtused on peidetud, kontrolli URL-e enne jagamist.</string>
+    <string name="free_books_test_hint">Otsib, käivitab esimese kirje jaoks kõik sammud ja avab faili seda alla laadimata.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d allikas %2$d-st imporditud</item>
         <item quantity="other">%1$d allikat %2$d-st imporditud</item>

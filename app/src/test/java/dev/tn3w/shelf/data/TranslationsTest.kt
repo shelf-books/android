@@ -29,7 +29,7 @@ private val PLURAL_FORMS = mapOf(
     listOf("one", "other") to
         listOf(
             "de", "et", "sv", "fi", "nl", "te", "hi", "ta", "kn", "ml",
-            "da", "no", "hu", "tr", "el", "bg",
+            "da", "no", "hu", "tr", "el", "bg", "bn",
         ),
     listOf("one", "many", "other") to listOf("fr", "es", "pt", "it", "ca"),
     listOf("one", "few", "other") to listOf("ro", "hr", "sr"),
@@ -39,6 +39,15 @@ private val PLURAL_FORMS = mapOf(
     listOf("zero", "one", "other") to listOf("lv"),
     listOf("other") to listOf("ko", "ja", "zh", "vi"),
 ).flatMap { (forms, languages) -> languages.map { it to forms.toSet() } }.toMap()
+
+// Nouns stay the same after a number, and "one" also stands for 0.
+private val SAME_PLURALS = setOf("bn")
+
+private val OTHER_SCRIPTS =
+    listOf(
+        "ar", "bg", "bn", "el", "he", "hi", "ja", "kn",
+        "ko", "ml", "ru", "sr", "ta", "te", "uk", "zh",
+    )
 
 private val ANDROID_CODES = mapOf("he" to "iw", "id" to "in", "yi" to "ji")
 
@@ -80,6 +89,16 @@ class TranslationsTest {
     }
 
     @Test
+    fun factLabelsInOtherScriptsAreNotLeftInEnglish() {
+        val names = facts("values", "fact_names")
+        for (language in OTHER_SCRIPTS) {
+            val labels = facts(folder(language), "fact_labels")
+            val untranslated = names.zip(labels).filter { it.first == it.second }
+            assertEquals(language, emptyList<Pair<String, String>>(), untranslated)
+        }
+    }
+
+    @Test
     fun foldersUseTheOldCodesAndroidLooksFor() {
         for (language in ANDROID_CODES.keys) {
             assertFalse(language, RESOURCES.resolve("values-$language").exists())
@@ -92,8 +111,9 @@ class TranslationsTest {
             val forms = PLURAL_FORMS.getValue(language)
             for ((name, items) in plurals(language)) {
                 assertEquals("$language $name", forms, items.keys)
-                val distinct = items.values.toSet().size > 1
-                assertTrue("$language $name all forms equal", forms.size == 1 || distinct)
+                val same = items.values.toSet().size == 1
+                val mayBeSame = forms.size == 1 || language in SAME_PLURALS
+                assertTrue("$language $name all forms equal", !same || mayBeSame)
             }
         }
     }

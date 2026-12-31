@@ -10,6 +10,6 @@ Shelf, çevrimdışı çalışan ve gizliliğini koruyan bir kitap uygulamasıd�
 * Kitaplarını ödünç ver ve kimde olduklarını takip et
 * Okuma istatistikleri, okuma günlerinin ısı haritası ve paylaşabileceğin bir yıl özeti
 * Goodreads ve StoryGraph’tan içe aktarma
-* 33 dilde katalog, 37 dilde uygulama
+* 33 dilde katalog, 38 dilde uygulama
 
 Tek bir anahtar tüm ağ bağlantısını kapatır. Kitaplığın telefonundan asla çıkmaz.

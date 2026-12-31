@@ -393,9 +393,9 @@
     <string name="free_books_header_value">值</string>
     <string name="free_books_languages">语言列表</string>
     <string name="free_books_attribute">属性</string>
-    <string name="free_books_form_help">{name} 插入经 URL 编码的变量,{+name} 原样插入。搜索可用 {query}、{title}、{author}、{titleWords}、{surname}、{language}、{language3}、{languageName}、{isbn} 和 {isbns};每条规则会添加自己的名称。含 {isbn} 的搜索会逐个尝试书籍的 ISBN 并保留所有结果。规则依次执行 CSS、JSON 路径、属性和正则表达式 (第一个分组);XML 页面按 XML 解析。名为 size (字节) 和 format 的规则描述文件,skip 会丢弃该条目。相对链接基于上一页解析。</string>
+    <string name="free_books_form_help">{name} 插入经 URL 编码的变量,{+name} 原样插入。搜索可用 {query}、{title}、{author}、{surname}、{language}、{isbn} 等;每条规则会添加自己的名称。相对链接基于上一页解析。文件还能做更多:先登录、保留 Cookie、发送表单和 JSON、使用代理。</string>
     <string name="free_books_test">测试</string>
-    <string name="free_books_test_hint">搜索,对第一个条目运行每个步骤,并打开文件但不下载。调试测试还会记录请求头、页面和每个条目,然后保存日志;请求头的值会被隐藏,分享前请检查网址。</string>
+    <string name="free_books_test_hint">搜索,对第一个条目运行每个步骤,并打开文件但不下载。</string>
     <plurals name="free_books_imported">
         <item quantity="other">已导入 %2$d 个来源中的 %1$d 个</item>
     </plurals>

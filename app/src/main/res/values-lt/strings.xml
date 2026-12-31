@@ -424,9 +424,9 @@
     <string name="free_books_header_value">Reikšmė</string>
     <string name="free_books_languages">Kalbos</string>
     <string name="free_books_attribute">Atributas</string>
-    <string name="free_books_form_help">{name} įterpia kintamąjį URL koduote, {+name} – kaip yra. Paieška žino {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} ir {isbns}; kiekviena taisyklė prideda savo pavadinimą. Paieška su {isbn} bando knygos ISBN po vieną ir išsaugo visus rezultatus. Taisyklės vykdo CSS, tada JSON kelią, tada atributą, tada reguliarųjį reiškinį (pirmą grupę); XML puslapiai nagrinėjami kaip XML. Taisyklės, pavadintos size (baitai) ir format, aprašo failą, skip praleidžia elementą. Santykinės nuorodos skaičiuojamos nuo ankstesnio puslapio.</string>
+    <string name="free_books_form_help">{name} įterpia kintamąjį URL koduote, {+name} – kaip yra. Paieška žino {query}, {title}, {author}, {surname}, {language}, {isbn} ir kt.; kiekviena taisyklė prideda savo pavadinimą. Santykinės nuorodos skaičiuojamos nuo ankstesnio puslapio. Failas gali daugiau: pirmiausia prisijungti, išsaugoti slapukus, siųsti formas ir JSON, naudoti tarpinį serverį.</string>
     <string name="free_books_test">Bandyti</string>
-    <string name="free_books_test_hint">Ieško, vykdo kiekvieną žingsnį pirmam elementui ir atidaro failą jo neatsisiųsdamas. Derinimo bandymas taip pat registruoja antraštes, puslapius ir kiekvieną elementą, tada išsaugo žurnalą; antraščių reikšmės paslėptos, prieš dalydamiesi patikrinkite URL.</string>
+    <string name="free_books_test_hint">Ieško, vykdo kiekvieną žingsnį pirmam elementui ir atidaro failą jo neatsisiųsdamas.</string>
     <plurals name="free_books_imported">
         <item quantity="one">Importuotas %1$d šaltinis iš %2$d</item>
         <item quantity="few">Importuoti %1$d šaltiniai iš %2$d</item>

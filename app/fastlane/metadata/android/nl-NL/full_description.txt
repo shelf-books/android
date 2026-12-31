@@ -10,6 +10,6 @@ Shelf is een privé offline boekenapp. De hele catalogus staat op je telefoon, g
 * Leen boeken uit en houd bij wie ze heeft
 * Leesstatistieken, een heatmap van je leesdagen en een jaaroverzicht om te delen
 * Importeer uit Goodreads en StoryGraph
-* Catalogi in 33 talen, de app zelf in 37
+* Catalogi in 33 talen, de app zelf in 38
 
 Eén schakelaar zet alle netwerk uit. Je bibliotheek verlaat nooit je telefoon.

@@ -10,6 +10,6 @@ Shelf je privatna izvanmrežna aplikacija za knjige. Cijeli katalog nalazi se na
 * Posudi knjige i prati tko ih ima
 * Statistika čitanja, toplinska karta dana čitanja i godišnji pregled za dijeljenje
 * Uvoz iz Goodreadsa i StoryGrapha
-* Katalozi na 33 jezika, sama aplikacija na 37
+* Katalozi na 33 jezika, sama aplikacija na 38
 
 Jedan prekidač isključuje svu mrežu. Tvoja knjižnica nikad ne napušta telefon.

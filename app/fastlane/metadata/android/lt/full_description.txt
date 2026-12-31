@@ -10,6 +10,6 @@ Shelf – privati knygų programėlė, veikianti neprisijungus. Visas katalogas 
 * Skolinkite knygas ir žinokite, kas jas turi
 * Skaitymo statistika, skaitymo dienų šilumos žemėlapis ir metų apžvalga, kuria galite pasidalyti
 * Importas iš „Goodreads“ ir „StoryGraph“
-* Katalogai 33 kalbomis, pati programėlė – 37
+* Katalogai 33 kalbomis, pati programėlė – 38
 
 Vienas jungiklis išjungia visą tinklą. Jūsų biblioteka niekada nepalieka telefono.

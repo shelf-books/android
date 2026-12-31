@@ -391,9 +391,9 @@
     <string name="free_books_header_value">Wert</string>
     <string name="free_books_languages">Sprachen</string>
     <string name="free_books_attribute">Attribut</string>
-    <string name="free_books_form_help">{name} fügt eine Variable URL-kodiert ein, {+name} unverändert. Die Suche kennt {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} und {isbns}; jede Regel fügt ihren Namen hinzu. Eine Suche mit {isbn} probiert die ISBNs des Buchs nacheinander und behält alle Treffer. Regeln wenden CSS, dann JSON-Pfad, dann Attribut, dann Regex (erste Gruppe) an; XML-Seiten werden als XML gelesen. Regeln namens size (Bytes) und format beschreiben die Datei, skip verwirft den Eintrag. Relative Links beziehen sich auf die vorige Seite.</string>
+    <string name="free_books_form_help">{name} fügt eine Variable URL-kodiert ein, {+name} unverändert. Die Suche kennt {query}, {title}, {author}, {surname}, {language}, {isbn} und mehr; jede Regel fügt ihren Namen hinzu. Relative Links beziehen sich auf die vorige Seite. Die Datei kann mehr: sich zuerst anmelden, Cookies behalten, Formulare und JSON senden, einen Proxy nutzen.</string>
     <string name="free_books_test">Testen</string>
-    <string name="free_books_test_hint">Sucht, führt alle Schritte für den ersten Eintrag aus und öffnet die Datei, ohne sie herunterzuladen. Der Debug-Test protokolliert zusätzlich Header, Seiten und jeden Eintrag und speichert das Protokoll; Header-Werte sind verborgen, prüfe URLs vor dem Teilen.</string>
+    <string name="free_books_test_hint">Sucht, führt alle Schritte für den ersten Eintrag aus und öffnet die Datei, ohne sie herunterzuladen.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d von %2$d Quelle importiert</item>
         <item quantity="other">%1$d von %2$d Quellen importiert</item>

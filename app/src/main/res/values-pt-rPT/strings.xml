@@ -74,8 +74,8 @@
     <string name="free_books_export">Exportar ficheiro</string>
     <string name="free_books_export_headers">Inclui cabeçalhos guardados, como cookies ou tokens</string>
     <string name="free_books_file">Ficheiro</string>
-    <string name="free_books_form_help">{name} insere uma variável codificada para URL, {+name} sem alteração. A pesquisa conhece {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} e {isbns}; cada regra adiciona o próprio nome. Uma pesquisa com {isbn} tenta os ISBNs do livro um a um e mantém todos os resultados. As regras aplicam CSS, depois caminho JSON, depois atributo, depois regex (primeiro grupo); páginas XML são lidas como XML. Regras chamadas size (bytes) e format descrevem o ficheiro, skip descarta o item. Links relativos são resolvidos a partir da página anterior.</string>
-    <string name="free_books_test_hint">Pesquisa, executa todas as etapas para o primeiro item e abre o ficheiro sem transferi-lo. O teste de depuração também regista cabeçalhos, páginas e todos os itens e guarda o registo; os valores dos cabeçalhos ficam ocultos, verifique os URLs antes de partilhar.</string>
+    <string name="free_books_form_help">{name} insere uma variável codificada para URL, {+name} sem alteração. A pesquisa conhece {query}, {title}, {author}, {surname}, {language}, {isbn} e mais; cada regra adiciona o próprio nome. Links relativos são resolvidos a partir da página anterior. O ficheiro pode fazer mais: iniciar sessão primeiro, manter cookies, enviar formulários e JSON, usar um proxy.</string>
+    <string name="free_books_test_hint">Pesquisa, executa todas as etapas para o primeiro item e abre o ficheiro sem transferi-lo.</string>
     <string name="stats_empty">Nada registado este ano ainda. As páginas lidas e os livros terminados aparecem aqui.</string>
     <string name="share">Partilhar</string>
     <string name="share_recap">O meu %1$d em livros: %2$s e %3$s, registado com privacidade no Shelf.</string>

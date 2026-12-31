@@ -10,6 +10,6 @@ Shelf es una app de libros privada y sin conexión. Todo el catálogo está en t
 * Presta libros y recuerda quién los tiene
 * Estadísticas de lectura, un mapa de calor de tus días de lectura y un resumen anual para compartir
 * Importa desde Goodreads y StoryGraph
-* Catálogos en 33 idiomas y la app en 37
+* Catálogos en 33 idiomas y la app en 38
 
 Un interruptor corta toda la red. Tu biblioteca nunca sale de tu teléfono.

@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Valoare</string>
     <string name="free_books_languages">Limbi</string>
     <string name="free_books_attribute">Atribut</string>
-    <string name="free_books_form_help">{name} inserează o variabilă codificată URL, {+name} așa cum este. Căutarea cunoaște {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} și {isbns}; fiecare regulă își adaugă numele. O căutare cu {isbn} încearcă ISBN-urile cărții unul câte unul și păstrează toate rezultatele. Regulile rulează CSS, apoi cale JSON, apoi atribut, apoi regex (primul grup); paginile XML sunt analizate ca XML. Regulile numite size (octeți) și format descriu fișierul, skip omite elementul. Linkurile relative sunt rezolvate față de pagina anterioară.</string>
+    <string name="free_books_form_help">{name} inserează o variabilă codificată URL, {+name} așa cum este. Căutarea cunoaște {query}, {title}, {author}, {surname}, {language}, {isbn} și altele; fiecare regulă își adaugă numele. Linkurile relative sunt rezolvate față de pagina anterioară. Fișierul poate face mai mult: să se conecteze întâi, să păstreze cookie-uri, să trimită formulare și JSON, să folosească un proxy.</string>
     <string name="free_books_test">Testează</string>
-    <string name="free_books_test_hint">Caută, rulează fiecare pas pentru primul element și deschide fișierul fără să-l descarce. Testul de depanare înregistrează și anteturile, paginile și fiecare element, apoi salvează jurnalul; valorile anteturilor sunt ascunse, verifică URL-urile înainte de a-l partaja.</string>
+    <string name="free_books_test_hint">Caută, rulează fiecare pas pentru primul element și deschide fișierul fără să-l descarce.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d din %2$d sursă importată</item>
         <item quantity="few">%1$d din %2$d surse importate</item>

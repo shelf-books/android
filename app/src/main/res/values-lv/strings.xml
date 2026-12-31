@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Vērtība</string>
     <string name="free_books_languages">Valodas</string>
     <string name="free_books_attribute">Atribūts</string>
-    <string name="free_books_form_help">{name} ievieto mainīgo URL kodējumā, {+name} – nemainītu. Meklēšana zina {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} un {isbns}; katrs noteikums pievieno savu nosaukumu. Meklēšana ar {isbn} izmēģina grāmatas ISBN pa vienam un patur visus rezultātus. Noteikumi izpilda CSS, tad JSON ceļu, tad atribūtu, tad regulāro izteiksmi (pirmā grupa); XML lapas tiek parsētas kā XML. Noteikumi ar nosaukumu size (baiti) un format apraksta failu, skip izlaiž vienumu. Relatīvās saites tiek atrisinātas pret iepriekšējo lapu.</string>
+    <string name="free_books_form_help">{name} ievieto mainīgo URL kodējumā, {+name} – nemainītu. Meklēšana zina {query}, {title}, {author}, {surname}, {language}, {isbn} un citus; katrs noteikums pievieno savu nosaukumu. Relatīvās saites tiek atrisinātas pret iepriekšējo lapu. Fails spēj vairāk: vispirms pierakstīties, saglabāt sīkfailus, sūtīt veidlapas un JSON, izmantot starpniekserveri.</string>
     <string name="free_books_test">Pārbaudīt</string>
-    <string name="free_books_test_hint">Meklē, izpilda katru soli pirmajam vienumam un atver failu, to nelejupielādējot. Atkļūdošanas pārbaude žurnālā ieraksta arī galvenes, lapas un katru vienumu, tad saglabā žurnālu; galveņu vērtības ir paslēptas, pārbaudiet URL pirms kopīgošanas.</string>
+    <string name="free_books_test_hint">Meklē, izpilda katru soli pirmajam vienumam un atver failu, to nelejupielādējot.</string>
     <plurals name="free_books_imported">
         <item quantity="zero">Importēti %1$d no %2$d avotiem</item>
         <item quantity="one">Importēts %1$d no %2$d avota</item>

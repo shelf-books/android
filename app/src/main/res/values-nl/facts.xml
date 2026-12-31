@@ -162,7 +162,7 @@
         <item>Alexandrië</item>
         <item>Amsterdam</item>
         <item>Antilliaans Creools</item>
-        <item>Appalachian English</item>
+        <item>Appalachisch Engels</item>
         <item>Aramees</item>
         <item>Aartshertogdom Oostenrijk</item>
         <item>Arctis</item>
@@ -177,7 +177,7 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlijn</item>
-        <item>Bernese German</item>
+        <item>Bernduits</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>Hebreeuws</item>
@@ -205,7 +205,7 @@
         <item>Colorado</item>
         <item>Congres-Polen</item>
         <item>Connecticut</item>
-        <item>Crown Colony of Malta</item>
+        <item>Kroonkolonie Malta</item>
         <item>Kroon van Aragón</item>
         <item>Kroon van Castilië</item>
         <item>Cyme</item>
@@ -222,7 +222,7 @@
         <item>Hertogdom Saksen-Weimar-Eisenach</item>
         <item>Hertogdom Württemberg</item>
         <item>Vroegmodern Engels</item>
-        <item>Early Modern Spanish</item>
+        <item>vroegmodern Spaans</item>
         <item>Duitse Democratische Republiek</item>
         <item>East Hampton</item>
         <item>Edinburgh</item>
@@ -232,7 +232,7 @@
         <item>Europa</item>
         <item>Exeter</item>
         <item>Fanti</item>
-        <item>Federal People\'s Republic of Yugoslavia</item>
+        <item>Federale Volksrepubliek Joegoslavië</item>
         <item>Florence</item>
         <item>Florida</item>
         <item>Fort Worth</item>
@@ -241,7 +241,7 @@
         <item>Genève</item>
         <item>Duitse Rijk</item>
         <item>Ghaznaviden</item>
-        <item>Gikuyu</item>
+        <item>Kikuyu</item>
         <item>Britse Goudkust</item>
         <item>Groothertogdom Baden</item>
         <item>Grootvorstendom Finland</item>
@@ -322,7 +322,7 @@
         <item>New Jersey</item>
         <item>New Mexico</item>
         <item>New York</item>
-        <item>New York dialect</item>
+        <item>New Yorks dialect</item>
         <item>Nice</item>
         <item>Nigeriaans-Pidgin</item>
         <item>Noord-Afrika</item>
@@ -335,7 +335,7 @@
         <item>Oudnoords</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Pacifisch noordwesten</item>
         <item>Palo Alto</item>
         <item>Kerkelijke Staat</item>
         <item>Parijs</item>
@@ -361,9 +361,9 @@
         <item>Rome</item>
         <item>Russische Republiek</item>
         <item>Bolsjewistisch Rusland</item>
-        <item>Russian standard language</item>
+        <item>Russische standaardtaal</item>
         <item>Sint-Petersburg</item>
-        <item>Samanid Empire</item>
+        <item>Samanidenrijk</item>
         <item>San Diego</item>
         <item>San Francisco</item>
         <item>Santa Monica</item>
@@ -384,7 +384,7 @@
         <item>Saint Louis</item>
         <item>standaard Duits</item>
         <item>Staat Damascus</item>
-        <item>State of Greater Lebanon</item>
+        <item>Staat Groot-Libanon</item>
         <item>Staat Syrië</item>
         <item>Stockholm</item>
         <item>Sultanaat Egypte</item>
@@ -397,7 +397,7 @@
         <item>Trinidad en Tobago</item>
         <item>Tucson</item>
         <item>Toes</item>
-        <item>Tuscan</item>
+        <item>Toscaans</item>
         <item>Tübingen</item>
         <item>Volksrepubliek Oekraïne</item>
         <item>Oekraïense Socialistische Sovjetrepubliek</item>
@@ -449,7 +449,7 @@
         <item>botanicus</item>
         <item>organisatieadviseur</item>
         <item>bedrijfsdirecteur</item>
-        <item>business manager</item>
+        <item>bedrijfsleider</item>
         <item>kalligraaf</item>
         <item>karikaturist</item>
         <item>keramist</item>
@@ -487,7 +487,7 @@
         <item>economiejournalist</item>
         <item>redacteur</item>
         <item>leerkracht</item>
-        <item>elegist</item>
+        <item>elegiedichter</item>
         <item>milieuactivist</item>
         <item>epistemoloog</item>
         <item>etser</item>
@@ -496,9 +496,9 @@
         <item>evangelist</item>
         <item>evolutiebioloog</item>
         <item>curator</item>
-        <item>existential therapist</item>
-        <item>fabulist</item>
-        <item>fantasy author</item>
+        <item>existentieel therapeut</item>
+        <item>fabeldichter</item>
+        <item>fantasyschrijver</item>
         <item>feminist</item>
         <item>filmacteur</item>
         <item>filmcriticus</item>
@@ -529,15 +529,15 @@
         <item>literatuurhistoricus</item>
         <item>lithograaf</item>
         <item>logicus</item>
-        <item>magazine writer</item>
+        <item>tijdschriftschrijver</item>
         <item>magiër</item>
         <item>manager</item>
         <item>mangaka</item>
         <item>medisch schrijver</item>
-        <item>medieval Italian</item>
+        <item>middeleeuws Italiaans</item>
         <item>Middeleeuws Latijn</item>
         <item>mediëvist</item>
-        <item>memoirist</item>
+        <item>memoireschrijver</item>
         <item>koopman</item>
         <item>militair historicus</item>
         <item>militair</item>
@@ -562,7 +562,7 @@
         <item>kernfysicus</item>
         <item>occultist</item>
         <item>operazanger</item>
-        <item>opinion journalist</item>
+        <item>opiniejournalist</item>
         <item>spreker</item>
         <item>organist</item>
         <item>oriëntalist</item>
@@ -581,7 +581,7 @@
         <item>medisch auteur</item>
         <item>fysioloog</item>
         <item>pianist</item>
-        <item>picture book writer</item>
+        <item>prentenboekschrijver</item>
         <item>juridisch dichter</item>
         <item>poolreiziger</item>
         <item>politiek activist</item>
@@ -602,14 +602,14 @@
         <item>muziekproducent</item>
         <item>studiomuzikant</item>
         <item>godsdienstwetenschapper</item>
-        <item>renaissance Latin</item>
+        <item>renaissancelatijn</item>
         <item>verslaggever</item>
         <item>onderzoeker</item>
         <item>verzetsstrijder</item>
         <item>revolutionair</item>
         <item>zeeman</item>
         <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>satirisch romanschrijver</item>
         <item>scenograaf</item>
         <item>geleerde</item>
         <item>leerkracht</item>

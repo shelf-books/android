@@ -404,9 +404,9 @@
     <string name="free_books_header_value">Érték</string>
     <string name="free_books_languages">Nyelvek</string>
     <string name="free_books_attribute">Attribútum</string>
-    <string name="free_books_form_help">A {name} URL-kódolva szúr be egy változót, a {+name} változatlanul. A keresés ismeri a következőket: {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} és {isbns}; minden szabály hozzáadja a saját nevét. Az {isbn} használatával a keresés egyenként kipróbálja a könyv ISBN-jeit, és minden találatot megtart. A szabályok sorrendje: CSS, JSON-útvonal, attribútum, végül regex (első csoport); az XML-oldalakat XML-ként dolgozza fel. A size (bájt) és format nevű szabályok a fájlt írják le, a skip kihagyja az elemet. A relatív hivatkozások az előző oldalhoz képest oldódnak fel.</string>
+    <string name="free_books_form_help">A {name} URL-kódolva szúr be egy változót, a {+name} változatlanul. A keresés ismeri a következőket: {query}, {title}, {author}, {surname}, {language}, {isbn} és mások; minden szabály hozzáadja a saját nevét. A relatív hivatkozások az előző oldalhoz képest oldódnak fel. A fájl többre is képes: előbb bejelentkezni, sütiket megőrizni, űrlapokat és JSON-t küldeni, proxyt használni.</string>
     <string name="free_books_test">Teszt</string>
-    <string name="free_books_test_hint">Keres, lefuttat minden lépést az első elemre, és letöltés nélkül megnyitja a fájlt. A hibakereső teszt a fejléceket, az oldalakat és minden elemet is naplózza, majd elmenti a naplót; a fejlécértékek rejtve maradnak, megosztás előtt ellenőrizd az URL-eket.</string>
+    <string name="free_books_test_hint">Keres, lefuttat minden lépést az első elemre, és letöltés nélkül megnyitja a fájlt.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%2$d forrásból egy importálva</item>
         <item quantity="other">%2$d forrásból %1$d importálva</item>

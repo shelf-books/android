@@ -177,7 +177,7 @@
         <item>ברקלי</item>
         <item>ברקשייר</item>
         <item>ברלין</item>
-        <item>Bernese German</item>
+        <item>גרמנית ברנאית</item>
         <item>בת\'סדה</item>
         <item>בוורלי הילס</item>
         <item>עברית מקראית</item>
@@ -186,7 +186,7 @@
         <item>אמריקה הבריטית</item>
         <item>ברוקלין</item>
         <item>בריסל</item>
-        <item>Brussels Dutch</item>
+        <item>הולנדית של בריסל</item>
         <item>בוקרשט</item>
         <item>בודפשט</item>
         <item>בואנוס איירס</item>
@@ -195,7 +195,7 @@
         <item>אנגלית קנדית</item>
         <item>צרפתית קנדית</item>
         <item>טורקית צ\'אגאטאי</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>ארמית חדשה כשדית</item>
         <item>צ\'ואה</item>
         <item>שיקגו</item>
         <item>הרפובליקה הסובייטית הסינית</item>
@@ -224,20 +224,20 @@
         <item>אנגלית מודרנית מוקדמת</item>
         <item>ספרדית אמצעית</item>
         <item>גרמניה המזרחית</item>
-        <item>East Hampton</item>
+        <item>איסט המפטון</item>
         <item>אדינבורו</item>
         <item>ערבית מצרית</item>
         <item>נסיכות הבוחר מקלן</item>
         <item>נסיכות הבוחר מסקסוניה</item>
         <item>אירופה</item>
         <item>אקסטר</item>
-        <item>Fante</item>
+        <item>פאנטה</item>
         <item>הרפובליקה הפדרלית הסוציאליסטית של יוגוסלביה</item>
         <item>פירנצה</item>
         <item>פלורידה</item>
         <item>פורט וורת\'</item>
         <item>העיר החופשית דנציג</item>
-        <item>Gascon</item>
+        <item>גסקונית</item>
         <item>ז\'נבה</item>
         <item>הרייך הגרמני</item>
         <item>האימפריה הע\'זנווית</item>
@@ -256,7 +256,7 @@
         <item>המפסטד</item>
         <item>הנובר</item>
         <item>הוליווד</item>
-        <item>Icelandic Commonwealth</item>
+        <item>חבר העמים האיסלנדי</item>
         <item>אילינוי</item>
         <item>הליגה האיונית</item>
         <item>מדינת אירלנד החופשית</item>
@@ -280,7 +280,7 @@
         <item>ממלכת סרדיניה</item>
         <item>ממלכת וירטמברג</item>
         <item>לה חויה</item>
-        <item>Laarbeek</item>
+        <item>לארבייק</item>
         <item>לקוטה</item>
         <item>לוזאן</item>
         <item>ערבית לבנטינית</item>
@@ -295,7 +295,7 @@
         <item>מיין</item>
         <item>מנדרינית</item>
         <item>מנהטן</item>
-        <item>Mars</item>
+        <item>מארס</item>
         <item>מרילנד</item>
         <item>מסצ\'וסטס</item>
         <item>מקסיקו סיטי</item>
@@ -322,14 +322,14 @@
         <item>ניו ג\'רזי</item>
         <item>ניו מקסיקו</item>
         <item>ניו יורק</item>
-        <item>New York dialect</item>
+        <item>ניב ניו יורק</item>
         <item>ניס</item>
         <item>פידג\'ין ניגרי</item>
         <item>צפון אפריקה</item>
         <item>קרוליינה הצפונית</item>
         <item>נורת\'האמפטון</item>
         <item>נוריץ\'</item>
-        <item>Nzema</item>
+        <item>נזמה</item>
         <item>אוהיו</item>
         <item>סינית עתיקה</item>
         <item>נורדית עתיקה</item>
@@ -361,7 +361,7 @@
         <item>רומא</item>
         <item>הרפובליקה הרוסית</item>
         <item>הרפובליקה הסובייטית הפדרטיבית הסוציאליסטית הרוסית</item>
-        <item>Russian standard language</item>
+        <item>רוסית תקנית</item>
         <item>סנקט פטרבורג</item>
         <item>האימפריה הסמאנית</item>
         <item>סן דייגו</item>
@@ -431,7 +431,7 @@
         <item>אדריכל</item>
         <item>שרטט</item>
         <item>היסטוריון אדריכלות</item>
-        <item>architectural theoretician</item>
+        <item>תאורטיקן של אדריכלות</item>
         <item>אספן אמנות</item>
         <item>מבקר אמנות</item>
         <item>היסטוריון אמנות</item>
@@ -464,7 +464,7 @@
         <item>חוקר העת הקלאסית</item>
         <item>איש דת</item>
         <item>פעיל אקלים</item>
-        <item>collector</item>
+        <item>אספן</item>
         <item>אספן אגדות</item>
         <item>קומיקאי</item>
         <item>מנצח</item>
@@ -487,13 +487,13 @@
         <item>עיתונאי כלכלה</item>
         <item>עורך תורם</item>
         <item>מחנך</item>
-        <item>elegist</item>
+        <item>משורר קינות</item>
         <item>סביבתן</item>
         <item>אפיסטמולוג</item>
         <item>גלופאי</item>
-        <item>ethnologist</item>
+        <item>אתנולוג</item>
         <item>אתולוג</item>
-        <item>evangelist</item>
+        <item>אוונגליסט</item>
         <item>ביולוג אבולוציוני</item>
         <item>אוצר תערוכה</item>
         <item>פסיכיאטר אקזיסטנציאליסטי</item>
@@ -505,7 +505,7 @@
         <item>יוצר קולנוע</item>
         <item>ממונאי</item>
         <item>פולקלוריסט</item>
-        <item>foreign correspondent</item>
+        <item>כתב חוץ</item>
         <item>מייסד</item>
         <item>עתידן</item>
         <item>גנטיקאי</item>
@@ -529,7 +529,7 @@
         <item>היסטוריון של הספרות</item>
         <item>ליתוגרף</item>
         <item>לוגיקאי</item>
-        <item>magazine writer</item>
+        <item>כותב במגזינים</item>
         <item>קוסם</item>
         <item>מנהל</item>
         <item>אמן מאנגה</item>
@@ -560,14 +560,14 @@
         <item>חובל</item>
         <item>מדען מוח</item>
         <item>מדען גרעין</item>
-        <item>occultist</item>
+        <item>אוקולטיסט</item>
         <item>זמר אופרה</item>
-        <item>opinion journalist</item>
+        <item>עיתונאי דעות</item>
         <item>נואם</item>
         <item>נגן עוגב</item>
         <item>מזרחן</item>
         <item>אורניתולוג</item>
-        <item>parson</item>
+        <item>כומר קהילה</item>
         <item>כומר</item>
         <item>פטרון אמנות</item>
         <item>פעיל שלום</item>
@@ -581,7 +581,7 @@
         <item>רופא סופר</item>
         <item>פיזיולוג</item>
         <item>פסנתרן</item>
-        <item>picture book writer</item>
+        <item>סופר ספרי תמונות</item>
         <item>משפטן-משורר</item>
         <item>חוקר קוטב</item>
         <item>פעיל פוליטי</item>
@@ -609,9 +609,9 @@
         <item>מהפכן</item>
         <item>ספן</item>
         <item>בעל סלון ספרותי</item>
-        <item>satirical novelist</item>
+        <item>סופר סאטירי</item>
         <item>תפאורן</item>
-        <item>scholar</item>
+        <item>מלומד</item>
         <item>מורה בית ספר</item>
         <item>עיתונאי מדע</item>
         <item>פסל</item>
@@ -628,7 +628,7 @@
         <item>שחקן תיאטרון</item>
         <item>מדינאי</item>
         <item>סטטיסטיקאי</item>
-        <item>statutory auditor</item>
+        <item>רואה חשבון מבקר</item>
         <item>אסטרטג</item>
         <item>אמן רחוב</item>
         <item>כירורג</item>
@@ -648,6 +648,6 @@
         <item>כנר</item>
         <item>אמן חזותי</item>
         <item>פעיל זכויות נשים</item>
-        <item>world traveler</item>
+        <item>מטייל עולמי</item>
     </string-array>
 </resources>

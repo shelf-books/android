@@ -161,7 +161,7 @@
         <item>Alaszka</item>
         <item>Alexandria</item>
         <item>Amszterdam</item>
-        <item>Antillean Creole</item>
+        <item>antilláki kreol</item>
         <item>appalache-i angol</item>
         <item>arámi</item>
         <item>Osztrák Főhercegség</item>
@@ -170,7 +170,7 @@
         <item>Atlanti-óceán</item>
         <item>auschwitzi koncentrációs tábor</item>
         <item>Azerbajdzsáni Szovjet Szocialista Köztársaság</item>
-        <item>Ba\'athist Syria</item>
+        <item>baaszista Szíria</item>
         <item>Baltimore</item>
         <item>Barcelona</item>
         <item>Bel Air</item>
@@ -195,7 +195,7 @@
         <item>kanadai angol</item>
         <item>kanadai francia</item>
         <item>csagatáj</item>
-        <item>Chaldean Neo-Aramaic</item>
+        <item>káld újarámi</item>
         <item>cseva</item>
         <item>Chicago</item>
         <item>Kínai Szovjetköztársaság</item>
@@ -218,11 +218,11 @@
         <item>Firenzei Hercegség</item>
         <item>Milánói Hercegség</item>
         <item>Parmai Hercegség</item>
-        <item>Duchy of Saxe-Eisenach</item>
+        <item>Szász-Eisenachi Hercegség</item>
         <item>Szász–Weimar–Eisenach</item>
         <item>Württembergi Hercegség</item>
         <item>korai modern angol</item>
-        <item>Early Modern Spanish</item>
+        <item>kora újkori spanyol</item>
         <item>Német Demokratikus Köztársaság</item>
         <item>East Hampton</item>
         <item>Edinburgh</item>
@@ -237,7 +237,7 @@
         <item>Florida</item>
         <item>Fort Worth</item>
         <item>Danzig Szabad Város</item>
-        <item>Gascon</item>
+        <item>gascon</item>
         <item>Genf</item>
         <item>Német Birodalom</item>
         <item>Gaznavidák</item>
@@ -258,7 +258,7 @@
         <item>Hollywood</item>
         <item>Izlandi Szabadállam</item>
         <item>Illinois</item>
-        <item>Ionian League</item>
+        <item>Ión Szövetség</item>
         <item>Ír Szabadállam</item>
         <item>Isztambul</item>
         <item>Jeruzsálem</item>
@@ -283,7 +283,7 @@
         <item>Laarbeek</item>
         <item>Lakota</item>
         <item>Lausanne</item>
-        <item>Levantine Arabic</item>
+        <item>levantei arab</item>
         <item>Lisszabon</item>
         <item>Little Rock</item>
         <item>Liverpool</item>
@@ -291,7 +291,7 @@
         <item>Los Angeles</item>
         <item>Louisiana</item>
         <item>Madrid</item>
-        <item>Maghrebi Arabic</item>
+        <item>magrebi arab</item>
         <item>Maine</item>
         <item>mandarin</item>
         <item>Manhattan</item>
@@ -322,7 +322,7 @@
         <item>New Jersey</item>
         <item>Új-Mexikó</item>
         <item>New York</item>
-        <item>New York dialect</item>
+        <item>New York-i nyelvjárás</item>
         <item>Nizza</item>
         <item>nigériai pidzsin</item>
         <item>Észak-Afrika</item>
@@ -335,7 +335,7 @@
         <item>óészaki</item>
         <item>Oregon</item>
         <item>Oxford</item>
-        <item>Pacific Northwest</item>
+        <item>Csendes-óceáni északnyugat</item>
         <item>Palo Alto</item>
         <item>Pápai Állam</item>
         <item>Párizs</item>
@@ -361,9 +361,9 @@
         <item>Róma</item>
         <item>Oroszországi Köztársaság</item>
         <item>Szovjet-Oroszország</item>
-        <item>Russian standard language</item>
+        <item>orosz köznyelv</item>
         <item>Szentpétervár</item>
-        <item>Samanid Empire</item>
+        <item>Számánida Birodalom</item>
         <item>San Diego</item>
         <item>San Francisco</item>
         <item>Santa Monica</item>
@@ -384,7 +384,7 @@
         <item>Saint Louis</item>
         <item>irodalmi német</item>
         <item>Damaszkuszi Állam</item>
-        <item>State of Greater Lebanon</item>
+        <item>Nagy-Libanon Állam</item>
         <item>Szíriai Állam</item>
         <item>Stockholm</item>
         <item>Egyiptomi Szultánság</item>
@@ -403,7 +403,7 @@
         <item>Ukrán Szovjet Szocialista Köztársaság</item>
         <item>Egyesült Arab Köztársaság</item>
         <item>Moldva és Havasalföld Egyesült Fejedelemségei</item>
-        <item>United Provinces of Central Italy</item>
+        <item>Közép-Itáliai Egyesült Tartományok</item>
         <item>Vancouver</item>
         <item>velencei</item>
         <item>Velence</item>
@@ -413,7 +413,7 @@
         <item>Nyugat-Németország</item>
         <item>Nyugati Han-korszak</item>
         <item>Wisconsin</item>
-        <item>Xiang Chinese</item>
+        <item>hsziang kínai</item>
         <item>Yorkshire</item>
         <item>Csou-dinasztia</item>
         <item>Zürich</item>
@@ -474,7 +474,7 @@
         <item>krimiíró</item>
         <item>kriminológus</item>
         <item>kritikus</item>
-        <item>cultural studies scholar</item>
+        <item>kultúrakutató</item>
         <item>kurátor</item>
         <item>táncművész</item>
         <item>formatervező</item>
@@ -496,7 +496,7 @@
         <item>evangélista</item>
         <item>evolúcióbiológus</item>
         <item>kiállítási kurátor</item>
-        <item>existential therapist</item>
+        <item>egzisztenciális terapeuta</item>
         <item>meseíró</item>
         <item>fantasyíró</item>
         <item>feminista</item>
@@ -529,12 +529,12 @@
         <item>irodalomtörténész</item>
         <item>litográfus</item>
         <item>logikatudós</item>
-        <item>magazine writer</item>
+        <item>folyóiratíró</item>
         <item>varázsló</item>
         <item>menedzser</item>
         <item>mangaka</item>
         <item>orvosi szakíró</item>
-        <item>medieval Italian</item>
+        <item>középkori olasz</item>
         <item>középkori latin nyelv</item>
         <item>középkortörténész</item>
         <item>emlékíró</item>
@@ -562,7 +562,7 @@
         <item>magfizikus</item>
         <item>okkultista</item>
         <item>operaénekes</item>
-        <item>opinion journalist</item>
+        <item>véleményújságíró</item>
         <item>szónok</item>
         <item>orgonaművész</item>
         <item>orientalista</item>
@@ -572,7 +572,7 @@
         <item>mecénás</item>
         <item>békeaktivista</item>
         <item>gyermekorvos</item>
-        <item>penciller</item>
+        <item>képregényrajzoló</item>
         <item>gyógyszerész</item>
         <item>filantróp</item>
         <item>filológus</item>
@@ -608,8 +608,8 @@
         <item>ellenálló</item>
         <item>forradalmár</item>
         <item>tengerész</item>
-        <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>irodalmi szalon háziasszonya</item>
+        <item>szatirikus regényíró</item>
         <item>színházi díszlettervező</item>
         <item>tudós ember</item>
         <item>tanár</item>

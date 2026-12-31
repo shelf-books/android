@@ -162,7 +162,7 @@
         <item>Alexandria</item>
         <item>Amsterdã</item>
         <item>crioulo antilhano</item>
-        <item>Appalachian English</item>
+        <item>inglês dos Apalaches</item>
         <item>Aramaico</item>
         <item>Arquiducado da Áustria</item>
         <item>Ártico</item>
@@ -177,7 +177,7 @@
         <item>Berkeley</item>
         <item>Berkshire</item>
         <item>Berlim</item>
-        <item>Bernese German</item>
+        <item>alemão bernês</item>
         <item>Bethesda</item>
         <item>Beverly Hills</item>
         <item>Hebraico bíblico</item>
@@ -186,7 +186,7 @@
         <item>América Britânica</item>
         <item>Brooklyn</item>
         <item>Cidade de Bruxelas</item>
-        <item>Brussels Dutch</item>
+        <item>holandês de Bruxelas</item>
         <item>Bucareste</item>
         <item>Budapeste</item>
         <item>Buenos Aires</item>
@@ -218,11 +218,11 @@
         <item>Ducado de Florença</item>
         <item>Ducado de Milão</item>
         <item>Ducado de Parma e Piacenza</item>
-        <item>Duchy of Saxe-Eisenach</item>
+        <item>Ducado de Saxe-Eisenach</item>
         <item>Grão-Ducado de Saxe-Weimar-Eisenach</item>
         <item>Ducado de Württemberg</item>
-        <item>Early Modern English</item>
-        <item>Early Modern Spanish</item>
+        <item>inglês moderno inicial</item>
+        <item>espanhol moderno inicial</item>
         <item>Alemanha Oriental</item>
         <item>East Hampton</item>
         <item>Edimburgo</item>
@@ -322,7 +322,7 @@
         <item>Nova Jérsei</item>
         <item>Novo México</item>
         <item>Nova Iorque</item>
-        <item>New York dialect</item>
+        <item>dialeto de Nova York</item>
         <item>Nice</item>
         <item>Língua naijá</item>
         <item>Norte de África</item>
@@ -361,7 +361,7 @@
         <item>Roma</item>
         <item>República Russa</item>
         <item>Rússia bolchevique</item>
-        <item>Russian standard language</item>
+        <item>língua russa padrão</item>
         <item>São Petersburgo</item>
         <item>Império Samânida</item>
         <item>San Diego</item>
@@ -384,7 +384,7 @@
         <item>St. Louis</item>
         <item>Hochdeutsch</item>
         <item>Estado de Damasco</item>
-        <item>State of Greater Lebanon</item>
+        <item>Estado do Grande Líbano</item>
         <item>Estado da Síria</item>
         <item>Estocolmo</item>
         <item>Sultanato do Egito</item>
@@ -413,7 +413,7 @@
         <item>Alemanha Ocidental</item>
         <item>Dinastia Han Ocidental</item>
         <item>Wisconsin</item>
-        <item>Xiang Chinese</item>
+        <item>chinês xiang</item>
         <item>Yorkshire</item>
         <item>Dinastia Zhou</item>
         <item>Zurique</item>
@@ -442,7 +442,7 @@
         <item>atleta</item>
         <item>líder de banda</item>
         <item>banqueiro</item>
-        <item>barrister</item>
+        <item>advogado de tribunal</item>
         <item>bioquímico</item>
         <item>biólogo</item>
         <item>livreiro</item>
@@ -471,7 +471,7 @@
         <item>conservacionista</item>
         <item>jornalista correspondente</item>
         <item>figurinista</item>
-        <item>crime fiction writer</item>
+        <item>escritor de romances policiais</item>
         <item>criminologista</item>
         <item>crítico</item>
         <item>culturologista</item>
@@ -484,7 +484,7 @@
         <item>desenhista</item>
         <item>ecólogo</item>
         <item>historiador da economia</item>
-        <item>economic journalist</item>
+        <item>jornalista econômico</item>
         <item>redator</item>
         <item>educador</item>
         <item>elegista</item>
@@ -493,12 +493,12 @@
         <item>aquafortista</item>
         <item>etnologista</item>
         <item>etólogo</item>
-        <item>evangelist</item>
+        <item>evangelista</item>
         <item>biólogo evolutivo</item>
         <item>curador</item>
-        <item>existential therapist</item>
+        <item>terapeuta existencial</item>
         <item>fabulista</item>
-        <item>fantasy author</item>
+        <item>autor de fantasia</item>
         <item>feminista</item>
         <item>ator de cinema</item>
         <item>crítico de cinema</item>
@@ -534,7 +534,7 @@
         <item>dirigente</item>
         <item>mangaká</item>
         <item>escritor sobre medicina</item>
-        <item>medieval Italian</item>
+        <item>italiano medieval</item>
         <item>Latim medieval</item>
         <item>medievalista</item>
         <item>memorialista</item>
@@ -572,7 +572,7 @@
         <item>mecenas</item>
         <item>ativista antiguerra</item>
         <item>pediatra</item>
-        <item>penciller</item>
+        <item>desenhista a lápis</item>
         <item>farmacêutico</item>
         <item>filantropo</item>
         <item>filólogo</item>
@@ -581,7 +581,7 @@
         <item>médico escritor</item>
         <item>fisiologista</item>
         <item>pianista</item>
-        <item>picture book writer</item>
+        <item>autor de livros ilustrados</item>
         <item>poeta jurista</item>
         <item>explorador polar</item>
         <item>activista político</item>
@@ -608,8 +608,8 @@
         <item>membro da resistência</item>
         <item>revolucionário</item>
         <item>marinheiro</item>
-        <item>salonnière</item>
-        <item>satirical novelist</item>
+        <item>anfitriã de salão literário</item>
+        <item>romancista satírico</item>
         <item>cenógrafo</item>
         <item>erudito</item>
         <item>professor</item>
@@ -628,14 +628,14 @@
         <item>ator de teatro</item>
         <item>estadista</item>
         <item>estatístico</item>
-        <item>statutory auditor</item>
-        <item>strategist</item>
+        <item>auditor independente</item>
+        <item>estrategista</item>
         <item>artista de rua</item>
         <item>cirurgião</item>
         <item>ator de televisão</item>
         <item>diretor de televisão</item>
         <item>apresentador de televisão</item>
-        <item>theatre designer</item>
+        <item>designer de teatro</item>
         <item>diretor teatral</item>
         <item>gerente de teatro</item>
         <item>teatrólogo</item>

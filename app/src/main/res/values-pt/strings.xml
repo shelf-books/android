@@ -414,9 +414,9 @@
     <string name="free_books_header_value">Valor</string>
     <string name="free_books_languages">Idiomas</string>
     <string name="free_books_attribute">Atributo</string>
-    <string name="free_books_form_help">{name} insere uma variável codificada para URL, {+name} sem alteração. A busca conhece {query}, {title}, {author}, {titleWords}, {surname}, {language}, {language3}, {languageName}, {isbn} e {isbns}; cada regra adiciona o próprio nome. Uma busca com {isbn} tenta os ISBNs do livro um a um e mantém todos os resultados. As regras aplicam CSS, depois caminho JSON, depois atributo, depois regex (primeiro grupo); páginas XML são lidas como XML. Regras chamadas size (bytes) e format descrevem o arquivo, skip descarta o item. Links relativos são resolvidos a partir da página anterior.</string>
+    <string name="free_books_form_help">{name} insere uma variável codificada para URL, {+name} sem alteração. A busca conhece {query}, {title}, {author}, {surname}, {language}, {isbn} e mais; cada regra adiciona o próprio nome. Links relativos são resolvidos a partir da página anterior. O arquivo pode fazer mais: entrar na conta primeiro, manter cookies, enviar formulários e JSON, usar um proxy.</string>
     <string name="free_books_test">Testar</string>
-    <string name="free_books_test_hint">Busca, executa todas as etapas para o primeiro item e abre o arquivo sem baixá-lo. O teste de depuração também registra cabeçalhos, páginas e todos os itens e salva o registro; os valores dos cabeçalhos ficam ocultos, confira as URLs antes de compartilhar.</string>
+    <string name="free_books_test_hint">Busca, executa todas as etapas para o primeiro item e abre o arquivo sem baixá-lo.</string>
     <plurals name="free_books_imported">
         <item quantity="one">%1$d de %2$d fonte importada</item>
         <item quantity="many">%1$d de %2$d de fontes importadas</item>

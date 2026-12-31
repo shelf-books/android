@@ -90,7 +90,7 @@ English · Deutsch · Français · Español · Eesti · Svenska · Polski · Če
 Suomi · 日本語 · Latviešu · Português · Русский · Italiano · 中文 · Nederlands ·
 Dansk · Norsk · Magyar · Română · Türkçe · Hrvatski · Català · Ελληνικά · Українська ·
 Български · Српски · العربية · עברית · తెలుగు · हिन्दी ·
-தமிழ் (app) · ಕನ್ನಡ (app) · മലയാളം (app) · Tiếng Việt (app)
+தமிழ் (app) · ಕನ್ನಡ (app) · മലയാളം (app) · Tiếng Việt (app) · বাংলা (app)
 
 Something sounds wrong, or your language is missing?
 [Translate Shelf on shlf.bid](https://shlf.bid/translate), no account needed.
