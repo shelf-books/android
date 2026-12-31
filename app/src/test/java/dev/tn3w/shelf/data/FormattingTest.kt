@@ -120,6 +120,14 @@ class FormattingTest {
     }
 
     @Test
+    fun escapedSelectorsStayWhole() {
+        val css = ".box&gt;p { font-weight: bold }"
+        val blocks = html("<p>Mira left.</p><div class=\"box\"><p>Alone.</p></div>", css)
+        assertFalse(blocks[0].styleOf("Mira").bold)
+        assertTrue(blocks[1].styleOf("Alone").bold)
+    }
+
+    @Test
     fun largeFirstLettersDoNotEnlargeTheParagraph() {
         val body = "<p><span style=\"font-size:4em\">M</span>ira left.</p>"
         val block = html(body).single()

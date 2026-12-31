@@ -6,6 +6,7 @@ package dev.tn3w.shelf.data
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
+import org.jsoup.parser.Parser
 import org.jsoup.select.Evaluator
 import org.jsoup.select.Selector
 
@@ -253,7 +254,9 @@ internal class StyleSheets(
         val rules = sources
             .filter { MEDIA.matches("@media ${it.attr("media").ifBlank { "all" }}") }
             .flatMap {
-                if (it.normalName() == "style") return@flatMap parsed(it.data(), path)
+                // XHTML may escape the > of selectors, which jsoup keeps as it is.
+                val css = Parser.unescapeEntities(it.data(), false)
+                if (it.normalName() == "style") return@flatMap parsed(css, path)
                 if (!it.attr("rel").equals("stylesheet", true)) return@flatMap emptyList()
                 file(resolve(path, it.attr("href")))
             }
