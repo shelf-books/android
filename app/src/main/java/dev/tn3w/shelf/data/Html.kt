@@ -93,7 +93,7 @@ private val CELL_TAGS = setOf("td", "th")
 private val ALIGNED_ELSEWHERE = setOf("img", "table", "hr")
 private val PARAGRAPH_BREAKS = setOf("always", "page", "left", "right", "recto", "verso")
 private val INITIAL = 1..3
-private val MONOSPACE = Regex("mono|courier|consolas")
+private val MONOSPACE = Regex("mono(space)?\\b|courier|consolas")
 private val IMAGE_NAME = Regex(
     "(image|img|picture|illustration)[\\s_-]*\\d*|\\S+\\.(jpe?g|png|gif|svg|webp)",
     RegexOption.IGNORE_CASE,
