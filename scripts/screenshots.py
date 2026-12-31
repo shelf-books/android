@@ -128,7 +128,7 @@ READERS = {
     "hi": (0, "निर्मला", "प्रेमचंद", "निर्मला/१", 0),
     "kn": (308575, "Gitanjali", "Rabindranath Tagore", 7164, 2),
     "ml": (337453, "ഇന്ദുലേഖ", "ഒ. ചന്തുമേനോൻ", "ഇന്ദുലേഖ", 4),
-    "ta": (1040665, "சிலப்பதிகாரம்", "இளங்கோவடிகள்", "சிலப்பதிகாரம்", 2),
+    "ta": (1040665, "சிலப்பதிகாரம்", "இளங்கோவடிகள்", "சிலப்பதிகாரம்", 6),
     "te": (1061327, "కన్యాశుల్కము", "గురజాడ అప్పారావు", "కన్యాశుల్కము", 2),
     "zh": (41976152, "彷徨", "鲁迅", "彷徨", 2),
     "da": (0, "Fru Marie Grubbe", "J. P. Jacobsen", 44275, 1),
@@ -513,7 +513,8 @@ def set_up(serial, packs, sets):
         "settings put global transition_animation_scale 0",
         "settings put global animator_duration_scale 0",
         "settings put global hide_error_dialogs 1",
-        "svc wifi disable", "svc data disable",
+        # Just after the first boot, turning off mobile data has no effect.
+        "cmd connectivity airplane-mode enable",
         "cmd overlay enable-exclusive --category "
         "com.android.internal.systemui.navbar.gestural",
     ]), serial=serial)
@@ -524,6 +525,8 @@ def set_up(serial, packs, sets):
             f"cmd overlay disable {OTHER_CAMERA}", f"cmd overlay enable {CAMERA}",
             "sleep 4",
         ]), serial=serial)
+    # Just after booting, the first demo mode shows a second Wi-Fi icon.
+    demo_mode(serial)
     return started
 
 
