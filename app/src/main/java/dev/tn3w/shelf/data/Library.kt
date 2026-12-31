@@ -78,10 +78,10 @@ data class Progress(
     fun pageIn(count: Int) = (page.toLong() * count / pages.coerceAtLeast(1)).toInt()
         .coerceIn(0, (count - 1).coerceAtLeast(0))
 
-    fun onPage() = if (section == page) {
+    fun onPage(place: Int = page) = if (section == place) {
         copy(listened = false)
     } else {
-        copy(section = page, offset = 0, listened = false, spoken = 0)
+        copy(section = place, offset = 0, listened = false, spoken = 0)
     }
 
     fun placedIn(document: TextDocument) = if (document.paged) onPage() else this

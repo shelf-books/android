@@ -13,6 +13,8 @@ private val TOKEN = Regex(
 )
 private val FONT = Regex("""\{\\f(\d+)[^{};]*?\\fcharset(\d+)""")
 private val HEADING_STYLE = Regex("""\{\\s(\d+)[^{};]*?\\outlinelevel([0-8])(?!\d)""")
+private val COLOR_TABLE = Regex("""\{\\colortbl([^}]*)}""")
+private val COLOR_PART = Regex("""\\(red|green|blue)(\d+)""")
 private val CODE_PAGE = Regex("""\\ansicpg(\d+)""")
 private val CODE_PAGES = mapOf(
     128 to 932, 134 to 936, 129 to 949, 136 to 950, 161 to 1253, 162 to 1254,
@@ -23,9 +25,10 @@ private val SKIPPED = setOf(
     "fonttbl", "colortbl", "stylesheet", "info", "header", "headerl", "headerr",
     "headerf", "footer", "footerl", "footerr", "footerf", "object", "themedata",
     "datastore", "listtable", "listoverridetable", "rsidtbl", "xmlnstbl",
-    "latentstyles", "fldinst", "generator", "nonshppict", "ftnsep", "ftnsepc",
+    "latentstyles", "generator", "nonshppict", "ftnsep", "ftnsepc",
 )
-private val OPTIONAL_GROUPS = setOf("shppict", "footnote", "pntext")
+private val OPTIONAL_GROUPS =
+    setOf("shppict", "footnote", "pntext", "fldinst", "bkmkstart")
 private val WORDS = mapOf(
     "tab" to " ", "emdash" to "\u2014", "endash" to "\u2013", "bullet" to "\u2022",
     "lquote" to "\u2018", "rquote" to "\u2019", "ldblquote" to "\u201C",
@@ -36,7 +39,19 @@ private val ALIGNMENTS = mapOf(
     "qc" to "center", "qr" to "right", "ql" to "left", "qj" to "justify",
 )
 
-private enum class Target { Text, Skipped, Picture, Note, Marker }
+private val ASIDES = mapOf(
+    "pict" to Target.Picture, "footnote" to Target.Note, "listtext" to Target.Marker,
+    "pntext" to Target.Marker, "fldinst" to Target.Field, "bkmkstart" to Target.Place,
+)
+private val FIELD_LINK = Regex("""HYPERLINK\s+(\\l\s+)?"([^"]+)"""")
+
+private enum class Target { Text, Skipped, Picture, Note, Marker, Field, Place }
+
+/** The address in the code of a field, as Word writes it. */
+internal fun fieldLink(code: String): String {
+    val (isInside, address) = FIELD_LINK.find(code)?.destructured ?: return ""
+    return if (isInside.isEmpty()) address else "#$address"
+}
 
 private data class Paragraph(
     val align: String = "",
@@ -66,6 +81,8 @@ private data class Characters(
     val hidden: Boolean = false,
     val raised: String = "",
     val size: Int = 24,
+    val color: Int = 0,
+    val background: Int = 0,
 ) {
     val css
         get() = buildString {
@@ -82,12 +99,22 @@ private data class Characters(
         }
 }
 
+/** The colors by their number, of which the first is that of the reader. */
+private fun colorsIn(source: String) = COLOR_TABLE.find(source)?.groupValues?.get(1)
+    ?.split(';').orEmpty().map { entry ->
+        val parts = COLOR_PART.findAll(entry)
+            .associate { it.groupValues[1] to it.groupValues[2].toInt() }
+        if (parts.size < 3) return@map ""
+        listOf("red", "green", "blue").joinToString(",", "rgb(", ")") { "${parts[it]}" }
+    }
+
 private data class State(
     val target: Target = Target.Text,
     val paragraph: Paragraph = Paragraph(),
     val characters: Characters = Characters(),
     val fallback: Int = 1,
     val font: Int = -1,
+    val link: String = "",
 )
 
 private fun codePage(number: Int) =
@@ -112,6 +139,7 @@ private class RtfReader(private val source: String) {
     private val headings = HEADING_STYLE.findAll(source).associate {
         it.groupValues[1].toInt() to it.groupValues[2].toInt() + 1
     }
+    private val colors = colorsIn(source)
     private val groups = ArrayDeque<State>()
     private var state = State()
     private var block = Element("p")
@@ -177,13 +205,25 @@ private class RtfReader(private val source: String) {
             Target.Skipped -> Unit
 
             Target.Text -> {
-                val css = state.characters.css
-                block.appendElement("span").attr("style", css).appendText(text)
+                val target = if (state.link.isEmpty()) {
+                    block
+                } else {
+                    block.appendElement("a").attr("href", state.link)
+                }
+                target.appendElement("span").attr("style", css(state.characters))
+                    .appendText(text)
             }
 
             else -> aside.append(text)
         }
     }
+
+    private fun css(characters: Characters) = characters.css +
+        colorCss("color", characters.color) +
+        colorCss("background-color", characters.background)
+
+    private fun colorCss(property: String, index: Int) =
+        colors.getOrNull(index)?.ifEmpty { null }?.let { "$property:$it;" }.orEmpty()
 
     private fun onWord(word: String, value: Int?) {
         val isOptional = optional && word !in OPTIONAL_GROUPS
@@ -193,12 +233,7 @@ private class RtfReader(private val source: String) {
 
             isOptional || word in SKIPPED -> state = state.copy(target = Target.Skipped)
 
-            word == "pict" -> state = state.copy(target = Target.Picture)
-
-            word == "footnote" -> state = state.copy(target = Target.Note)
-
-            word == "listtext" || word == "pntext" ->
-                state = state.copy(target = Target.Marker)
+            word in ASIDES -> state = state.copy(target = asideOf(word))
 
             word == "u" -> {
                 write((value ?: 0).toChar().toString())
@@ -214,6 +249,10 @@ private class RtfReader(private val source: String) {
             else -> onFormat(word, value)
         }
     }
+
+    // A field inside a note would mix its code into the note.
+    private fun asideOf(word: String) = ASIDES.getValue(word)
+        .takeIf { state.target == Target.Text || it == Target.Picture } ?: Target.Skipped
 
     private fun onFormat(word: String, value: Int?) {
         val paragraph = state.paragraph
@@ -265,7 +304,8 @@ private class RtfReader(private val source: String) {
 
     private fun endRow() {
         if (row.childrenSize() == 0) return
-        body.appendElement("table").appendChild(row.clone())
+        val last = body.lastElementChild()?.takeIf { it.normalName() == "table" }
+        (last ?: body.appendElement("table")).appendChild(row.clone())
         row.empty()
     }
 
@@ -289,6 +329,8 @@ private class RtfReader(private val source: String) {
             Target.Picture -> addImage(content)
             Target.Note -> block.appendNote("${++notes}", content)
             Target.Marker -> block.attr(MARKER_ATTRIBUTE, content)
+            Target.Field -> state = state.copy(link = fieldLink(content))
+            Target.Place -> block.appendElement("a").attr("name", content)
             else -> Unit
         }
     }
@@ -320,6 +362,8 @@ private fun formatted(characters: Characters, word: String, value: Int?): Charac
         "v" -> characters.copy(hidden = isOn)
         "super", "sub" -> characters.copy(raised = if (isOn) word else "")
         "nosupersub" -> characters.copy(raised = "")
+        "cf" -> characters.copy(color = value ?: 0)
+        "highlight", "cb", "chcbpat" -> characters.copy(background = value ?: 0)
         "fs" -> characters.copy(size = value ?: 24)
         else -> characters
     }

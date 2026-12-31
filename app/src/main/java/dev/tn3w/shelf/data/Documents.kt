@@ -137,7 +137,10 @@ val BOOK_FORMATS = listOf("epub", "pdf", "fb2", "cbz", "txt")
 val READABLE_EXTENSIONS =
     CONTAINERS.values.flatten() + "fb2" + "fodt" + HTML + WEB_ARCHIVES + PLAIN_TEXT
 
-/** The [scale] is relative to the block, [raised] is 1 above and -1 below the line. */
+/**
+ * The [scale] is relative to the block, [raised] is 1 above and -1 below the line. Without
+ * a [color], text shows in the ink of the reader.
+ */
 data class Span(
     val start: Int,
     val end: Int,
@@ -149,15 +152,38 @@ data class Span(
     val monospace: Boolean = false,
     val raised: Int = 0,
     val scale: Float = 1f,
+    val font: String? = null,
+    val color: Int? = null,
+    val background: Int? = null,
 )
 
 data class Note(val start: Int, val end: Int, val text: String)
 
+/** The [target] is a web address or one of the [Block.ids] of the book. */
+data class TextLink(val start: Int, val end: Int, val target: String)
+
 enum class Align { Left, Center, Right }
+
+/** A share of the width of a table. */
+data class Column(val left: Float, val width: Float)
+
+/**
+ * A table [needs] some ems for its longest words, which its columns share by [words].
+ * What the page has beyond that they share by [lengths], so that long cells get wide.
+ */
+data class Cell(val row: Int, val words: Column, val lengths: Column, val needs: Float) {
+    fun columnIn(ems: Float): Column {
+        val needed = minOf(1f, needs / ems)
+        fun mixed(share: (Column) -> Float) =
+            needed * share(words) + (1 - needed) * share(lengths)
+        return Column(mixed(Column::left), mixed(Column::width))
+    }
+}
 
 /**
  * How a block looks without changing its text, as places in a book count characters.
- * Lengths are in ems of a text with scale 1.
+ * Lengths are in ems of a text with scale 1. The first [initial] letters span some lines,
+ * and an image that [floats] has text beside it.
  */
 data class BlockStyle(
     val scale: Float = 1f,
@@ -167,6 +193,11 @@ data class BlockStyle(
     val marker: String = "",
     val ruled: Boolean = false,
     val opensPage: Boolean = false,
+    val background: Int? = null,
+    val initial: Int = 0,
+    val cell: Cell? = null,
+    val floats: Align? = null,
+    val width: String = "",
 )
 
 class Block(
@@ -178,6 +209,8 @@ class Block(
     val notes: List<Note> = emptyList(),
     val imageTitle: String = "",
     val style: BlockStyle = BlockStyle(),
+    val links: List<TextLink> = emptyList(),
+    val ids: List<String> = emptyList(),
 ) {
     val centered get() = align == Align.Center
 }
@@ -204,7 +237,17 @@ class TextDocument(
     private val resources: Resources = Resources { null },
     val rightToLeft: Boolean = false,
     val paged: Boolean = false,
+    val hasPages: Boolean = paged,
+    val fonts: List<FontFace> = emptyList(),
 ) : Document {
+    private val places by lazy {
+        blockPlaces().flatMap { (block, place) -> block.ids.map { it to place } }
+            .asReversed().toMap()
+    }
+
+    /** The section and offset that a link leads to. */
+    fun placeOf(target: String) = places[target]
+
     /** The scale of the running text, which books set to all kinds of sizes. */
     val textScale by lazy {
         sections.flatten().filter { it.heading == 0 && it.image == null }
@@ -212,13 +255,23 @@ class TextDocument(
             .let(::mainScale)
     }
 
-    fun image(path: String) = runCatching { resources.bytes(path) }.getOrNull()
+    fun image(path: String) = bytes(path)
+
+    fun bytes(path: String) = runCatching { resources.bytes(path) }.getOrNull()
 
     override fun close() = resources.close()
 }
 
 interface PagedDocument : Document {
     val pageCount: Int
+
+    /** Books with a text beside their pages count places in its sections. */
+    fun sectionOf(page: Int) = page
+
+    fun pageOf(section: Int) = section
+
+    fun pageOf(progress: Progress) = progress.page
+
     val rightToLeft: Boolean
         get() = false
 
@@ -422,6 +475,13 @@ data class ImageSize(val width: Int, val height: Int) {
 
     fun heightAt(shownWidth: Int) = (shownWidth.toLong() * height / width)
         .coerceIn(1, MAX_LAYOUT_HEIGHT).toInt()
+}
+
+internal fun imageSize(image: ByteArray): ImageSize? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(image, 0, image.size, bounds)
+    return ImageSize(bounds.outWidth, bounds.outHeight)
+        .takeIf { it.width > 0 && it.height > 0 }
 }
 
 internal fun isStrip(samples: List<ImageSize?>) =
@@ -762,7 +822,10 @@ private fun openZip(file: File): Document {
 
 private fun readZip(book: ZipBook, extension: String): Document {
     if (extension in COMIC_FORMATS) return ComicDocument(book.names, book)
-    book.opfPath?.let { return readEpub(book, it) }
+    book.opfPath?.let { path ->
+        val text = readEpub(book, path)
+        return if (text.hasPages) FixedDocument(book, path, text) else text
+    }
     if (book.has("word/document.xml")) return readDocx(book)
     if (book.has("content.xml")) return readOpenDocument(book)
     book.find("fb2")?.let { path ->
@@ -802,6 +865,8 @@ internal fun assemble(
     parts: List<Pair<String?, List<Block>>>,
     resources: Resources = Resources { null },
     rightToLeft: Boolean = false,
+    hasPages: Boolean = false,
+    fonts: List<FontFace> = emptyList(),
 ): TextDocument {
     val sections = mutableListOf<List<Block>>()
     val chapters = mutableListOf<Chapter>()
@@ -809,7 +874,9 @@ internal fun assemble(
         title?.takeIf { it.isNotBlank() }?.let { chapters += Chapter(it, sections.size) }
         sections += split(blocks)
     }
-    return TextDocument(sections, chapters, resources, rightToLeft)
+    return TextDocument(
+        sections, chapters, resources, rightToLeft, hasPages = hasPages, fonts = fonts,
+    )
 }
 
 private fun split(blocks: List<Block>): List<List<Block>> {
@@ -833,8 +900,11 @@ internal fun titled(blocks: List<Block>): Pair<String?, List<Block>> {
     return (heading ?: centered)?.replace(WHITESPACE, " ") to blocks
 }
 
-internal fun byHeadings(blocks: List<Block>, resources: Resources = Resources { null }) =
-    assemble(headingParts(blocks), resources)
+internal fun byHeadings(
+    blocks: List<Block>,
+    fonts: List<FontFace> = emptyList(),
+    resources: Resources = Resources { null },
+) = assemble(headingParts(blocks), resources, fonts = fonts)
 
 internal fun headingParts(blocks: List<Block>): List<Pair<String?, List<Block>>> {
     val parts = mutableListOf<Pair<String?, List<Block>>>()
@@ -886,7 +956,29 @@ internal class ZipBook(file: File) : Resources {
     fun find(vararg extensions: String) =
         names.firstOrNull { File(it).extension.lowercase() in extensions }
 
-    override fun bytes(path: String) = zip.getEntry(path)?.let(zip::bytes)
+    private val hidden by lazy { runCatching { hiddenFonts() }.getOrDefault(emptyMap()) }
+
+    override fun bytes(path: String): ByteArray? {
+        val bytes = zip.getEntry(path)?.let(zip::bytes) ?: return null
+        if (File(path).extension.lowercase() !in FONT_EXTENSIONS) return bytes
+        return hidden[path]?.shown(bytes) ?: bytes
+    }
+
+    /** Publishers hide fonts behind the name of the book, so that they work only in it. */
+    private fun hiddenFonts(): Map<String, FontKey> {
+        val files = xml("META-INF/encryption.xml")?.select("*|EncryptedData").orEmpty()
+        val opf = opfPath?.takeIf { files.isNotEmpty() }?.let(::xml) ?: return emptyMap()
+        val id = opf.selectFirst("package")?.attr("unique-identifier").orEmpty()
+        val names = opf.select("dc|identifier").sortedBy {
+            it.id() != id
+        }.map { it.text() }
+        return files.mapNotNull { file ->
+            val method =
+                file.selectFirst("*|EncryptionMethod")?.attr("Algorithm").orEmpty()
+            val path = file.selectFirst("*|CipherReference")?.attr("URI").orEmpty()
+            fontKey(method, names)?.let { resolvePath("mimetype", path) to it }
+        }.toMap()
+    }
 
     override fun open(path: String) = zip.getEntry(path)?.let(zip::getInputStream)
 
@@ -1032,6 +1124,7 @@ internal fun readEpub(
             sheets.of(body, path),
             entries,
             ids.toSet(),
+            path,
             { found ->
                 val whole = body.id() to found.getValue("")
                 (found + whole).forEach { (id, extent) -> extents[prefix + id] = extent }
@@ -1051,7 +1144,13 @@ internal fun readEpub(
             },
         )
     }
-    return assemble(parts, epub, progressesRightToLeft(opf))
+    return assemble(
+        parts,
+        epub,
+        progressesRightToLeft(opf),
+        hasFixedLayout(epub, opf),
+        sheets.fonts,
+    )
 }
 
 private fun progressesRightToLeft(opf: Element) =
@@ -1070,13 +1169,14 @@ private fun anchoredParts(
     styles: StyleSheet,
     entries: List<Pair<String, String>>,
     voiced: Set<String>,
+    path: String,
     onExtents: (Map<String, List<Extent>>) -> Unit,
     onTexts: ((List<Pair<TextNode, Extent>>) -> Unit)?,
     imagePath: (String) -> String?,
     noteOf: (Element) -> String?,
 ): List<Pair<String?, List<Block>>> {
     val anchors = entries.map { it.first }.filter { it.isNotEmpty() }.toSet()
-    val reader = HtmlReader(imagePath, styles, anchors, voiced, noteOf)
+    val reader = HtmlReader(imagePath, styles, anchors, voiced, path, noteOf)
         .apply { read(body) }
     if (voiced.isNotEmpty()) onExtents(reader.extents)
     onTexts?.invoke(reader.texts)
@@ -1096,7 +1196,7 @@ private fun readHtml(book: ZipBook, path: String): TextDocument {
     val sheets = StyleSheets { book.bytes(it)?.let(::decodeText) }
     val blocks =
         htmlBlocks(body, sheets, path) { resolvePath(path, it).takeIf(book::has) }
-    return byHeadings(blocks, book)
+    return byHeadings(blocks, sheets.fonts, book)
 }
 
 private fun readFictionBook(input: InputStream): TextDocument {
@@ -1122,12 +1222,16 @@ private fun readFictionBook(input: InputStream): TextDocument {
 }
 
 private fun fictionHtml(section: Element, notes: Map<String, String>): Element {
+    section.prependElement("a").attr("name", section.id())
     section.select("title").forEach { title ->
         val depth = title.parents().count { it.tagName() == "section" }
         title.select("p").forEach { it.tagName(headingTag(maxOf(1, depth))) }
     }
     section.select("a").forEach { link ->
-        notes[linked(link)]?.let { link.attr(NOTE_ATTRIBUTE, it) }
+        val target = linked(link)
+        val note = notes[target]
+        if (note != null) link.attr(NOTE_ATTRIBUTE, note)
+        link.attr("href", if (':' in target) target else "#$target")
     }
     section.select("image").forEach { it.attr("src", linked(it)) }
     section.select("empty-line").forEach {

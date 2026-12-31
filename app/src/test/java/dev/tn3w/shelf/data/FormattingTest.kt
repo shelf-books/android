@@ -11,7 +11,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.ByteBuffer
+import java.util.zip.DeflaterOutputStream
 
 private const val STORY = "Mira walked along the harbour until the lamps went out."
 
@@ -152,14 +155,242 @@ class FormattingTest {
     }
 
     @Test
-    fun shortTableRowsStayOnOneLine() {
-        val long = STORY.repeat(3)
+    fun tableCellsKnowTheirColumns() {
         val blocks = html(
-            "<table><tr><th>Name</th><th><p>Age</p></th></tr>" +
-                "<tr><td>$long</td><td>Other</td></tr></table>",
+            "<table><tr><th rowspan=\"2\">Port</th><th><p>Tide</p></th>" +
+                "<td>Low</td></tr>" +
+                "<tr><td colspan=\"2\">$STORY</td></tr></table><p>End</p>" +
+                "<table><tr><td>Alone</td></tr></table>",
         )
-        assertEquals(listOf("Name\u2003Age", long, "Other"), blocks.map { it.text })
-        assertTrue(blocks[0].styleOf("Age").bold)
+        assertEquals(
+            listOf("Port", "Tide", "Low", STORY, "End", "Alone"),
+            blocks.map { it.text },
+        )
+        val cells = blocks.map { it.style.cell }
+        assertEquals(listOf(0, 0, 0, 1, null, null), cells.map { it?.row })
+        val (narrow, wide) = listOf(1f, 100f).map { ems ->
+            cells.filterNotNull().map { it.columnIn(ems) }
+        }
+        for (columns in listOf(narrow, wide)) {
+            assertEquals(0f, columns[0].left)
+            assertEquals(columns[1].left, columns[3].left)
+            assertEquals(1f, columns[2].left + columns[2].width, 0.001f)
+            assertEquals(1f, columns[3].left + columns[3].width, 0.001f)
+        }
+        assertTrue(blocks[1].styleOf("Tide").bold)
+    }
+
+    @Test
+    fun colorsAreKeptUnlessTheyAreTheOrdinaryOnes() {
+        val css = ".note { background: #eef url(paper.png) }" +
+            "b { color: rgb(200, 0, 50%) }"
+        val (first, second) = html(
+            "<div class=\"note\"><p style=\"color:#111\">Red <b>sky</b></p></div>" +
+                "<p style=\"background:white\">A <mark>word</mark></p>",
+            css,
+        )
+        assertEquals(0xEEEEFF, first.style.background)
+        assertEquals(null, first.styleOf("Red").color)
+        assertEquals(0xC8007F, first.styleOf("sky").color)
+        assertEquals(null, second.style.background)
+        assertEquals(0xFFEE88, second.styleOf("word").background)
+        assertEquals(null, colorOf("rgba(9, 9, 9, 0)"))
+        assertEquals(0xAABBCC, colorOf("#abc"))
+    }
+
+    @Test
+    fun floatsAndInitialsBelongToTheirText() {
+        val css = ".box { float: right; width: 30% } .box img { width: 100% }" +
+            ".cap { float: left; font-size: 3em } .first::first-letter {" +
+            "font-size: 4em; float: left }"
+        val body = "<div class=\"box\"><img src=\"a.png\"/></div>" +
+            "<p><span class=\"cap\">M</span>ira left.</p>" +
+            "<p class=\"first\">“She came.</p>" +
+            "<p><img src=\"b.png\"/></p>"
+        val root = Jsoup.parse("<style>$css</style><body>$body</body>").body()
+        val (image, cap, quoted, plain) = htmlBlocks(root, imagePath = { it })
+        assertEquals(Align.Right to "30%", image.style.floats to image.style.width)
+        assertEquals("Mira left.", cap.text)
+        assertEquals(1 to 3f, cap.style.initial to cap.styleOf("M").scale)
+        assertEquals(1f, cap.style.scale)
+        assertEquals(2, quoted.style.initial)
+        assertEquals(4f, quoted.styleOf("“S").scale)
+        assertEquals(null, plain.style.floats)
+    }
+
+    private fun epub(name: String, meta: String, pages: Map<String, String>) = zipped(
+        name,
+        mapOf(
+            "META-INF/container.xml" to
+                "<container><rootfile full-path=\"book.opf\"/></container>",
+            "book.opf" to "<package><metadata>$meta</metadata><manifest>" +
+                pages.keys.joinToString("") {
+                    "<item id=\"$it\" href=\"$it\" media-type=\"application/xhtml+xml\"/>"
+                } + "</manifest><spine>" +
+                pages.keys.joinToString("") { "<itemref idref=\"$it\"/>" } +
+                "</spine></package>",
+        ) + pages,
+    )
+
+    @Test
+    fun linksLeadToPlacesInOtherFiles() {
+        val pages = mapOf(
+            "a.xhtml" to "<body><p>See <a href=\"b.xhtml#pier\">the pier</a>, " +
+                "<a href=\"b.xhtml\">more</a> or " +
+                "<a href=\"https://example.com/x\">web</a>" +
+                "<a href=\"javascript:x()\"> no</a></p></body>",
+            "b.xhtml" to "<body><p>First</p><p>Then <i id=\"pier\">here</i></p></body>",
+        )
+        val document = openDocument(epub("links.epub", "", pages)) as TextDocument
+        val links = document.sections[0].single().links
+        assertEquals(
+            listOf("b.xhtml#pier", "b.xhtml", "https://example.com/x"),
+            links.map { it.target },
+        )
+        assertEquals("the pier", "See the pier".substring(links[0].start, links[0].end))
+        assertEquals(1 to 5, document.placeOf(links[0].target))
+        assertEquals(1 to 0, document.placeOf(links[1].target))
+        assertEquals(null, document.placeOf(links[2].target))
+    }
+
+    @Test
+    fun fixedLayoutBooksShowTheirPages() {
+        fun page(body: String) = "<html><head><meta name=\"viewport\" " +
+            "content=\"width=900, height=600\"/></head><body>$body</body></html>"
+        val pages = mapOf(
+            "a.xhtml" to page("<p>One</p>"), "b.xhtml" to page(""),
+            "c.xhtml" to page("<p>Three</p>"),
+        )
+        val meta = "<meta property=\"rendition:layout\">pre-paginated</meta>"
+        val document = openDocument(epub("fixed.epub", meta, pages)) as FixedDocument
+        assertEquals(3, document.pageCount)
+        assertEquals(ImageSize(900, 600), document.sizeOf(0))
+        assertTrue(document.isWide(1))
+        assertEquals(listOf(0, 0, 1), List(3, document::sectionOf))
+        assertEquals(listOf(0, 2), List(2, document::pageOf))
+        val opened = Progress("fixed.epub", section = 1, offset = 0)
+        assertEquals(2, document.pageOf(opened.copy(page = 40)))
+        assertEquals(1, document.pageOf(opened.copy(section = 0, page = 1)))
+        val comic = ComicDocument(listOf("1.png", "2.png", "3.png")) { null }
+        assertEquals(2, comic.pageOf(opened.copy(section = 0, page = 2)))
+        assertEquals("application/xhtml+xml", document.fileOf("c.xhtml")?.type)
+        assertEquals("Three", textOf(document)!!.sections[1].single().text)
+    }
+
+    @Test
+    fun embeddedFontsAreFoundAndMadeReadable() {
+        val css = "@font-face { font-family: 'Sea Type'; font-weight: bold; " +
+            "src: url(Sea.woff2), url(\"Fonts/Sea.OTF\") }" +
+            "p { font-family: Unknown, \"sea type\", serif }"
+        val sheets = StyleSheets()
+        val page = Jsoup.parse("<style>$css</style><p>Text</p>").body()
+        val block = htmlBlocks(page, sheets, "text/a.html").single()
+        val face = FontFace("sea type", "text/Fonts/Sea.OTF", bold = true, italic = false)
+        assertEquals(listOf(face), sheets.fonts)
+        assertEquals("sea type", block.styleOf("Text").font)
+
+        val font = ByteArray(2000) { it.toByte() }
+        val hidden = listOf(
+            "http://www.idpf.org/2008/embedding" to "urn:x: 1",
+            "http://ns.adobe.com/pdf/enc#RC" to
+                "urn:uuid:00112233-4455-6677-8899-aabbccddeeff",
+        )
+        for ((method, name) in hidden) {
+            val key = fontKey(method, listOf(name))!!
+            val covered = key.shown(font)
+            assertEquals(false, covered.contentEquals(font))
+            assertArrayEquals(font, key.shown(covered))
+            assertEquals(font.last(), covered.last())
+        }
+        assertEquals(null, fontKey("other", listOf("x")))
+
+        val covered = fontKey(hidden[0].first, listOf("urn:y"))!!.shown(font)
+        val encryption = """<encryption xmlns:enc="e"><enc:EncryptedData>
+            <enc:EncryptionMethod Algorithm="${hidden[0].first}"/><enc:CipherData>
+            <enc:CipherReference URI="fonts/sea.ttf"/></enc:CipherData>
+            </enc:EncryptedData></encryption>"""
+        val entries = mapOf(
+            "META-INF/container.xml" to
+                "<container><rootfile full-path=\"book.opf\"/></container>",
+            "META-INF/encryption.xml" to encryption,
+            "book.opf" to "<package unique-identifier=\"id\"><metadata>" +
+                "<dc:identifier>other</dc:identifier><dc:identifier id=\"id\">urn:y" +
+                "</dc:identifier></metadata></package>",
+        ).mapValues { it.value.toByteArray() } + ("fonts/sea.ttf" to covered)
+        ZipBook(zip(folder.newFile("fonts.epub"), entries)).use {
+            assertArrayEquals(font, it.bytes("fonts/sea.ttf"))
+        }
+    }
+
+    @Test
+    fun compressedFontsAreUnpacked() {
+        val table = ByteArray(301) { 7 }
+        val packed = ByteArrayOutputStream()
+            .also { DeflaterOutputStream(it).use { output -> output.write(table) } }
+            .toByteArray()
+        val woff = ByteBuffer.allocate(64 + packed.size).put("wOFF".toByteArray())
+            .putInt(0x00010000).putInt(0).putShort(1).put(ByteArray(30))
+            .put("cmap".toByteArray()).putInt(64).putInt(packed.size).putInt(301)
+            .putInt(5).put(packed).array()
+        val font = ByteBuffer.wrap(plainFont(woff))
+        assertEquals(0x00010000 to 1, font.getInt(0) to font.getShort(4).toInt())
+        assertEquals(28 to 301, font.getInt(20) to font.getInt(24))
+        assertArrayEquals(table, font.array().copyOfRange(28, 329))
+        assertEquals(0, font.capacity() % 4)
+
+        val record = ByteBuffer.allocate(24 + packed.size).put("FONT".toByteArray())
+            .putInt(301).putInt(1).putInt(24).putInt(0).putInt(24).put(packed).array()
+        assertArrayEquals(table, plainFont(record))
+    }
+
+    @Test
+    fun linksAndColorsOfOtherFormats() {
+        val rtf = """{\rtf1{\colortbl;\red255\green0\blue0;}{\*\bkmkstart top}Top\par
+            |{\field{\*\fldinst HYPERLINK "https://example.com"}{\fldrslt Web}}\par
+            |{\field{\*\fldinst HYPERLINK \\l "top"}{\fldrslt Up}} {\cf1 red}\par}
+        """.trimMargin()
+        val written = openDocument(write("links.rtf", rtf)) as TextDocument
+        val (_, web, up) = written.sections.flatten()
+        assertEquals("https://example.com", web.links.single().target)
+        assertEquals(0 to 0, written.placeOf(up.links.single().target))
+        assertEquals("Up red", up.text)
+        assertEquals(0xFF0000, up.styleOf("red").color)
+
+        val markdown = "# The Old Pier\n\n[up](#the-old-pier) <https://example.com/a_b_c>"
+        val marked = openDocument(write("links.md", markdown)) as TextDocument
+        val links = marked.sections.flatten()[1].links
+        assertEquals(0 to 0, marked.placeOf(links[0].target))
+        assertEquals("https://example.com/a_b_c", links[1].target)
+
+        val document = """<w:document><w:body><w:p><w:bookmarkStart w:name="x"/><w:r>
+            <w:rPr><w:color w:val="00FF00"/><w:highlight w:val="yellow"/></w:rPr>
+            <w:t>Green</w:t></w:r></w:p><w:p><w:hyperlink w:anchor="x"><w:r><w:t>In</w:t>
+            </w:r></w:hyperlink><w:hyperlink r:id="r1"><w:r><w:t>Out</w:t></w:r>
+            </w:hyperlink></w:p></w:body></w:document>"""
+        val relations =
+            "<Relationships><Relationship Id=\"r1\" TargetMode=\"External\" " +
+                "Target=\"https://example.com/\"/></Relationships>"
+        val file = zipped(
+            "links.docx",
+            mapOf(
+                "word/document.xml" to document,
+                "word/_rels/document.xml.rels" to relations,
+            ),
+        )
+        val (green, both) = blocksOf(file)
+        assertEquals(
+            0x00FF00 to 0xFFFF00,
+            green.styleOf("Green").run { color to background },
+        )
+        assertEquals(listOf("#x", "https://example.com/"), both.links.map { it.target })
+        assertEquals(listOf("", "#x"), green.ids)
+
+        val odt = """<office:document><office:text><text:p><text:bookmark text:name="x"/>One
+            </text:p><text:p><text:a xlink:href="#x">Back</text:a></text:p></office:text>
+            </office:document>"""
+        val flat = openDocument(write("links.fodt", odt)) as TextDocument
+        val back = flat.sections.flatten()[1].links.single()
+        assertEquals(0 to 0, flat.placeOf(back.target))
     }
 
     @Test
@@ -231,7 +462,8 @@ class FormattingTest {
             },
         )
         assertEquals(3f, blocks[1].style.margin)
-        assertEquals("Left\u2003Right", blocks[4].text)
+        assertEquals(listOf("Left", "Right"), blocks.subList(4, 6).map { it.text })
+        assertEquals(blocks[4].style.cell?.row, blocks[5].style.cell?.row)
         assertEquals(listOf(Note(4, 5, "A note")), blocks.with("Word").notes)
         assertTrue(blocks.with("Line").styleOf("Line").underline)
     }
@@ -285,7 +517,8 @@ class FormattingTest {
         assertNotNull(blocks.with("Мир"))
         val image = document.image(blocks.first { it.image != null }.image!!)
         assertArrayEquals(byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d), image)
-        assertNotNull(blocks.with("One\u2003Two"))
+        assertEquals(0f, blocks.with("One").style.cell?.words?.left)
+        assertNotNull(blocks.with("Two").style.cell)
         assertEquals("A note", blocks.with("Word").notes.single().text)
         assertEquals("•", blocks.with("Item").style.marker)
     }
@@ -303,7 +536,7 @@ class FormattingTest {
         val expected =
             listOf(
                 "One", "Motto", "Ann Author", "A soft word1", "Verse",
-                "Left\u2003Right",
+                "Left", "Right",
             )
         assertEquals(expected, blocks.map { it.text })
         assertEquals(1, blocks[0].heading)
@@ -341,7 +574,7 @@ class FormattingTest {
         val blocks = blocksOf(write("notes.md", source))
         val expected = listOf(
             "Harbour Day", "A bold and soft word, a*b*c, *plain* and a link.", "One",
-            "Inner", "Two", "*** Quoted ***", "Name\u2003Age", "Mira\u20039", "x  = 1",
+            "Inner", "Two", "*** Quoted ***", "Name", "Age", "Mira", "9", "x  = 1",
         )
         assertEquals(expected, blocks.map { it.text })
         assertEquals(1, blocks[0].heading)

@@ -190,7 +190,22 @@ internal fun TranslatedPage(
                 .verticalScroll(scroll, enabled = scroll.maxValue > 0)
                 .padding(top = maxOf(margin, READER_BAR), bottom = maxOf(margin, docked))
         val frame = if (flowing) Modifier else framed
-        ParagraphText(paragraphs, style, gap, frame.padding(horizontal = side))
+        val measurer = rememberTextMeasurer(cacheSize = 0)
+        val colors = Look.colors
+        val density = LocalDensity.current
+        val width = constraints.maxWidth
+        val page = remember(paragraphs, style, gap, width, density) {
+            val (sidePixels, gapPixels) = with(density) {
+                side.roundToPx() to
+                    gap.roundToPx()
+            }
+            val size = with(density) { style.fontSize.toPx() }
+            PageLayout(
+                measurer, style, colors.paper, colors.accent, width - 2 * sidePixels,
+                constraints.maxHeight, gapPixels, size, scroll = true,
+            ).arrange(paragraphs)
+        }
+        ParagraphText(paragraphs, page, style, frame.padding(horizontal = side))
     }
 }
 

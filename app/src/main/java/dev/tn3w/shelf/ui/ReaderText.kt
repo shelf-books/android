@@ -63,6 +63,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.*
@@ -119,12 +120,31 @@ private const val RULE_GAP = 1.5f
 private const val MARKER = "marker"
 private const val GAP = "gap"
 private const val RULE = "rule"
+private const val BOX = "box"
+private const val CELL = "cell"
+private const val IMAGE = "image"
+private const val INITIAL = "initial"
+private const val CAPITALS = "capitals"
+private const val SMALL_CAPITAL = 0.8f
+private const val CAPITAL_LINES = 1.7f
+private const val SMALLEST_TABLE = 0.7f
+private const val TALLEST_ROW = 0.8f
+private const val LETTER_WIDTH = 0.6f
+private const val FIRST_WIDE_LETTER = '\u2E80'
+private const val WIDEST_FLOAT = 0.5f
+private const val NARROWEST_FLOW = 12
+private const val OPAQUE = 0xFF shl 24
+private const val PALE_BOX = 0.2f
+
+private const val FIRST_RIGHT_TO_LEFT = '\u0590'
+private val SMALL_LETTERS = Regex("\\p{Ll}+")
 
 private val HeadingLines =
     LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
 internal const val SPOKEN_ALPHA = 0.22f
 internal const val NOTE = "note"
+internal const val LINK = "link"
 internal val SEARCH_MATCH = Color(0x669575CD)
 
 internal data class TextPage(
@@ -141,6 +161,21 @@ fun readerFontFamily(font: ReaderFont): FontFamily {
     val installed by app.models.installed.collectAsStateWithLifecycle()
     val own by app.fonts.own.collectAsStateWithLifecycle()
     return remember(font, installed, own) { app.fonts.familyOf(font) }
+}
+
+/** The fonts of the book if the reader chose them, or null while they load. */
+@Composable
+internal fun bookFonts(
+    document: TextDocument,
+    font: ReaderFont,
+): Map<String, FontFamily>? {
+    val app = shelfApp()
+    val isWanted = font == ReaderFont.Book && document.fonts.isNotEmpty()
+    val loaded by produceState<Map<String, FontFamily>?>(null, document, isWanted) {
+        if (!isWanted) return@produceState
+        value = withContext(Dispatchers.IO) { app.fonts.familiesOf(document) }
+    }
+    return if (isWanted) loaded else emptyMap()
 }
 
 fun readerStyle(
@@ -194,11 +229,10 @@ private fun indentOf(style: BlockStyle, em: Float): TextIndent {
     return TextIndent((margin + first).coerceIn(0f, 2 * MAX_MARGIN).em, margin.em)
 }
 
-private fun spanStyle(span: Span) = SpanStyle(
+private fun spanStyle(span: Span, fonts: Map<String, FontFamily>) = SpanStyle(
     fontWeight = FontWeight.Bold.takeIf { span.bold },
     fontStyle = FontStyle.Italic.takeIf { span.italic },
-    fontFamily = FontFamily.Monospace.takeIf { span.monospace },
-    fontFeatureSettings = "smcp".takeIf { span.smallCaps },
+    fontFamily = fonts[span.font] ?: FontFamily.Monospace.takeIf { span.monospace },
     fontSize = if (span.scale == 1f) TextUnit.Unspecified else span.scale.em,
     baselineShift = when {
         span.raised > 0 -> BaselineShift.Superscript
@@ -216,9 +250,13 @@ private fun AnnotatedString.Builder.appendBlock(
     block: Block,
     layout: PageLayout,
     em: Float,
+    cell: Cell?,
+    image: String?,
 ) {
     // Books often draw headings like text and rely on more space than a phone has.
-    val scale = maxOf(block.style.scale / em, HEADING_SCALE[block.heading] ?: 0f)
+    val drawn = maxOf(block.style.scale / em, HEADING_SCALE[block.heading] ?: 0f)
+    val fit = cell?.let { minOf(1f, layout.width / layout.fontSize / it.needs) } ?: 1f
+    val scale = drawn * fit
     val size = SpanStyle(
         fontSize = (layout.style.fontSize.value * scale).sp,
         fontWeight = FontWeight.Bold.takeIf { block.heading > 0 },
@@ -230,8 +268,17 @@ private fun AnnotatedString.Builder.appendBlock(
         } else {
             withStyle(size) { append(block.text) }
         }
-        block.spans.forEach {
-            addStyle(spanStyle(it), start + it.start, start + it.end)
+        val colors = colorsOf(block, layout)
+        block.spans.forEach { span ->
+            val (from, to) = start + span.start to start + span.end
+            addStyle(spanStyle(span, layout.fonts).merge(colors.of(span)), from, to)
+            if (span.smallCaps) addSmallCapitals(block.text, span, start)
+        }
+        colors.box?.let { addStringAnnotation(BOX, "$it", start, length) }
+        block.links.forEach { link ->
+            val (from, to) = start + link.start to start + link.end
+            addStyle(SpanStyle(color = layout.noteColor), from, to)
+            addStringAnnotation(LINK, link.target, from, to)
         }
         block.notes.forEach { note ->
             val (from, to) = start + note.start to start + note.end
@@ -239,7 +286,79 @@ private fun AnnotatedString.Builder.appendBlock(
             addStringAnnotation(NOTE, note.text, from, to)
         }
         annotateStart(block.style, start, em)
+        if (block.text.isEmpty()) return@withStyle
+        cell?.let { addStringAnnotation(CELL, layout.placed(it), start, start + 1) }
+        image?.let { addStringAnnotation(IMAGE, it, start, start + 1) }
+        initialOf(block)?.let { addStringAnnotation(INITIAL, it, start, start + 1) }
     }
+}
+
+private fun PageLayout.placed(cell: Cell): String {
+    val column = cell.columnIn(width / fontSize)
+    val (left, span) = (column.left * width).toInt() to (column.width * width).toInt()
+    return "${cell.row};$left;$span"
+}
+
+private fun initialOf(block: Block): String? {
+    val length = block.style.initial
+    // Letters that join the next one, or start at the right, stay in their line.
+    val isPlain = block.text.take(length + 1)
+        .all { it < FIRST_RIGHT_TO_LEFT || !it.isLetterOrDigit() }
+    if (length !in 1 until block.text.length || !isPlain) return null
+    val scale = block.spans.firstOrNull { it.start == 0 }?.scale ?: 1f
+    val lines = (scale / CAPITAL_LINES).roundToInt() + 1
+    return "$length;${lines.coerceIn(2, 4)}"
+}
+
+/** The colors of a book, changed where they could not be read on the page. */
+private class BlockColors(val ink: Int, val paper: Int, val box: Int?) {
+    fun of(span: Span): SpanStyle {
+        val below = box ?: paper
+        val wash = span.background?.let { boxColor(it, span.color ?: ink, below) }
+        val color = span.color?.let { readable(it or OPAQUE, wash ?: below) }
+        return SpanStyle(
+            color = color?.let(::Color) ?: Color.Unspecified,
+            background = wash?.let(::Color) ?: Color.Unspecified,
+        )
+    }
+}
+
+private fun colorsOf(block: Block, layout: PageLayout): BlockColors {
+    val (ink, paper) = layout.style.color.toArgb() to layout.paper.toArgb()
+    val whole = block.spans.firstOrNull { it.start == 0 && it.end == block.text.length }
+    val box = block.style.background?.let { boxColor(it, whole?.color ?: ink, paper) }
+    return BlockColors(ink, paper, box)
+}
+
+private fun boxColor(color: Int, text: Int, paper: Int): Int {
+    val isReadable = contrast(text or OPAQUE, color or OPAQUE) >= READABLE_CONTRAST
+    return if (isReadable) color or OPAQUE else mix(paper, color or OPAQUE, PALE_BOX)
+}
+
+/** Most fonts have no small capitals, so these are small letters drawn as large ones. */
+private fun AnnotatedString.Builder.addSmallCapitals(
+    text: String,
+    span: Span,
+    offset: Int,
+) {
+    val small = SpanStyle(fontSize = SMALL_CAPITAL.em)
+    SMALL_LETTERS.findAll(text.substring(span.start, span.end)).forEach {
+        val from = offset + span.start + it.range.first
+        addStyle(small, from, from + it.value.length)
+        addStringAnnotation(CAPITALS, "", from, from + it.value.length)
+    }
+}
+
+/** What to draw for a text, whose own letters stay as they are to select and search. */
+internal fun AnnotatedString.drawn(): AnnotatedString {
+    val ranges = getStringAnnotations(CAPITALS, 0, length).ifEmpty { return this }
+    val letters = text.toCharArray()
+    ranges.forEach { range ->
+        for (index in range.start until range.end) {
+            letters[index] = letters[index].uppercaseChar()
+        }
+    }
+    return AnnotatedString(String(letters), spanStyles, paragraphStyles)
 }
 
 /** Kept on the first character, so that a paragraph continued on a page has none. */
@@ -261,22 +380,40 @@ private fun AnnotatedString.annotation(name: String, start: Int) =
 
 internal fun AnnotatedString.markerAt(start: Int) = annotation(MARKER, start)
 
+internal fun AnnotatedString.boxAt(start: Int) =
+    getStringAnnotations(BOX, start, start + 1).firstOrNull()?.item?.toInt()
+
+internal class CellPlace(val row: Int, val left: Int, val width: Int)
+
+internal fun AnnotatedString.cellAt(start: Int) = annotation(CELL, start)?.let {
+    val (row, left, width) = it.split(';').map(String::toInt)
+    CellPlace(row, left, width)
+}
+
+internal class ImagePlace(
+    val align: Align,
+    val width: Int,
+    val height: Int,
+    val path: String,
+)
+
+internal fun AnnotatedString.imageAt(start: Int) = annotation(IMAGE, start)?.let {
+    val (align, width, height, path) = it.split(';', limit = 4)
+    ImagePlace(Align.valueOf(align), width.toInt(), height.toInt(), path)
+}
+
+internal class Initial(val length: Int, val lines: Int)
+
+internal fun AnnotatedString.initialAt(start: Int) = annotation(INITIAL, start)?.let {
+    val (length, lines) = it.split(';').map(String::toInt)
+    Initial(length, lines)
+}
+
 internal fun AnnotatedString.isRuledAt(start: Int) = annotation(RULE, start) != null
 
 /** The space above a paragraph, the larger of what the reader and the book ask for. */
 internal fun AnnotatedString.gapAt(start: Int, gap: Int, fontSize: Float) =
     maxOf(gap, ((annotation(GAP, start)?.toFloat() ?: 0f) * fontSize).roundToInt())
-
-internal class PageLayout(
-    val measurer: TextMeasurer,
-    val style: TextStyle,
-    val noteColor: Color,
-    val width: Int,
-    val height: Int,
-    val gap: Int,
-    val fontSize: Float,
-    val scroll: Boolean,
-)
 
 internal fun paragraphEnd(ends: Collection<Int>, start: Int, end: Int): Int {
     ends.filter { it in start + 1..end }.maxOrNull()?.let { return it }
@@ -284,97 +421,66 @@ internal fun paragraphEnd(ends: Collection<Int>, start: Int, end: Int): Int {
     return ends.filter { it in end..longest }.minOrNull() ?: end
 }
 
-internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
-    val page = text.subSequence(start, end)
-    if (text.paragraphStyles.any { it.start == start }) return page
-    return page.mapAnnotations {
-        val style = it.item as? ParagraphStyle
-        if (style == null || it.start > 0) return@mapAnnotations it
-        val indent = style.textIndent?.restLine?.takeIf { it.value > 0 }
-            ?.let { TextIndent(it, it) }
-        AnnotatedString.Range(style.copy(textIndent = indent), it.start, it.end)
-    }
-}
-
-internal fun pageEnd(lineStart: Int, lineEnd: Int, word: TextRange) =
-    if (word.min > lineStart && word.max > lineEnd) word.min else lineEnd
-
-private class SectionText(val text: AnnotatedString, val layout: PageLayout) {
-    val measured = measure(text)
-    val paragraphs = text.paragraphStyles.associate { it.start to it.end }
-    private val gaps = paragraphs.mapValues { (start) ->
-        text.gapAt(start, layout.gap, layout.fontSize)
-    }
-
-    private fun measure(text: AnnotatedString) = layout.measurer.measure(
-        text, layout.style, constraints = Constraints(maxWidth = layout.width),
-    )
-
-    fun lastLine(first: Int): Int {
-        val top = measured.getLineTop(first)
-        var space = 0
-        for (next in first + 1 until measured.lineCount) {
-            space += gaps[measured.getLineStart(next)] ?: 0
-            val height = measured.getLineBottom(next) - top + space
-            if (height > layout.height) return next - 1
-        }
-        return measured.lineCount - 1
-    }
-
-    fun endOf(start: Int, line: Int): Int {
-        val end = measured.getLineEnd(line)
-        val lineStart = maxOf(start, measured.getLineStart(line))
-        return pageEnd(lineStart, end, measured.getWordBoundary(end))
-    }
-
-    fun fits(start: Int, page: AnnotatedString): Boolean {
-        val height = paragraphRanges(page).sumOf { range ->
-            val from = start + range.first
-            val end = start + range.last + 1
-            val gap = if (range.first == 0) 0 else gaps[from] ?: 0
-            if (paragraphs[from] == end) return@sumOf gap + wholeHeight(from, end)
-            gap + measure(page.subSequence(range.first, range.last + 1)).size.height
-        }
-        return height <= layout.height
-    }
-
-    private fun wholeHeight(start: Int, end: Int): Int {
-        val top = measured.getLineTop(measured.getLineForOffset(start))
-        val bottom = measured.getLineBottom(measured.getLineForOffset(end - 1))
-        return ceil(bottom - top).toInt()
-    }
-}
-
 private fun textPages(
     section: Int,
-    blocks: List<Block>,
+    blocks: List<Pair<Block, String?>>,
     offset: Int,
     layout: PageLayout,
     em: Float,
 ) = buildList {
+    val columns = layout.rowsInColumns(blocks.map { it.first })
     val text = buildAnnotatedString {
-        blocks.forEach { appendBlock(it, layout, em) }
+        blocks.forEach { (block, image) ->
+            val shown = block.style.cell?.takeIf { it.row in columns }
+            appendBlock(block, layout, em, shown, image)
+        }
     }
-    val content = SectionText(text, layout)
+    val ends = rowsOf(text).map { it.last().last + 1 }
 
     var start = 0
     while (start < text.length) {
-        val line = content.measured.getLineForOffset(start)
-        val choices = (content.lastLine(line) downTo line).asSequence()
-            .map { pageText(text, start, content.endOf(start, it)) }
-        val fitting = choices.firstOrNull { content.fits(start, it) } ?: choices.last()
-        val page = if (layout.scroll) {
-            val ends = content.paragraphs.values
-            pageText(text, start, paragraphEnd(ends, start, start + fitting.length))
-        } else {
-            fitting
-        }
+        val limit = ends.firstOrNull { it >= start + layout.capacity() } ?: text.length
+        var end = start + layout.fitting(pageText(text, start, limit))
+        if (layout.scroll) end = paragraphEnd(ends, start, end)
+        val page = pageText(text, start, end)
         if (page.isNotBlank()) {
-            val continued = start !in content.paragraphs
+            val continued = text.paragraphStyles.none { it.start == start }
             add(TextPage(section, offset + start, page, continued = continued))
         }
-        start += page.length
+        start = end
     }
+}
+
+/** The table rows that have room for their columns; the cells of others are stacked. */
+private fun PageLayout.rowsInColumns(blocks: List<Block>): Set<Int> {
+    val ems = width / fontSize
+    fun linesOf(block: Block, cell: Cell): Int {
+        val wide = block.text.count { it >= FIRST_WIDE_LETTER }
+        val length = wide + (block.text.length - wide) * LETTER_WIDTH
+        return ceil(length / (cell.columnIn(ems).width * ems)).toInt() + 1
+    }
+    return blocks.filter { it.style.cell != null }.groupBy { it.style.cell!!.row }
+        .filterValues { row ->
+            val columns = row.groupBy { it.style.cell!! }
+            columns.keys.all { it.needs * SMALLEST_TABLE <= ems } &&
+                columns.maxOf { (cell, content) -> content.sumOf { linesOf(it, cell) } } *
+                lineHeight <= height * TALLEST_ROW
+        }.keys
+}
+
+/** An image that text flows around, as its place in the text notes it. */
+private fun PageLayout.floating(document: TextDocument, block: Block): String? {
+    val path = block.image ?: return null
+    val align = block.style.floats ?: return null
+    if (width < NARROWEST_FLOW * fontSize) return null
+    val size = document.image(path)?.let(::imageSize) ?: return null
+    val ems = width / fontSize
+    val wanted = lengthOf(block.style.width, 1f, ems / 100)?.times(fontSize)
+    if (wanted != null && wanted > width * WIDEST_FLOAT) return null
+    val shown = wanted ?: minOf(size.width / 16f * fontSize, width * WIDEST_FLOAT)
+    val tall = shown * size.height / size.width
+    if (tall > height * WIDEST_FLOAT || shown < 1 || tall < 1) return null
+    return "$align;${shown.toInt()};${tall.toInt()};$path"
 }
 
 internal fun sectionPages(
@@ -385,21 +491,34 @@ internal fun sectionPages(
     val blocks = document.sections.getOrNull(section) ?: return emptyList()
     val starts = blockStarts(blocks)
     val pages = mutableListOf<TextPage>()
-    var run = 0
-    fun flush(end: Int) {
-        if (end > run) {
-            val shown = blocks.subList(run, end)
-            pages += textPages(section, shown, starts[run], layout, document.textScale)
+    val run = mutableListOf<Pair<Block, String?>>()
+    var first = 0
+    var beside: String? = null
+    fun flush() {
+        if (run.isNotEmpty()) {
+            pages += textPages(section, run.toList(), first, layout, document.textScale)
         }
-        run = end
+        run.clear()
     }
     blocks.forEachIndexed { index, block ->
-        if (block.image != null || block.style.opensPage) flush(index)
-        if (block.image == null) return@forEachIndexed
-        pages += TextPage(section, starts[index], image = block.image)
-        run = index + 1
+        val flows = blocks.getOrNull(index + 1)?.let {
+            it.image == null && it.style.cell == null && !it.style.opensPage
+        }
+        val floating = if (flows == true) layout.floating(document, block) else null
+        if (floating != null) {
+            beside = floating
+            return@forEachIndexed
+        }
+        if (block.image != null || block.style.opensPage) flush()
+        if (block.image != null) {
+            pages += TextPage(section, starts[index], image = block.image)
+            return@forEachIndexed
+        }
+        if (run.isEmpty()) first = starts[index]
+        run += block to beside
+        beside = null
     }
-    flush(blocks.size)
+    flush()
     return pages
 }
 
@@ -488,9 +607,31 @@ internal fun DrawScope.wordMark(text: StackedText, range: IntRange, color: Color
     }
 }
 
+/** Boxes of paragraphs that follow each other join, as they mostly are one in a book. */
+internal fun DrawScope.boxes(text: AnnotatedString, page: StackedText) {
+    val reach = 6.dp.toPx()
+    var last: Pair<Int, Float>? = null
+    for (part in page.parts) {
+        val box = text.boxAt(part.start)
+        val top = last?.takeIf { it.first == box }?.second ?: part.top
+        last = box?.let { it to part.bottom }
+        if (box == null) continue
+        val area = Size(part.area.width + 2 * reach, part.bottom - top)
+        drawRect(Color(box), Offset(part.left - reach, top), area)
+    }
+}
+
 internal fun DrawScope.rule(y: Float, color: Color) {
     val (left, right) = size.width / 3 to size.width * 2 / 3
     drawLine(color.copy(alpha = 0.4f), Offset(left, y), Offset(right, y), 1.dp.toPx())
+}
+
+/** A part beside a float has laid out more lines than belong to it. */
+internal fun DrawScope.letters(part: TextPart) {
+    if (part.lines == part.layout.lineCount) return drawText(part.layout)
+    clipRect(-size.width, 0f, 2 * size.width, part.layout.getLineBottom(part.lines - 1)) {
+        drawText(part.layout)
+    }
 }
 
 /** Drawn beside the text and not part of it, so that it moves no place in the book. */
@@ -512,7 +653,9 @@ private fun DrawScope.eachLine(
     text.parts.filter { it.start <= range.last && it.end > range.first }.forEach { part ->
         val first = maxOf(range.first, part.start) - part.start
         val last = minOf(range.last, part.end - 1) - part.start
-        translate(top = part.top) { eachLine(part.layout, first..last, draw) }
+        translate(part.left.toFloat(), part.top) {
+            eachLine(part.layout, first..last, draw)
+        }
     }
 }
 

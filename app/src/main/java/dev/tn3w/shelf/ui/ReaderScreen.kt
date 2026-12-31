@@ -108,6 +108,7 @@ import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import android.provider.Settings.System as SystemSettings
+import androidx.compose.ui.semantics.text as spokenText
 
 internal val PAGE_PADDING = 28.dp
 internal val READER_BAR = 72.dp
@@ -239,6 +240,7 @@ internal class ReaderViewModel(app: ShelfApp, val work: Int, listen: Boolean) :
     private var translator: Pair<List<Model>, Translator>? = null
     val words = library.words.asState()
     var footnote by mutableStateOf<String?>(null)
+    var followed by mutableStateOf<Progress?>(null)
 
     suspend fun define(word: String, language: String) = withContext(Dispatchers.IO) {
         runCatching { app.define(word, language) }.getOrNull()
@@ -745,6 +747,7 @@ private fun TextReader(
     val viewModel = state.viewModel
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val family = readerFontFamily(settings.font)
+    val fonts = bookFonts(document, settings.font) ?: return Loading()
     val language = state.language(settings)
     val style = readerStyle(settings, Look.colors.ink, family, language)
     val words by viewModel.words.collectAsStateWithLifecycle()
@@ -782,11 +785,13 @@ private fun TextReader(
         val gap = paragraphGap(style, settings)
         val gapPixels = with(density) { gap.roundToPx() }
         val fontPixels = with(density) { style.fontSize.toPx() }
+        val paper = Look.colors.paper
         val layout = remember(
-            style, noteColor, width, height, gapPixels, fontPixels, scroll,
+            style, paper, noteColor, width, height, gapPixels, fontPixels, scroll, fonts,
         ) {
             PageLayout(
-                measurer, style, noteColor, width, height, gapPixels, fontPixels, scroll,
+                measurer, style, paper, noteColor, width, height, gapPixels, fontPixels,
+                scroll, fonts,
             )
         }
         val pages by produceState<Pagination?>(null, document, layout) {
@@ -807,7 +812,7 @@ private fun TextReader(
             val start =
                 if (rightToLeft) AbsoluteAlignment.TopRight else AbsoluteAlignment.TopLeft
             Box(Modifier.width(pageWidth).align(start)) {
-                OpeningPage(document, page, highlights, style, gap, framed)
+                OpeningPage(document, page, highlights, layout, framed)
             }
             return@BoxWithConstraints
         }
@@ -835,6 +840,14 @@ private fun TextReader(
             if (initial !in pager.shown) pager.scrollToPage(initial)
         }
         val annotator = rememberAnnotator(current, chapters, origin, pager)
+        val browser = LocalUriHandler.current
+        fun followLink(target: String): Boolean {
+            val place = document.placeOf(target)
+            if (place == null) return runCatching { browser.openUri(target) }.isSuccess
+            val (section, offset) = place
+            viewModel.followed = Progress(progress.file, section, offset)
+            return true
+        }
         val export = rememberNotesExport(state)
         val narration by viewModel.narration.collectAsStateWithLifecycle()
         val narrated = narration.active && narration.work == viewModel.work
@@ -933,6 +946,7 @@ private fun TextReader(
                     place,
                     highlights,
                     onNote = { viewModel.footnote = it },
+                    onLink = { followLink(it) },
                 ) { viewModel.editing = Editing(it.created) }
                 if (handled || turnsPage(offset.x)) return@Pages handled
                 val lookup = annotator.markedWordAt(index, place)
@@ -944,7 +958,7 @@ private fun TextReader(
                 viewModel.listen(state.title) { sourceOf(document, position) }
             },
             onTextView = { viewModel.showPages(pageProgress(pager.currentPage)) }
-                .takeIf { document.paged },
+                .takeIf { document.hasPages },
             textOf = { shown -> pageText(current, shown) },
             highlightsSpoken = true,
             zoom = zoom,
@@ -962,10 +976,10 @@ private fun TextReader(
                         if (page.image != null) {
                             val fixed = Modifier.fillMaxWidth().height(pageHeight)
                             val size = if (scroll) fixed else Modifier.fillMaxSize()
-                            return@Box PageImage(document, page.image, size)
+                            return@Box PageImage(document, page.image, size, PAGE_PADDING)
                         }
                         AnnotatedPage(
-                            state, index, page, learning, annotator, style, gap,
+                            state, document, index, page, learning, annotator, layout,
                             padding,
                             selectable = !shown.zoomed,
                         )
@@ -1019,69 +1033,56 @@ private fun OpeningPage(
     document: TextDocument,
     page: TextPage,
     highlights: List<Highlight>,
-    style: TextStyle,
-    gap: Dp,
+    layout: PageLayout,
     padding: PaddingValues,
 ) {
     if (page.image != null) {
-        return PageImage(document, page.image, Modifier.fillMaxSize())
+        return PageImage(document, page.image, Modifier.fillMaxSize(), PAGE_PADDING)
     }
     val text = remember(page, highlights) {
         page.marked(highlights, "", null, Color.Unspecified)
     }
-    ParagraphText(text, style, gap, Modifier.fillMaxWidth().padding(padding))
+    val placed = remember(text, layout) { layout.arrange(text) }
+    val modifier = Modifier.fillMaxWidth().padding(padding)
+    ParagraphText(text, placed, layout.style, modifier, document)
 }
 
+/** Draws a page of [text] as it was [placed], with [behind] below its letters. */
 @Composable
 internal fun ParagraphText(
     text: AnnotatedString,
+    placed: StackedText,
     style: TextStyle,
-    gap: Dp,
     modifier: Modifier = Modifier,
-    onLayout: (StackedText) -> Unit = {},
+    document: TextDocument? = null,
+    behind: DrawScope.() -> Unit = {},
 ) {
-    val ranges = remember(text) { paragraphRanges(text) }
-    val layouts = remember(ranges) { arrayOfNulls<TextLayoutResult>(ranges.size) }
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
-    val gaps = remember(text, ranges, density, style, gap) {
-        with(density) {
-            val size = style.fontSize.toPx()
-            ranges.map {
-                if (it.first == 0) 0 else text.gapAt(it.first, gap.roundToPx(), size)
-            }
-        }
+    val height = with(density) { placed.height.toDp() }
+    val back = Modifier.drawBehind {
+        boxes(text, placed)
+        behind()
     }
-    fun stack() {
-        if (ranges.isEmpty()) return
-        val ready = layouts.filterNotNull().takeIf { it.size == ranges.size } ?: return
-        var top = 0f
-        val parts = ranges.mapIndexed { index, range ->
-            top += gaps[index]
-            TextPart(range.first, top, ready[index])
-                .also { top += ready[index].size.height }
+    Box(modifier.then(back).fillMaxWidth().height(height)) {
+        placed.images.forEach { image ->
+            val size = with(density) { image.area.size.toSize().toDpSize() }
+            val place = Modifier.offset { image.area.topLeft }.size(size)
+            document?.let { PageImage(it, image.path, place) }
         }
-        onLayout(StackedText(parts))
-    }
-    Column(modifier) {
-        ranges.forEachIndexed { index, range ->
-            val above = gaps[index]
-            val ruled = above > 0 && text.isRuledAt(range.first)
-            val marker = text.markerAt(range.first)
-            Text(
-                text.subSequence(range.first, range.last + 1),
-                Modifier.fillMaxWidth()
-                    .drawBehind { if (ruled) rule(above / 2f, style.color) }
-                    .padding(top = with(density) { above.toDp() })
+        placed.parts.forEach { part ->
+            val size = with(density) { part.area.size.toDpSize() }
+            val marker = text.markerAt(part.start)
+            val content = text.subSequence(part.start, part.end)
+            Box(
+                Modifier.offset { IntOffset(part.left, part.top.roundToInt()) }
+                    .size(size)
+                    .semantics { spokenText = content }
                     .drawBehind {
-                        val layout = layouts[index] ?: return@drawBehind
-                        marker?.let { marker(measurer.measure(it, style), layout) }
+                        if (part.rule > 0) rule(-part.rule / 2f, style.color)
+                        marker?.let { marker(measurer.measure(it, style), part.layout) }
+                        letters(part)
                     },
-                style = style,
-                onTextLayout = {
-                    layouts[index] = it
-                    stack()
-                },
             )
         }
     }
@@ -1172,6 +1173,7 @@ internal class Annotator(
         offset: Offset,
         highlights: List<Highlight>,
         onNote: (String) -> Unit,
+        onLink: (String) -> Boolean = { false },
         onEdit: (Highlight) -> Unit,
     ): Boolean {
         if (selection != null) {
@@ -1185,6 +1187,8 @@ internal class Annotator(
             onNote(it.item)
             return true
         }
+        val link = page.text.getStringAnnotations(LINK, maxOf(0, char - 1), char + 1)
+        if (link.any { onLink(it.item) }) return true
         val hit = highlights.at(page.section, page.start + char) ?: return false
         onEdit(hit)
         return true
@@ -1307,12 +1311,12 @@ internal class Annotator(
 @Composable
 private fun AnnotatedPage(
     state: ReaderState,
+    document: TextDocument,
     index: Int,
     page: TextPage,
     learning: LearningWords,
     annotator: Annotator,
-    style: TextStyle,
-    gap: Dp,
+    layout: PageLayout,
     padding: PaddingValues,
     selectable: Boolean,
 ) {
@@ -1338,30 +1342,26 @@ private fun AnnotatedPage(
             withContext(Dispatchers.Default) { page.wordMarks(learning) }
     }
     val wordColor = Look.colors.soft
-    var layout by remember { mutableStateOf<StackedText?>(null) }
+    val placed = remember(text, layout) { layout.arrange(text) }
+    SideEffect { annotator.layouts[index] = placed }
     DisposableEffect(annotator, index) { onDispose { annotator.forget(index) } }
     val selection = Modifier.annotating(viewModel, annotator, index) {
         annotator.layouts[index]?.wordAt(it)
     }
     ParagraphText(
         text,
-        style,
-        gap,
-        onLayout = {
-            annotator.layouts[index] = it
-            layout = it
-        },
-        modifier = Modifier.fillMaxWidth()
+        placed,
+        layout.style,
+        Modifier.fillMaxWidth()
             .padding(padding)
-            .drawBehind {
-                val shown = layout ?: return@drawBehind
-                spoken?.let { spokenMarks(shown, it, spokenColor) }
-                annotator.wordMarks[index].orEmpty()
-                    .forEach { wordMark(shown, it.range, wordColor) }
-            }
             .onGloballyPositioned { annotator.place(index, it) }
             .then(if (selectable) selection else Modifier),
-    )
+        document,
+    ) {
+        spoken?.let { spokenMarks(placed, it, spokenColor) }
+        annotator.wordMarks[index].orEmpty()
+            .forEach { wordMark(placed, it.range, wordColor) }
+    }
 }
 
 @Composable

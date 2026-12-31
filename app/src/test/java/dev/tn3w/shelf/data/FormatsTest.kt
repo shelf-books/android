@@ -52,6 +52,7 @@ private fun wordStreams(
     text: String,
     headingPrefix: String,
     bold: String,
+    extend: (document: ByteBuffer, table: ByteBuffer) -> Unit,
 ): List<ByteArray> {
     val document = littleEndian(4096)
     document.putShort(2, 193).putShort(10, 0x200).putInt(0x4C, text.length)
@@ -82,31 +83,37 @@ private fun wordStreams(
     document.put(runs + 203, 1).put(runs + 511, 3)
     document.putInt(0xFA, 200).putInt(0xFE, 12)
     table.putInt(200, 1024).putInt(204, offset).putInt(208, 6)
+    extend(document, table)
     return listOf(document.array(), table.array())
 }
 
-private fun wordDocument(file: File, text: String, headingPrefix: String, bold: String) =
-    file.apply {
-        val header = littleEndian(512)
-        header.putLong(0, 0xE11AB1A1E011CFD0uL.toLong()).putShort(30, 9)
-        header.putInt(48, 1).putInt(60, -2).putInt(68, -2)
-        repeat(109) { header.putInt(76 + it * 4, if (it == 0) 0 else -1) }
-        val allocation = littleEndian(512)
-        repeat(128) { allocation.putInt(it * 4, if (it in 2..17) it + 1 else -2) }
-        allocation.putInt(9 * 4, -2).putInt(17 * 4, -2)
-        val directory = littleEndian(512)
-        val entries = listOf("Root Entry" to -2, "WordDocument" to 2, "1Table" to 10)
-        entries.forEachIndexed { index, (name, start) ->
-            val entry = index * 128
-            directory.position(entry)
-            directory.put(name.toByteArray(Charsets.UTF_16LE))
-            directory.putShort(entry + 64, (name.length * 2 + 2).toShort())
-            directory.putInt(entry + 116, start).putInt(entry + 120, 4096)
-        }
-        val sectors = listOf(header.array(), allocation.array(), directory.array())
-        val streams = wordStreams(text, headingPrefix, bold)
-        writeBytes((sectors + streams).reduce(ByteArray::plus))
+private fun wordDocument(
+    file: File,
+    text: String,
+    headingPrefix: String,
+    bold: String,
+    extend: (document: ByteBuffer, table: ByteBuffer) -> Unit = { _, _ -> },
+) = file.apply {
+    val header = littleEndian(512)
+    header.putLong(0, 0xE11AB1A1E011CFD0uL.toLong()).putShort(30, 9)
+    header.putInt(48, 1).putInt(60, -2).putInt(68, -2)
+    repeat(109) { header.putInt(76 + it * 4, if (it == 0) 0 else -1) }
+    val allocation = littleEndian(512)
+    repeat(128) { allocation.putInt(it * 4, if (it in 2..17) it + 1 else -2) }
+    allocation.putInt(9 * 4, -2).putInt(17 * 4, -2)
+    val directory = littleEndian(512)
+    val entries = listOf("Root Entry" to -2, "WordDocument" to 2, "1Table" to 10)
+    entries.forEachIndexed { index, (name, start) ->
+        val entry = index * 128
+        directory.position(entry)
+        directory.put(name.toByteArray(Charsets.UTF_16LE))
+        directory.putShort(entry + 64, (name.length * 2 + 2).toShort())
+        directory.putInt(entry + 116, start).putInt(entry + 120, 4096)
     }
+    val sectors = listOf(header.array(), allocation.array(), directory.array())
+    val streams = wordStreams(text, headingPrefix, bold, extend)
+    writeBytes((sectors + streams).reduce(ByteArray::plus))
+}
 
 private fun palmDocHeader(compression: Int, textLength: Int, encryption: Int = 0) =
     ByteBuffer.allocate(16)
@@ -393,6 +400,41 @@ class FormatsTest {
         val spans = document.sections.flatten().flatMap { it.spans }
         assertEquals(listOf(Span(0, 4, bold = true)), spans)
         assertTrue(isFormat(file, "doc"))
+    }
+
+    @Test
+    fun wordDocumentsCountListsAndShowNotesAndLinks() {
+        val field = "\u0013 HYPERLINK \\l \"pier\" \u0014Go\u0015"
+        val body = "Start\u0002 on\rItem\rItem\r$field\r"
+        val file = wordDocument(
+            folder.newFile("lists.doc"), "$body\u0002 A note\r", "Chapter", "Start",
+        ) { document, table ->
+            document.putInt(0x4C, body.length).putInt(0x50, 9)
+            document.putInt(0xAA, 300).putInt(0xAE, 10).putInt(0xB2, 320)
+            table.putInt(300, body.indexOf('\u0002')).putInt(320, 0).putInt(324, 9)
+
+            document.putInt(0x142, 340).putInt(0x146, 14).putInt(0x14A, 360)
+            table.putShort(342, 1).putShort(346, 4).position(348)
+            table.put("pier".toByteArray(Charsets.UTF_16LE)).putInt(360, 0)
+
+            document.putInt(0x2E2, 400).putInt(0x2E6, 30).putInt(0x2EA, 500)
+            table.putShort(400, 1).putInt(402, 77).put(428, 1)
+            table.putInt(430, 3).put(434, 4).putShort(458, 2).position(460)
+            table.put("\u0000)".toByteArray(Charsets.UTF_16LE))
+            table.putInt(500, 1).putInt(504, 77)
+
+            val page = 7 * 512
+            listOf(1, 2).forEach { document.put(page + 6 * 4 + it * 13, 110) }
+            document.position(page + 220)
+            document.put(5).putShort(0).putShort(0x460B).putShort(1).putShort(0x260A)
+                .put(0)
+        }
+        val read = openDocument(file) as TextDocument
+        val blocks = read.sections.flatten()
+        assertEquals(listOf("Start1 on", "Item", "Item", "Go"), blocks.map { it.text })
+        assertEquals(listOf("", "c)", "d)", ""), blocks.map { it.style.marker })
+        assertEquals(listOf(Note(5, 6, "A note")), blocks[0].notes)
+        assertEquals(0 to 0, read.placeOf(blocks[3].links.single().target))
     }
 
     @Test

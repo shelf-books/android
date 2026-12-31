@@ -12,6 +12,9 @@ private val ITEM = Regex("^(\\s{0,3}(?:[*+\\-]|(\\d{1,9})[.)])\\s+)(\\S.*)$")
 private val TABLE_LINE = Regex("^\\s*\\|?\\s*:?-+:?\\s*(\\|\\s*:?-+:?\\s*)+\\|?\\s*$")
 private const val MARKUP = "*_`~[<\\"
 private val CODE = Regex("(`+)(.+?)\\1")
+private val WEB_LINK = Regex("<((?:https?://|mailto:)[^>\\s]+)>")
+private val LINK = Regex("(?<!!)\\[([^\\]]+)]\\(<?([^)>\\s]*)[^)]*\\)")
+private val NOT_IN_ANCHORS = Regex("[^\\p{L}\\p{N} _-]")
 private val ESCAPE = Regex("\\\\([\\\\`*_{}\\[\\]()#+.!~>|-])")
 
 private fun starred(count: Int): Regex {
@@ -21,8 +24,6 @@ private fun starred(count: Int): Regex {
 
 private val INLINE = listOf(
     Regex("!\\[([^\\]]*)]\\([^)]*\\)") to "$1",
-    Regex("\\[([^\\]]+)]\\([^)]*\\)") to "$1",
-    Regex("<((?:https?://|mailto:)[^>\\s]+)>") to "$1",
     starred(3) to "<b><i>$1</i></b>",
     starred(2) to "<b>$1</b>",
     starred(1) to "<i>$1</i>",
@@ -33,6 +34,9 @@ private val INLINE = listOf(
 
 private fun escaped(text: String) = text.replace("&", "&amp;").replace("<", "&lt;")
 
+private fun linked(address: String, text: String) =
+    "<a href=\"${reference(address)}\">$text</a>"
+
 private fun reference(text: String) = text.map { "&#${it.code};" }.joinToString("")
 
 /** Code and escaped characters become references, which no later pattern matches. */
@@ -41,6 +45,8 @@ private fun inline(text: String): String {
     val literal = text
         .replace(CODE) { "<code>${reference(it.groupValues[2].trim())}</code>" }
         .replace(ESCAPE) { reference(it.groupValues[1]) }
+        .replace(WEB_LINK) { linked(it.groupValues[1], reference(it.groupValues[1])) }
+        .replace(LINK) { linked(it.groupValues[2], it.groupValues[1]) }
     return INLINE.fold(literal) { result, (pattern, markup) ->
         result.replace(pattern, markup)
     }
@@ -91,8 +97,10 @@ private class MarkdownReader(
         html.append(markup)
     }
 
-    private fun addTitle(level: Int, text: String) =
-        addMarkup("<h$level>${inline(text)}</h$level>")
+    private fun addTitle(level: Int, text: String) {
+        val name = text.replace(NOT_IN_ANCHORS, "").trim().lowercase().replace(' ', '-')
+        addMarkup("<h$level id=\"$name\">${inline(text)}</h$level>")
+    }
 
     private fun endTitle(line: String) {
         val text = paragraph.joinToString(" ")
