@@ -57,7 +57,6 @@ internal const val MAX_EXTRACTED_BYTES = 2L * 1024 * 1024 * 1024
 const val EXTRACTED_PREFIX = "comic"
 private const val COMIC_INFO = "ComicInfo.xml"
 private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "bmp")
-private val HEADING = Regex("h([1-6])")
 private val FRONT_MATTER =
     Regex("(?<!\\p{L})(copyright|colophon|imprint|toc|contents|titlepage)(?!\\p{L})")
 private val PARAGRAPH_BREAK = Regex("\\n\\s*\\n")
@@ -74,18 +73,8 @@ private const val CHUNK_SIZE = 1 shl 22
 private const val ICC_PROFILE_METHOD: Byte = 2
 private const val SRGB = 16
 private const val GREYSCALE = 17
-private val BOLD_TAGS = setOf("b", "strong")
-private val ITALIC_TAGS = setOf("i", "em", "cite")
-private val IMAGE_TAGS = setOf("img", "image")
-private val IMAGE_NAME = Regex(
-    "(image|img|picture|illustration)[\\s_-]*\\d*|\\S+\\.(jpe?g|png|gif|svg|webp)",
-    RegexOption.IGNORE_CASE,
-)
-private val PARAGRAPH_TAGS = setOf("text:p", "text:h")
-private val SWITCHED_OFF = setOf("0", "false", "none")
-private val DOCX_HEADING = Regex("heading\\s*(\\d)")
 private val UTF_16_MARKS = setOf("\u00FF\u00FE", "\u00FE\u00FF")
-private val WINDOWS_1252 = Charset.forName("windows-1252")
+internal val WINDOWS_1252 = Charset.forName("windows-1252")
 internal val COMIC_FORMATS = setOf("cbz", "cbr", "cb7", "cbt")
 private val PAGED_FORMATS = setOf("pdf", "7z", "tar", "rar")
 private val COVER_IMAGES = setOf("jpg", "jpeg", "png", "gif", "webp")
@@ -101,7 +90,8 @@ private const val MAX_LAYOUT_HEIGHT = 250_000L
 private const val SLICE_HEIGHT = 1024
 private const val CROP_WIDTH = 200
 private const val CROP_SAMPLES = 12
-private val PLAIN_TEXT = setOf("txt", "text", "md", "markdown")
+private val MARKDOWN = setOf("md", "markdown")
+private val PLAIN_TEXT = setOf("txt", "text") + MARKDOWN
 private val HTML = setOf("html", "htm", "xhtml")
 private val WEB_ARCHIVES = setOf("mhtml", "mht")
 private val SIGNATURES = mapOf(
@@ -128,45 +118,69 @@ private val CONTAINERS = mapOf(
     "rtf" to setOf("rtf"),
     "doc" to setOf("doc"),
 )
-private val RTF_TOKEN = Regex(
-    """\\([a-zA-Z]+)(-?\d+)? ?|\\'([0-9a-fA-F]{2})|\\([^a-zA-Z])""" +
-        """|([{}])|([\r\n]+)|[^\\{}\r\n]+""",
-)
 private val OWN_ENTITIES =
     Regex("(<!DOCTYPE[^>\\[]*)\\[.*?]\\s*>", RegexOption.DOT_MATCHES_ALL)
 private val CHARACTER_DATA =
     Regex("<!\\[CDATA\\[(.*?)]]>", RegexOption.DOT_MATCHES_ALL)
-private val RTF_SKIPPED = setOf(
-    "fonttbl", "colortbl", "stylesheet", "info", "pict", "header", "footer", "object",
-    "themedata", "datastore", "listtable", "listoverridetable", "rsidtbl", "xmlnstbl",
-    "latentstyles", "fldinst", "generator",
+private val FICTION_TAGS = mapOf(
+    "title" to "div", "subtitle" to "h3", "emphasis" to "i", "strikethrough" to "s",
+    "style" to "span", "epigraph" to "blockquote", "annotation" to "blockquote",
+    "cite" to "blockquote", "poem" to "blockquote", "stanza" to "div", "v" to "p",
+    "text-author" to "p", "date" to "p", "image" to "img",
 )
-private val RTF_WORDS = mapOf(
-    "par" to "\n\n", "sect" to "\n\n", "page" to "\n\n", "line" to "\n", "tab" to " ",
-    "emdash" to "\u2014", "endash" to "\u2013", "bullet" to "\u2022",
-    "lquote" to "\u2018", "rquote" to "\u2019", "ldblquote" to "\u201C",
-    "rdblquote" to "\u201D",
+private val FICTION_STYLES = mapOf(
+    "stanza" to "margin-top:1em", "v" to "text-indent:0",
+    "text-author" to "text-align:right",
 )
-private val RTF_SYMBOLS =
-    mapOf("~" to "\u00A0", "-" to "", "_" to "\u2011", "\n" to "\n\n", "\r" to "\n\n")
 
 val BOOK_FORMATS = listOf("epub", "pdf", "fb2", "cbz", "txt")
 val READABLE_EXTENSIONS =
     CONTAINERS.values.flatten() + "fb2" + "fodt" + HTML + WEB_ARCHIVES + PLAIN_TEXT
 
-data class Span(val start: Int, val end: Int, val bold: Boolean, val italic: Boolean)
+/** The [scale] is relative to the block, [raised] is 1 above and -1 below the line. */
+data class Span(
+    val start: Int,
+    val end: Int,
+    val bold: Boolean = false,
+    val italic: Boolean = false,
+    val underline: Boolean = false,
+    val strike: Boolean = false,
+    val smallCaps: Boolean = false,
+    val monospace: Boolean = false,
+    val raised: Int = 0,
+    val scale: Float = 1f,
+)
 
 data class Note(val start: Int, val end: Int, val text: String)
+
+enum class Align { Left, Center, Right }
+
+/**
+ * How a block looks without changing its text, as places in a book count characters.
+ * Lengths are in ems of a text with scale 1.
+ */
+data class BlockStyle(
+    val scale: Float = 1f,
+    val indent: Float? = null,
+    val margin: Float = 0f,
+    val gap: Float = 0f,
+    val marker: String = "",
+    val ruled: Boolean = false,
+    val opensPage: Boolean = false,
+)
 
 class Block(
     val text: String,
     val heading: Int = 0,
-    val centered: Boolean = false,
+    val align: Align? = if (heading > 0) Align.Center else null,
     val spans: List<Span> = emptyList(),
     val image: String? = null,
     val notes: List<Note> = emptyList(),
     val imageTitle: String = "",
-)
+    val style: BlockStyle = BlockStyle(),
+) {
+    val centered get() = align == Align.Center
+}
 
 data class Chapter(val title: String, val section: Int)
 
@@ -191,6 +205,13 @@ class TextDocument(
     val rightToLeft: Boolean = false,
     val paged: Boolean = false,
 ) : Document {
+    /** The scale of the running text, which books set to all kinds of sizes. */
+    val textScale by lazy {
+        sections.flatten().filter { it.heading == 0 && it.image == null }
+            .map { Span(0, it.text.length, scale = it.style.scale) }
+            .let(::mainScale)
+    }
+
     fun image(path: String) = runCatching { resources.bytes(path) }.getOrNull()
 
     override fun close() = resources.close()
@@ -696,7 +717,7 @@ private fun documentMetadata(xml: Element) = Metadata(
     languageCode(xml.selectFirst("dc|language")?.text().orEmpty()),
 )
 
-private fun parseXml(input: InputStream) =
+internal fun parseXml(input: InputStream) =
     input.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
 
 private fun fictionBookMetadata(input: InputStream): Metadata? {
@@ -721,13 +742,13 @@ fun openDocument(file: File): Document = when (val format = formatOf(file)) {
     "7z" -> sevenZipComic(file)
     "tar" -> tarComic(file)
     "rar" -> rarComic(file)
-    "rtf" -> textDocument(rtfText(file.readText(Charsets.ISO_8859_1)))
+    "rtf" -> readRtf(file.readText(Charsets.ISO_8859_1))
     "doc" -> readWord(file)
     "fb2" -> readFictionBook(file.inputStream())
     "fodt" -> readFlatOpenDocument(file)
     in WEB_ARCHIVES -> readWebArchive(file)
-    in HTML -> byHeadings(htmlBlocks(Jsoup.parse(file).body()) { null })
-    in PLAIN_TEXT -> textDocument(decodeText(file.readBytes()))
+    in HTML -> byHeadings(htmlBlocks(Jsoup.parse(file).body()))
+    in PLAIN_TEXT -> readText(file.readBytes(), format)
     else -> error("unsupported format $format")
 }
 
@@ -750,7 +771,7 @@ private fun readZip(book: ZipBook, extension: String): Document {
     book.find(*HTML.toTypedArray())?.let { return readHtml(book, it) }
     if (book.names.any(::isComicPage)) return ComicDocument(book.names, book)
     book.find(*PLAIN_TEXT.toTypedArray())?.let { path ->
-        return book.use { textDocument(decodeText(checkNotNull(it.bytes(path)))) }
+        return book.use { readText(checkNotNull(it.bytes(path)), File(path).extension) }
     }
     error("no book in archive")
 }
@@ -758,6 +779,12 @@ private fun readZip(book: ZipBook, extension: String): Document {
 internal fun Regex.scan(input: CharSequence) = sequence {
     val matcher = toPattern().matcher(input)
     while (matcher.find()) yield(matcher.toMatchResult())
+}
+
+private fun readText(bytes: ByteArray, extension: String): TextDocument {
+    val text = decodeText(bytes)
+    if (extension.lowercase() !in MARKDOWN) return textDocument(text)
+    return byHeadings(htmlBlocks(Jsoup.parse(markdownHtml(text)).body()))
 }
 
 internal fun textDocument(text: String) = byHeadings(plainBlocks(text))
@@ -803,7 +830,7 @@ internal fun titled(blocks: List<Block>): Pair<String?, List<Block>> {
     val heading = blocks.firstOrNull { it.heading in CHAPTER_HEADINGS }?.text
     val first = blocks.firstOrNull { it.text.isNotBlank() }
     val centered = first?.takeIf { it.centered && it.text.length <= TITLE_LENGTH }?.text
-    return (heading ?: centered) to blocks
+    return (heading ?: centered)?.replace(WHITESPACE, " ") to blocks
 }
 
 internal fun byHeadings(blocks: List<Block>, resources: Resources = Resources { null }) =
@@ -824,185 +851,14 @@ internal fun headingParts(blocks: List<Block>): List<Pair<String?, List<Block>>>
     return parts
 }
 
-private fun plainBlocks(text: String) = text
+internal fun plainBlocks(text: String) = text
     .split(PARAGRAPH_BREAK)
     .map { it.replace(WHITESPACE, " ").trim() }
     .filter { it.isNotEmpty() }
     .map {
         val level = it.takeWhile { character -> character == '#' }.length.coerceAtMost(6)
-        Block(it.drop(level).trim(), heading = level, centered = level > 0)
+        Block(it.drop(level).trim(), heading = level)
     }
-
-private fun collapseSpaces(text: String): String {
-    val result = StringBuilder(text.length)
-    var spaced = false
-    for (character in text) {
-        val space = character == ' ' || character in '\t'..'\r'
-        if (!space) {
-            result.append(character)
-        } else if (!spaced) {
-            result.append(' ')
-        }
-        spaced = space
-    }
-    return result.toString()
-}
-
-class Extent(val block: Block, val start: Int, val end: Int)
-
-private class HtmlReader(
-    private val imagePath: (String) -> String?,
-    private val anchors: Set<String> = emptySet(),
-    private val voiced: Set<String> = emptySet(),
-    private val noteOf: (Element) -> String? = { null },
-) {
-    val blocks = mutableListOf<Block>()
-    val marks = mutableMapOf<String, Int>()
-    private val ranges = mutableMapOf<String, Pair<Place, Place>>()
-    private val text = StringBuilder()
-    private val spans = mutableListOf<Span>()
-    private val notes = mutableListOf<Note>()
-    private val textRanges = mutableListOf<Triple<TextNode, Place, Place>>()
-
-    fun read(block: Element, bold: Boolean = false, italic: Boolean = false) {
-        block.childNodes().forEach { visit(it, block, bold, italic) }
-        flush(block)
-    }
-
-    fun inline(element: Element): Triple<String, List<Span>, List<Note>> {
-        element.childNodes().forEach { visit(it, element, bold = false, italic = false) }
-        return take()
-    }
-
-    private class Place(val block: Int, val offset: Int)
-
-    private val here get() = Place(blocks.size, text.length)
-
-    val extents
-        get() = ranges.mapValues { (_, range) -> extentsOf(range.first, range.second) } +
-            ("" to extentsOf(Place(0, 0), Place(blocks.size, 0)))
-
-    val texts
-        get() = textRanges.flatMap { (node, start, end) ->
-            extentsOf(start, end).map { node to it }
-        }
-
-    private fun extentsOf(start: Place, end: Place) =
-        (start.block..minOf(end.block, blocks.lastIndex)).map { index ->
-            val length = blocks[index].text.length
-            val from = if (index == start.block) start.offset else 0
-            val until = if (index == end.block) end.offset else length
-            Extent(blocks[index], from, minOf(until, length))
-        }.filter { it.start < it.end }
-
-    private fun visit(node: Node, block: Element, bold: Boolean, italic: Boolean) {
-        if (node is TextNode) return addText(node, bold, italic)
-        if (node !is Element) return
-        val known = node.id().isNotEmpty() && node.id() in voiced
-        if (!known) return visitElement(node, block, bold, italic)
-        if (node.isBlock) flush(block)
-        val start = here
-        visitElement(node, block, bold, italic)
-        ranges.putIfAbsent(node.id(), start to here)
-    }
-
-    private fun visitElement(
-        node: Element,
-        block: Element,
-        bold: Boolean,
-        italic: Boolean,
-    ) {
-        if (node.id() in anchors) marks.putIfAbsent(node.id(), blocks.size)
-        val tag = node.tagName().lowercase()
-        when {
-            tag == "br" -> if (text.isNotEmpty()) text.append('\n')
-
-            tag in IMAGE_TAGS -> addImage(node, block)
-
-            tag == "aside" && "footnote" in node.attr("epub:type") -> Unit
-
-            node.isBlock -> {
-                flush(block)
-                read(node, bold, italic)
-            }
-
-            else -> {
-                val start = text.length
-                node.childNodes().forEach {
-                    visit(
-                        it, block, bold || tag in BOLD_TAGS,
-                        italic || tag in ITALIC_TAGS,
-                    )
-                }
-                val note = if (tag == "a" && text.length > start) noteOf(node) else null
-                note?.let { notes += Note(start, text.length, it) }
-            }
-        }
-    }
-
-    private fun addText(node: TextNode, bold: Boolean, italic: Boolean) {
-        val start = here
-        append(node.wholeText, bold, italic)
-        textRanges += Triple(node, start, here)
-    }
-
-    private fun append(words: String, bold: Boolean, italic: Boolean) {
-        val normalized = collapseSpaces(words)
-        val start = text.length
-        val atBreak = text.isEmpty() || text.endsWith(" ") || text.endsWith("\n")
-        text.append(if (atBreak) normalized.trimStart() else normalized)
-        if ((bold || italic) && text.length > start) {
-            spans += Span(start, text.length, bold, italic)
-        }
-    }
-
-    private fun addImage(element: Element, block: Element) {
-        val source = element.attr("src")
-            .ifEmpty { element.attr("xlink:href").ifEmpty { element.attr("href") } }
-        val path = imagePath(source) ?: return
-        flush(block)
-        blocks += Block("", image = path, imageTitle = imageTitle(element, block))
-    }
-
-    private fun flush(block: Element) {
-        val (content, styles, linked) = take()
-        if (content.isEmpty()) return
-        val heading = HEADING.matchEntire(block.tagName().lowercase())
-        val level = heading?.groupValues?.get(1)?.toInt() ?: 0
-        val centered = level > 0 || isCentered(block)
-        blocks += Block(content, level, centered, styles, notes = linked)
-    }
-
-    private fun take(): Triple<String, List<Span>, List<Note>> {
-        val trimmed = text.trimEnd().toString()
-        val length = trimmed.length
-        val kept = spans.filter { it.start < length }
-            .map { it.copy(end = minOf(it.end, length)) }
-        val linked = notes.filter { it.start < length }
-            .map { it.copy(end = minOf(it.end, length)) }
-        text.clear()
-        spans.clear()
-        notes.clear()
-        return Triple(trimmed, kept, linked)
-    }
-}
-
-private fun isCentered(element: Element) = generateSequence(element) { it.parent() }
-    .take(3)
-    .any {
-        "center" in it.className() ||
-            it.attr("align").equals("center", ignoreCase = true) ||
-            "text-align:center" in it.attr("style").replace(" ", "")
-    }
-
-private fun imageTitle(image: Element, block: Element): String {
-    if (!HEADING.matches(block.tagName().lowercase()) || block.hasText()) return ""
-    return image.attr("alt").trim().takeUnless(IMAGE_NAME::matches).orEmpty()
-}
-
-internal fun htmlBlocks(root: Element, imagePath: (String) -> String?) =
-    HtmlReader(imagePath).apply { read(root) }.blocks
-        .ifEmpty { plainBlocks(root.wholeText()) }
 
 private fun ZipFile.bytes(entry: ZipEntry): ByteArray {
     if (entry.size > MAX_ENTRY_BYTES) throw IOException("${entry.name} is too large")
@@ -1080,7 +936,7 @@ private fun isNoteReference(link: Element) = "noteref" in link.attr("epub:type")
     link.attr("role") == "doc-noteref" ||
     NOTE_MARK.matches(link.text().trim())
 
-private fun noteOf(link: Element, path: String, page: (String) -> Element?): String? {
+internal fun noteOf(link: Element, path: String, page: (String) -> Element?): String? {
     val href = link.attr("href")
     val id = href.substringAfter('#', "")
     if (id.isEmpty() || !isNoteReference(link)) return null
@@ -1158,6 +1014,7 @@ internal fun readEpub(
     val bookTitle = opf.selectFirst("dc|title")?.text().orEmpty()
     val contents = epub.tableOfContents(items, opfPath)
         .map { (target, label) -> target to chapterLabel(label, bookTitle) }
+    val sheets = StyleSheets { path -> epub.bytes(path)?.let(::decodeText) }
     val noteFiles = mutableMapOf<String, Element?>()
     val parts = spineOf(opf, opfPath).flatMapIndexed { index, path ->
         val body = epub.body(path) ?: return@flatMapIndexed emptyList()
@@ -1172,6 +1029,7 @@ internal fun readEpub(
         val ids = voiced.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
         anchoredParts(
             body,
+            sheets.of(body, path),
             entries,
             ids.toSet(),
             { found ->
@@ -1209,6 +1067,7 @@ internal fun chapterLabel(label: String, bookTitle: String): String {
 
 private fun anchoredParts(
     body: Element,
+    styles: StyleSheet,
     entries: List<Pair<String, String>>,
     voiced: Set<String>,
     onExtents: (Map<String, List<Extent>>) -> Unit,
@@ -1217,7 +1076,8 @@ private fun anchoredParts(
     noteOf: (Element) -> String?,
 ): List<Pair<String?, List<Block>>> {
     val anchors = entries.map { it.first }.filter { it.isNotEmpty() }.toSet()
-    val reader = HtmlReader(imagePath, anchors, voiced, noteOf).apply { read(body) }
+    val reader = HtmlReader(imagePath, styles, anchors, voiced, noteOf)
+        .apply { read(body) }
     if (voiced.isNotEmpty()) onExtents(reader.extents)
     onTexts?.invoke(reader.texts)
     val starts = entries
@@ -1233,168 +1093,54 @@ private fun anchoredParts(
 
 private fun readHtml(book: ZipBook, path: String): TextDocument {
     val body = Jsoup.parse(checkNotNull(book.stream(path)), null, "").body()
-    return byHeadings(htmlBlocks(body) { resolvePath(path, it).takeIf(book::has) }, book)
-}
-
-private fun headingTag(level: Int) = if (level > 0) "h${level.coerceAtMost(6)}" else "p"
-
-private fun headingLevel(name: String, properties: Element?): Int? {
-    val outline = properties?.selectFirst("w|outlineLvl")?.attr("w:val")?.toIntOrNull()
-    if (outline != null) return (outline + 1).takeIf { it < 10 }
-    if (name.lowercase() == "title") return 1
-    return DOCX_HEADING.find(name.lowercase())?.groupValues?.get(1)?.toInt()
-}
-
-private fun docxStyles(book: ZipBook) =
-    book.xml("word/styles.xml")?.select("w|style").orEmpty().mapNotNull { style ->
-        val name = style.selectFirst("w|name")?.attr("w:val").orEmpty()
-        headingLevel(name, style.selectFirst("w|pPr"))?.let {
-            style.attr("w:styleId") to it
-        }
-    }.toMap()
-
-private fun docxLevel(paragraph: Element, styles: Map<String, Int>): Int {
-    val properties = paragraph.selectFirst("w|pPr")
-    val style = properties?.selectFirst("w|pStyle")?.attr("w:val").orEmpty()
-    return headingLevel("", properties) ?: styles[style] ?: headingLevel(style, null) ?: 0
-}
-
-private fun Element.isSwitchedOn(tag: String) =
-    selectFirst("w|rPr > $tag")?.attr("w:val")?.let { it !in SWITCHED_OFF } == true
-
-private fun readDocx(book: ZipBook): TextDocument {
-    val document = checkNotNull(book.xml("word/document.xml"))
-    val links = book.xml("word/_rels/document.xml.rels")?.select("Relationship").orEmpty()
-        .associate {
-            it.attr("Id") to resolvePath("word/document.xml", it.attr("Target"))
-        }
-    val styles = docxStyles(book)
-    val body = Element("body")
-    for (paragraph in document.select("w|body w|p")) {
-        val block = body.appendElement(headingTag(docxLevel(paragraph, styles)))
-        paragraph.select("w|r").forEach { appendRun(block, it, links) }
-    }
-    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
-}
-
-private fun appendRun(block: Element, run: Element, links: Map<String, String>) {
-    var target = block
-    if (run.isSwitchedOn("w|b")) target = target.appendElement("b")
-    if (run.isSwitchedOn("w|i")) target = target.appendElement("i")
-    val text = run.select("w|t, w|tab, w|br, w|cr")
-        .joinToString("") { if (it.tagName() == "w:t") it.wholeText() else " " }
-    target.appendText(text)
-    run.select("a|blip").mapNotNull { links[it.attr("r:embed")] }
-        .forEach { block.appendElement("img").attr("src", it) }
-}
-
-private fun readOpenDocument(book: ZipBook): TextDocument {
-    val body = openDocumentBody(checkNotNull(book.xml("content.xml")))
-    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
-}
-
-private fun readFlatOpenDocument(file: File): TextDocument {
-    val document = checkNotNull(parseXml(file.inputStream()).selectFirst("office|body"))
-    val images = document.select("draw|image > office|binary-data")
-        .mapIndexed { index, data ->
-            data.parent()?.attr("xlink:href", "$index")
-            data.remove()
-            "$index" to data.text()
-        }.toMap()
-    val blocks = htmlBlocks(openDocumentBody(document)) { it.takeIf(images::containsKey) }
-    return byHeadings(blocks) { images[it]?.let(Base64.getMimeDecoder()::decode) }
-}
-
-private fun openDocumentBody(document: Element): Element {
-    document.select("office|annotation, text|tracked-changes").remove()
-    document.select("text|s, text|tab, text|line-break").forEach {
-        it.replaceWith(TextNode(" "))
-    }
-    val body = Element("body")
-    document.select("text|h, text|p")
-        .filter { paragraph ->
-            paragraph.parents().none { it.tagName() in PARAGRAPH_TAGS }
-        }
-        .forEach { paragraph ->
-            val isHeading = paragraph.tagName() == "text:h"
-            val level = paragraph.attr("text:outline-level").toIntOrNull() ?: 1
-            body.appendElement(headingTag(if (isHeading) level else 0))
-                .appendText(paragraph.wholeText())
-            paragraph.select("draw|image")
-                .forEach { body.appendElement("img").attr("src", it.attr("xlink:href")) }
-        }
-    return body
-}
-
-private fun windowsCharacter(hex: String) =
-    String(byteArrayOf(hex.toInt(16).toByte()), WINDOWS_1252)
-
-private fun rtfText(source: String): String {
-    val text = StringBuilder()
-    val groups = ArrayDeque<Boolean>()
-    var skipping = false
-    var fallback = 0
-    for (match in RTF_TOKEN.scan(source)) {
-        val parts = (1..6).map { match.group(it).orEmpty() }
-        val (word, argument, hex, symbol, brace) = parts
-        val lineBreak = parts[5]
-        when {
-            brace == "{" -> groups.addLast(skipping)
-
-            brace == "}" -> skipping = groups.removeLastOrNull() ?: false
-
-            skipping -> Unit
-
-            symbol == "*" || word in RTF_SKIPPED -> skipping = true
-
-            word == "u" -> {
-                text.append((argument.toIntOrNull() ?: 0).toChar())
-                fallback = 1
-            }
-
-            word.isNotEmpty() -> text.append(RTF_WORDS[word].orEmpty())
-
-            hex.isNotEmpty() && fallback > 0 -> fallback--
-
-            hex.isNotEmpty() -> text.append(windowsCharacter(hex))
-
-            symbol.isNotEmpty() -> text.append(RTF_SYMBOLS[symbol] ?: symbol)
-
-            lineBreak.isNotEmpty() -> Unit
-
-            else -> {
-                text.append(match.group().drop(fallback))
-                fallback = 0
-            }
-        }
-    }
-    return text.toString()
+    val sheets = StyleSheets { book.bytes(it)?.let(::decodeText) }
+    val blocks =
+        htmlBlocks(body, sheets, path) { resolvePath(path, it).takeIf(book::has) }
+    return byHeadings(blocks, book)
 }
 
 private fun readFictionBook(input: InputStream): TextDocument {
     val document = parseXml(input)
+    document.outputSettings().prettyPrint(false)
     val binaries = document.select("binary").associate { it.id() to it.text() }
     val images =
         Resources { path -> binaries[path]?.let { Base64.getMimeDecoder().decode(it) } }
-    val body = document.selectFirst("body") ?: return assemble(emptyList())
+    val bodies = document.select("body")
+    val body = bodies.firstOrNull() ?: return assemble(emptyList())
+    val notes = bodies.drop(1).flatMap { it.select("section[id]") }.associate { note ->
+        note.id() to note.children().filter { it.tagName() != "title" }
+            .joinToString(" ") { it.text() }
+    }
     val sections =
         body.children().filter { it.tagName() == "section" }.ifEmpty { listOf(body) }
-    val parts = sections.map { it.selectFirst("> title")?.text() to fictionBlocks(it) }
+    val parts = sections.map { section ->
+        val title = section.selectFirst("> title")?.text()
+        title to
+            htmlBlocks(fictionHtml(section, notes)) { it.takeIf(binaries::containsKey) }
+    }
     return assemble(parts, images)
 }
 
-private fun fictionBlocks(section: Element) =
-    section.select("p, v, subtitle, image").mapNotNull { element ->
-        if (element.tagName() == "image") {
-            val link = element.attributes().firstOrNull { it.key.endsWith("href") }?.value
-            return@mapNotNull link?.let { Block("", image = it.removePrefix("#")) }
-        }
-        val (text, spans) = HtmlReader({ null }).inline(element)
-        val isTitle = element.parents().any { it.tagName() == "title" }
-        val level = when {
-            isTitle -> 1
-            element.tagName() == "subtitle" -> 3
-            else -> 0
-        }
-        Block(text, level, level > 0, spans).takeIf { text.isNotEmpty() }
+private fun fictionHtml(section: Element, notes: Map<String, String>): Element {
+    section.select("title").forEach { title ->
+        val depth = title.parents().count { it.tagName() == "section" }
+        title.select("p").forEach { it.tagName(headingTag(maxOf(1, depth))) }
     }
+    section.select("a").forEach { link ->
+        notes[linked(link)]?.let { link.attr(NOTE_ATTRIBUTE, it) }
+    }
+    section.select("image").forEach { it.attr("src", linked(it)) }
+    section.select("empty-line").forEach {
+        it.nextElementSibling()?.attr("style", "margin-top:1em")
+        it.remove()
+    }
+    for (element in section.select("*").drop(1)) {
+        FICTION_STYLES[element.tagName()]
+            ?.let { element.attr("style", "${element.attr("style")};$it") }
+        FICTION_TAGS[element.tagName()]?.let(element::tagName)
+    }
+    return Jsoup.parse(section.html(), "", xhtmlParser()).body()
+}
+
+private fun linked(element: Element) = element.attributes()
+    .firstOrNull { it.key.endsWith("href") }?.value.orEmpty().removePrefix("#")

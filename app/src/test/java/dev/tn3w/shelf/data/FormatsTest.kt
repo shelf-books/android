@@ -48,7 +48,11 @@ private fun palmDatabase(file: File, type: String, records: List<ByteArray>) =
 private fun littleEndian(size: Int) =
     ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN)
 
-private fun wordStreams(text: String, headingPrefix: String): List<ByteArray> {
+private fun wordStreams(
+    text: String,
+    headingPrefix: String,
+    bold: String,
+): List<ByteArray> {
     val document = littleEndian(4096)
     document.putShort(2, 193).putShort(10, 0x200).putInt(0x4C, text.length)
     document.putInt(0x102, 100).putInt(0x106, 12).putInt(0x1A2, 0)
@@ -70,29 +74,39 @@ private fun wordStreams(text: String, headingPrefix: String): List<ByteArray> {
     val table = littleEndian(4096)
     table.put(0, 2).putInt(1, 16).putInt(9, text.length).putInt(15, 1024)
     table.putInt(100, 1024).putInt(104, offset).putInt(108, 7)
+    val runs = 6 * 512
+    val start = 1024 + text.indexOf(bold) * 2
+    listOf(1024, start, start + bold.length * 2, offset)
+        .forEachIndexed { index, at -> document.putInt(runs + index * 4, at) }
+    document.put(runs + 17, 100).put(runs + 200, 3).putShort(runs + 201, 0x0835)
+    document.put(runs + 203, 1).put(runs + 511, 3)
+    document.putInt(0xFA, 200).putInt(0xFE, 12)
+    table.putInt(200, 1024).putInt(204, offset).putInt(208, 6)
     return listOf(document.array(), table.array())
 }
 
-private fun wordDocument(file: File, text: String, headingPrefix: String) = file.apply {
-    val header = littleEndian(512)
-    header.putLong(0, 0xE11AB1A1E011CFD0uL.toLong()).putShort(30, 9)
-    header.putInt(48, 1).putInt(60, -2).putInt(68, -2)
-    repeat(109) { header.putInt(76 + it * 4, if (it == 0) 0 else -1) }
-    val allocation = littleEndian(512)
-    repeat(128) { allocation.putInt(it * 4, if (it in 2..17) it + 1 else -2) }
-    allocation.putInt(9 * 4, -2).putInt(17 * 4, -2)
-    val directory = littleEndian(512)
-    val entries = listOf("Root Entry" to -2, "WordDocument" to 2, "1Table" to 10)
-    entries.forEachIndexed { index, (name, start) ->
-        val entry = index * 128
-        directory.position(entry)
-        directory.put(name.toByteArray(Charsets.UTF_16LE))
-        directory.putShort(entry + 64, (name.length * 2 + 2).toShort())
-        directory.putInt(entry + 116, start).putInt(entry + 120, 4096)
+private fun wordDocument(file: File, text: String, headingPrefix: String, bold: String) =
+    file.apply {
+        val header = littleEndian(512)
+        header.putLong(0, 0xE11AB1A1E011CFD0uL.toLong()).putShort(30, 9)
+        header.putInt(48, 1).putInt(60, -2).putInt(68, -2)
+        repeat(109) { header.putInt(76 + it * 4, if (it == 0) 0 else -1) }
+        val allocation = littleEndian(512)
+        repeat(128) { allocation.putInt(it * 4, if (it in 2..17) it + 1 else -2) }
+        allocation.putInt(9 * 4, -2).putInt(17 * 4, -2)
+        val directory = littleEndian(512)
+        val entries = listOf("Root Entry" to -2, "WordDocument" to 2, "1Table" to 10)
+        entries.forEachIndexed { index, (name, start) ->
+            val entry = index * 128
+            directory.position(entry)
+            directory.put(name.toByteArray(Charsets.UTF_16LE))
+            directory.putShort(entry + 64, (name.length * 2 + 2).toShort())
+            directory.putInt(entry + 116, start).putInt(entry + 120, 4096)
+        }
+        val sectors = listOf(header.array(), allocation.array(), directory.array())
+        val streams = wordStreams(text, headingPrefix, bold)
+        writeBytes((sectors + streams).reduce(ByteArray::plus))
     }
-    val sectors = listOf(header.array(), allocation.array(), directory.array())
-    writeBytes((sectors + wordStreams(text, headingPrefix)).reduce(ByteArray::plus))
-}
 
 private fun palmDocHeader(compression: Int, textLength: Int, encryption: Int = 0) =
     ByteBuffer.allocate(16)
@@ -312,7 +326,7 @@ class FormatsTest {
         val opened = openDocument(file) as TextDocument
         val blocks = opened.sections.flatten()
         assertEquals(
-            listOf("Heading", "One two three", "Item", ""),
+            listOf("Heading", "One two\nthree", "Item", ""),
             blocks.map {
                 it.text
             },
@@ -366,7 +380,7 @@ class FormatsTest {
         val field = "\u0013 HYPERLINK \"x\" \u0014"
         val text = "Chapter One\rOne\u000Btwo\r${field}Link\u0015 end\r" +
             "Chapter Two\rLast\r"
-        val file = wordDocument(folder.newFile("old.doc"), text, "Chapter")
+        val file = wordDocument(folder.newFile("old.doc"), text, "Chapter", "Link")
         val document = openDocument(file) as TextDocument
         assertEquals(
             listOf("Chapter One", "One\ntwo", "Link end", "Chapter Two", "Last"),
@@ -376,6 +390,8 @@ class FormatsTest {
             listOf(Chapter("Chapter One", 0), Chapter("Chapter Two", 1)),
             chapters(document),
         )
+        val spans = document.sections.flatten().flatMap { it.spans }
+        assertEquals(listOf(Span(0, 4, bold = true)), spans)
         assertTrue(isFormat(file, "doc"))
     }
 

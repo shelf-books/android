@@ -781,8 +781,13 @@ private fun TextReader(
         val noteColor = Look.colors.accent
         val gap = paragraphGap(style, settings)
         val gapPixels = with(density) { gap.roundToPx() }
-        val layout = remember(style, noteColor, width, height, gapPixels, scroll) {
-            PageLayout(measurer, style, noteColor, width, height, gapPixels, scroll)
+        val fontPixels = with(density) { style.fontSize.toPx() }
+        val layout = remember(
+            style, noteColor, width, height, gapPixels, fontPixels, scroll,
+        ) {
+            PageLayout(
+                measurer, style, noteColor, width, height, gapPixels, fontPixels, scroll,
+            )
         }
         val pages by produceState<Pagination?>(null, document, layout) {
             val section = position.section
@@ -1037,22 +1042,41 @@ internal fun ParagraphText(
 ) {
     val ranges = remember(text) { paragraphRanges(text) }
     val layouts = remember(ranges) { arrayOfNulls<TextLayoutResult>(ranges.size) }
-    val gapPixels = with(LocalDensity.current) { gap.roundToPx() }
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val gaps = remember(text, ranges, density, style, gap) {
+        with(density) {
+            val size = style.fontSize.toPx()
+            ranges.map {
+                if (it.first == 0) 0 else text.gapAt(it.first, gap.roundToPx(), size)
+            }
+        }
+    }
     fun stack() {
         if (ranges.isEmpty()) return
         val ready = layouts.filterNotNull().takeIf { it.size == ranges.size } ?: return
         var top = 0f
-        val parts = ranges.zip(ready) { range, layout ->
-            TextPart(range.first, top, layout)
-                .also { top += layout.size.height + gapPixels }
+        val parts = ranges.mapIndexed { index, range ->
+            top += gaps[index]
+            TextPart(range.first, top, ready[index])
+                .also { top += ready[index].size.height }
         }
         onLayout(StackedText(parts))
     }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
+    Column(modifier) {
         ranges.forEachIndexed { index, range ->
+            val above = gaps[index]
+            val ruled = above > 0 && text.isRuledAt(range.first)
+            val marker = text.markerAt(range.first)
             Text(
                 text.subSequence(range.first, range.last + 1),
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth()
+                    .drawBehind { if (ruled) rule(above / 2f, style.color) }
+                    .padding(top = with(density) { above.toDp() })
+                    .drawBehind {
+                        val layout = layouts[index] ?: return@drawBehind
+                        marker?.let { marker(measurer.measure(it, style), layout) }
+                    },
                 style = style,
                 onTextLayout = {
                     layouts[index] = it

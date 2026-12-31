@@ -43,10 +43,11 @@ internal fun readWebArchive(file: File): TextDocument {
     val parts = "\n${archive.body}".split("\n--$boundary").drop(1).map(::MimePart)
     val page = parts.first { it.type.startsWith("text/html", ignoreCase = true) }
     val charset = CHARSET.find(page.type)?.groupValues?.get(1)
-    val images = parts.filter { it.type.startsWith("image/", ignoreCase = true) }
-        .flatMap { part -> part.names.map { it to part } }
-        .toMap()
+    val named = parts.flatMap { part -> part.names.map { it to part } }.toMap()
+    val images = named.filterValues { it.type.startsWith("image/", ignoreCase = true) }
+    val sheets =
+        StyleSheets({ _, link -> link }) { named[it]?.bytes()?.let(::decodeText) }
     val body = Jsoup.parse(page.bytes().inputStream(), charset, "").body()
-    val blocks = htmlBlocks(body) { it.takeIf(images::containsKey) }
+    val blocks = htmlBlocks(body, sheets) { it.takeIf(images::containsKey) }
     return byHeadings(blocks) { images[it]?.bytes() }
 }

@@ -109,8 +109,16 @@ import kotlin.math.roundToInt
 import android.provider.Settings.System as SystemSettings
 
 internal val PARAGRAPH_INDENT = 1.5.em
-private val HEADING_SCALE = mapOf(1 to 1.6f, 2 to 1.4f, 3 to 1.25f, 4 to 1.1f)
+private val HEADING_SCALE = mapOf(
+    1 to 1.6f, 2 to 1.4f, 3 to 1.25f, 4 to 1.1f, 5 to 1f, 6 to 1f,
+)
 private const val HEADING_LEADING = 1.3f
+private const val MAX_MARGIN = 5f
+private const val MAX_GAP = 3f
+private const val RULE_GAP = 1.5f
+private const val MARKER = "marker"
+private const val GAP = "gap"
+private const val RULE = "rule"
 
 private val HeadingLines =
     LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
@@ -163,43 +171,101 @@ internal fun paragraphGap(style: TextStyle, settings: Settings) =
 private const val LONGEST_PARAGRAPH = 50
 private val PAGINATION = Dispatchers.Default.limitedParallelism(4)
 
-private fun AnnotatedString.Builder.appendBlock(block: Block, layout: PageLayout) {
-    val fontSize = layout.style.fontSize.value
-    val alignment = if (block.centered) TextAlign.Center else TextAlign.Unspecified
-    val body = block.heading == 0 && !block.centered
-    val indent = if (body) TextIndent(firstLine = PARAGRAPH_INDENT) else null
-    val scale = HEADING_SCALE[block.heading]
-    val paragraph = ParagraphStyle(
-        textAlign = alignment,
-        textIndent = indent,
-        lineHeight = scale?.let { layout.style.lineHeight * it * HEADING_LEADING }
-            ?: TextUnit.Unspecified,
-        lineHeightStyle = scale?.let { HeadingLines },
+private fun paragraphStyle(block: Block, layout: PageLayout, scale: Float, em: Float) =
+    ParagraphStyle(
+        textAlign = when (block.align) {
+            Align.Left -> TextAlign.Left
+            Align.Center -> TextAlign.Center
+            Align.Right -> TextAlign.Right
+            null -> TextAlign.Unspecified
+        },
+        textIndent = if (block.align == null) indentOf(block.style, em) else null,
+        lineHeight = when {
+            block.heading > 0 -> layout.style.lineHeight * scale * HEADING_LEADING
+            scale == 1f -> TextUnit.Unspecified
+            else -> layout.style.lineHeight * scale
+        },
+        lineHeightStyle = HeadingLines.takeIf { block.heading > 0 || scale > 1 },
     )
-    withStyle(paragraph) {
+
+private fun indentOf(style: BlockStyle, em: Float): TextIndent {
+    val margin = (style.margin / em).coerceIn(0f, MAX_MARGIN)
+    val first = style.indent?.div(em) ?: PARAGRAPH_INDENT.value
+    return TextIndent((margin + first).coerceIn(0f, 2 * MAX_MARGIN).em, margin.em)
+}
+
+private fun spanStyle(span: Span) = SpanStyle(
+    fontWeight = FontWeight.Bold.takeIf { span.bold },
+    fontStyle = FontStyle.Italic.takeIf { span.italic },
+    fontFamily = FontFamily.Monospace.takeIf { span.monospace },
+    fontFeatureSettings = "smcp".takeIf { span.smallCaps },
+    fontSize = if (span.scale == 1f) TextUnit.Unspecified else span.scale.em,
+    baselineShift = when {
+        span.raised > 0 -> BaselineShift.Superscript
+        span.raised < 0 -> BaselineShift.Subscript
+        else -> null
+    },
+    textDecoration = listOfNotNull(
+        TextDecoration.Underline.takeIf { span.underline },
+        TextDecoration.LineThrough.takeIf { span.strike },
+    ).ifEmpty { null }?.let(TextDecoration::combine),
+)
+
+/** An [em] is the scale of the running text, which shows in the size the reader chose. */
+private fun AnnotatedString.Builder.appendBlock(
+    block: Block,
+    layout: PageLayout,
+    em: Float,
+) {
+    // Books often draw headings like text and rely on more space than a phone has.
+    val scale = maxOf(block.style.scale / em, HEADING_SCALE[block.heading] ?: 0f)
+    val size = SpanStyle(
+        fontSize = (layout.style.fontSize.value * scale).sp,
+        fontWeight = FontWeight.Bold.takeIf { block.heading > 0 },
+    )
+    withStyle(paragraphStyle(block, layout, scale, em)) {
         val start = length
-        val heading = scale?.let {
-            SpanStyle(fontSize = (fontSize * it).sp, fontWeight = FontWeight.Bold)
-        }
-        if (heading == null) {
+        if (scale == 1f && block.heading == 0) {
             append(block.text)
         } else {
-            withStyle(heading) { append(block.text) }
+            withStyle(size) { append(block.text) }
         }
-        block.spans.forEach { span ->
-            val style = SpanStyle(
-                fontWeight = if (span.bold) FontWeight.Bold else null,
-                fontStyle = if (span.italic) FontStyle.Italic else null,
-            )
-            addStyle(style, start + span.start, start + span.end)
+        block.spans.forEach {
+            addStyle(spanStyle(it), start + it.start, start + it.end)
         }
         block.notes.forEach { note ->
             val (from, to) = start + note.start to start + note.end
             addStyle(SpanStyle(color = layout.noteColor), from, to)
             addStringAnnotation(NOTE, note.text, from, to)
         }
+        annotateStart(block.style, start, em)
     }
 }
+
+/** Kept on the first character, so that a paragraph continued on a page has none. */
+private fun AnnotatedString.Builder.annotateStart(
+    style: BlockStyle,
+    start: Int,
+    em: Float,
+) {
+    if (length == start) return
+    val gap = maxOf(style.gap / em, if (style.ruled) RULE_GAP else 0f)
+    if (gap > 0) addStringAnnotation(GAP, "${minOf(gap, MAX_GAP)}", start, start + 1)
+    if (style.ruled) addStringAnnotation(RULE, "", start, start + 1)
+    if (style.marker.isEmpty()) return
+    addStringAnnotation(MARKER, style.marker, start, start + 1)
+}
+
+private fun AnnotatedString.annotation(name: String, start: Int) =
+    getStringAnnotations(name, start, start + 1).firstOrNull { it.start == start }?.item
+
+internal fun AnnotatedString.markerAt(start: Int) = annotation(MARKER, start)
+
+internal fun AnnotatedString.isRuledAt(start: Int) = annotation(RULE, start) != null
+
+/** The space above a paragraph, the larger of what the reader and the book ask for. */
+internal fun AnnotatedString.gapAt(start: Int, gap: Int, fontSize: Float) =
+    maxOf(gap, ((annotation(GAP, start)?.toFloat() ?: 0f) * fontSize).roundToInt())
 
 internal class PageLayout(
     val measurer: TextMeasurer,
@@ -208,6 +274,7 @@ internal class PageLayout(
     val width: Int,
     val height: Int,
     val gap: Int,
+    val fontSize: Float,
     val scroll: Boolean,
 )
 
@@ -223,7 +290,9 @@ internal fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedStr
     return page.mapAnnotations {
         val style = it.item as? ParagraphStyle
         if (style == null || it.start > 0) return@mapAnnotations it
-        AnnotatedString.Range(style.copy(textIndent = null), it.start, it.end)
+        val indent = style.textIndent?.restLine?.takeIf { it.value > 0 }
+            ?.let { TextIndent(it, it) }
+        AnnotatedString.Range(style.copy(textIndent = indent), it.start, it.end)
     }
 }
 
@@ -233,6 +302,9 @@ internal fun pageEnd(lineStart: Int, lineEnd: Int, word: TextRange) =
 private class SectionText(val text: AnnotatedString, val layout: PageLayout) {
     val measured = measure(text)
     val paragraphs = text.paragraphStyles.associate { it.start to it.end }
+    private val gaps = paragraphs.mapValues { (start) ->
+        text.gapAt(start, layout.gap, layout.fontSize)
+    }
 
     private fun measure(text: AnnotatedString) = layout.measurer.measure(
         text, layout.style, constraints = Constraints(maxWidth = layout.width),
@@ -240,10 +312,11 @@ private class SectionText(val text: AnnotatedString, val layout: PageLayout) {
 
     fun lastLine(first: Int): Int {
         val top = measured.getLineTop(first)
-        var gaps = 0
+        var space = 0
         for (next in first + 1 until measured.lineCount) {
-            if (measured.getLineStart(next) in paragraphs) gaps += layout.gap
-            if (measured.getLineBottom(next) - top + gaps > layout.height) return next - 1
+            space += gaps[measured.getLineStart(next)] ?: 0
+            val height = measured.getLineBottom(next) - top + space
+            if (height > layout.height) return next - 1
         }
         return measured.lineCount - 1
     }
@@ -255,13 +328,14 @@ private class SectionText(val text: AnnotatedString, val layout: PageLayout) {
     }
 
     fun fits(start: Int, page: AnnotatedString): Boolean {
-        val heights = paragraphRanges(page).map { range ->
+        val height = paragraphRanges(page).sumOf { range ->
             val from = start + range.first
             val end = start + range.last + 1
-            if (paragraphs[from] == end) return@map wholeHeight(from, end)
-            measure(page.subSequence(range.first, range.last + 1)).size.height
+            val gap = if (range.first == 0) 0 else gaps[from] ?: 0
+            if (paragraphs[from] == end) return@sumOf gap + wholeHeight(from, end)
+            gap + measure(page.subSequence(range.first, range.last + 1)).size.height
         }
-        return heights.sumOf { it + layout.gap } - layout.gap <= layout.height
+        return height <= layout.height
     }
 
     private fun wholeHeight(start: Int, end: Int): Int {
@@ -276,9 +350,10 @@ private fun textPages(
     blocks: List<Block>,
     offset: Int,
     layout: PageLayout,
+    em: Float,
 ) = buildList {
     val text = buildAnnotatedString {
-        blocks.forEach { appendBlock(it, layout) }
+        blocks.forEach { appendBlock(it, layout, em) }
     }
     val content = SectionText(text, layout)
 
@@ -313,12 +388,14 @@ internal fun sectionPages(
     var run = 0
     fun flush(end: Int) {
         if (end > run) {
-            pages += textPages(section, blocks.subList(run, end), starts[run], layout)
+            val shown = blocks.subList(run, end)
+            pages += textPages(section, shown, starts[run], layout, document.textScale)
         }
+        run = end
     }
     blocks.forEachIndexed { index, block ->
+        if (block.image != null || block.style.opensPage) flush(index)
         if (block.image == null) return@forEachIndexed
-        flush(index)
         pages += TextPage(section, starts[index], image = block.image)
         run = index + 1
     }
@@ -409,6 +486,22 @@ internal fun DrawScope.wordMark(text: StackedText, range: IntRange, color: Color
         val thickness = 1.5.dp.toPx()
         drawLine(color, Offset(left, y), Offset(right, y), thickness, pathEffect = dots)
     }
+}
+
+internal fun DrawScope.rule(y: Float, color: Color) {
+    val (left, right) = size.width / 3 to size.width * 2 / 3
+    drawLine(color.copy(alpha = 0.4f), Offset(left, y), Offset(right, y), 1.dp.toPx())
+}
+
+/** Drawn beside the text and not part of it, so that it moves no place in the book. */
+internal fun DrawScope.marker(marker: TextLayoutResult, text: TextLayoutResult) {
+    val first = text.getBoundingBox(0)
+    val space = 6.dp.toPx()
+    val rightToLeft = text.getParagraphDirection(0) == ResolvedTextDirection.Rtl
+    val width = marker.getLineRight(0) - marker.getLineLeft(0)
+    val x = if (rightToLeft) first.right + space else first.left - space - width
+    val y = text.firstBaseline - marker.firstBaseline
+    drawText(marker, topLeft = Offset(x - marker.getLineLeft(0), y))
 }
 
 private fun DrawScope.eachLine(
