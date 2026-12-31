@@ -120,7 +120,7 @@ const val OPEN_PLAYER = "dev.tn3w.shelf.OPEN_PLAYER"
 private const val SCREEN_FADE_MILLIS = 220
 private const val DAY_MILLIS = 24L * 60 * 60 * 1000
 
-private data class Tab(@StringRes val label: Int, val icon: ImageVector, val route: Any)
+internal data class Tab(@StringRes val label: Int, val icon: ImageVector, val route: Any)
 
 private val tabs = listOf(
     Tab(R.string.home, Icons.AutoMirrored.Rounded.MenuBook, HomeRoute),
@@ -128,6 +128,11 @@ private val tabs = listOf(
     Tab(R.string.explore, Icons.Rounded.Explore, ExploreRoute),
     Tab(R.string.search, Icons.Rounded.Search, SearchRoute),
 )
+
+internal fun shownTabs(settings: Settings?) = tabs.withIndex().filter { (_, tab) ->
+    tab.route != ExploreRoute || settings?.suggestions != false
+}
+
 private val DockSpace = 70.dp
 private val DockShape = RoundedCornerShape(29.dp)
 private val RailWidth = 84.dp
@@ -589,7 +594,7 @@ private fun DockTabs(
             enter = expandHorizontally() + fadeIn(),
             exit = shrinkHorizontally() + fadeOut(),
         ) { shownPlayer?.invoke() }
-        tabs.forEachIndexed { index, tab ->
+        shownTabs(loadedSettings()).forEach { (index, tab) ->
             val chosen = index == selected
             val (fill, content) = tabColors(chosen)
             val label = stringResource(tab.label)
@@ -620,7 +625,7 @@ private fun Rail(selected: Int, onSelect: (Int) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        tabs.forEachIndexed { index, tab ->
+        shownTabs(loadedSettings()).forEach { (index, tab) ->
             val chosen = index == selected
             val (fill, content) = tabColors(chosen)
             Column(

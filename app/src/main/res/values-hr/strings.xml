@@ -224,6 +224,8 @@
     <string name="not_for_me">Nije za mene</string>
     <string name="show_again">Prikaži ponovno</string>
     <string name="unhide_all">Ponovno prikaži sve</string>
+    <string name="suggest_books">Predlaži knjige</string>
+    <string name="suggest_books_hint">Prikazuje Istraži, preporuke i slične knjige. Isključi za prikaz samo vlastite knjižnice. Pretraživanje i dalje pronalazi sve knjige.</string>
     <string name="hidden_books">Skrivene knjige</string>
     <string name="hidden_books_hint">Knjige označene s Nije za mene ne pojavljuju se u preporukama, žanrovima ni sličnim knjigama. Pretraživanje ih i dalje pronalazi.</string>
     <string name="review_hidden">Pregledaj skrivene knjige</string>

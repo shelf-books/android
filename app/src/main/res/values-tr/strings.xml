@@ -215,6 +215,8 @@
     <string name="not_for_me">Bana göre değil</string>
     <string name="show_again">Yeniden göster</string>
     <string name="unhide_all">Tümünü yeniden göster</string>
+    <string name="suggest_books">Kitap öner</string>
+    <string name="suggest_books_hint">Keşfet’i, önerileri ve benzer kitapları gösterir. Yalnızca kendi kitaplığınızı görmek için kapatın. Arama yine tüm kitapları bulur.</string>
     <string name="hidden_books">Gizlenen kitaplar</string>
     <string name="hidden_books_hint">Bana göre değil olarak işaretlenen kitaplar önerilerde, türlerde ve benzer kitaplarda gösterilmez. Arama onları yine bulur.</string>
     <string name="review_hidden">Gizlenen kitapları gözden geçir</string>

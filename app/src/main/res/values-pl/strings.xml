@@ -218,6 +218,8 @@
     <string name="not_for_me">Nie dla mnie</string>
     <string name="show_again">Pokaż ponownie</string>
     <string name="unhide_all">Pokaż wszystkie ponownie</string>
+    <string name="suggest_books">Proponuj książki</string>
+    <string name="suggest_books_hint">Pokazuje Odkrywaj, polecane i podobne książki. Wyłącz, aby widzieć tylko własną bibliotekę. Wyszukiwarka nadal znajduje wszystkie książki.</string>
     <string name="hidden_books">Ukryte książki</string>
     <string name="hidden_books_hint">Książki oznaczone jako Nie dla mnie nie pojawiają się w polecanych, gatunkach ani podobnych książkach. Wyszukiwarka nadal je znajduje.</string>
     <string name="review_hidden">Przejrzyj ukryte książki</string>

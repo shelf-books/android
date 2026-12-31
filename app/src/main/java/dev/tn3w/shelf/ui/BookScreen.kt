@@ -250,7 +250,10 @@ fun BookScreen(work: Int, origin: String, navigator: Navigator) {
                     }
                 }
             }
-            related?.let { relatedSections(work, book, it, navigator) }
+            related?.let {
+                val suggestions = settings?.suggestions != false
+                relatedSections(work, book, it, suggestions, navigator)
+            }
         }
         StatusScrim()
         if (book == null) return@ScreenTheme
@@ -295,6 +298,7 @@ private fun LazyListScope.relatedSections(
     work: Int,
     book: Book,
     related: Related,
+    suggestions: Boolean,
     navigator: Navigator,
 ) {
     val series = related.series?.takeIf { it.books.size > 1 }
@@ -309,6 +313,7 @@ private fun LazyListScope.relatedSections(
             )
         }
     }
+    if (!suggestions) return
     val byAuthor = related.byAuthor
     if (byAuthor.isNotEmpty()) {
         item {

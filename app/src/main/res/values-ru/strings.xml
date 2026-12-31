@@ -218,6 +218,8 @@
     <string name="not_for_me">Не для меня</string>
     <string name="show_again">Показать снова</string>
     <string name="unhide_all">Показать все снова</string>
+    <string name="suggest_books">Предлагать книги</string>
+    <string name="suggest_books_hint">Показывает «Обзор», рекомендации и похожие книги. Выключите, чтобы видеть только свою библиотеку. Поиск по-прежнему находит все книги.</string>
     <string name="hidden_books">Скрытые книги</string>
     <string name="hidden_books_hint">Книги с отметкой «Не для меня» не появляются в рекомендациях, жанрах и похожих книгах. Поиск по-прежнему их находит.</string>
     <string name="review_hidden">Просмотреть скрытые книги</string>

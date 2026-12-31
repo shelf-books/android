@@ -224,6 +224,8 @@
     <string name="not_for_me">Nu e pentru mine</string>
     <string name="show_again">Arată din nou</string>
     <string name="unhide_all">Arată tot din nou</string>
+    <string name="suggest_books">Sugerează cărți</string>
+    <string name="suggest_books_hint">Afișează Explorează, recomandări și cărți similare. Dezactivează pentru a vedea doar biblioteca ta. Căutarea găsește în continuare toate cărțile.</string>
     <string name="hidden_books">Cărți ascunse</string>
     <string name="hidden_books_hint">Cărțile marcate cu Nu e pentru mine nu apar în recomandări, genuri și cărți similare. Căutarea le găsește în continuare.</string>
     <string name="review_hidden">Revizuiește cărțile ascunse</string>

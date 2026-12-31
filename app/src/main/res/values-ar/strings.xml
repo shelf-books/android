@@ -250,6 +250,8 @@
     <string name="not_for_me">ليس لي</string>
     <string name="show_again">إظهار مجددًا</string>
     <string name="unhide_all">إظهار الكل مجددًا</string>
+    <string name="suggest_books">اقتراح كتب</string>
+    <string name="suggest_books_hint">يعرض «استكشاف» والتوصيات والكتب المشابهة. أوقفه لترى مكتبتك فقط. لا يزال البحث يجد كل الكتب.</string>
     <string name="hidden_books">الكتب المخفية</string>
     <string name="hidden_books_hint">لا تظهر الكتب المعلَّمة بـ «ليس لي» في التوصيات والأنواع والكتب المشابهة. لكن البحث لا يزال يجدها.</string>
     <string name="review_hidden">مراجعة الكتب المخفية</string>

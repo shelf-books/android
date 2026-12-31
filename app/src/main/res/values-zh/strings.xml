@@ -205,6 +205,8 @@
     <string name="not_for_me">不感兴趣</string>
     <string name="show_again">重新显示</string>
     <string name="unhide_all">全部重新显示</string>
+    <string name="suggest_books">推荐书籍</string>
+    <string name="suggest_books_hint">显示“发现”、推荐和相似书籍。关闭后只显示你自己的书库。搜索仍可找到所有书籍。</string>
     <string name="hidden_books">隐藏的书</string>
     <string name="hidden_books_hint">标记为“不感兴趣”的书不会出现在推荐、类型和相似书籍中,但仍可搜索到。</string>
     <string name="review_hidden">查看隐藏的书</string>

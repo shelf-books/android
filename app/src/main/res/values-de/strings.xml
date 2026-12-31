@@ -202,6 +202,8 @@
     <string name="not_for_me">Nichts für mich</string>
     <string name="show_again">Wieder anzeigen</string>
     <string name="unhide_all">Alle wieder anzeigen</string>
+    <string name="suggest_books">Bücher vorschlagen</string>
+    <string name="suggest_books_hint">Zeigt Entdecken, Empfehlungen und ähnliche Bücher. Ausgeschaltet siehst du nur deine eigene Bibliothek. Die Suche findet weiterhin alle Bücher.</string>
     <string name="hidden_books">Ausgeblendete Bücher</string>
     <string name="hidden_books_hint">Mit Nichts für mich markierte Bücher erscheinen nicht mehr in Empfehlungen, Genres und ähnlichen Büchern. Die Suche findet sie weiterhin.</string>
     <string name="review_hidden">Ausgeblendete Bücher ansehen</string>

@@ -215,6 +215,8 @@
     <string name="not_for_me">Ikke noe for meg</string>
     <string name="show_again">Vis igjen</string>
     <string name="unhide_all">Vis alle igjen</string>
+    <string name="suggest_books">Foreslå bøker</string>
+    <string name="suggest_books_hint">Viser Utforsk, anbefalinger og lignende bøker. Slå av for å se bare ditt eget bibliotek. Søk finner fortsatt alle bøker.</string>
     <string name="hidden_books">Skjulte bøker</string>
     <string name="hidden_books_hint">Bøker merket med Ikke noe for meg holdes utenfor anbefalinger, sjangre og lignende bøker. Søk finner dem fortsatt.</string>
     <string name="review_hidden">Se gjennom skjulte bøker</string>

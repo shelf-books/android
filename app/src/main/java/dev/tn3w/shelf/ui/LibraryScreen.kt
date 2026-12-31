@@ -210,7 +210,10 @@ fun LibraryScreen(navigator: Navigator) {
             }
         }
         if (empty && shown != null) {
-            EmptyLibrary(navigator::explore, import)
+            val suggestions = settings?.suggestions != false
+            EmptyLibrary(
+                if (suggestions) navigator::explore else navigator::search, import,
+            )
         } else if (shown?.isEmpty() == true) {
             val text = stringResource(R.string.no_results)
             EmptyState(Icons.Rounded.CollectionsBookmark, text)

@@ -233,6 +233,8 @@
     <string name="not_for_me">Ne man</string>
     <string name="show_again">Vėl rodyti</string>
     <string name="unhide_all">Vėl rodyti viską</string>
+    <string name="suggest_books">Siūlyti knygas</string>
+    <string name="suggest_books_hint">Rodo „Naršyti“, rekomendacijas ir panašias knygas. Išjunkite, kad matytumėte tik savo biblioteką. Paieška vis tiek randa visas knygas.</string>
     <string name="hidden_books">Paslėptos knygos</string>
     <string name="hidden_books_hint">Knygos, pažymėtos „Ne man“, nerodomos rekomendacijose, žanruose ir panašiose knygose. Paieška jas vis tiek randa.</string>
     <string name="review_hidden">Peržiūrėti paslėptas knygas</string>

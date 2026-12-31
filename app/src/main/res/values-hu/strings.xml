@@ -215,6 +215,8 @@
     <string name="not_for_me">Nem nekem való</string>
     <string name="show_again">Megjelenítés újra</string>
     <string name="unhide_all">Mind megjelenítése újra</string>
+    <string name="suggest_books">Könyvek ajánlása</string>
+    <string name="suggest_books_hint">Megjeleníti a Felfedezés lapot, az ajánlásokat és a hasonló könyveket. Kikapcsolva csak a saját könyvtárad látszik. A keresés továbbra is minden könyvet megtalál.</string>
     <string name="hidden_books">Elrejtett könyvek</string>
     <string name="hidden_books_hint">A Nem nekem való jelölésű könyvek kimaradnak az ajánlásokból, a műfajokból és a hasonló könyvekből. A keresés továbbra is megtalálja őket.</string>
     <string name="review_hidden">Elrejtett könyvek áttekintése</string>

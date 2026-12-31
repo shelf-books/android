@@ -224,6 +224,8 @@
     <string name="not_for_me">Non fa per me</string>
     <string name="show_again">Mostra di nuovo</string>
     <string name="unhide_all">Mostra di nuovo tutti</string>
+    <string name="suggest_books">Suggerisci libri</string>
+    <string name="suggest_books_hint">Mostra Esplora, consigli e libri simili. Disattiva per vedere solo la tua libreria. La ricerca trova comunque tutti i libri.</string>
     <string name="hidden_books">Libri nascosti</string>
     <string name="hidden_books_hint">I libri segnati come Non fa per me non compaiono più in consigli, generi e libri simili. La ricerca li trova comunque.</string>
     <string name="review_hidden">Rivedi i libri nascosti</string>

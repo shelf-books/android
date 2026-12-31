@@ -215,6 +215,8 @@
     <string name="not_for_me">Niets voor mij</string>
     <string name="show_again">Weer tonen</string>
     <string name="unhide_all">Alles weer tonen</string>
+    <string name="suggest_books">Boeken voorstellen</string>
+    <string name="suggest_books_hint">Toont Ontdekken, aanbevelingen en vergelijkbare boeken. Zet uit om alleen je eigen bibliotheek te zien. Zoeken vindt nog steeds alle boeken.</string>
     <string name="hidden_books">Verborgen boeken</string>
     <string name="hidden_books_hint">Boeken die je als Niets voor mij markeert, verschijnen niet meer in aanbevelingen, genres en vergelijkbare boeken. Zoeken vindt ze nog steeds.</string>
     <string name="review_hidden">Verborgen boeken bekijken</string>

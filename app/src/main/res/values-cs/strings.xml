@@ -218,6 +218,8 @@
     <string name="not_for_me">Není pro mě</string>
     <string name="show_again">Znovu zobrazit</string>
     <string name="unhide_all">Znovu zobrazit vše</string>
+    <string name="suggest_books">Navrhovat knihy</string>
+    <string name="suggest_books_hint">Zobrazuje Objevovat, doporučení a podobné knihy. Po vypnutí se zobrazí jen vlastní knihovna. Vyhledávání stále najde všechny knihy.</string>
     <string name="hidden_books">Skryté knihy</string>
     <string name="hidden_books_hint">Knihy označené Nic pro mě se nezobrazí v doporučeních, žánrech ani podobných knihách. Vyhledávání je stále najde.</string>
     <string name="review_hidden">Zkontrolovat skryté knihy</string>

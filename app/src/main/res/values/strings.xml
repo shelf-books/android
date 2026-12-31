@@ -215,6 +215,8 @@
     <string name="not_for_me">Not for me</string>
     <string name="show_again">Show again</string>
     <string name="unhide_all">Show all again</string>
+    <string name="suggest_books">Suggest books</string>
+    <string name="suggest_books_hint">Shows Explore, recommendations and similar books. Turn off to see only your own library. Search still finds all books.</string>
     <string name="hidden_books">Hidden books</string>
     <string name="hidden_books_hint">Books marked Not for me stay out of recommendations, genres and similar books. Search still finds them.</string>
     <string name="review_hidden">Review hidden books</string>

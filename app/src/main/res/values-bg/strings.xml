@@ -215,6 +215,8 @@
     <string name="not_for_me">Не е за мен</string>
     <string name="show_again">Покажи отново</string>
     <string name="unhide_all">Покажи всички отново</string>
+    <string name="suggest_books">Предлагане на книги</string>
+    <string name="suggest_books_hint">Показва Разглеждане, препоръки и подобни книги. Изключете, за да виждате само своята библиотека. Търсенето пак намира всички книги.</string>
     <string name="hidden_books">Скрити книги</string>
     <string name="hidden_books_hint">Книгите, отбелязани с Не е за мен, не се показват в препоръките, жанровете и подобните книги. Търсенето пак ги намира.</string>
     <string name="review_hidden">Преглед на скритите книги</string>
