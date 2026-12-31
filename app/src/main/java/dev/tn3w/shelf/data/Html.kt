@@ -29,6 +29,7 @@ private const val DEFAULTS = """
     li, dt, dd, tr { text-indent: 0 }
     hr { margin: 1em 0 }
     rp, [hidden] { display: none }
+    mark { background-color: #ffee88 }
     mbp|pagebreak { display: block; page-break-before: always }
 """
 internal const val MARKER_ATTRIBUTE = "data-marker"
@@ -36,29 +37,62 @@ internal const val NOTE_ATTRIBUTE = "data-note"
 private const val IMPORTANT = "!important"
 private const val DEFAULT_WEIGHT = -1
 private const val IMPORTANT_WEIGHT = 1_000_000
-private const val COLUMN_GAP = "\u2003"
-private const val ROW_LENGTH = 80
+internal const val LIST_LEVELS = 9
+private val LEVEL_NUMBER = Regex("%([1-9])")
 private const val MARKER_MARGIN = 1.5f
+private const val MAX_SPAN = 100
+private const val LONGEST_WORD = 14
+private const val LONGEST_CELL = 40
+private const val LETTER_WIDTH = 0.62f
 
-// Drop capitals would overlap the lines above them.
+// Capitals in the line would overlap the lines above them.
 private val INLINE_SCALE = 0.5f..1.3f
 private val TEXT_SCALE = 0.4f..4f
 private val COMMENT = Regex("/\\*.*?\\*/|<!--|-->", RegexOption.DOT_MATCHES_ALL)
 private val IMPORT = Regex("@import\\s+(?:url\\()?[\"']?([^\"')\\s;]+)[^;]*;")
 private val MEDIA = Regex("@media\\s+(only\\s+)?(all|screen|amzn-kf8)\\s*")
 private val COMBINATOR = Regex("[\\s>+~]+")
+private val FIRST_LETTER = Regex("::?first-letter$")
+private val EXTERNAL = Regex("^(https?://|mailto:)", RegexOption.IGNORE_CASE)
+private val SCHEME = Regex("^[a-zA-Z][a-zA-Z0-9+.-]+:")
+private val COLOR = Regex("url\\([^)]*\\)|#[0-9a-f]+|rgba?\\([^)]*\\)|[a-z]+")
+private val NUMBER = Regex("[\\d.]+%?")
+private val COLORS = mapOf(
+    "black" to 0x000000, "silver" to 0xC0C0C0, "gray" to 0x808080, "grey" to 0x808080,
+    "white" to 0xFFFFFF, "maroon" to 0x800000, "red" to 0xFF0000, "purple" to 0x800080,
+    "fuchsia" to 0xFF00FF, "magenta" to 0xFF00FF, "green" to 0x008000,
+    "lime" to 0x00FF00, "olive" to 0x808000, "yellow" to 0xFFFF00, "navy" to 0x000080,
+    "blue" to 0x0000FF, "teal" to 0x008080, "aqua" to 0x00FFFF, "cyan" to 0x00FFFF,
+    "orange" to 0xFFA500, "brown" to 0xA52A2A, "gold" to 0xFFD700, "pink" to 0xFFC0CB,
+    "crimson" to 0xDC143C, "indigo" to 0x4B0082, "violet" to 0xEE82EE,
+    "darkred" to 0x8B0000, "darkgreen" to 0x006400, "darkblue" to 0x00008B,
+    "darkgray" to 0xA9A9A9, "darkgrey" to 0xA9A9A9, "dimgray" to 0x696969,
+    "dimgrey" to 0x696969, "lightgray" to 0xD3D3D3, "lightgrey" to 0xD3D3D3,
+    "lightblue" to 0xADD8E6, "lightyellow" to 0xFFFFE0, "steelblue" to 0x4682B4,
+    "royalblue" to 0x4169E1, "firebrick" to 0xB22222, "chocolate" to 0xD2691E,
+    "beige" to 0xF5F5DC, "tan" to 0xD2B48C, "sienna" to 0xA0522D,
+    "darkorange" to 0xFF8C00, "slategray" to 0x708090, "whitesmoke" to 0xF5F5F5,
+)
+private const val DARKEST = 0x40
+private const val LIGHTEST = 0xF8
 private val SELECTOR_KEY = Regex("#[^.:]+|\\.[^.:#]+")
 private val IDS = Regex("#[\\w-]+")
 private val CLASSES = Regex("\\.[\\w-]+|\\[[^\\]]*]|:[\\w-]+")
 private val TYPES = Regex("(^|[\\s>+~])[a-zA-Z]")
 private val LENGTH = Regex("([+-]?\\d*\\.?\\d+)([a-z]+|%)?")
 private val FONT_SHORTHAND = Regex("^(.*?)([\\d.]+(?:%|[a-z]+))(?:/\\S+)?\\s+(.+)$")
+private val COLOR_ATTRIBUTES =
+    mapOf("color" to "color", "bgcolor" to "background-color")
 private const val HEADINGS = "h1, h2, h3, h4, h5, h6"
 private val HEADING = Regex("h([1-6])")
 private val IMAGE_TAGS = setOf("img", "image")
+
+// Kindle links lead to bytes, where a named span cannot end a link around it.
+private val NAMED_TAGS = setOf("a", "span")
 private val CELL_TAGS = setOf("td", "th")
 private val ALIGNED_ELSEWHERE = setOf("img", "table", "hr")
 private val PARAGRAPH_BREAKS = setOf("always", "page", "left", "right", "recto", "verso")
+private val INITIAL = 1..3
 private val MONOSPACE = Regex("mono|courier|consolas")
 private val IMAGE_NAME = Regex(
     "(image|img|picture|illustration)[\\s_-]*\\d*|\\S+\\.(jpe?g|png|gif|svg|webp)",
@@ -68,14 +102,16 @@ private val ALIASES = mapOf(
     "text-decoration-line" to "text-decoration",
     "font-variant-caps" to "font-variant",
     "list-style" to "list-style-type",
+    "background" to "background-color",
     "break-before" to "page-break-before",
     "break-after" to "page-break-after",
 )
 private val PROPERTIES = setOf(
-    "display", "font-family", "font-size", "font-style", "font-variant", "font-weight",
-    "list-style-type", "margin-bottom", "margin-left", "margin-top", "padding-left",
+    "background-color", "color", "display", "float", "font-family", "font-size",
+    "font-style", "font-variant", "font-weight", "list-style-type",
+    "margin-bottom", "margin-left", "margin-top", "padding-left",
     "page-break-after", "page-break-before", "text-align", "text-decoration",
-    "text-indent", "vertical-align", "white-space",
+    "text-indent", "vertical-align", "white-space", "width",
 )
 private val UNITS = mapOf(
     "rem" to 1f, "px" to 1 / 16f, "pt" to 1 / 12f, "pc" to 1f, "in" to 6f,
@@ -104,20 +140,24 @@ internal data class Style(
     val below: Float = 0f,
     val breaksBefore: Boolean = false,
     val breaksAfter: Boolean = false,
+    val background: Int? = null,
+    val floats: Align? = null,
+    val width: String = "",
 )
 
 internal class Rule(
     val evaluator: Evaluator,
+    val isInitial: Boolean,
     val key: String,
     val weight: Int,
     val values: Map<String, String>,
 )
 
 private val DEFAULT_RULES by lazy {
-    rulesIn(DEFAULTS).map { Rule(it.evaluator, it.key, DEFAULT_WEIGHT, it.values) }
+    rulesIn(DEFAULTS).map { Rule(it.evaluator, false, it.key, DEFAULT_WEIGHT, it.values) }
 }
 
-private fun statements(css: String) = buildList {
+internal fun statements(css: String) = buildList {
     var depth = 0
     var start = 0
     var open = 0
@@ -141,13 +181,15 @@ private fun rulesIn(css: String): List<Rule> = statements(css).flatMap { (name, 
     }
 }
 
-private fun ruleOf(selector: String, weight: Int, values: Map<String, String>): Rule? {
+private fun ruleOf(name: String, weight: Int, values: Map<String, String>): Rule? {
+    val selector = name.replace(FIRST_LETTER, "")
     // Selectors like :hover never match in a book and are refused by jsoup.
     val evaluator = runCatching { Selector.evaluatorOf(selector) }.getOrNull()
         ?: return null
     val specificity = IDS.findAll(selector).count() * 10_000 +
         CLASSES.findAll(selector).count() * 100 + TYPES.findAll(selector).count()
-    return Rule(evaluator, keyOf(selector), weight + specificity, values)
+    val isInitial = selector != name
+    return Rule(evaluator, isInitial, keyOf(selector), weight + specificity, values)
 }
 
 /** An id, class or tag that every element matching the [selector] has. */
@@ -203,6 +245,8 @@ internal class StyleSheets(
     private val read: (String) -> String? = { null },
 ) {
     private val files = mutableMapOf<String, List<Rule>>()
+    private val faces = mutableSetOf<FontFace>()
+    val fonts get() = faces.toList()
 
     fun of(body: Element, path: String = ""): StyleSheet {
         val sources = body.ownerDocument()?.select("link[rel][href], style").orEmpty()
@@ -213,7 +257,7 @@ internal class StyleSheets(
                 if (!it.attr("rel").equals("stylesheet", true)) return@flatMap emptyList()
                 file(resolve(path, it.attr("href")))
             }
-        return StyleSheet(rules)
+        return StyleSheet(rules, faces.mapTo(mutableSetOf()) { it.family })
     }
 
     private fun file(path: String): List<Rule> {
@@ -228,13 +272,18 @@ internal class StyleSheets(
         val css = source.replace(COMMENT, " ")
         val imported = IMPORT.findAll(css)
             .flatMap { file(resolve(path, it.groupValues[1])) }.toList()
+        faces += fontFaces(css) { resolve(path, it) }
         return imported + rulesIn(css.replace(IMPORT, ""))
     }
 }
 
-internal class StyleSheet(private val own: List<Rule>) {
-    private val byKey = (DEFAULT_RULES + own).sortedBy { it.weight }.withIndex()
-        .groupBy { it.value.key }
+internal class StyleSheet(
+    private val own: List<Rule>,
+    private val families: Set<String> = emptySet(),
+) {
+    private val byKey = (DEFAULT_RULES + own).filterNot { it.isInitial }
+        .sortedBy { it.weight }.withIndex().groupBy { it.value.key }
+    private val initials = own.filter { it.isInitial }.sortedBy { it.weight }
     private val inline = mutableMapOf<String, Map<String, String>>()
 
     fun styleOf(element: Element, parent: Style): Style {
@@ -252,7 +301,14 @@ internal class StyleSheet(private val own: List<Rule>) {
             val style = element.attr("style")
             if (style.isNotEmpty()) putAll(inlineValues(style))
         }
-        return styleOf(values, parent)
+        return styleOf(values, parent, families)
+    }
+
+    /** The style of the first letter of an [element], if text flows around it. */
+    fun initialOf(element: Element, parent: Style): Style? {
+        val rules = initials.filter { element.`is`(it.evaluator) }.ifEmpty { return null }
+        val values = buildMap { rules.forEach { putAll(it.values) } }
+        return styleOf(values, parent, families).takeIf { it.floats == Align.Left }
     }
 
     private fun inlineValues(style: String) =
@@ -267,6 +323,13 @@ internal class StyleSheet(private val own: List<Rule>) {
             put("text-align", align.lowercase())
         }
         if (tag == "font") fontSize(element.attr("size"))?.let { put("font-size", it) }
+        if (tag in IMAGE_TAGS) put("float", align.lowercase())
+        for ((attribute, name) in COLOR_ATTRIBUTES) {
+            if (element.hasAttr(attribute)) put(name, element.attr(attribute).lowercase())
+        }
+        if (tag in IMAGE_TAGS && element.hasAttr("width")) {
+            put("width", element.attr("width"))
+        }
         // Old Kindle books keep the first line indent and the space above here.
         if (tag == "p" && element.hasAttr("width")) {
             put("text-indent", element.attr("width"))
@@ -284,8 +347,61 @@ private fun fontSize(size: String): String? {
     return "${NUMBERED_SIZES[index.coerceIn(NUMBERED_SIZES.indices)]}rem"
 }
 
-private fun styleOf(values: Map<String, String>, parent: Style): Style {
-    val text = textStyle(values, parent.text)
+/** The color of a [value], or null if it has none that this reader knows. */
+internal fun colorOf(value: String): Int? =
+    COLOR.findAll(value).firstNotNullOfOrNull { colorNamed(it.value) }
+
+private fun colorNamed(name: String): Int? {
+    val digits = name.removePrefix("#")
+    return when {
+        name.startsWith("rgb") -> {
+            val parts = NUMBER.findAll(name).map { it.value }.toList()
+            if (parts.size < 3 ||
+                parts.getOrNull(3)?.trim('0', '.', '%') == ""
+            ) {
+                return null
+            }
+            parts.take(3).fold(0) { color, part -> color shl 8 or channelOf(part) }
+        }
+
+        digits == name -> COLORS[name]
+
+        digits.length in 3..4 ->
+            digits.take(3).map { "$it$it" }.joinToString("").toIntOrNull(16)
+
+        else -> digits.take(6).takeIf { it.length == 6 }?.toIntOrNull(16)
+    }
+}
+
+private fun channelOf(part: String): Int {
+    val number = part.removeSuffix("%").toFloatOrNull() ?: 0f
+    val value = if (part.endsWith("%")) number * 2.55f else number
+    return value.toInt().coerceIn(0, 255)
+}
+
+private fun channels(color: Int) = listOf(color shr 16, color shr 8, color)
+    .map { it and 0xFF }
+
+// Black on white is what books call normal, and the reader has own colors for that.
+private fun textColor(value: String) =
+    colorOf(value)?.takeIf { color -> channels(color).any { it > DARKEST } }
+
+private fun backgroundColor(value: String) =
+    colorOf(value)?.takeIf { color -> channels(color).any { it < LIGHTEST } }
+
+private fun styleOf(
+    values: Map<String, String>,
+    parent: Style,
+    families: Set<String>,
+): Style {
+    val text = textStyle(values, parent.text, families)
+    val floats = when (values["float"]) {
+        "left" -> Align.Left
+        "right" -> Align.Right
+        "none" -> null
+        else -> parent.floats
+    }
+    val inherited = parent.width.takeIf { parent.floats != null }.orEmpty()
     fun length(name: String) = values[name]?.let { lengthOf(it, text.scale, 0.2f) } ?: 0f
     val indent = values["text-indent"]?.substringBefore(' ')
     val isBlock = values["display"] != "inline"
@@ -305,10 +421,19 @@ private fun styleOf(values: Map<String, String>, parent: Style): Style {
         below = length("margin-bottom"),
         breaksBefore = values["page-break-before"] in PARAGRAPH_BREAKS,
         breaksAfter = values["page-break-after"] in PARAGRAPH_BREAKS,
+        background = parent.background,
+        floats = floats,
+        // An image fills a share of its box, and only the box has a share of the page.
+        width = values["width"]?.takeUnless { inherited.isNotEmpty() && it.endsWith("%") }
+            ?: inherited,
     )
 }
 
-private fun textStyle(values: Map<String, String>, parent: Span): Span {
+private fun textStyle(
+    values: Map<String, String>,
+    parent: Span,
+    families: Set<String>,
+): Span {
     val weight = values["font-weight"].orEmpty()
     val slant = values["font-style"].orEmpty()
     val lines = values["text-decoration"].orEmpty()
@@ -337,6 +462,18 @@ private fun textStyle(values: Map<String, String>, parent: Span): Span {
             else -> parent.raised
         },
         scale = (size ?: parent.scale).coerceIn(TEXT_SCALE),
+        font = if (family ==
+            null
+        ) {
+            parent.font
+        } else {
+            fontNames(family).find(families::contains)
+        },
+        color = values["color"]?.takeUnless { it == "inherit" }.let {
+            if (it == null) parent.color else textColor(it)
+        },
+        background = values["background-color"]?.let(::backgroundColor)
+            ?: parent.background,
     )
 }
 
@@ -346,7 +483,7 @@ private fun fontScale(value: String, parent: Float) = when (value) {
     else -> FONT_SIZES[value] ?: lengthOf(value, parent, parent / 100)
 }?.takeIf { it > 0 }
 
-private fun lengthOf(value: String, em: Float, percent: Float): Float? {
+internal fun lengthOf(value: String, em: Float, percent: Float): Float? {
     val (number, unit) = LENGTH.matchEntire(value)?.destructured ?: return null
     val factor = when (unit) {
         "" -> UNITS.getValue("px")
@@ -389,6 +526,28 @@ private fun numberOf(item: Element): Int {
 private fun numberAfter(last: Int, item: Element) =
     item.attr("value").toIntOrNull() ?: (last + 1)
 
+internal class ListLevel(val start: Int, val numeral: String, val text: String)
+
+/** Counts the items of lists that say how a number looks but not which it is. */
+internal class ListMarkers {
+    private val counts = mutableMapOf<String, IntArray>()
+
+    fun next(list: String, depth: Int, levels: List<ListLevel>): String {
+        val counted = counts.getOrPut(list) { IntArray(LIST_LEVELS) }
+        counted[depth]++
+        counted.fill(0, depth + 1)
+        val level = levels[depth]
+        if (level.numeral == "bullet") return "\u2022"
+        if (level.numeral == "none") return ""
+        return level.text.replace(LEVEL_NUMBER) {
+            val place = it.groupValues[1].toInt() - 1
+            val shown = levels.getOrNull(place) ?: return@replace ""
+            val count = counted[place].coerceAtLeast(1)
+            numeral(shown.start + count - 1, shown.numeral)
+        }.trim()
+    }
+}
+
 internal fun numeral(number: Int, style: String): String = when {
     number !in 1..3999 -> "$number"
     style.startsWith("lower-roman") -> roman(number)
@@ -421,13 +580,52 @@ private fun collapseSpaces(text: String): String {
     return result.toString()
 }
 
-private fun isRow(row: Element) = row.childrenSize() > 1 &&
-    row.text().length <= ROW_LENGTH &&
-    row.select("img, image, br, hr").isEmpty() &&
-    row.children().all { cell ->
-        cell.normalName() in CELL_TAGS &&
-            cell.select("*").count { it !== cell && it.isBlock } <= 1
+private fun spanOf(cell: Element, name: String) =
+    (cell.attr(name).toIntOrNull() ?: 1).coerceIn(1, MAX_SPAN)
+
+/** The columns that each cell of a [table] covers, with the number of its row. */
+private fun gridOf(table: Element) = buildMap {
+    val taken = mutableSetOf<Pair<Int, Int>>()
+    val rows = table.select("tr").filter { it.closest("table") === table }
+    rows.forEachIndexed { row, line ->
+        for (cell in line.children().filter { it.normalName() in CELL_TAGS }) {
+            val first = generateSequence(0) { it + 1 }.first { row to it !in taken }
+            val columns = first until first + spanOf(cell, "colspan")
+            repeat(spanOf(cell, "rowspan")) { below ->
+                taken += columns.map { row + below to it }
+            }
+            put(cell, row to columns)
+        }
     }
+}
+
+private fun cellsOf(table: Element, firstRow: Int): Map<Element, Cell> {
+    val grid = gridOf(table)
+    val count = grid.values.maxOfOrNull { (_, columns) -> columns.last + 1 } ?: 0
+    if (count < 2) return emptyMap()
+    val words = FloatArray(count) { 1f }
+    val lengths = FloatArray(count) { 1f }
+    for ((cell, place) in grid.entries.filter { it.value.second.count() == 1 }) {
+        val column = place.second.first
+        val text = cell.text()
+        val word = text.split(' ').maxOf { it.length }.coerceAtMost(LONGEST_WORD)
+        words[column] = maxOf(words[column], word.toFloat())
+        lengths[column] =
+            maxOf(lengths[column], text.length.coerceAtMost(LONGEST_CELL).toFloat())
+    }
+    val spaced = words.map { it + 2 }
+    val needs = spaced.sum() * LETTER_WIDTH
+    return grid.mapValues { (_, place) ->
+        val (row, columns) = place
+        val shares = shareOf(spaced, columns)
+        Cell(firstRow + row, shares, shareOf(lengths.toList(), columns), needs)
+    }
+}
+
+private fun shareOf(widths: List<Float>, columns: IntRange) = Column(
+    widths.take(columns.first).sum() / widths.sum(),
+    widths.slice(columns).sum() / widths.sum(),
+)
 
 class Extent(val block: Block, val start: Int, val end: Int)
 
@@ -436,6 +634,7 @@ internal class HtmlReader(
     private val styles: StyleSheet = StyleSheet(emptyList()),
     private val anchors: Set<String> = emptySet(),
     private val voiced: Set<String> = emptySet(),
+    private val path: String = "",
     private val noteOf: (Element) -> String? = { null },
 ) {
     val blocks = mutableListOf<Block>()
@@ -444,9 +643,15 @@ internal class HtmlReader(
     private val text = StringBuilder()
     private val spans = mutableListOf<Span>()
     private val notes = mutableListOf<Note>()
+    private val links = mutableListOf<TextLink>()
+    private var ids = mutableListOf(path)
+    private var lastIds = ids
     private val textRanges = mutableListOf<Triple<TextNode, Place, Place>>()
     private var next = BlockStyle()
-    private var inRow = false
+    private var initial: Span? = null
+    private val cells = mutableMapOf<Element, Cell>()
+    private var cell: Cell? = null
+    private var rows = 0
 
     private class Place(val block: Int, val offset: Int)
 
@@ -464,10 +669,17 @@ internal class HtmlReader(
         }
 
     fun read(root: Element) {
-        val style = styles.styleOf(root, Style()).copy(margin = 0f)
+        val whole = styles.styleOf(root, Style())
+        val style = whole.copy(margin = 0f, text = whole.text.copy(background = null))
         val parent = Parent(root, style, heading = 0)
         root.childNodes().forEach { visit(it, parent, style) }
         flush(parent)
+        lastIds.addAll(ids)
+    }
+
+    private fun takeIds() = ids.also {
+        lastIds = it
+        ids = mutableListOf()
     }
 
     private fun extentsOf(start: Place, end: Place) =
@@ -483,7 +695,7 @@ internal class HtmlReader(
         if (node !is Element) return
         val known = node.id().isNotEmpty() && node.id() in voiced
         if (!known) return visitElement(node, parent, style)
-        if (node.isBlock && !inRow) flush(parent)
+        if (node.isBlock) flush(parent)
         val start = here
         visitElement(node, parent, style)
         ranges.putIfAbsent(node.id(), start to here)
@@ -492,12 +704,17 @@ internal class HtmlReader(
     private fun visitElement(node: Element, parent: Parent, inherited: Style) {
         val style = styles.styleOf(node, inherited)
         val tag = node.normalName()
-        if (isHidden(node, style)) return node.select("[id]").forEach(::mark)
+        val hidden = isHidden(node, style)
+        val marked = if (hidden) node.select("[id]") else listOf(node)
+        marked.map { it.id() }.filter { it in anchors }
+            .forEach { marks.putIfAbsent(it, blocks.size) }
+        if (hidden) return marked.forEach(::mark)
+        if (isBlock(node, style)) flush(parent)
         mark(node)
         when {
             tag == "br" -> if (text.isNotEmpty()) text.append('\n')
 
-            tag in IMAGE_TAGS -> addImage(node, parent)
+            tag in IMAGE_TAGS -> addImage(node, parent, style)
 
             tag == "aside" && "footnote" in node.attr("epub:type") -> Unit
 
@@ -506,26 +723,34 @@ internal class HtmlReader(
                 next = next.copy(ruled = true, gap = maxOf(next.gap, style.above))
             }
 
-            isBlock(node, style) -> {
-                flush(parent)
-                readBlock(node, parent, style)
-            }
+            isBlock(node, style) -> readBlock(node, parent, boxed(style))
 
-            else -> readInline(node, parent, style)
+            else -> readInline(node, parent, style, inherited.floats == null)
         }
     }
+
+    /** Fills the whole box of a block, not only its letters. */
+    private fun boxed(style: Style) = style.copy(
+        background = style.text.background ?: style.background,
+        text = style.text.copy(background = null),
+    )
 
     // Kindle books hide headings that only name the chapter.
     private fun isHidden(node: Element, style: Style) =
         style.display == "none" && node.select(HEADINGS).isEmpty()
 
     private fun mark(node: Element) {
-        if (node.id() in anchors) marks.putIfAbsent(node.id(), blocks.size)
+        val id = node.id()
+            .ifEmpty { if (node.normalName() in NAMED_TAGS) node.attr("name") else "" }
+        if (id.isNotEmpty()) ids += "$path#$id"
     }
 
-    private fun isBlock(node: Element, style: Style) = !inRow && when (style.display) {
+    private fun isBlock(node: Element, style: Style) = when (style.display) {
         "inline" -> false
-        "block", "list-item" -> node.normalName() != "a"
+
+        "block", "list-item" ->
+            node.isBlock || (node.normalName() != "a" && style.floats == null)
+
         else -> node.isBlock
     }
 
@@ -540,14 +765,17 @@ internal class HtmlReader(
         val marker = node.attr(MARKER_ATTRIBUTE)
             .ifEmpty { if (tag == "li") markerOf(node, style.bullet) else "" }
         if (marker.isNotEmpty()) next = next.copy(marker = marker)
-        if (tag == "tr" && isRow(node)) {
-            inRow = true
-            node.children().forEach { visit(it, inner, style) }
-            inRow = false
-        } else {
-            node.childNodes().forEach { visit(it, inner, style) }
+        if (tag == "table" && cell == null) {
+            cells += cellsOf(node, rows)
+            rows += node.select("tr").size
         }
+        val outer = cell
+        cell = cells[node] ?: outer
+        styles.initialOf(node, style)?.let { initial = it.text }
+        node.childNodes().forEach { visit(it, inner, style) }
         flush(inner)
+        initial = null
+        cell = outer
         next = next.copy(
             gap = maxOf(next.gap, style.below),
             opensPage = next.opensPage || style.breaksAfter,
@@ -555,13 +783,36 @@ internal class HtmlReader(
         )
     }
 
-    private fun readInline(node: Element, parent: Parent, style: Style) {
-        val tag = node.normalName()
-        if (inRow && tag in CELL_TAGS && text.isNotEmpty()) text.append(COLUMN_GAP)
+    private fun readInline(
+        node: Element,
+        parent: Parent,
+        style: Style,
+        startsFloat: Boolean,
+    ) {
         val start = text.length
         node.childNodes().forEach { visit(it, parent, style) }
-        if (tag != "a" || text.length <= start) return
-        noteOf(node)?.let { notes += Note(start, text.length, it) }
+        val end = text.length
+        if (start == 0 && startsFloat && style.floats == Align.Left && end in INITIAL) {
+            next = next.copy(initial = end)
+        }
+        if (node.normalName() != "a" || end <= start) return
+        val note = noteOf(node)
+        if (note != null) {
+            notes += Note(start, end, note)
+        } else {
+            linkOf(node)?.let { links += TextLink(start, end, it) }
+        }
+    }
+
+    private fun linkOf(node: Element): String? {
+        val address = node.attr("href").trim()
+        return when {
+            address.isEmpty() -> null
+            EXTERNAL.containsMatchIn(address) -> address
+            SCHEME.containsMatchIn(address) -> null
+            address.startsWith("#") -> path + address
+            else -> target(path, address)
+        }
     }
 
     private fun addText(node: TextNode, style: Style) {
@@ -574,17 +825,37 @@ internal class HtmlReader(
 
     private fun normalized(words: String): String {
         val collapsed = collapseSpaces(words)
-        val atBreak = text.isEmpty() || text.last() in " \n$COLUMN_GAP"
+        val atBreak = text.isEmpty() || text.last() in " \n"
         return if (atBreak) collapsed.trimStart() else collapsed
     }
 
-    private fun addImage(element: Element, parent: Parent) {
+    private fun addImage(element: Element, parent: Parent, style: Style) {
         val source = element.attr("src")
             .ifEmpty { element.attr("xlink:href").ifEmpty { element.attr("href") } }
         val path = imagePath(source) ?: return
         flush(parent)
-        blocks += Block("", image = path, imageTitle = imageTitle(element, parent))
+        blocks += Block(
+            "",
+            image = path,
+            imageTitle = imageTitle(element, parent),
+            style = BlockStyle(cell = cell, floats = style.floats, width = style.width),
+            ids = takeIds(),
+        )
         next = BlockStyle()
+    }
+
+    /** Marks the first letter, together with the quotation marks before it. */
+    private fun startWithInitial(content: String) {
+        val look = initial ?: return
+        val length = content.indexOfFirst(Char::isLetterOrDigit) + 1
+        initial = null
+        if (length !in INITIAL) return
+        next = next.copy(initial = length)
+        val rest = spans.map { it.copy(start = maxOf(it.start, length)) }
+            .filter { it.start < it.end }
+        spans.clear()
+        spans += look.copy(start = 0, end = length)
+        spans += rest
     }
 
     private fun imageTitle(image: Element, parent: Parent): String {
@@ -594,13 +865,17 @@ internal class HtmlReader(
 
     private fun flush(parent: Parent) {
         val content = text.trimEnd().toString()
+        startWithInitial(content)
         val kept = spans.filter { it.start < content.length }
             .map { it.copy(end = minOf(it.end, content.length)) }
         val linked = notes.filter { it.start < content.length }
             .map { it.copy(end = minOf(it.end, content.length)) }
+        val linking = links.filter { it.start < content.length }
+            .map { it.copy(end = minOf(it.end, content.length)) }
         text.clear()
         spans.clear()
         notes.clear()
+        links.clear()
         if (content.isEmpty()) return
         val scale = mainScale(kept)
         val style = parent.style
@@ -610,7 +885,10 @@ internal class HtmlReader(
             parent.heading,
             align = align ?: Align.Center.takeIf { parent.heading > 0 },
             spans = kept
-                .map { it.copy(scale = (it.scale / scale).coerceIn(INLINE_SCALE)) }
+                .map {
+                    val range = if (it.end <= next.initial) TEXT_SCALE else INLINE_SCALE
+                    it.copy(scale = (it.scale / scale).coerceIn(range))
+                }
                 .filter { it != Span(it.start, it.end) },
             notes = linked,
             style = next.copy(
@@ -620,7 +898,11 @@ internal class HtmlReader(
                     style.margin,
                     if (next.marker.isEmpty()) 0f else MARKER_MARGIN,
                 ),
+                background = style.background,
+                cell = cell,
             ),
+            links = linking,
+            ids = takeIds(),
         )
         next = BlockStyle()
     }
@@ -640,7 +922,7 @@ internal fun htmlBlocks(
         link.attr(NOTE_ATTRIBUTE).ifEmpty { null }
             ?: noteOf(link, "") { file -> root.takeIf { file.isEmpty() } }
     }
-    return HtmlReader(imagePath, sheets.of(root, path), noteOf = notes)
+    return HtmlReader(imagePath, sheets.of(root, path), path = path, noteOf = notes)
         .apply { read(root) }.blocks
         .ifEmpty { plainBlocks(root.wholeText()) }
 }

@@ -94,12 +94,6 @@ fun TextLayoutResult.charAt(position: Offset): Int? {
     return getOffsetForPosition(position)
 }
 
-class TextPart(val start: Int, val top: Float, val layout: TextLayoutResult) {
-    val end = start + layout.layoutInput.text.length
-
-    fun local(position: Offset) = position - Offset(0f, top)
-}
-
 interface SelectableText {
     fun charAt(position: Offset): Int?
 
@@ -110,25 +104,30 @@ interface SelectableText {
     fun bounds(from: Int, to: Int): Rect?
 }
 
-class StackedText(val parts: List<TextPart>) : SelectableText {
-    private fun partAt(y: Float) = parts.lastOrNull { it.top <= y } ?: parts.first()
+internal class StackedText(
+    val parts: List<TextPart>,
+    val images: List<PlacedImage>,
+    val height: Int,
+) : SelectableText {
+    private fun partAt(position: Offset) = parts.minBy { it.area.distanceTo(position) }
 
     private fun partOf(offset: Int) =
         parts.lastOrNull { it.start <= offset } ?: parts.first()
 
     override fun charAt(position: Offset): Int? {
-        val part = partAt(position.y)
+        val part = partAt(position)
         return part.layout.charAt(part.local(position))?.plus(part.start)
+            ?.takeIf { it <= part.end }
     }
 
     fun lineStartAt(y: Float): Int {
-        val part = partAt(y)
+        val part = parts.firstOrNull { it.bottom > y } ?: parts.last()
         val line = part.layout.getLineForVerticalPosition(y - part.top)
         return part.start + part.layout.getLineStart(line)
     }
 
     override fun wordAt(position: Offset): TextRange {
-        val part = partAt(position.y)
+        val part = partAt(position)
         val word = part.layout.getWordBoundary(
             part.layout.getOffsetForPosition(part.local(position)),
         )
@@ -138,7 +137,8 @@ class StackedText(val parts: List<TextPart>) : SelectableText {
     override fun edge(char: Int, start: Boolean): Rect {
         val part = partOf(char)
         val offset = char - part.start + if (start) 0 else 1
-        return part.layout.getCursorRect(offset).translate(0f, part.top)
+        return part.layout.getCursorRect(offset)
+            .translate(part.left.toFloat(), part.top)
     }
 
     override fun bounds(from: Int, to: Int) = parts
@@ -146,7 +146,8 @@ class StackedText(val parts: List<TextPart>) : SelectableText {
         .map { part ->
             val start = maxOf(from, part.start) - part.start
             val end = minOf(to, part.end) - part.start
-            part.layout.getPathForRange(start, end).getBounds().translate(0f, part.top)
+            part.layout.getPathForRange(start, end).getBounds()
+                .translate(part.left.toFloat(), part.top)
         }
         .reduceOrNull(Rect::union)
 }

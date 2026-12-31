@@ -16,7 +16,7 @@ private const val MIN_ALPHA = 128
 private const val MIN_SATURATION = 0.18f
 private val COLOURFUL_LIGHTNESS = 0.12f..0.9f
 private const val DISTINCT_SHARE = 0.04f
-private const val READABLE_CONTRAST = 4.5f
+internal const val READABLE_CONTRAST = 4.5f
 private const val LIGHT_ACCENT_CONTRAST = 5.4f
 
 data class CoverTone(val primary: Int, val accent: Int)

@@ -28,6 +28,7 @@ enum class ReaderFont(@StringRes val label: Int) {
     Sans(R.string.typeface_sans),
     Dyslexic(R.string.typeface_dyslexic),
     Own(R.string.typeface_own),
+    Book(R.string.format_ebook),
 }
 
 private fun fontFamilyOf(files: List<File>) =
@@ -48,8 +49,29 @@ class Fonts(private val context: Context, private val models: Models) {
         ReaderFont.Serif -> FontFamily.Serif
         ReaderFont.Sans -> FontFamily.SansSerif
         ReaderFont.Dyslexic -> dyslexic()?.let(::fontFamilyOf)
+        ReaderFont.Book -> FontFamily.Serif
         ReaderFont.Own -> own.value?.let { FontFamily(Font(it)) }
     } ?: FontFamily.Serif
+
+    /** The fonts that a book brings along, by the names its text uses for them. */
+    fun familiesOf(document: TextDocument): Map<String, FontFamily> {
+        val folder = context.cacheDir.resolve("book-fonts")
+        folder.deleteRecursively()
+        folder.mkdirs()
+        val faces = document.fonts.distinct().mapIndexedNotNull { index, face ->
+            val file = folder.resolve("${System.nanoTime()}-$index")
+            val font = runCatching {
+                file.writeBytes(plainFont(checkNotNull(document.bytes(face.path))))
+                checkNotNull(Typeface.Builder(file).build())
+                val weight = if (face.bold) FontWeight.Bold else FontWeight.Normal
+                val slant = if (face.italic) FontStyle.Italic else FontStyle.Normal
+                Font(file, weight, slant)
+            }.getOrNull()
+            font?.let { face.family to it }
+        }
+        return faces.groupBy({ it.first }, { it.second })
+            .mapValues { (_, fonts) -> FontFamily(fonts) }
+    }
 
     fun import(input: InputStream): Boolean {
         val temporary = File.createTempFile("font", null, context.cacheDir)

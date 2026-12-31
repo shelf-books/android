@@ -4,6 +4,7 @@
 package dev.tn3w.shelf.ui
 
 import android.Manifest.permission.POST_NOTIFICATIONS
+import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -15,8 +16,15 @@ import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.speech.tts.TextToSpeech
+import android.view.MotionEvent
+import android.view.View
 import android.view.Window
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -87,6 +95,7 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -108,8 +117,15 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 import android.provider.Settings.System as SystemSettings
 
+private const val BOOK_HOST = "book.invalid"
+
 @Composable
-internal fun PageImage(document: TextDocument, path: String, modifier: Modifier) {
+internal fun PageImage(
+    document: TextDocument,
+    path: String,
+    modifier: Modifier,
+    padding: Dp = 0.dp,
+) {
     val image by produceState<ByteArray?>(null, path) {
         value = withContext(Dispatchers.IO) { document.image(path) }
     }
@@ -117,7 +133,7 @@ internal fun PageImage(document: TextDocument, path: String, modifier: Modifier)
         image,
         contentDescription = null,
         contentScale = ContentScale.Fit,
-        modifier = modifier.padding(PAGE_PADDING),
+        modifier = modifier.padding(padding),
     )
 }
 
@@ -131,19 +147,20 @@ internal fun PagedReader(
     val viewModel = state.viewModel
     val count = document.pageCount
     fun shown(page: Int) = page.coerceIn(0, maxOf(0, count - 1))
+    fun pageOf(progress: Progress) = shown(document.pageOf(progress))
     val stored = viewModel.stored
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val marks = remember(bookmarks, count) {
         PageMarks(bookmarks.map { it to shown(it.page) }) { Bookmark(page = it) }
     }
     val narration by viewModel.narration.collectAsStateWithLifecycle()
-    val spoken = narration.section.takeIf {
+    val spoken = document.pageOf(narration.section).takeIf {
         narration.playing && narration.work == viewModel.work
     }
     val hasAudio by viewModel.hasAudio.collectAsStateWithLifecycle()
     val docked = viewModel.dockHeight()
     val text by produceState<TextDocument?>(null) { value = viewModel.text.await() }
-    val textPages = remember(text) { text?.sections.orEmpty().mapIndexed(::sectionPage) }
+    val textPages = remember(text) { text?.let { pagesOf(document, it) }.orEmpty() }
     val highlights by viewModel.highlights.collectAsStateWithLifecycle()
     val hits by viewModel.hits.collectAsStateWithLifecycle()
     val export = rememberNotesExport(state)
@@ -159,7 +176,7 @@ internal fun PagedReader(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars),
     ) {
         val twoPages = settings.showsTwoPages(maxWidth, maxHeight)
-        val initial = shown((stored.value ?: progress).page)
+        val initial = pageOf(stored.value ?: progress)
         val wide = widePages(document, twoPages, initial)
             ?: return@BoxWithConstraints Loading()
         val spreads = remember(count, twoPages, wide) {
@@ -187,7 +204,7 @@ internal fun PagedReader(
                 pages = count,
                 rightToLeft = rightToLeft,
                 read = ((pager.pagesWith(page).last + 1f) / count).takeIf { count > 0 },
-            ).onPage()
+            ).onPage(document.sectionOf(page))
             if (pager !is ScrolledPages) return place
             val list = pager.list
             if (page != list.firstVisibleItemIndex) return place.copy(offset = 0)
@@ -216,7 +233,7 @@ internal fun PagedReader(
             emptyList(),
             marks,
             save = ::progressAt,
-            pageOf = { shown(it.page) },
+            pageOf = ::pageOf,
             notes = text?.let {
                 { onSelect -> NotesTab(state, textPages, export, onSelect) }
             },
@@ -225,7 +242,8 @@ internal fun PagedReader(
             },
             search = text?.let {
                 { onSelect ->
-                    SearchPanel(viewModel, hits, emptyList(), Match::section, onSelect)
+                    val pageAt = { match: Match -> document.pageOf(match.section) }
+                    SearchPanel(viewModel, hits, emptyList(), pageAt, onSelect)
                 }
             },
             onTap = { first, offset ->
@@ -241,9 +259,9 @@ internal fun PagedReader(
                 viewModel.listen(state.title) {
                     sourceOf(text ?: document, progressAt(pager.currentPage))
                 }
-            }.takeIf { document is PdfDocument || hasAudio },
+            }.takeIf { document !is ComicDocument || hasAudio },
             onTextView = { viewModel.showText(progressAt(pager.currentPage)) }
-                .takeIf { document is PdfDocument && document.hasTexts },
+                .takeIf { (document as? PdfDocument)?.hasTexts ?: hasText(document) },
             textOf = text?.let { { shown -> pageText(textPages, shown) } },
             zoom = zoom,
             rightToLeft = rightToLeft,
@@ -281,6 +299,17 @@ internal fun PagedReader(
         Annotations(state, annotator, docked)
     }
 }
+
+private fun hasText(document: PagedDocument) = document is FixedDocument &&
+    document.text.sections.any { blocks -> blocks.any { it.text.isNotEmpty() } }
+
+/** Pages without a text of their own come after all places of the section before. */
+private fun pagesOf(document: PagedDocument, text: TextDocument) =
+    List(document.pageCount) { page ->
+        val section = document.sectionOf(page)
+        if (document.pageOf(section) != page) return@List TextPage(section, Int.MAX_VALUE)
+        sectionPage(section, text.sections.getOrElse(section) { emptyList() })
+    }
 
 private fun sectionPage(section: Int, blocks: List<Block>) = TextPage(
     section,
@@ -543,6 +572,9 @@ private fun DocumentPage(
     spine: Float,
     modifier: Modifier,
 ) {
+    if (document is FixedDocument) {
+        return FixedPage(document, index, size, spine, modifier)
+    }
     val page by produceState<Result<Any>?>(null, index, size) {
         value = withContext(Dispatchers.IO) {
             runSuspendCatching { document.page(index, size.width, size.height) }
@@ -573,6 +605,77 @@ private fun DocumentPage(
             modifier = Modifier.fillMaxSize(),
         )
     }
+}
+
+/** Shows a page of a book like a browser, but without its scripts and the internet. */
+@Composable
+private fun FixedPage(
+    document: FixedDocument,
+    index: Int,
+    slot: IntSize,
+    spine: Float,
+    modifier: Modifier,
+) {
+    val size by produceState<ImageSize?>(null, index) {
+        value = withContext(Dispatchers.IO) { document.sizeOf(index) }
+    }
+    val (width, height) = size ?: return Box(modifier.fillMaxHeight())
+    val frame = fittedPage(width.toFloat(), height.toFloat(), slot, spine)
+    val shown = with(LocalDensity.current) { frame.size.toDpSize() }
+    Box(modifier.fillMaxHeight()) {
+        AndroidView(
+            factory = {
+                val view = BookPageView(it)
+                prepare(view, document)
+                view
+            },
+            Modifier.absoluteOffset { frame.topLeft.round() }.size(shown).clipToBounds(),
+            onRelease = { it.destroy() },
+        ) { it.show(document.pathOf(index)) }
+    }
+}
+
+private fun prepare(view: WebView, document: FixedDocument) {
+    view.settings.useWideViewPort = true
+    view.settings.loadWithOverviewMode = true
+    view.settings.allowFileAccess = false
+    view.settings.allowContentAccess = false
+    view.isVerticalScrollBarEnabled = false
+    view.isHorizontalScrollBarEnabled = false
+    // Android crashes when a fade or stretch draws a hardware web view off the screen.
+    view.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+    view.webViewClient = BookPageClient(document)
+}
+
+private class BookPageClient(private val document: FixedDocument) : WebViewClient() {
+    override fun shouldInterceptRequest(
+        view: WebView,
+        request: WebResourceRequest,
+    ): WebResourceResponse {
+        val path = request.url.path.orEmpty().removePrefix("/")
+        val file = when {
+            request.url.host != BOOK_HOST -> null
+            request.isForMainFrame -> document.pageFileOf(path)
+            else -> document.fileOf(path)
+        }
+        val charset = if (file?.type == "text/html") "UTF-8" else null
+        return WebResourceResponse(file?.type, charset, file?.bytes?.inputStream())
+    }
+
+    // Without this, a page that crashes the web view would close the app.
+    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail) =
+        true
+}
+
+private class BookPageView(context: Context) : WebView(context) {
+    fun show(path: String) {
+        val address = Uri.Builder().scheme("https").authority(BOOK_HOST).path(path)
+        if (url != "$address") loadUrl("$address")
+    }
+
+    // The reader turns and zooms the pages.
+    @SuppressLint("ClickableViewAccessibility")
+    override fun dispatchTouchEvent(event: MotionEvent) = false
 }
 
 @Composable

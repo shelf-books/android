@@ -88,8 +88,9 @@ class Aligner(private val app: ShelfApp) {
         val file = library.bookFile(checkNotNull(library.progressOf(work)).file)
         val audiobook = checkNotNull(library.audiobooks.first()[work])
         val opened = openDocument(file)
-        val paged = opened is PagedDocument
-        val passages = opened.use(::textOf)?.let(::allPassages).orEmpty()
+        val text = opened.use(::textOf)
+        val paged = text?.paged == true
+        val passages = text?.let(::allPassages).orEmpty()
         if (passages.isEmpty()) return app.show(R.string.no_text)
 
         val alignment = Alignment(passages)

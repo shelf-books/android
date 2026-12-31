@@ -21,6 +21,8 @@ private const val EXTH_LANGUAGE = 524
 private const val EXTH_TITLE = 503
 private val EMBED = Regex("kindle:embed:([0-9A-Va-v]{4})")
 private val FLOW = Regex("kindle:flow:([0-9A-Va-v]{4})")
+private val KINDLE_LINK =
+    Regex("kindle:pos:fid:([0-9A-V]+):off:([0-9A-V]+)", RegexOption.IGNORE_CASE)
 private val FILE_START = Regex("(?=<html[\\s>])", RegexOption.IGNORE_CASE)
 private val PAGE_BREAK = Regex("<mbp:pagebreak", RegexOption.IGNORE_CASE)
 private val TOC_REFERENCE =
@@ -75,6 +77,7 @@ private class MobiHeader(record: ByteArray) {
     val firstImage = field(108)
     val huffman = field(112)
     val huffmanCount = field(116)
+    val fragments = if (version >= 8) field(248) else NO_INDEX
     val fdst = if (version >= 8) field(192) else NO_INDEX
     val extraFlags = if (length >= 0xE4) short(242) else 0
     val exth = if (isMobi && field(128) and 0x40 != 0) exth(16 + length) else emptyMap()
@@ -103,7 +106,7 @@ private class MobiHeader(record: ByteArray) {
 private class MobiImages(private val database: PalmDatabase, private val first: Int) :
     Resources {
     override fun bytes(path: String) =
-        if (first < 0) null else database.record(first + path.toInt())
+        if (first < 0) null else plainFont(database.record(first + path.toInt()))
 
     override fun close() = database.close()
 }
@@ -142,13 +145,73 @@ private fun readMobi(database: PalmDatabase): TextDocument {
     val images = MobiImages(database, first.firstImage)
     if (header.version < 8) return assemble(mobiParts(text, header.charset), images)
     val flows = flows(database, start, header, text)
-    val sheets = StyleSheets({ _, link -> link }) { link ->
+    val sheets = StyleSheets({ _, link -> resourceIndex(link) ?: link }) { link ->
         FLOW.find(link)?.let { flows.getOrNull(it.groupValues[1].toInt(32)) }
+            ?.toString(header.charset)
     }
-    val parts = flows.first().split(FILE_START)
+    val fragments = runCatching { fragments(database, start + header.fragments) }
+        .getOrDefault(emptyList())
+    val content = flows.first()
+    val places = kindlePlaces(content.toString(Charsets.ISO_8859_1), fragments)
+    val parts = withPlaces(content, 0, content.size, places, header.charset)
+        .split(FILE_START)
         .filter { it.isNotBlank() }
         .flatMap { headingParts(mobiBlocks(it, sheets)) }
-    return assemble(parts, images)
+    return assemble(parts, images, fonts = sheets.fonts)
+}
+
+/** Where in the text before it was cut into fragments each of them started. */
+private fun fragments(database: PalmDatabase, index: Int): List<Int> {
+    val records = ByteBuffer.wrap(database.record(index)).getInt(24)
+    return (1..records).flatMap { number ->
+        val record = ByteBuffer.wrap(database.record(index + number))
+        val table = record.getInt(20) + 4
+        List(record.getInt(24)) { entry ->
+            val at = record.getShort(table + entry * 2).toInt() and 0xFFFF
+            String(record.array(), at + 1, record.get(at).toInt()).toInt()
+        }
+    }
+}
+
+/**
+ * The links of a Kindle book by the byte they lead to. The fragments of a file belong
+ * into its frame, but follow it in the [raw] text.
+ */
+private fun kindlePlaces(raw: String, fragments: List<Int>): Map<Int, List<String>> {
+    val files = FILE_START.scan(raw).map { it.start() }.toList()
+    val frameEnds = files.map { raw.indexOf("</html>", it, ignoreCase = true) + 7 }
+    val firsts = files.mapIndexed { index, start ->
+        val end = files.getOrElse(index + 1) { raw.length }
+        fragments.firstOrNull { it in start until end } ?: 0
+    }
+    return KINDLE_LINK.scan(raw).distinctBy { it.group() }.mapNotNull { link ->
+        val fragment = fragments.getOrNull(link.group(1).toInt(32))
+            ?: return@mapNotNull null
+        val file = files.indexOfLast { it <= fragment }
+        if (file < 0) return@mapNotNull null
+        val offset = link.group(2).toLong(32).toInt()
+        fragment - firsts[file] + frameEnds[file] + offset to link.group()
+    }.groupBy({ tagStart(raw, it.first) }, { it.second })
+}
+
+private fun tagStart(raw: String, position: Int): Int {
+    val tag = raw.lastIndexOf('<', position)
+    return if (tag >= 0 && raw.indexOf('>', tag) >= position) tag else position
+}
+
+/** Decodes a part of the [text] with a name at each of the [places] that links lead to. */
+private fun withPlaces(
+    text: ByteArray,
+    start: Int,
+    end: Int,
+    places: Map<Int, List<String>>,
+    charset: Charset,
+): String {
+    val cuts = places.keys.filter { it in start + 1 until end }.sorted()
+    return (listOf(start) + cuts + end).zipWithNext().joinToString("") { (from, until) ->
+        places[from].orEmpty().joinToString("") { "<span name=\"$it\"></span>" } +
+            String(text, from, until - from, charset)
+    }
 }
 
 private fun palmText(text: String) =
@@ -161,6 +224,10 @@ private fun palmText(text: String) =
 private fun mobiBlocks(html: String, sheets: StyleSheets = StyleSheets()): List<Block> {
     val body = Jsoup.parse(html).body()
     body.select("img[recindex]").forEach { it.attr("src", it.attr("recindex")) }
+    body.select("a[filepos]").forEach {
+        it.attr("href", "#${it.attr("filepos").trimStart('0')}")
+    }
+    body.select("a[href^=kindle:pos]").forEach { it.attr("href", "#${it.attr("href")}") }
     return htmlBlocks(body, sheets, imagePath = ::resourceIndex)
 }
 
@@ -174,9 +241,11 @@ private fun mobiParts(
     val starts = (marks + (0 to null)).filter { it.first in raw.indices }
         .sortedBy { it.first }
         .distinctBy { it.first }
+    val places = FILE_POSITION.scan(raw).map { it.group(1) }.distinct()
+        .groupBy { tagStart(raw, it.toIntOrNull() ?: 0) }
     return starts.mapIndexed { index, (start, title) ->
         val end = starts.getOrNull(index + 1)?.first ?: text.size
-        val html = String(text, start, end - start, charset)
+        val html = withPlaces(text, start, end, places, charset)
         val (fallback, blocks) = titled(mobiBlocks(html))
         (title?.let { decodeTitle(it, charset) } ?: fallback) to blocks
     }
@@ -208,9 +277,9 @@ private fun flows(
     check(String(table.array(), 0, 4, Charsets.ISO_8859_1) == "FDST")
     List(table.getInt(8)) {
         val from = table.getInt(12 + it * 8)
-        String(text, from, table.getInt(16 + it * 8) - from, header.charset)
+        text.copyOfRange(from, table.getInt(16 + it * 8))
     }.also { check(it.isNotEmpty()) }
-}.getOrElse { listOf(String(text, header.charset)) }
+}.getOrElse { listOf(text) }
 
 private fun text(database: PalmDatabase, start: Int, header: MobiHeader): ByteArray {
     val decode: (ByteArray) -> ByteArray = when (header.compression) {

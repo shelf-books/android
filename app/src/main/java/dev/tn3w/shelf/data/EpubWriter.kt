@@ -75,6 +75,8 @@ private fun imageType(bytes: ByteArray): Pair<String, String>? {
     return IMAGE_TYPES.entries.firstOrNull { head.startsWith(it.key) }?.value
 }
 
+private fun hexOf(color: Int) = "#%06x".format(Locale.ROOT, color)
+
 private fun cssOf(span: Span) = buildString {
     val lines = listOfNotNull(
         "underline".takeIf { span.underline }, "line-through".takeIf { span.strike },
@@ -86,6 +88,8 @@ private fun cssOf(span: Span) = buildString {
         append("vertical-align:${if (span.raised > 0) "super" else "sub"};")
     }
     if (span.scale != 1f) append("font-size:${span.scale}em;")
+    span.color?.let { append("color:${hexOf(it)};") }
+    span.background?.let { append("background-color:${hexOf(it)};") }
 }
 
 private fun cssOf(block: Block) = buildString {
@@ -97,6 +101,7 @@ private fun cssOf(block: Block) = buildString {
     if (style.margin != 0f) append("margin-left:${style.margin / style.scale}em;")
     if (style.gap != 0f) append("margin-top:${style.gap / style.scale}em;")
     if (style.opensPage) append("page-break-before:always;")
+    style.background?.let { append("background-color:${hexOf(it)};") }
 }
 
 fun writeEpub(book: VoicedBook, output: OutputStream) =

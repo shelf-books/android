@@ -23,11 +23,30 @@ private const val STYLE_PAGE = 512
 private const val PARAGRAPH_FORMATS = 0x102
 private const val CHARACTER_FORMATS = 0xFA
 private const val TABLE_DEFINITION = 0xD608
+private const val LIST = 0x460B
+private const val LIST_LEVEL = 0x260A
 private const val IN_TABLE = 0x2416
 private const val ENDS_ROW = 0x2417
+private const val TEXT_LENGTHS = 0x4C
+private const val FOOTNOTES = 0xAA
+private const val BOOKMARKS = 0x142
+private const val ENDNOTES = 0x20A
+private const val LISTS = 0x2E2
+private const val LIST_USES = 0x2EA
+private const val LIST_SIZE = 28
+private const val LEVEL_SIZE = 28
+private const val LIST_USE_SIZE = 16
 private const val CELL_END = '\u0007'
 private const val PAGE_END = '\u000C'
 private val HEADING_STYLES = 1..9
+private val LIST_NUMERALS = mapOf(
+    1 to "upper-roman", 2 to "lower-roman", 3 to "upper-alpha", 4 to "lower-alpha",
+    23 to "bullet", 255 to "none",
+)
+private val COLORS = listOf(
+    "", "black", "blue", "aqua", "lime", "magenta", "red", "yellow", "white", "navy",
+    "teal", "green", "purple", "maroon", "olive", "gray", "silver",
+)
 private val ALIGNMENTS = listOf("left", "center", "right", "justify")
 
 // How many bytes follow a property, by the upper three bits of its code.
@@ -96,7 +115,14 @@ private class CompoundFile(private val bytes: ByteArray) {
     }
 }
 
-private class TextPiece(val text: String, val offset: Int, val characterSize: Int)
+private class TextPiece(
+    val start: Int,
+    val text: String,
+    val offset: Int,
+    val characterSize: Int,
+)
+
+private class WordList(val id: String, val levels: List<ListLevel>, val css: List<String>)
 
 internal fun readWord(file: File): TextDocument {
     require(file.length() <= MAX_ENTRY_BYTES) { "document too large" }
@@ -111,20 +137,123 @@ internal fun readWord(file: File): TextDocument {
     val paragraphs =
         formats(document, table, PARAGRAPH_FORMATS, 13, plain, ::paragraphAt)
     val runs = formats(document, table, CHARACTER_FORMATS, 1, "", ::charactersAt)
-    val body = WordReader(paragraphs, runs).read(pieces(document, table))
+    val pieces = pieces(document, table)
+    val lengths = List(6) { document.getInt(TEXT_LENGTHS + it * 4) }
+    // The notes, page headers, macros and comments follow the text in this order.
+    val notes = notes(document, table, pieces, FOOTNOTES, lengths[0]) +
+        notes(document, table, pieces, ENDNOTES, lengths.take(5).sum())
+    val lists = runCatching { lists(document, table) }.getOrDefault(emptyList())
+    val bookmarks =
+        runCatching { bookmarks(document, table) }.getOrDefault(emptyMap())
+    val body = WordReader(paragraphs, runs, lists, notes, bookmarks)
+        .read(pieces, lengths[0])
     return byHeadings(htmlBlocks(body))
+}
+
+private fun hasTable(document: ByteBuffer, location: Int) =
+    document.getInt(location + 4) > 0
+
+private fun textIn(pieces: List<TextPiece>, from: Int, until: Int) =
+    pieces.joinToString("") {
+        val length = it.text.length
+        val start = (from - it.start).coerceIn(0, length)
+        it.text.substring(start, (until - it.start).coerceIn(start, length))
+    }
+
+/** The notes by the place of their mark, with text that starts at [base]. */
+private fun notes(
+    document: ByteBuffer,
+    table: ByteBuffer,
+    pieces: List<TextPiece>,
+    location: Int,
+    base: Int,
+): Map<Int, String> {
+    if (!hasTable(document, location)) return emptyMap()
+    val marks = document.getInt(location)
+    val texts = document.getInt(location + 8)
+    return (0 until (document.getInt(location + 4) - 4) / 6).associate {
+        val from = base + table.getInt(texts + it * 4)
+        val text = textIn(pieces, from, base + table.getInt(texts + it * 4 + 4))
+        val shown = text.map { character -> if (character < ' ') ' ' else character }
+        table.getInt(marks + it * 4) to
+            shown.joinToString("").replace(WHITESPACE, " ").trim()
+    }
+}
+
+private fun bookmarks(document: ByteBuffer, table: ByteBuffer): Map<Int, List<String>> {
+    if (!hasTable(document, BOOKMARKS)) return emptyMap()
+    val names = document.getInt(BOOKMARKS)
+    val places = document.getInt(BOOKMARKS + 8)
+    var at = names + 6
+    return List(table.short(names + 2)) {
+        val length = table.short(at) * 2
+        val name = String(table.array(), at + 2, length, Charsets.UTF_16LE)
+        at += 2 + length
+        table.getInt(places + it * 4) to name
+    }.groupBy({ it.first }, { it.second })
+}
+
+/** The lists in the order in which paragraphs refer to them, starting at one. */
+private fun lists(document: ByteBuffer, table: ByteBuffer): List<WordList?> {
+    if (!hasTable(document, LISTS)) return emptyList()
+    val start = document.getInt(LISTS)
+    val count = table.short(start)
+    var at = start + 2 + count * LIST_SIZE
+    val lists = List(count) { index ->
+        val list = start + 2 + index * LIST_SIZE
+        val isSimple = table.byte(list + 26) and 1 != 0
+        val levels = List(if (isSimple) 1 else LIST_LEVELS) {
+            listLevel(table, at).also { (_, _, end) -> at = end }
+        }
+        WordList(
+            "${table.getInt(list)}",
+            levels.map {
+                it.first
+            },
+            levels.map { it.second },
+        )
+    }.associateBy { it.id }
+    val uses = document.getInt(LIST_USES)
+    return List(table.getInt(uses)) {
+        lists["${table.getInt(uses + 4 + it * LIST_USE_SIZE)}"]
+    }
+}
+
+private fun listLevel(table: ByteBuffer, start: Int): Triple<ListLevel, String, Int> {
+    val characters = table.byte(start + 24)
+    val paragraph = table.byte(start + 25)
+    val format = start + LEVEL_SIZE
+    val text = format + paragraph + characters
+    val length = table.short(text) * 2
+    // The places of numbers in the text are characters with the number of their level.
+    val pattern = String(table.array(), text + 2, length, Charsets.UTF_16LE)
+        .map { if (it.code < LIST_LEVELS) "%${it.code + 1}" else "$it" }.joinToString("")
+    val css = properties(table, format, format + paragraph)
+        .joinToString("") { (code, value) -> paragraphCss(code, value) }
+    val numeral = LIST_NUMERALS[table.byte(start + 4)] ?: "decimal"
+    val level = ListLevel(table.getInt(start), numeral, pattern)
+    return Triple(level, css, text + 2 + length)
 }
 
 private class WordParagraph(val style: Int, val properties: List<Pair<Int, Int>>) {
     val css = properties.joinToString("") { (code, value) -> paragraphCss(code, value) }
 
-    fun has(code: Int) = properties.any { it.first == code && it.second != 0 }
+    fun has(code: Int) = valueOf(code) != 0
+
+    fun valueOf(code: Int) = properties.lastOrNull { it.first == code }?.second ?: 0
 }
 
 private class WordReader(
     private val paragraphs: TreeMap<Int, WordParagraph>,
     private val runs: TreeMap<Int, String>,
+    private val lists: List<WordList?>,
+    private val notes: Map<Int, String>,
+    private val bookmarks: Map<Int, List<String>>,
 ) {
+    private val markers = ListMarkers()
+    private var noteCount = 0
+    private val code = StringBuilder()
+    private var link = ""
     private val body = Element("body")
     private var block = Element("p")
     private var row = Element("tr")
@@ -134,35 +263,66 @@ private class WordReader(
     // Fields hold a code, which is not shown, and then its result.
     private val fields = ArrayDeque<Boolean>()
 
-    fun read(pieces: List<TextPiece>): Element {
-        for (piece in pieces) {
-            piece.text.forEachIndexed { index, character ->
-                add(character, piece.offset + index * piece.characterSize)
+    fun read(pieces: List<TextPiece>, length: Int): Element {
+        for (piece in pieces.filter { it.start < length }) {
+            piece.text.take(length - piece.start).forEachIndexed { index, character ->
+                val place = piece.start + index
+                bookmarks[place]?.forEach(::addBookmark)
+                val note = notes[place]
+                if (note == null) {
+                    add(character, piece.offset + index * piece.characterSize)
+                } else {
+                    endRun()
+                    block.appendNote("${++noteCount}", note)
+                }
             }
         }
         endParagraph(null)
         return body
     }
 
+    private fun addBookmark(name: String) {
+        endRun()
+        block.appendElement("a").attr("name", name)
+    }
+
+    private fun startLink(address: String) {
+        endRun()
+        link = address
+    }
+
     private fun add(character: Char, position: Int) {
         when (character) {
-            '\u0013' -> fields.addLast(true)
+            '\u0013' -> {
+                fields.addLast(true)
+                code.clear()
+            }
 
-            '\u0014' -> if (fields.removeLastOrNull() != null) fields.addLast(false)
+            '\u0014' -> if (fields.removeLastOrNull() != null) {
+                fields.addLast(false)
+                startLink(fieldLink("$code"))
+            }
 
-            '\u0015' -> fields.removeLastOrNull()
+            '\u0015' -> {
+                fields.removeLastOrNull()
+                startLink("")
+            }
 
             '\r', CELL_END, PAGE_END -> {
                 val paragraph = paragraphs.floorEntry(position)?.value
                 if (character == CELL_END) endCell(paragraph) else endLine(paragraph)
-                if (character ==
-                    PAGE_END
-                ) {
+                if (character == PAGE_END) {
                     block.attr("style", "page-break-before:always;")
                 }
             }
 
-            else -> if (true !in fields) addShown(character, position)
+            else -> if (true in
+                fields
+            ) {
+                code.append(character)
+            } else {
+                addShown(character, position)
+            }
         }
     }
 
@@ -186,7 +346,9 @@ private class WordReader(
 
     private fun endRun() {
         if (text.isEmpty()) return
-        block.appendElement("span").attr("style", css).appendText(text.toString())
+        val target =
+            if (link.isEmpty()) block else block.appendElement("a").attr("href", link)
+        target.appendElement("span").attr("style", css).appendText(text.toString())
         text.clear()
     }
 
@@ -200,7 +362,14 @@ private class WordReader(
         endRun()
         val level = paragraph?.style?.takeIf { it in HEADING_STYLES } ?: 0
         block.tagName(headingTag(level))
-        block.attr("style", paragraph?.css.orEmpty() + block.attr("style"))
+        val list = lists.getOrNull((paragraph?.valueOf(LIST) ?: 0) - 1)
+        val depth = paragraph?.valueOf(LIST_LEVEL) ?: 0
+        if (list != null && depth in list.levels.indices && block.hasText()) {
+            block.attr(MARKER_ATTRIBUTE, markers.next(list.id, depth, list.levels))
+        }
+        val listCss = list?.css?.getOrNull(depth).orEmpty()
+        val css = listCss + paragraph?.css.orEmpty() + block.attr("style")
+        block.attr("style", css)
         body.appendChild(block)
         block = Element("p")
     }
@@ -208,7 +377,8 @@ private class WordReader(
     private fun endCell(paragraph: WordParagraph?) {
         endRun()
         if (paragraph?.has(ENDS_ROW) == true) {
-            body.appendElement("table").appendChild(row)
+            val last = body.lastElementChild()?.takeIf { it.normalName() == "table" }
+            (last ?: body.appendElement("table")).appendChild(row)
             row = Element("tr")
         } else {
             row.appendElement("td").appendChild(block)
@@ -238,9 +408,19 @@ private fun characterCss(code: Int, value: Int): String {
         0x083C -> if (isOn) "display:none;" else ""
         0x2A3E -> if (value != 0) "text-decoration:underline;" else ""
         0x2A48 -> listOf("", "super", "sub").getOrNull(value)?.let(::raisedCss).orEmpty()
+        0x2A42 -> COLORS.getOrNull(value)?.let { "color:$it;" }.orEmpty()
+        0x2A0C -> COLORS.getOrNull(value)?.let { "background-color:$it;" }.orEmpty()
+        0x6870 -> colorCss(value)
         0x4A43 -> "font-size:${value / 2f}pt;"
         else -> ""
     }
+}
+
+// The color comes as blue, green and red, below a byte that is set for none.
+private fun colorCss(value: Int) = if (value ushr 24 != 0) {
+    ""
+} else {
+    "color:rgb(${value and 0xFF},${value shr 8 and 0xFF},${value shr 16});"
 }
 
 private fun pieces(document: ByteBuffer, table: ByteBuffer): List<TextPiece> {
@@ -249,10 +429,9 @@ private fun pieces(document: ByteBuffer, table: ByteBuffer): List<TextPiece> {
     val count = (table.getInt(start + 1) - 4) / 12
     val positions = start + 5
     val descriptors = positions + (count + 1) * 4
-    val textLength = document.getInt(0x4C)
     return (0 until count).mapNotNull { index ->
         val from = table.getInt(positions + index * 4)
-        val until = minOf(table.getInt(positions + index * 4 + 4), textLength)
+        val until = table.getInt(positions + index * 4 + 4)
         if (from >= until) return@mapNotNull null
         val location = table.getInt(descriptors + index * 8 + 2)
         val isSingleByte = location and SINGLE_BYTE_TEXT != 0
@@ -262,7 +441,7 @@ private fun pieces(document: ByteBuffer, table: ByteBuffer): List<TextPiece> {
         val offset = if (isSingleByte) address / 2 else address
         val length = (until - from) * characterSize
         val text = String(document.array(), offset, length, charset)
-        TextPiece(text, offset, characterSize)
+        TextPiece(from, text, offset, characterSize)
     }
 }
 
@@ -308,7 +487,12 @@ private fun properties(document: ByteBuffer, start: Int, end: Int) = buildList {
         val code = document.short(at)
         at += 2
         val size = OPERAND_SIZES[code ushr 13]
-        add(code to if (size == 2) document.getShort(at).toInt() else document.byte(at))
+        val value = when (size) {
+            2 -> document.getShort(at).toInt()
+            4 -> document.getInt(at)
+            else -> document.byte(at)
+        }
+        add(code to value)
         at += when {
             size > 0 -> size
             code == TABLE_DEFINITION -> document.short(at) + 1

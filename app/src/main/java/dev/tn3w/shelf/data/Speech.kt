@@ -303,6 +303,7 @@ fun allPassages(document: TextDocument) =
 fun textOf(document: Document): TextDocument? = when (document) {
     is TextDocument -> document
     is PdfDocument -> document.texts()?.let(::textOf)
+    is FixedDocument -> document.text
     else -> null
 }
 

@@ -9,15 +9,14 @@ import java.io.File
 import java.util.Base64
 
 private const val DOCUMENT = "word/document.xml"
-private const val LIST_LEVELS = 9
 private const val PAGE_BREAK = "page-break-before:always;"
 private val SWITCHED_OFF = setOf("0", "false", "none", "off")
 private val DOCX_HEADING = Regex("heading\\s*(\\d)")
-private val LEVEL_NUMBER = Regex("%(\\d)")
 private val DOCX_TABLE = mapOf("w:tbl" to "table", "w:tr" to "tr", "w:tc" to "td")
 private val DOCX_NUMERALS = mapOf(
     "lowerLetter" to "lower-alpha", "upperLetter" to "upper-alpha",
     "lowerRoman" to "lower-roman", "upperRoman" to "upper-roman",
+    "bullet" to "bullet", "none" to "none",
 )
 private val ODT_BLOCKS = mapOf(
     "table:table" to "table", "table:table-row" to "tr", "table:table-cell" to "td",
@@ -42,7 +41,7 @@ private fun Element.value(tag: String) = selectFirst("> $tag")?.attr("w:val")
 
 internal fun readDocx(book: ZipBook): TextDocument {
     val body = DocxReader(book).read()
-    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
+    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, resources = book)
 }
 
 private class DocxReader(private val book: ZipBook) {
@@ -57,15 +56,16 @@ private class DocxReader(private val book: ZipBook) {
         .associate { it.attr("w:numId") to it.value("w|abstractNumId") }
     private val levels = numbering?.select("w|abstractNum").orEmpty()
         .associate { it.attr("w:abstractNumId") to it.select("> w|lvl") }
+    private val numerals = levels.mapValues { (_, list) -> list.map(::listLevel) }
+    private val markers = ListMarkers()
     private val links = book.xml("word/_rels/document.xml.rels")
         ?.select("Relationship").orEmpty()
-        .associate { it.attr("Id") to resolvePath(DOCUMENT, it.attr("Target")) }
+        .associate { it.attr("Id") to linked(it) }
     private val notes = listOf("footnote", "endnote").associate { kind ->
         "w:${kind}Reference" to book.xml("word/${kind}s.xml")?.select("w|$kind").orEmpty()
             .associate { it.attr("w:id") to noteText(it) }
     }
     private val styleValues = mutableMapOf<String, String>()
-    private val counts = mutableMapOf<String, IntArray>()
     private var noteCount = 0
 
     fun read(): Element {
@@ -76,6 +76,16 @@ private class DocxReader(private val book: ZipBook) {
             .also { addBlocks(document, it) }
     }
 
+    private fun linked(relation: Element) = relation.attr("Target").let {
+        if (relation.attr("TargetMode") == "External") it else resolvePath(DOCUMENT, it)
+    }
+
+    private fun listLevel(level: Element) = ListLevel(
+        level.value("w|start")?.toIntOrNull() ?: 1,
+        DOCX_NUMERALS[level.value("w|numFmt")] ?: "decimal",
+        level.value("w|lvlText").orEmpty(),
+    )
+
     private fun noteText(note: Element) = note.select("w|p").joinToString(" ") {
         it.select("w|t").joinToString("") { text -> text.wholeText() }.trim()
     }
@@ -85,11 +95,16 @@ private class DocxReader(private val book: ZipBook) {
             val tag = DOCX_TABLE[child.tagName()]
             when {
                 child.tagName() == "w:p" -> addParagraph(child, target)
-                tag != null -> addBlocks(child, target.appendElement(tag))
+                tag != null -> addBlocks(child, target.appendElement(tag).spanning(child))
                 else -> addBlocks(child, target)
             }
         }
     }
+
+    private fun Element.spanning(cell: Element) = attr(
+        "colspan",
+        cell.selectFirst("> w|tcPr > w|gridSpan")?.attr("w:val").orEmpty(),
+    )
 
     private fun addParagraph(paragraph: Element, target: Element) {
         val boxes = paragraph.select("w|txbxContent").onEach { it.remove() }
@@ -100,14 +115,20 @@ private class DocxReader(private val book: ZipBook) {
         val (marker, listCss) = listItem(id, properties)
         if (marker.isNotEmpty()) block.attr(MARKER_ATTRIBUTE, marker)
         block.attr("style", cssOf(id) + listCss + paragraphCss(properties))
-        paragraph.select("w|r").forEach { addRun(it, block) }
+        for (part in paragraph.select("w|r, w|bookmarkStart")) {
+            if (part.tagName() == "w:r") {
+                addRun(part, block)
+            } else {
+                block.appendElement("a").attr("name", part.attr("w:name"))
+            }
+        }
         boxes.forEach { addBlocks(it, target) }
     }
 
     private fun addRun(run: Element, block: Element) {
         val properties = run.selectFirst("> w|rPr")
         val css = cssOf(properties?.value("w|rStyle").orEmpty()) + runCss(properties)
-        val target = block.appendElement("span").attr("style", css)
+        val target = linkAround(run, block).appendElement("span").attr("style", css)
         for (part in run.children()) {
             when (part.tagName()) {
                 "w:t" -> target.appendText(part.wholeText())
@@ -121,6 +142,13 @@ private class DocxReader(private val book: ZipBook) {
         run.select("a|blip, v|imagedata")
             .mapNotNull { links[it.attr("r:embed").ifEmpty { it.attr("r:id") }] }
             .forEach { block.appendElement("img").attr("src", it) }
+    }
+
+    private fun linkAround(run: Element, block: Element): Element {
+        val link = run.closest("w|hyperlink") ?: return block
+        val anchor = link.attr("w:anchor")
+        val address = links[link.attr("r:id")] ?: "#$anchor"
+        return block.appendElement("a").attr("href", address)
     }
 
     private fun addBreak(part: Element, target: Element, block: Element) {
@@ -147,29 +175,9 @@ private class DocxReader(private val book: ZipBook) {
             ?: return "" to ""
         val list = lists[item.value("w|numId")] ?: return "" to ""
         val depth = item.value("w|ilvl")?.toIntOrNull() ?: 0
-        val level = levels[list]?.getOrNull(depth) ?: return "" to ""
+        val level = levels[list]?.take(LIST_LEVELS)?.getOrNull(depth) ?: return "" to ""
         val css = paragraphCss(level.selectFirst("> w|pPr"))
-        return markerOf(list, depth.coerceIn(0, LIST_LEVELS - 1), level) to css
-    }
-
-    private fun markerOf(list: String, depth: Int, level: Element): String {
-        val counted = counts.getOrPut(list) { IntArray(LIST_LEVELS) }
-        counted[depth]++
-        counted.fill(0, depth + 1)
-        val format = level.value("w|numFmt")
-        if (format == "bullet") return "\u2022"
-        if (format == "none") return ""
-        return level.value("w|lvlText").orEmpty().replace(LEVEL_NUMBER) {
-            numberAt(list, it.groupValues[1].toInt() - 1)
-        }.trim()
-    }
-
-    private fun numberAt(list: String, depth: Int): String {
-        val level = levels[list]?.getOrNull(depth) ?: return ""
-        val start = level.value("w|start")?.toIntOrNull() ?: 1
-        val count = counts.getValue(list)[depth].coerceAtLeast(1)
-        val style = DOCX_NUMERALS[level.value("w|numFmt")] ?: "decimal"
-        return numeral(start + count - 1, style)
+        return markers.next(list, depth, numerals.getValue(list)) to css
     }
 
     private fun styleChain(id: String) =
@@ -248,10 +256,16 @@ private fun runCss(properties: Element?) = buildString {
             "w:vanish" -> if (isOn) append("display:none;")
             "w:sz" -> append("font-size:${points(value, 2)};")
             "w:rFonts" -> append(fontCss(property.attr("w:ascii")))
+            "w:color" -> append(colorCss("color", value))
+            "w:highlight" -> append("background-color:$value;")
+            "w:shd" -> append(colorCss("background-color", property.attr("w:fill")))
             "w:vertAlign" -> append(raisedCss(value.removeSuffix("script")))
         }
     }
 }
+
+private fun colorCss(property: String, value: String) =
+    if (value.length == 6) "$property:#$value;" else ""
 
 private fun fontCss(name: String) = if (name.isEmpty()) "" else "font-family:$name;"
 
@@ -261,7 +275,7 @@ internal fun raisedCss(side: String) =
 internal fun readOpenDocument(book: ZipBook): TextDocument {
     val content = checkNotNull(book.xml("content.xml"))
     val body = OdtReader(listOfNotNull(book.xml("styles.xml"), content)).read(content)
-    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, book)
+    return byHeadings(htmlBlocks(body) { it.takeIf(book::has) }, resources = book)
 }
 
 internal fun readFlatOpenDocument(file: File): TextDocument {
@@ -310,6 +324,9 @@ private class OdtReader(sources: List<Element>) {
 
             "text:list" -> addList(source, target, list, depth)
 
+            "text:bookmark", "text:bookmark-start" ->
+                target.appendElement("a").attr("name", source.attr("text:name"))
+
             "draw:image" ->
                 target.appendElement("img").attr("src", source.attr("xlink:href"))
 
@@ -319,9 +336,15 @@ private class OdtReader(sources: List<Element>) {
 
     private fun innerOf(source: Element, target: Element) = when (source.tagName()) {
         "text:p" -> styled(target, "p", "paragraph", source)
+
         "text:h" -> styled(target, headingTag(outlineLevel(source)), "paragraph", source)
+
         "text:span" -> styled(target, "span", "text", source)
-        else -> ODT_BLOCKS[source.tagName()]?.let(target::appendElement) ?: target
+
+        "text:a" -> target.appendElement("a").attr("href", source.attr("xlink:href"))
+
+        else -> ODT_BLOCKS[source.tagName()]?.let(target::appendElement)
+            ?.attr("colspan", source.attr("table:number-columns-spanned")) ?: target
     }
 
     private fun outlineLevel(heading: Element) =

@@ -552,6 +552,11 @@ internal fun Pages(
         viewModel.consumeSynced()
     }
 
+    LaunchedEffect(viewModel.followed) {
+        viewModel.followed?.let { jumpTo(pageOf(it)) }
+        viewModel.followed = null
+    }
+
     LaunchedEffect(pager.settledPage) {
         val settled = pager.settledPage
         val spokenFirst = spokenPage?.let { pager.pagesWith(it).first }

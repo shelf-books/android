@@ -100,6 +100,32 @@ class ReaderTest {
     }
 
     @Test
+    fun smallCapitalsAreDrawnButNotWritten() {
+        val text = buildAnnotatedString {
+            append("Mira ß")
+            addStringAnnotation("capitals", "", 1, 6)
+        }
+
+        assertEquals("MIRA ß", text.drawn().text)
+        assertEquals("Mira ß", text.text)
+    }
+
+    @Test
+    fun cellsOfARowStayTogether() {
+        val text = buildAnnotatedString {
+            listOf("3;0;40", "3;40;60", "4;0;40", null).forEach { cell ->
+                withStyle(ParagraphStyle()) { append("Text") }
+                cell?.let { addStringAnnotation("cell", it, length - 4, length - 3) }
+            }
+        }
+
+        assertEquals(
+            listOf(listOf(0..3, 4..7), listOf(8..11), listOf(12..15)),
+            rowsOf(text),
+        )
+    }
+
+    @Test
     fun autoScrollDistanceGrowsWithSpeedAndTime() {
         assertEquals(0.6f, scrolledDistance(speed = 4, 50_000_000).value, 0.001f)
         assertEquals(1.2f, scrolledDistance(speed = 8, 50_000_000).value, 0.001f)
