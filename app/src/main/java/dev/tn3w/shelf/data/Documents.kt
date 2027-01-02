@@ -46,6 +46,7 @@ import java.util.Locale
 import java.util.concurrent.locks.ReentrantLock
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
+import java.util.zip.ZipInputStream
 import kotlin.concurrent.withLock
 import kotlin.math.roundToInt
 
@@ -662,15 +663,27 @@ fun languageCode(tag: String): String {
     }
 }
 
-private fun signatureOf(file: File): String? {
-    val header = file.inputStream().use { input ->
-        ByteArray(512).let { it.copyOf(input.read(it).coerceAtLeast(0)) }
-    }
+private fun signatureOf(file: File) = file.inputStream().use(::signatureOf)
+
+private fun signatureOf(input: InputStream): String? {
+    val header = ByteArray(512).let { it.copyOf(input.read(it).coerceAtLeast(0)) }
     val text = String(header, Charsets.ISO_8859_1)
     return SIGNATURES.entries.firstOrNull { (signature, _) ->
         text.startsWith(signature.second, signature.first)
     }?.value
 }
+
+/** The extension for a book without a usable name. Of zip files, only EPUBs count. */
+internal fun extensionFor(input: InputStream): String? {
+    val content = input.buffered().apply { mark(512) }
+    val signature = signatureOf(content) ?: return null
+    content.reset()
+    if (signature == "zip" && !isEpub(ZipInputStream(content))) return null
+    return CONTAINERS.getValue(signature).first()
+}
+
+private fun isEpub(zip: ZipInputStream) =
+    generateSequence(zip::getNextEntry).any { it.name == "META-INF/container.xml" }
 
 internal fun formatOf(file: File) = signatureOf(file) ?: file.extension.lowercase()
 

@@ -10,6 +10,7 @@ import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -513,6 +514,21 @@ class FormatsTest {
         assertTrue(isFormat(mobi, "azw3"))
         assertFalse(isFormat(mobi, "epub"))
         assertTrue(isFormat(mobi, "fb2"))
+    }
+
+    @Test
+    fun booksWithoutUsableNamesAreKnownByTheirContent() {
+        fun extension(vararg entries: String): String? {
+            val file = zip(folder.newFile(), entries.associateWith { ByteArray(600) })
+            return file.inputStream().use(::extensionFor)
+        }
+        assertEquals("epub", extension("mimetype", "META-INF/container.xml"))
+        assertEquals("epub", extension("one.xhtml", "META-INF/container.xml"))
+        assertNull(extension("AndroidManifest.xml", "res/icon.png"))
+        assertEquals("pdf", extensionFor("%PDF-1.7".byteInputStream()))
+        assertEquals("cbr", extensionFor("Rar!\u001A\u0007".byteInputStream()))
+        assertNull(extensionFor("plain".byteInputStream()))
+        assertNull(extensionFor("".byteInputStream()))
     }
 
     @Test
