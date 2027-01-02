@@ -139,6 +139,18 @@ fun Context.displayName(uri: Uri): String {
     return if (extension == null) name else "$name.$extension"
 }
 
+/** Some apps share books under names without their type, which the content shows. */
+private fun Context.bookName(uri: Uri): String {
+    val name = displayName(uri)
+    if (File(name).extension.lowercase() in READABLE_EXTENSIONS + AUDIO_EXTENSIONS) {
+        return name
+    }
+    val extension = runCatching {
+        contentResolver.openInputStream(uri)?.use(::extensionFor)
+    }.getOrNull()
+    return if (extension == null) name else "$name.$extension"
+}
+
 suspend fun <T> Context.readFrom(uri: Uri, read: (InputStream) -> T): T? =
     withContext(Dispatchers.IO) {
         runSuspendCatching { contentResolver.openInputStream(uri)?.use(read) }.getOrNull()
@@ -342,7 +354,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
     } == true
 
     suspend fun importBook(book: Book, uri: Uri): Boolean {
-        val fileName = withContext(Dispatchers.IO) { context.displayName(uri) }
+        val fileName = withContext(Dispatchers.IO) { context.bookName(uri) }
         if (!isReadable(fileName)) return false
         val format = extensionOf(fileName)
         val isKept = attach(book) {
@@ -429,7 +441,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
 
     suspend fun importFile(uri: Uri, find: BookFinder): Int? =
         withContext(Dispatchers.IO) {
-            val fileName = runSuspendCatching { context.displayName(uri) }.getOrNull()
+            val fileName = runSuspendCatching { context.bookName(uri) }.getOrNull()
             if (fileName != null && extensionOf(fileName) in AUDIO_EXTENSIONS) {
                 return@withContext importAudio(uri, find)
             }
@@ -512,7 +524,7 @@ class Library(private val context: Context, private val scope: CoroutineScope) {
         withContext(Dispatchers.IO) {
             // Sharing a folder makes chapters picked together one audiobook.
             val files = uris.map { uri ->
-                val name = runCatching { context.displayName(uri) }.getOrDefault("")
+                val name = runCatching { context.bookName(uri) }.getOrDefault("")
                 FolderFile(uri.toString(), name, folder = "/")
             }
             val groups = folderImports(files, known = emptySet())
